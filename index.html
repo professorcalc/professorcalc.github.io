@@ -188,6 +188,16 @@ body.gate-open{overflow:hidden}
   padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);
   background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 body:not(.gate-open) #gate{display:none}
+#welcome{position:fixed;inset:0;z-index:21;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:24px 20px;background:rgba(10,15,25,.6);backdrop-filter:blur(3px)}
+#welcome[hidden]{display:none !important}
+.welcome-card{max-width:520px}
+.w-list{list-style:none;margin:6px 0 22px;padding:0;display:grid;gap:14px}
+.w-list li{display:flex;gap:14px;align-items:flex-start}
+.w-list b{display:block;font-size:1rem;margin-bottom:2px}
+.w-list span:not(.w-ico){font-size:.94rem;color:var(--graphite);line-height:1.5}
+.w-ico{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 1.2rem var(--serif);background:#16233A;color:#E9D3A0}
+.welcome-card .navrow .btn{margin-top:0}
+.heard-pick{margin-bottom:18px}
 .gate-card{width:100%;max-width:440px;margin:auto}
 .gate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .gate-top .brand{font-size:2rem;margin:0}
@@ -855,6 +865,27 @@ body.exam-mode .cdw-note{display:none}
 </head>
 <body>
 
+<!-- ================= WELCOME (first visit only) ================= -->
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
+  <div class="gate-card panel welcome-card">
+    <div class="gate-top">
+      <div class="brand" aria-hidden="true"><span class="mk">∂</span>Professor Calc</div>
+      <div class="gate-top-r"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div><button class="gate-x" id="wClose" type="button" aria-label="Close">×</button></div>
+    </div>
+    <h2 id="wTitle" data-i18n="wTitle">Welcome to Professor Calc</h2>
+    <p data-i18n="wSub">A free place to study AP Calculus AB and BC, in English and Mongolian.</p>
+    <ul class="w-list">
+      <li><span class="w-ico" aria-hidden="true">∫</span><div><b data-i18n="wWhatT">What it is</b><span data-i18n="wWhatD">Lessons for every unit, 270+ practice questions, free-response problems and a graphing calculator. No account needed to start.</span></div></li>
+      <li><span class="w-ico" aria-hidden="true">✎</span><div><b data-i18n="wHowT">How it was made</b><span data-i18n="wHowD">Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.</span></div></li>
+      <li><span class="w-ico" aria-hidden="true">☺</span><div><b data-i18n="wWhoT">Who made it</b><span data-i18n="wWhoD">Anar Anand, a high school student who wanted calculus to be easier to see.</span></div></li>
+    </ul>
+    <div class="navrow">
+      <button class="btn ghost" id="wDiag" type="button" data-i18n="wDiag">Find my level</button>
+      <button class="btn" id="wStart" type="button" data-i18n="wStart">Start exploring</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= SIGN-UP GATE ================= -->
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-card panel">
@@ -886,8 +917,26 @@ body.exam-mode .cdw-note{display:none}
       <p style="margin:14px 0 0"><span data-i18n="haveAccount">Already have an account?</span> <button class="switch" id="toSignIn" type="button" data-i18n="signIn">Sign in</button></p>
     </div>
 
+    <div id="stepHeard" hidden>
+      <p class="stepnum" data-i18n="step2">Step 2 of 4</p>
+      <h2 data-i18n="hTitle">How did you hear about us?</h2>
+      <p data-i18n="hSub">Pick the one that fits best.</p>
+      <div class="chips pick heard-pick" id="heardPick" role="group" aria-label="How did you hear about us?">
+        <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
+        <button type="button" class="chip sans" data-v="Friend" data-i18n="hFriend" aria-pressed="false">A friend or classmate</button>
+        <button type="button" class="chip sans" data-v="Teacher" data-i18n="hTeacher" aria-pressed="false">A teacher</button>
+        <button type="button" class="chip sans" data-v="Google" data-i18n="hGoogle" aria-pressed="false">Google search</button>
+        <button type="button" class="chip sans" data-v="Facebook" data-i18n="hFb" aria-pressed="false">Facebook</button>
+        <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
+      </div>
+      <div class="navrow">
+        <button class="btn ghost" id="backH" type="button" data-i18n="back">Back</button>
+        <button class="btn" id="nextH" type="button" disabled data-i18n="continue">Continue</button>
+      </div>
+    </div>
+
     <div id="step2" hidden>
-      <p class="stepnum" data-i18n="step2">Step 2 of 3</p>
+      <p class="stepnum" data-i18n="step3">Step 3 of 4</p>
       <h2 data-i18n="s2Title">What score are you aiming for?</h2>
       <p data-i18n="s2Sub">AP Calculus exams are scored from 1 to 5.</p>
       <div class="scores" id="scorePick" role="group" aria-label="Target score">
@@ -903,7 +952,7 @@ body.exam-mode .cdw-note{display:none}
     </div>
 
     <div id="gateForm" hidden>
-      <p class="stepnum" id="step3num" data-i18n="step3">Step 3 of 3</p>
+      <p class="stepnum" id="step3num" data-i18n="step4">Step 4 of 4</p>
       <h2 id="gateTitle"></h2>
       <p id="gateSub"></p>
       <button class="gbtn" id="googleBtn" type="button">
@@ -1272,7 +1321,7 @@ body.exam-mode .cdw-note{display:none}
       </div>
       <div class="tablewrap">
         <table class="visitors">
-          <thead><tr><th data-i18n="colName">Name</th><th data-i18n="colSchool">School</th><th data-i18n="colGrade">Grade</th><th data-i18n="colGoal">Goal</th><th data-i18n="colVisits">Visits</th><th data-i18n="colFirst">First visit</th><th data-i18n="colLast">Last visit</th></tr></thead>
+          <thead><tr><th data-i18n="colName">Name</th><th data-i18n="colSchool">School</th><th data-i18n="colGrade">Grade</th><th data-i18n="colGoal">Goal</th><th data-i18n="colHeard">Heard from</th><th data-i18n="colVisits">Visits</th><th data-i18n="colFirst">First visit</th><th data-i18n="colLast">Last visit</th></tr></thead>
           <tbody id="sRows"></tbody>
         </table>
       </div>
@@ -1370,7 +1419,13 @@ en: {
   shareSite:"Professor Calc: free AP Calculus AB & BC lessons, practice and visuals in English and Mongolian.",
   followT:"Study with friends", followD:"Follow @theprofessorcalc on Instagram for a calc tip every week, and send this site to a classmate.",
   followIg:"Follow on Instagram", shareSiteB:"Share the site",
-  loading:"Loading…", step1:"Step 1 of 3", step2:"Step 2 of 3", step3:"Step 3 of 3",
+  loading:"Loading…", step1:"Step 1 of 4", step2:"Step 2 of 4", step3:"Step 3 of 4", step4:"Step 4 of 4",
+  hTitle:"How did you hear about us?", hSub:"Pick the one that fits best.", hIg:"Instagram", hFriend:"A friend or classmate", hTeacher:"A teacher", hGoogle:"Google search", hFb:"Facebook", colHeard:"Heard from",
+  wTitle:"Welcome to Professor Calc", wSub:"A free place to study AP Calculus AB and BC, in English and Mongolian.",
+  wWhatT:"What it is", wWhatD:"Lessons for every unit, 270+ practice questions, free-response problems and a graphing calculator. No account needed to start.",
+  wHowT:"How it was made", wHowD:"Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.",
+  wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
+  wDiag:"Find my level", wStart:"Start exploring",
   s1Title:"Tell us about you", s1Sub:"This helps us see who’s studying with Professor Calc.",
   school:"Your school", schoolPh:"School name or number, e.g. 23", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
@@ -1497,7 +1552,13 @@ mn: {
   shareSite:"Professor Calc: AP Calculus AB & BC-ийн хичээл, дасгал, график англи, монгол хэлээр үнэгүй.",
   followT:"Найзуудтайгаа хамт сур", followD:"Долоо хоног бүр calc-ийн зөвлөгөө авахын тулд Instagram дээр @theprofessorcalc-г дагаарай. Энэ сайтыг ангийнхандаа илгээгээрэй.",
   followIg:"Instagram дээр дагах", shareSiteB:"Сайтыг хуваалцах",
-  loading:"Ачаалж байна…", step1:"Алхам 1/3", step2:"Алхам 2/3", step3:"Алхам 3/3",
+  loading:"Ачаалж байна…", step1:"Алхам 1/4", step2:"Алхам 2/4", step3:"Алхам 3/4", step4:"Алхам 4/4",
+  hTitle:"Биднийг хаанаас сонссон бэ?", hSub:"Хамгийн тохирохыг нь сонгоорой.", hIg:"Instagram", hFriend:"Найз эсвэл ангийнхан", hTeacher:"Багш", hGoogle:"Google хайлт", hFb:"Facebook", colHeard:"Хаанаас сонссон",
+  wTitle:"Professor Calc-д тавтай морил", wSub:"AP Calculus AB, BC-г англи, монгол хэлээр үнэгүй үзэх газар.",
+  wWhatT:"Энэ юу вэ", wWhatD:"Бүлэг бүрийн хичээл, 270 гаруй дасгал, задгай хариулттай бодлого, график тооны машин. Эхлэхэд бүртгэл хэрэггүй.",
+  wHowT:"Хэрхэн бүтсэн бэ", wHowD:"Сурагчийн өөрийн AP Calc тэмдэглэлээс хичээл бүрийг гараар бүтээсэн. Хичээлүүд нь үнэгүй OpenStax калкулусын номд тулгуурласан бөгөөд дасгал бүрийг энэ сайтад зориулж бичсэн.",
+  wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
+  wDiag:"Түвшнээ мэдэх", wStart:"Үзэж эхлэх",
   s1Title:"Өөрийнхөө тухай хэлээрэй", s1Sub:"Энэ нь Professor Calc-аар хэн суралцаж байгааг харахад тусална.",
   school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
@@ -4450,6 +4511,18 @@ function route(){
   requestAnimationFrame(redraw);
 }
 window.addEventListener("hashchange", route);
+(function welcome(){
+  const w = document.getElementById("welcome");
+  let seen = false; try { seen = localStorage.getItem("pc-welcomed") === "1"; } catch (e) {}
+  if (seen) return;
+  const done = () => { w.hidden = true; document.body.classList.remove("gate-open"); try { localStorage.setItem("pc-welcomed", "1"); } catch (e) {} };
+  w.hidden = false;
+  document.getElementById("wClose").onclick = done;
+  document.getElementById("wStart").onclick = done;
+  document.getElementById("wDiag").onclick = () => { done(); TG.startDiag(); };
+  w.addEventListener("click", e => { if (e.target === w) done(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !w.hidden) done(); });
+})();
 TG.refreshAll = () => { renderHome(); renderProgress(); if (TOPICS.includes(currentView)) renderTopic(currentView); };
 
 const appEl = document.getElementById("app");
@@ -4546,11 +4619,11 @@ $("signInTop").onclick = () => openGate("whySave");
 
 /* ---------- onboarding steps ---------- */
 function showStep(n){
-  ["gateLoading", "step1", "step2", "gateForm"].forEach((id, i) => $(id).hidden = (i !== n));
-  const first = [null, "fSchool", null, null][n];
+  ["gateLoading", "step1", "stepHeard", "step2", "gateForm"].forEach((id, i) => $(id).hidden = (i !== n));
+  const first = [null, "fSchool", null, null, null][n];
   if (first) setTimeout(() => $(first).focus(), 50);
 }
-let onboard = { school: "", grade: "", goal: "" };
+let onboard = { school: "", grade: "", heard: "", goal: "" };
 try { onboard = Object.assign(onboard, JSON.parse(sessionStorage.getItem("tangent-onboard") || "{}")); } catch (e) {}
 const saveOnboard = () => { try { sessionStorage.setItem("tangent-onboard", JSON.stringify(onboard)); } catch (e) {} };
 
@@ -4609,9 +4682,11 @@ function choose(groupId, key, after){
 }
 const checkStep1 = () => { $("next1").disabled = !(onboard.school && onboard.grade); };
 const checkStep2 = () => { $("next2").disabled = !onboard.goal; };
+const checkHeard = () => { $("nextH").disabled = !onboard.heard; };
 choose("gradePick", "grade", checkStep1);
 choose("scorePick", "goal", checkStep2);
-sIn.value = onboard.school; checkStep1(); checkStep2();
+choose("heardPick", "heard", checkHeard);
+sIn.value = onboard.school; checkStep1(); checkStep2(); checkHeard();
 
 let mode = "signup";
 function setMode(m){
@@ -4629,11 +4704,13 @@ function setMode(m){
 }
 setMode("signup");
 $("next1").onclick = () => showStep(2);
-$("back2").onclick = () => showStep(1);
-$("next2").onclick = () => { setMode("signup"); showStep(3); };
-$("back3").onclick = () => showStep(mode === "signup" ? 2 : 1);
-$("toSignIn").onclick = () => { setMode("signin"); showStep(3); };
-$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.school && onboard.grade && onboard.goal ? 3 : 1); } };
+$("backH").onclick = () => showStep(1);
+$("nextH").onclick = () => showStep(3);
+$("back2").onclick = () => showStep(2);
+$("next2").onclick = () => { setMode("signup"); showStep(4); };
+$("back3").onclick = () => showStep(mode === "signup" ? 3 : 1);
+$("toSignIn").onclick = () => { setMode("signin"); showStep(4); };
+$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.school && onboard.grade && onboard.heard && onboard.goal ? 4 : 1); } };
 
 /* ---------- Firebase ---------- */
 if (firebaseConfig.apiKey === "PASTE_HERE") {
@@ -4682,6 +4759,7 @@ async function logVisit(user){
   if (onboard.school) data.school = onboard.school.slice(0, 80);
   if (onboard.grade) data.grade = onboard.grade;
   if (onboard.goal) data.goal = onboard.goal;
+  if (onboard.heard) data.heard = onboard.heard;
   await setDoc(ref, data, { merge: true });
 }
 async function loadProfile(user){
@@ -4735,12 +4813,13 @@ async function checkAdmin(u){ if (!u) return false; try { return (await getDoc(d
 const fmtDate = ts => ts ? ts.toDate().toLocaleString(TG.lang() === "mn" ? "mn-MN" : undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "–";
 let usersCache = null, fbCache = null, statsErr = false;
 const gradeLabel = gv => gv === "Other" ? t("other") : gv || "–";
+const heardLabel = hv => ({ Instagram: t("hIg"), Friend: t("hFriend"), Teacher: t("hTeacher"), Google: t("hGoogle"), Facebook: t("hFb"), Other: t("other") })[hv] || "–";
 const goalLabel = gv => gv === "Not sure" ? t("notSure") : gv || "–";
 const typeLabel = tv => tv === "Mistake" ? t("fbMistake") : tv === "Suggestion" ? t("fbSuggestion") : t("other");
 function renderStats(){
   const tbody = $("sRows"), list = $("fbList");
-  if (statsErr) { tbody.innerHTML = `<tr><td colspan="7"></td></tr>`; tbody.querySelector("td").textContent = t("stErr"); return; }
-  if (!usersCache) { tbody.innerHTML = `<tr><td colspan="7"></td></tr>`; tbody.querySelector("td").textContent = t("loading"); return; }
+  if (statsErr) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("stErr"); return; }
+  if (!usersCache) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("loading"); return; }
   const today = new Date().toDateString();
   let visits = 0, todayCount = 0;
   tbody.textContent = "";
@@ -4748,12 +4827,12 @@ function renderStats(){
     visits += u.visits || 0;
     if (u.lastVisit && u.lastVisit.toDate().toDateString() === today) todayCount++;
     const tr = document.createElement("tr");
-    [u.name || "Unnamed", u.school || "–", gradeLabel(u.grade), goalLabel(u.goal), u.visits || 0, fmtDate(u.firstVisit), fmtDate(u.lastVisit)].forEach(val => {
+    [u.name || "Unnamed", u.school || "–", gradeLabel(u.grade), goalLabel(u.goal), heardLabel(u.heard), u.visits || 0, fmtDate(u.firstVisit), fmtDate(u.lastVisit)].forEach(val => {
       const td = document.createElement("td"); td.textContent = val; tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
-  if (!usersCache.length) { tbody.innerHTML = `<tr><td colspan="7"></td></tr>`; tbody.querySelector("td").textContent = t("stNobody"); }
+  if (!usersCache.length) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("stNobody"); }
   $("sPeople").textContent = usersCache.length; $("sVisits").textContent = visits; $("sToday").textContent = todayCount;
   const agg = {};
   usersCache.forEach(u => Object.entries(u.qstats || {}).forEach(([id, st]) => { const a = agg[id] = agg[id] || [0, 0]; a[0] += st[0] || 0; a[1] += st[1] || 0; }));
