@@ -785,7 +785,8 @@ body.exam-mode .cdw-note{display:none}
 .daily-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .daily-head .eyebrow{margin:0 !important;font-size:1.7rem !important}
 .streak{font:700 1.35rem var(--hand);color:#9C2F2F;background:rgba(231,204,146,.55);padding:2px 12px;border-radius:999px}
-.streak.zero{color:#5E574A;background:none;font-weight:500}
+.streak.zero{padding-left:0;color:#5E574A;background:none;font-weight:500}
+.daily-exam{margin-right:auto}.daily-exam .chip{padding:3px 14px}
 .daily-q{font-family:var(--serif);font-size:1.3rem;line-height:1.9;margin:12px 0 14px}
 .daily-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .daily-next{font:500 1.3rem var(--hand);color:#9C2F2F;margin:10px 0 0}
@@ -4211,7 +4212,10 @@ function renderPrivacy(){
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 let days = loadJSON("pc-days", []);
 let qstats = loadJSON("pc-qstats", {});
-let daily = loadJSON("pc-daily", null);
+// one question a day for each exam; answering either one keeps the streak
+const DAILY_KEY = { AB: "pc-daily", BC: "pc-daily-bc" };
+const dailyDone = { AB: loadJSON(DAILY_KEY.AB, null), BC: loadJSON(DAILY_KEY.BC, null) };
+let dailyLvl = loadJSON("pc-daily-exam", "AB") === "BC" ? "BC" : "AB";
 TG.getDays = () => days; TG.getQstats = () => qstats;
 TG.setDays = d => { days = Array.isArray(d) ? d : []; saveJSON("pc-days", days); if (typeof renderHome === "function") renderHome(); };
 TG.setQstats = q => { qstats = q && typeof q === "object" ? q : {}; saveJSON("pc-qstats", qstats); };
@@ -4228,27 +4232,31 @@ function streak(){
   while (set.has(todayKey(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function dailyQuestion(){
-  const pool = Q.filter(q => !q.calc && q.lvl === "AB");
+function dailyQuestion(lv){
+  const pool = Q.filter(q => !q.calc && q.lvl === lv);
   const dayNum = Math.floor(new Date(todayKey() + "T00:00:00").getTime() / 86400000);
   return pool[(dayNum * 7919) % pool.length];
 }
 function renderDaily(){
   const box = document.getElementById("dailyCard"); if (!box) return;
-  const q = dailyQuestion(), k = todayKey();
+  const lv = dailyLvl, q = dailyQuestion(lv), k = todayKey(), daily = dailyDone[lv];
   const done = daily && daily.date === k && daily.id === q.id ? daily.pick : null;
   const s = streak();
-  box.innerHTML = `<div class="daily-head"><p class="eyebrow">${t("dailyT")}</p><span class="streak ${s ? "" : "zero"}">${s ? "🔥 " + t("streakN", { n: s }) : t("streak0")}</span></div>
+  box.innerHTML = `<div class="daily-head"><p class="eyebrow">${t("dailyT")}</p><div class="chips daily-exam" role="group" aria-label="${t("qsExam")}">${["AB", "BC"].map(x => `<button type="button" class="chip sans" data-exam="${x}" aria-pressed="${x === lv}">${x}</button>`).join("")}</div><span class="streak ${s ? "" : "zero"}">${s ? "🔥 " + t("streakN", { n: s }) : t("streak0")}</span></div>
     <div class="daily-q">${L(q.q)}</div>
     <div class="daily-opts">${q.o.map((o, i) => `<button type="button" class="opt ${done !== null ? (i === q.a ? "right" : i === done ? "wrong" : "") : ""}" data-i="${i}" ${done !== null ? "disabled" : ""}>${L(o)}</button>`).join("")}</div>
     ${done !== null ? `<p class="feedback"><b>${done === q.a ? t("correct") : t("notQuite")}</b> ${fx(L(q.e))}</p><p class="daily-next">${t("dailyBack")}</p>` : ""}
     ${done !== null && !TG.signedIn ? `<p class="daily-save">${t("dailySave")} <button type="button" id="dailySaveBtn">${t("dailySaveB")}</button></p>` : ""}
     <div class="sharebar" id="dailyShare"></div>`;
-  shareBar(document.getElementById("dailyShare"), "daily", t("shareDaily"));
+  shareBar(document.getElementById("dailyShare"), "daily-" + lv.toLowerCase(), t("shareDaily"));
   const dsb = document.getElementById("dailySaveBtn"); if (dsb) dsb.onclick = () => TG.needAccount("whySave");
   box.querySelectorAll(".opt:not([disabled])").forEach(b => b.onclick = () => {
-    const pick = +b.dataset.i; daily = { date: k, id: q.id, pick }; saveJSON("pc-daily", daily);
+    const pick = +b.dataset.i; dailyDone[lv] = { date: k, id: q.id, pick }; saveJSON(DAILY_KEY[lv], dailyDone[lv]);
     markResult(q, pick === q.a); renderHome();
+  });
+  box.querySelectorAll("[data-exam]").forEach(b => b.onclick = () => {
+    dailyLvl = b.dataset.exam; saveJSON("pc-daily-exam", dailyLvl); renderDaily();
+    box.querySelector(`[data-exam="${dailyLvl}"]`).focus();
   });
 }
 
@@ -4600,7 +4608,8 @@ function refreshViews(){
 const HOME_TITLE = document.title;
 function route(){
   let v = location.hash.replace("#", "") || "home";
-  const toDaily = v === "daily";
+  const toDaily = /^daily(-ab|-bc)?$/.test(v);
+  if (toDaily && v !== "daily") dailyLvl = v.slice(6).toUpperCase(); // a shared link opens that exam's question
   if (toDaily) v = "home";
   if (v === "placement") { // link straight to the placement test
     v = "practice"; history.replaceState(null, "", "#practice");
@@ -4918,7 +4927,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-daily-bc", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -4960,7 +4969,7 @@ TG.deleteAccount = async () => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
-  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-daily-bc", "pc-daily-exam", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   location.hash = "home"; location.reload();
 };
 TG.persistDiag = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { diag: d }, { merge: true }); } catch (e) {} };
