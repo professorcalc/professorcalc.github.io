@@ -931,6 +931,9 @@ section.block#topicView{padding-top:36px}
  .mainwrap main{padding-bottom:110px}.menu-btn{display:none !important}
 }
 #startCard .ptitle{line-height:1.2}
+@media (max-width:560px){#welcome{padding:22px 12px 0;align-items:flex-start}.welcome-card .navrow{display:grid;gap:8px;position:sticky;bottom:0;margin:0 -8px;padding:10px 8px 14px;background:#E7DFCF}#welcome .gate-top .brand{font-size:1.35rem}.welcome-card .navrow .btn{padding:10px 14px}}
+.place{margin:0 0 18px;font-size:.95rem;color:var(--graphite)}.place a{color:var(--gold-hi)}
+.diag-lock{margin:22px 0 0;padding:20px 22px;border:1.5px dashed #C9A25A;border-radius:4px;background:#FBF8F0}.diag-lock p{margin:6px 0 0}
 /* small laptops and tablets */
 @media (min-width:861px) and (max-width:1180px){.tcard p{display:none}.tcard .ico,.tcard small{grid-row:auto}.pg{padding:28px 32px 28px 26px}.pg+.pg{padding:28px 26px 28px 36px}.book h1{font-size:2.1rem !important}}
 @media (min-width:861px) and (max-width:1000px){
@@ -959,8 +962,8 @@ section.block#topicView{padding-top:36px}
       <li><span class="w-ico" aria-hidden="true">☺</span><div><b data-i18n="wWhoT">Who made it</b><span data-i18n="wWhoD">Anar Anand, a high school student who wanted calculus to be easier to see.</span></div></li>
     </ul>
     <div class="navrow">
-      <button class="btn ghost" id="wDiag" type="button" data-i18n="wDiag">Find my level</button>
-      <button class="btn" id="wStart" type="button" data-i18n="wStart">Start exploring</button>
+      <button class="btn" id="wDiag" type="button" data-i18n="wDiag">Find your level: 15 questions</button>
+      <button class="btn ghost" id="wStart" type="button" data-i18n="wStart">Just browsing</button>
     </div>
   </div>
 </div>
@@ -1136,6 +1139,7 @@ section.block#topicView{padding-top:36px}
   <section class="view block" data-view="topic" id="topicView" hidden>
     <div class="wrap">
       <div class="tv-head"><span class="ico huge" id="tvGlyph"></span><div><h2 id="tvName"></h2><p class="sub" id="tvNote"></p><div class="tv-prog" id="tvProg"></div><div class="sharebar" id="tvShare"></div></div></div>
+      <p class="place" id="tvPlace" hidden><span data-i18n="placeLine">Not sure where to start?</span> <a href="#placement" data-i18n="placeB">Take the 15-question placement test</a></p>
       <div class="jump" id="tvTabs" role="tablist"><button type="button" role="tab" id="tab-gLessons" aria-controls="gLessons" data-g="gLessons" data-i18n="tLessons">Lessons</button><button type="button" role="tab" id="tab-gWorked" aria-controls="gWorked" data-g="gWorked" data-i18n="tWorked">Worked examples</button><button type="button" role="tab" id="tab-gSee" aria-controls="gSee" data-g="gSee" data-i18n="tSee">See it in action</button><button type="button" role="tab" id="tab-gKey" aria-controls="gKey" data-g="gKey" data-i18n="tKey">Key formulas</button><button type="button" role="tab" id="tab-gPractice" aria-controls="gPractice" data-g="gPractice" data-i18n="tPractice">Test yourself</button></div>
       <div class="grp" id="gLessons" role="tabpanel" aria-labelledby="tab-gLessons">
         <div id="tvLessons" class="lessons"></div>
@@ -1485,7 +1489,9 @@ en: {
   founderLine:"Professor Calc was made by Anar Anand, a high school junior.",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
-  whyExam:"Placement tests and mock exams need a free account, so your score is saved and you can see which topics to work on.",
+  whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
+  placeLine:"Not sure where to start?", placeB:"Take the 15-question placement test", homeDiagT2:"Find your level.",
+  whyExam:"Mock exams need a free account, so your score is saved and you can see which topics to work on.",
   whyFeedback:"Sign in to send feedback, so the teacher can reply to you.",
   saveNote:"Your progress is saved on this device only. Make a free account to keep it on your phone and computer.",
   saveBtn:"Create a free account", dailySave:"Keep your streak:", dailySaveB:"save it with a free account",
@@ -1501,7 +1507,7 @@ en: {
   wWhatT:"What it is", wWhatD:"Lessons for every unit, 270+ practice questions, free-response problems and a graphing calculator. No account needed to start.",
   wHowT:"How it was made", wHowD:"Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.",
   wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
-  wDiag:"Find my level", wStart:"Start exploring",
+  wDiag:"Find your level: 15 questions", wStart:"Just browsing",
   s1Title:"Tell us about you", s1Sub:"This helps us see who’s studying with Professor Calc.",
   school:"Your school", schoolPh:"School name or number, e.g. 23", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
@@ -1617,7 +1623,9 @@ mn: {
   founderLine:"Professor Calc-ийг ахлах ангийн сурагч Anar Anand бүтээсэн.",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
-  whyExam:"Түвшин тогтоох тест болон жишиг шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
+  whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
+  placeLine:"Хаанаас эхлэхээ мэдэхгүй байна уу?", placeB:"15 асуулттай түвшин тогтоох тест өгөх", homeDiagT2:"Түвшнээ тогтоо.",
+  whyExam:"Туршилтын шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
   whyFeedback:"Санал илгээхийн тулд нэвтэрнэ үү. Ингэвэл багш танд хариу өгч чадна.",
   saveNote:"Таны ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. Утас, компьютер хоёр дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   saveBtn:"Үнэгүй бүртгүүлэх", dailySave:"Цуваагаа алдахгүйн тулд", dailySaveB:"үнэгүй бүртгэлээр хадгална уу",
@@ -1633,7 +1641,7 @@ mn: {
   wWhatT:"Энэ юу вэ", wWhatD:"Бүлэг бүрийн хичээл, 270 гаруй дасгал, задгай хариулттай бодлого, график тооны машин. Эхлэхэд бүртгэл хэрэггүй.",
   wHowT:"Хэрхэн бүтсэн бэ", wHowD:"Сурагчийн өөрийн AP Calc тэмдэглэлээс хичээл бүрийг гараар бүтээсэн. Хичээлүүд нь үнэгүй OpenStax калкулусын номд тулгуурласан бөгөөд дасгал бүрийг энэ сайтад зориулж бичсэн.",
   wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
-  wDiag:"Түвшнээ мэдэх", wStart:"Үзэж эхлэх",
+  wDiag:"Түвшнээ тогтоох: 15 асуулт", wStart:"Зүгээр л үзэх",
   s1Title:"Өөрийнхөө тухай хэлээрэй", s1Sub:"Энэ нь Professor Calc-аар хэн суралцаж байгааг харахад тусална.",
   school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
@@ -2503,9 +2511,31 @@ function markResult(q, ok){
 function finishRound(){
   exClock(); clearInterval(mockTimer); mockTimer = null;
   if (isExam()) { qScore = 0; round.forEach((q, i) => { const ok = answers[i] === q.a; if (ok) qScore++; markResult(q, ok); }); }
+  if (qMode === "diag") {
+    TG.setDiag({ date: todayKey(), score: qScore, n: round.length }); if (TG.persistDiag) TG.persistDiag(diagTaken);
+    if (!TG.signedIn) diagPending = round.map((q, i) => ({ q, ok: answers[i] === q.a }));
+  }
   qState = "done"; qi = round.length; renderQ();
 }
 TG.practiceTopic = topic => { qMode = "practice"; qDiff = 0; qTopic = topic; if (topic === "series") qExam = "BC"; startRound(); location.hash = "practice"; };
+// placement test: taken = finished it, or already answered 15+ questions (their results say where to start)
+let diagTaken = loadJSON("pc-diag", null), diagPending = null;
+TG.getDiag = () => diagTaken;
+TG.setDiag = d => { diagTaken = d || null; saveJSON("pc-diag", diagTaken); };
+const needsDiag = () => !diagTaken && Object.values(progress).reduce((n, p) => n + (p && p.t || 0), 0) < 15;
+// signing up from the results page: `replaced` = an older account's progress was loaded over this device's, so add the test to it
+TG.afterDiagSignIn = replaced => {
+  if (!diagPending) return;
+  if (replaced) {
+    diagPending.forEach(({ q, ok }) => {
+      progress[q.tp].t++; if (ok) progress[q.tp].c++;
+      if (ok) wrong = wrong.filter(id => id !== q.id); else if (!wrong.includes(q.id)) wrong.push(q.id);
+    });
+    saveLocal(); saveWrong(); if (TG.persist) TG.persist(progress);
+  }
+  diagPending = null; renderProgress();
+  if (qState === "done" && currentView === "practice") renderQ();
+};
 TG.startDiag = () => { qMode = "diag"; qState = "setup"; location.hash = "practice"; renderQ(); };
 
 function renderSetup(){
@@ -2530,7 +2560,7 @@ function renderSetup(){
     const exams = [{ id: "AB", label: t("abOnly") }, { id: "BC", label: "AB + BC" }];
     chips(document.getElementById("qsExam"), exams, exams.findIndex(o => o.id === qExam), i => { qExam = exams[i].id; renderSetup(); }, "chip sans");
   }
-  document.getElementById("qsStart").onclick = () => isExam() ? TG.needAccount("whyExam", startRound) : startRound();
+  document.getElementById("qsStart").onclick = () => qMode === "mock" ? TG.needAccount("whyExam", startRound) : startRound();
 }
 
 function fmtDur(ms){ const sec = Math.round((ms || 0) / 1000); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
@@ -2561,6 +2591,17 @@ function renderResults(){
       <td><span class="rbadge ${ok ? "ok" : "no"}">${ok ? "✓" : "✗"}</span></td><td class="rgo">${t("resOpen")} →</td></tr>`;
   }).join("") || `<tr><td colspan="8" class="rempty">${t("resNone")}</td></tr>`;
   const tip = weakest && weakest.r < 0.8 ? t("resStudy", { topic: L(weakest.s.short) }) : t("resAllGood");
+  // without an account: the score and where to start; the rest opens after signing up
+  if (qMode === "diag" && !TG.signedIn && TG.openGate) {
+    quiz.innerHTML = `<p class="eyebrow">${resTitle()}</p><p class="score">${correct} / ${n}</p><p class="res-sub">${Math.round(correct / n * 100)}% · ${t("resTime", { t: fmtDur(total) })}</p>
+      <p class="tip">${tip}</p>
+      <div class="diag-lock"><h3 class="ptitle">${t("diagLockT")}</h3><p>${t("whyDiag")}</p><button class="btn" type="button" id="diagUnlock">${t("diagLockB")}</button></div>
+      <div class="navrow" style="max-width:560px;margin-top:18px">${weakest && weakest.r < 0.8 ? `<a class="btn ghost" href="#${weakest.s.id}">${t("openStudy", { topic: L(weakest.s.short) })}</a>` : ""}<button class="btn ghost" type="button" id="backMenu">${t("backMenu")}</button></div>`;
+    quiz.scrollIntoView({ behavior: "instant", block: "start" });
+    document.getElementById("diagUnlock").onclick = () => TG.needAccount("whyDiag");
+    document.getElementById("backMenu").onclick = () => { qState = "setup"; renderQ(); };
+    return;
+  }
   quiz.innerHTML = `<p class="eyebrow">${resTitle()}</p>
     <div class="res-top">
       <div><p class="score">${correct} / ${n}</p><p class="res-sub">${Math.round(correct / n * 100)}% · ${t("resTime", { t: fmtDur(total) })} · ${t("resAvg", { t: fmtDur(total / n) })}</p></div>
@@ -4454,7 +4495,7 @@ function renderTodo(){
   const ul = document.getElementById("todo"); if (!ul) return;
   const any = sections.some(sec => pct(sec.id) !== null), sug = suggestTopic();
   const items = [
-    { done: any, txt: t("todo1"), go: () => TG.startDiag() },
+    { done: !needsDiag(), txt: t("todo1"), go: () => TG.startDiag() },
     sug ? { done: false, txt: t("todo2", { topic: L(sug.s.short) }), go: () => TG.practiceTopic(sug.s.id) } : null,
     { done: any && !wrong.length, txt: t("todo3", { n: wrong.length }), go: () => { qMode = "mistakes"; qState = "setup"; location.hash = "practice"; renderQ(); } },
     { done: Object.keys(frpScores).length > 0, txt: t("todo4"), go: () => { location.hash = "frp"; } },
@@ -4474,10 +4515,10 @@ function renderHome(){
   h.textContent = userName ? t("homeHi", { n: userName }) : t("homeHiAnon");
   const sug = suggestTopic(), st = document.getElementById("startCard");
   const fresh = sections.every(sec => pct(sec.id) === null);
-  if (fresh) {
+  if (needsDiag()) {
     st.innerHTML = `<p class="eyebrow">${t("startHere")}</p><div class="st-row"><span class="ico big">?</span><div><h3 class="ptitle"></h3><p class="psub"></p></div></div>
-      <div class="navrow"><button class="btn" type="button" id="stDiag">${t("homeDiagB")}</button><a class="btn ghost" href="#limits">${t("homeBrowse")}</a></div>`;
-    st.querySelector("h3").textContent = t("homeDiagT");
+      <div class="navrow"><button class="btn" type="button" id="stDiag">${t("homeDiagB")}</button>${fresh || !sug ? `<a class="btn ghost" href="#limits">${t("homeBrowse")}</a>` : `<a class="btn ghost" href="#${sug.s.id}">${t("openStudy", { topic: L(sug.s.short) })}</a>`}</div>`;
+    st.querySelector("h3").textContent = t(fresh ? "homeDiagT" : "homeDiagT2");
     st.querySelector(".psub").textContent = t("homeDiagD");
     st.querySelector("#stDiag").onclick = () => TG.startDiag();
   } else if (sug) {
@@ -4512,6 +4553,7 @@ function renderHome(){
 }
 function renderTopic(id){
   const s = sections.find(x => x.id === id), p = progress[id] || { c: 0, t: 0 }, v = pct(id);
+  document.getElementById("tvPlace").hidden = !needsDiag();
   document.getElementById("tvGlyph").textContent = GLYPH[id];
   document.getElementById("tvName").textContent = L(s.name);
   document.getElementById("tvNote").textContent = L(s.note);
@@ -4563,6 +4605,10 @@ function route(){
   let v = location.hash.replace("#", "") || "home";
   const toDaily = v === "daily";
   if (toDaily) v = "home";
+  if (v === "placement") { // link straight to the placement test
+    v = "practice"; history.replaceState(null, "", "#practice");
+    if (qState !== "round") { qMode = "diag"; qState = "setup"; }
+  }
   if (!VIEWS.includes(v) || (v === "stats" && !adminOn)) v = "home";
   const changed = v !== currentView;
   currentView = v;
@@ -4625,7 +4671,7 @@ window.addEventListener("hashchange", route);
 (function welcome(){
   const w = document.getElementById("welcome");
   let seen = false; try { seen = localStorage.getItem("pc-welcomed") === "1"; } catch (e) {}
-  if (seen) return;
+  if (seen || location.hash === "#placement") return;
   const done = () => { w.hidden = true; document.body.classList.remove("gate-open"); try { localStorage.setItem("pc-welcomed", "1"); } catch (e) {} };
   w.hidden = false;
   document.getElementById("wClose").onclick = done;
@@ -4875,7 +4921,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -4892,9 +4938,11 @@ async function logVisit(user){
   await setDoc(ref, data, { merge: true });
 }
 async function loadProfile(user){
+  let replaced = false;
   const snap = await getDoc(doc(db, "users", user.uid));
   const d = snap.exists() ? snap.data() : {};
-  if (d.progress) TG.setProgress(d.progress);
+  if (d.diag) TG.setDiag(d.diag); else if (TG.getDiag()) TG.persistDiag(TG.getDiag());
+  if (d.progress) { TG.setProgress(d.progress); replaced = true; }
   else if (TG.persist) TG.persist(TG.getProgress());
   if (d.frq) TG.setFrq(d.frq);
   if (Array.isArray(d.days)) TG.setDays([...new Set([...d.days, ...TG.getDays()])].sort().slice(-150));
@@ -4905,6 +4953,7 @@ async function loadProfile(user){
   else if (TG.getWrong().length) TG.persistWrong(TG.getWrong());
   else if (Object.keys(TG.getFrq()).length) TG.persistFrq(TG.getFrq());
   TG.setGoal(d.goal || onboard.goal || "");
+  return replaced;
 }
 TG.persist = async p => {
   if (!auth.currentUser) return;
@@ -4914,9 +4963,10 @@ TG.deleteAccount = async () => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
-  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   location.hash = "home"; location.reload();
 };
+TG.persistDiag = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { diag: d }, { merge: true }); } catch (e) {} };
 TG.persistDays = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { days: d }, { merge: true }); } catch (e) {} };
 TG.persistQstats = async q => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { qstats: q }, { merge: true }); } catch (e) {} };
 TG.persistWrong = async w => {
@@ -5018,7 +5068,9 @@ onAuthStateChanged(auth, async user => {
   const firstName = (user.displayName || $("fName").value.trim() || "").split(" ")[0];
   $("who").textContent = t("hi", { n: firstName || "👋" });
   TG.setUser(firstName);
-  try { await logVisit(user); await loadProfile(user); } catch (e) { console.warn("Profile not loaded", e); }
+  let replaced = false;
+  try { await logVisit(user); replaced = await loadProfile(user); } catch (e) { console.warn("Profile not loaded", e); }
+  TG.afterDiagSignIn(replaced);
   if (TG.refreshAll) TG.refreshAll();
   if (after) after();
   adminFlag = await checkAdmin(user); TG.setAdmin(adminFlag); if (adminFlag) loadStats();

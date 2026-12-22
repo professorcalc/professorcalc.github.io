@@ -179,6 +179,7 @@ function page(id, lang){
     <h1>${esc(h1)}</h1>
     <p class="lede">${esc(lede)}</p>
     <div class="btns"><a class="btn" href="${app}">${U.start}</a><a class="btn ghost" href="#practice">${t("tPractice")}</a></div>
+    <p class="place" id="place">${t("placeLine")} <a href="${up}#placement">${t("placeB")}</a></p>
   </div>
   <nav class="card toc" aria-labelledby="toc-h">
     <h2 id="toc-h">${U.toc}</h2>
@@ -200,6 +201,8 @@ function page(id, lang){
 </main>
 <footer><p>${U.foot} Anar Anand, ${U.junior}.</p><p>${t("footSrc")}</p></footer>
 <script>
+// hide the placement test line once it has been taken
+try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}
 // open the main site in the language of this page
 document.querySelectorAll("a[href^='${up}']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "${lang}"); } catch (e) {} }); });
 </script>

@@ -35,6 +35,7 @@
     <h1>Series, parametric and polar</h1>
     <p class="lede">These topics only appear on the BC exam. Learn when an infinite sum has a finite answer, how Taylor series copy a function, and how to do calculus with parametric and polar curves.</p>
     <div class="btns"><a class="btn" href="./#series">Study this topic interactively</a><a class="btn ghost" href="#practice">Test yourself</a></div>
+    <p class="place" id="place">Not sure where to start? <a href="./#placement">Take the 15-question placement test</a></p>
   </div>
   <nav class="card toc" aria-labelledby="toc-h">
     <h2 id="toc-h">On this page</h2>
@@ -161,6 +162,8 @@
 </main>
 <footer><p>Professor Calc is a free AP Calculus AB and BC study site, made by Anar Anand, a high school junior.</p><p>Lessons draw on OpenStax Calculus Volumes 1 and 2 (Gilbert Strang, Edwin Herman et al.), licensed CC BY-NC-SA 4.0. Lesson text on this site is shared under the same license.</p></footer>
 <script>
+// hide the placement test line once it has been taken
+try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}
 // open the main site in the language of this page
 document.querySelectorAll("a[href^='./']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "en"); } catch (e) {} }); });
 </script>
