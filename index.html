@@ -23,8 +23,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://professorcalc.com/#website","name":"Professor Calc","url":"https://professorcalc.com/","inLanguage":["en","mn"],"publisher":{"@id":"https://professorcalc.com/#org"}},
- {"@type":"EducationalOrganization","@id":"https://professorcalc.com/#org","name":"Professor Calc","url":"https://professorcalc.com/","description":"Free AP Calculus AB and BC study site in English and Mongolian.","sameAs":["https://www.instagram.com/theprofessorcalc/"],"founder":{"@id":"https://professorcalc.com/about.html#anar"}},
- {"@type":"Person","@id":"https://professorcalc.com/about.html#anar","name":"Anar Anand","jobTitle":"Founder of Professor Calc","description":"High school student and founder of Professor Calc, a free AP Calculus study site in English and Mongolian.","url":"https://professorcalc.com/about.html","sameAs":["https://www.instagram.com/theprofessorcalc/"]}
+ {"@type":"EducationalOrganization","@id":"https://professorcalc.com/#org","name":"Professor Calc","url":"https://professorcalc.com/","description":"Free AP Calculus AB and BC study site in English and Mongolian.","sameAs":["https://www.instagram.com/theprofessorcalc/"],"founder":{"@id":"https://professorcalc.com/#anar"}},
+ {"@type":"Person","@id":"https://professorcalc.com/#anar","name":"Anar Anand","jobTitle":"Founder of Professor Calc","description":"High school junior and founder of Professor Calc, a free AP Calculus study site in English and Mongolian.","url":"https://professorcalc.com/","sameAs":["https://www.instagram.com/theprofessorcalc/"]}
 ]}
 </script>
 <meta name="twitter:image" content="https://professorcalc.com/preview.jpg">
@@ -857,13 +857,7 @@ body.exam-mode .cdw-note{display:none}
 .follow .btns{display:flex;flex-wrap:wrap;gap:10px}
 .follow .btn{margin-top:0}
 .ig-ico{width:16px;height:16px;flex-shrink:0}
-.founder-line{margin:10px 0 0;font-size:.95rem;color:var(--graphite)}
-.founder-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.about-card{max-width:760px}
-.about-card h3{margin:0 0 6px}
-.about-card .role{margin:0 0 16px;color:var(--pen);font-weight:700}
-.about-card p{line-height:1.7}
-.about-card .btn{margin-top:8px;display:inline-flex;align-items:center;gap:8px}
+.founder-line{margin:0;padding:0 20px 32px;text-align:center;font-size:.95rem;color:var(--graphite)}
 </style>
 </head>
 <body>
@@ -997,7 +991,6 @@ body.exam-mode .cdw-note{display:none}
     <a class="nav-item" href="#stats" data-view="stats" id="statsLink" hidden><span class="ico">#</span><span class="lbl" data-i18n="navStats">Stats</span></a>
   </nav>
   <button class="nav-item install-btn" id="installBtn" type="button" hidden><span class="ico">⇩</span><span class="lbl" data-i18n="installApp">Install app</span></button>
-  <a class="nav-item small" href="#about" data-view="about"><span class="ico">☺</span><span class="lbl" data-i18n="aboutNav">About</span></a>
   <a class="nav-item small" href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener"><span class="ico"><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="lbl">@theprofessorcalc</span></a>
   <a class="nav-item small" href="#privacy" data-view="privacy"><span class="ico">i</span><span class="lbl" data-i18n="privTitle">Privacy</span></a>
   <button class="collapse" id="collapseBtn" type="button"><span class="ico">«</span><span class="lbl" data-i18n="navCollapse">Collapse</span></button>
@@ -1030,7 +1023,6 @@ body.exam-mode .cdw-note{display:none}
       </div>
       <div class="panel lined taped tilt-r daily" id="dailyCard"></div>
       <p class="home-sig" data-i18n="sig"></p>
-      <p class="founder-line"><a href="#about" data-i18n="founderLine">Professor Calc was founded by Anar Anand, a high school junior.</a></p>
       <h2 class="hh" data-i18n="topicsH">Topics</h2>
       <div class="tcards" id="topicCards"></div>
       <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
@@ -1298,23 +1290,6 @@ body.exam-mode .cdw-note{display:none}
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="block view" id="about" data-view="about" hidden>
-    <div class="wrap">
-      <h2 data-i18n="aboutTitle">About Professor Calc</h2>
-      <p class="sub" data-i18n="aboutSub">Professor Calc was founded by Anar Anand, a high school junior.</p>
-      <div class="panel lined taped about-card">
-        <h3 class="ptitle">Anar Anand</h3>
-        <p class="role" data-i18n="aboutRole">Founder of Professor Calc · high school junior</p>
-        <p data-i18n="aboutP1">Hi, I’m Anar Anand. I struggled with AP Calculus AB, studied for one week and still scored a 4. That week showed me that calculus makes sense once you can see what the formulas are doing.</p>
-        <p data-i18n="aboutP2">So I built Professor Calc: a free AP Calculus AB and BC study site in English and Mongolian, with lessons, practice questions, free-response problems and graphs that show the ideas moving. I made it for students like me in Mongolia, and for anyone else studying for the AP exam.</p>
-        <p data-i18n="aboutP3">Have an idea or found a mistake? Use the Feedback button, or message me on Instagram.</p>
-        <a class="btn" href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a>
-        <a class="btn ghost" href="about.html" data-i18n="aboutPage">Anar Anand’s founder page</a>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= STATS (admin only) ================= -->
   <section class="block view" id="stats" data-view="stats" hidden>
     <div class="wrap">
@@ -1339,6 +1314,7 @@ body.exam-mode .cdw-note{display:none}
       <button class="btn ghost" id="sRefresh" type="button" data-i18n="refresh">Refresh</button>
     </div>
   </section>
+  <p class="founder-line" data-i18n="founderLine">Professor Calc was made by Anar Anand, a high school junior.</p>
 </main>
 
 </div>
@@ -1408,11 +1384,7 @@ body.exam-mode .cdw-note{display:none}
    ========================================================= */
 const STR = {
 en: {
-  aboutNav:"About", aboutTitle:"About Professor Calc", aboutSub:"Professor Calc was founded by Anar Anand, a high school junior.",
-  founderLine:"Professor Calc was founded by Anar Anand, a high school junior.", aboutRole:"Founder of Professor Calc · high school junior",
-  aboutP1:"Hi, I’m Anar Anand. I struggled with AP Calculus AB, studied for one week and still scored a 4. That week showed me that calculus makes sense once you can see what the formulas are doing.",
-  aboutP2:"So I built Professor Calc: a free AP Calculus AB and BC study site in English and Mongolian, with lessons, practice questions, free-response problems and graphs that show the ideas moving. I made it for students like me in Mongolia, and for anyone else studying for the AP exam.",
-  aboutP3:"Have an idea or found a mistake? Use the Feedback button, or message me on Instagram.", aboutPage:"Anar Anand’s founder page",
+  founderLine:"Professor Calc was made by Anar Anand, a high school junior.",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyExam:"Placement tests and mock exams need a free account, so your score is saved and you can see which topics to work on.",
@@ -1544,11 +1516,7 @@ en: {
   footer:"Always double-check with your teacher and the College Board’s course description."
 },
 mn: {
-  aboutNav:"Бидний тухай", aboutTitle:"Professor Calc-ийн тухай", aboutSub:"Professor Calc-ийг ахлах ангийн сурагч Anar Anand үүсгэн байгуулсан.",
-  founderLine:"Professor Calc-ийг ахлах ангийн сурагч Anar Anand үүсгэн байгуулсан.", aboutRole:"Professor Calc-ийг үүсгэн байгуулагч · ахлах ангийн сурагч",
-  aboutP1:"Сайн уу, би Anar Anand. AP Calculus AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан. Тэр долоо хоног надад томьёо юу хийж байгааг харж чадвал калкулус ойлгомжтой болдгийг харуулсан.",
-  aboutP2:"Тиймээс би Professor Calc-ийг бүтээсэн: англи, монгол хэлээрх AP Calculus AB, BC-ийн үнэгүй сайт. Хичээл, дасгал, задгай хариулттай бодлого, санааг хөдөлгөөнөөр харуулдаг графиктай. Үүнийг Монголын над шиг сурагчид болон AP шалгалтад бэлдэж буй хэн бүхэнд зориулж хийсэн.",
-  aboutP3:"Санаа байна уу, эсвэл алдаа олсон уу? Санал хүсэлт товчийг дарах эсвэл Instagram-аар бичээрэй.", aboutPage:"Anar Anand-ийн хуудас",
+  founderLine:"Professor Calc-ийг ахлах ангийн сурагч Anar Anand бүтээсэн.",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyExam:"Түвшин тогтоох тест болон жишиг шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
@@ -4351,7 +4319,7 @@ const EXPLORE_ORDER = ["tangentPanel", "limit", "riemann", "taylor", "slopefield
 const TOPIC_TAGS = { limits: ["limits", "limInf", "ivt"], derivatives: ["roc", "tangent", "chain", "implicit", "related", "mvt", "inflect", "extrema"],
   integrals: ["riemann", "accum", "ftc", "improper"], applications: ["area", "volume", "motion", "diffeq", "slopefield", "euler", "avg", "arclen", "interp"],
   series: ["series", "taylor", "lagrange", "polar"] };
-const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "about", "stats"];
+const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "stats"];
 let currentView = "home", adminOn = false, userName = "";
 TG.setAdmin = on => { adminOn = !!on; document.getElementById("statsLink").hidden = !adminOn; if (!adminOn && currentView === "stats") location.hash = "home"; };
 TG.setUser = n => { userName = n || ""; renderHome(); };
@@ -4484,7 +4452,7 @@ function placeExplorers(view){
 }
 function viewTitle(v){
   if (TOPICS.includes(v)) return L(sections.find(s => s.id === v).name);
-  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", about: "aboutNav", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
+  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
 }
 function refreshViews(){
   renderNav();

@@ -71,10 +71,10 @@ const PAGE = {
 const UI = {
   en: { toc: "On this page", start: "Study this topic interactively", formulas: "All formulas", check: "Check your answer", ans: "Answer:", other: "Other topics",
     more: "More practice", moreD: "The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.",
-    foot: "Professor Calc is a free AP Calculus AB and BC study site, made by", home: "Home", about: "About" },
+    foot: "Professor Calc is a free AP Calculus AB and BC study site, made by", home: "Home", junior: "a high school junior" },
   mn: { toc: "Энэ хуудсанд", start: "Энэ сэдвийг интерактивээр үзэх", formulas: "Бүх томьёо", check: "Хариугаа шалгах", ans: "Хариу:", other: "Бусад сэдэв",
     more: "Нэмэлт дасгал", moreD: "Үндсэн сайт дээр энэ сэдвийн илүү олон асуулт, чирж болдог график, үнэлгээний удирдамжтай нээлттэй асуултууд бий. Үнэгүй бөгөөд эхлэхэд бүртгэл хэрэггүй.",
-    foot: "Professor Calc бол AP Calculus AB, BC-ийн үнэгүй сайт. Үүсгэн байгуулагч:", home: "Нүүр", about: "Бидний тухай" }
+    foot: "Professor Calc бол AP Calculus AB, BC-ийн үнэгүй сайт. Үүсгэн байгуулагч:", home: "Нүүр", junior: "ахлах ангийн сурагч" }
 };
 
 /* ---------- figures ---------- */
@@ -113,7 +113,7 @@ function page(id, lang){
   const tag = bc => bc ? '<span class="tag">BC</span>' : "";
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "LearningResource", name: h1, description: P.desc, url: url(id, lang), inLanguage: lang, isAccessibleForFree: true, learningResourceType: "Lesson", educationalLevel: "High school",
-      about: { "@type": "Thing", name: "AP Calculus" }, license: "https://creativecommons.org/licenses/by-nc-sa/4.0/", isPartOf: { "@id": SITE + "#website" }, author: { "@id": SITE + "about.html#anar" }, publisher: { "@id": SITE + "#org" } },
+      about: { "@type": "Thing", name: "AP Calculus" }, license: "https://creativecommons.org/licenses/by-nc-sa/4.0/", isPartOf: { "@id": SITE + "#website" }, author: { "@id": SITE + "#anar" }, publisher: { "@id": SITE + "#org" } },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Professor Calc", item: SITE }, { "@type": "ListItem", position: 2, name: h1, item: url(id, lang) }] }] };
 
@@ -172,7 +172,7 @@ function page(id, lang){
 <body>
 <header class="bar">
   <a class="brand" href="${up}">∂ Professor Calc</a>
-  <nav><a href="${up}">${U.home}</a><a href="${up}about.html">${U.about}</a><a href="${otherHref}" lang="${other}" hreflang="${other}" data-lang="${other}">${other === "mn" ? "Монгол" : "English"}</a></nav>
+  <nav><a href="${up}">${U.home}</a><a href="${otherHref}" lang="${other}" hreflang="${other}" data-lang="${other}">${other === "mn" ? "Монгол" : "English"}</a></nav>
 </header>
 <main>
   <div class="head">
@@ -198,7 +198,7 @@ function page(id, lang){
   <h2 class="out">${U.other}</h2>
   <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}.html"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>
 </main>
-<footer><p>${U.foot} <a href="${up}about.html">Anar Anand</a>.</p><p>${t("footSrc")}</p></footer>
+<footer><p>${U.foot} Anar Anand, ${U.junior}.</p><p>${t("footSrc")}</p></footer>
 <script>
 // open the main site in the language of this page
 document.querySelectorAll("a[href^='${up}']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "${lang}"); } catch (e) {} }); });
@@ -219,6 +219,6 @@ const alt = id => ["en", "mn"].map(l => `\n    <xhtml:link rel="alternate" hrefl
 const entry = (loc, freq, pri, extra = "") => `  <url>\n    <loc>${loc}</loc>${extra}\n    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>\n`;
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entry(SITE, "weekly", "1.0")}${entry(SITE + "about.html", "monthly", "0.8")}${sections.flatMap(s => ["en", "mn"].map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id)))).join("")}</urlset>
+${entry(SITE, "weekly", "1.0")}${sections.flatMap(s => ["en", "mn"].map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id)))).join("")}</urlset>
 `);
 console.log("Built", sections.length * 2, "topic pages and sitemap.xml");
