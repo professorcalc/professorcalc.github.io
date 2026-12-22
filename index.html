@@ -589,13 +589,8 @@ section.block > .wrap > h2{display:inline-block;padding-bottom:12px;background:u
 .side .brand .lbl{display:flex;flex-direction:column;line-height:1.05}
 .tagline{font:500 1.05rem var(--hand);color:#BFB6A3;margin-top:2px}
 /* home */
-.home-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:start;margin-top:10px}
-.home-card{padding:40px 42px 34px !important}
-.home-card h1{color:#16233A !important;font-size:clamp(2.4rem,4.6vw,3.6rem) !important;margin:0 0 6px !important}
-.home-card .lede{color:#4A4438 !important;font-size:1.08rem;margin:0 0 6px}
 #startCard{margin-top:22px}
 #startCard .st-row{margin-top:6px}
-.home-side{display:grid;gap:44px}
 .sticky{background:#E7CC92;color:#16233A;padding:22px 26px 24px;transform:rotate(2.4deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.65);font-family:var(--hand);line-height:1.1;border:0;border-radius:0;margin:0}
 .st-only{font-size:1.55rem}
 .st-days{font-size:1.8rem} .st-days b{display:block;font:700 5.6rem/.9 var(--hand)}
@@ -622,7 +617,7 @@ section.block > .wrap > h2{display:inline-block;padding-bottom:12px;background:u
 .gate-card::before{content:"";position:absolute;top:-14px;left:50%;width:112px;height:28px;margin-left:-56px;background:rgba(226,197,140,.62);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .lnum{font-family:var(--hand) !important;font-size:1.25rem !important}
 .frp-letter{font-family:var(--hand) !important;font-size:1.5rem !important}
-@media (max-width:860px){.home-top{grid-template-columns:1fr;gap:34px} .home-card{padding:30px 22px 24px !important} .sticky{transform:rotate(1.2deg)} .st-days b{font-size:4.4rem}}
+@media (max-width:860px){.sticky{transform:rotate(1.2deg)} .st-days b{font-size:4.4rem}}
 .tools{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 44px}
 .tool{border:0 !important;border-bottom:1px dashed rgba(201,162,90,.4) !important;border-radius:0 !important;padding:14px 2px !important;background:none !important}
 .tool .ico{border:0 !important;width:44px;font-size:1.5rem;color:var(--gold-hi)}
@@ -858,6 +853,93 @@ body.exam-mode .cdw-note{display:none}
 .follow .btn{margin-top:0}
 .ig-ico{width:16px;height:16px;flex-shrink:0}
 .founder-line{margin:0;padding:0 20px 32px;text-align:center;font-size:.95rem;color:var(--graphite)}
+/* ================= OPEN NOTEBOOK LAYOUT ================= */
+@media (min-width:861px){
+ .side{padding:12px 12px;gap:1px}
+ .side .brand{padding:2px 8px 8px}
+ .side .nav-item{padding-top:5px !important;padding-bottom:5px !important;min-height:0 !important;font-size:.92rem}
+ .side .nav-item .ico{width:26px;height:26px;font-size:.8rem}
+ .side .nav-h{margin:9px 0 3px !important}
+}
+@media (min-width:861px){
+ .side .snav{flex:0 0 auto}.side .nav-item{padding-top:3px !important;padding-bottom:3px !important}.side .nav-item .np{margin-top:2px}
+ .side .collapse{padding-top:3px !important;padding-bottom:3px !important}
+ .topbar .fab{position:static;box-shadow:none;background:none;border:1px solid var(--line);color:var(--graphite);font-weight:500;padding:5px 12px;font-size:.85rem}
+ .topbar .fab:hover{color:var(--gold-hi);border-color:var(--gold)}
+}
+@media (max-width:860px){.fab{display:none !important}
+ #startCard .navrow{display:flex;flex-wrap:wrap;gap:8px;max-width:none}#startCard .navrow .btn{flex:1 1 auto;margin:0;padding:10px 14px}
+ .wx .navrow .btn{padding:9px 10px;font-size:.92rem}}
+@media (min-width:861px){#fbSide{display:none}}
+#home .wrap,#topicView .wrap{max-width:1120px}
+section.block#topicView{padding-top:36px}
+.tv-head{margin-bottom:22px}
+#topicView h3.sh{margin-top:0}
+#topicView .grp{margin-bottom:52px;scroll-margin-top:62px}
+#topicView .grp .lessons{margin-bottom:0}
+#topicView .lsrc{margin:12px 0 0}
+#topicView .tv-grid .panel{margin:0}
+.hh{margin:44px 0 14px !important}
+.home-sig{transform:none;max-width:none;font-size:1.5rem;margin:36px 0 0;text-align:center}
+.guides{font-size:.9rem;text-align:center;margin-top:10px}
+/* follow strip */
+.follow{display:flex !important;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px 26px !important;max-width:none !important;margin-top:44px}
+.follow>div:first-child{flex:1 1 320px}
+.follow .btn{margin-top:0 !important}
+.follow .sharebar{flex:0 1 auto !important}
+/* jump bar */
+.jump{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:4;display:flex;gap:4px;margin:0 0 26px;padding:0;background:#16233A;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:0 0 auto;font:500 .95rem var(--sans);color:var(--graphite);background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:44px;cursor:pointer}
+.jump button:hover{color:var(--ink)}
+.jump button[aria-selected=true]{color:var(--gold-hi);border-bottom-color:var(--gold)}
+@media (max-width:860px){.jump{margin-left:-20px;margin-right:-20px;padding:0 8px}
+ .tv-head .ico.huge{display:none} section.block#topicView{padding-top:22px}
+ .wx .navrow{display:flex;gap:8px} }
+@media (min-width:861px){.tilt-l,.tilt-r{transform:none}}
+.book{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:0 !important;margin-top:6px;border-radius:6px !important}
+.book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:70px;margin-left:-35px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(60,45,20,.22) 48%,rgba(60,45,20,.34) 50%,rgba(60,45,20,.22) 52%,transparent)}
+.pg{padding:34px 44px 34px 40px;min-width:0}.pg+.pg{padding:34px 40px 34px 48px}
+.book h1{color:#16233A !important;font-size:2.5rem !important;margin:0 0 6px !important}
+.book .ch{font:700 1.7rem var(--hand);color:#9C2F2F;margin:26px 0 4px}
+.tcards{display:block}
+.tcard,.tcard:nth-child(n),.tcard:hover{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px;align-items:center;transform:none;background:none !important;border:0 !important;border-bottom:1px solid rgba(156,47,47,.22) !important;border-radius:0 !important;box-shadow:none !important;padding:10px 2px !important}
+.tcard::before,.tcard::after{display:none}
+.tcard h3{margin:0;font-size:1.4rem !important}.tcard:hover h3{color:#9C2F2F !important}
+.tcard p{grid-column:2;grid-row:2;font-size:.85rem}.tcard .ico{grid-row:1/3}.tcard .bar{display:none}.tcard small{grid-column:3;grid-row:1/3;font-size:1.2rem !important}
+#startCard{margin:0}
+.book .daily{max-width:none;padding:20px 0 0 !important;margin:26px 0 0;border-top:1px solid rgba(156,47,47,.3)}
+.daily-opts{grid-template-columns:1fr 1fr;gap:8px}.daily .opt{padding:6px 14px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:36px;align-items:center;margin-top:36px}
+.sticky{transform:rotate(-1.6deg);padding:16px 24px}.sticky .st-only{display:none}.sticky .st-days b{font-size:4rem;display:inline}.st-time,.st-until{font-size:1.25rem}
+.under .todo{margin:0 !important;padding:22px 28px !important}.under .todo ul{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}.tool span:last-child{display:none}.tool .ico{grid-row:auto}
+@media (min-width:861px){#tvWorked{grid-template-columns:1fr 1fr;gap:22px}#tvWorked .panel{margin:0 !important}}
+.tabbar{display:none}
+@media (max-width:860px){
+ .book{grid-template-columns:1fr}.book::after{display:none}
+ .book{display:flex !important;flex-direction:column;padding:26px 20px 24px !important}.pg{display:contents}
+ .book h1{align-self:flex-start}.book #startCard{order:1;margin-top:10px}.book .ch{order:2}.book .tcards{order:3}.book .daily{order:4}
+ .book h1{font-size:2rem !important}.tcard p{display:none}.tcard .ico{grid-row:auto}.tcard small{grid-row:auto}
+ .under{grid-template-columns:1fr;gap:22px;margin-top:22px}.under .todo ul{grid-template-columns:1fr}
+ .sticky{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:18px}.sticky .st-days{grid-row:1/3}.sticky .st-days b{display:block;font-size:3.2rem}
+ .tools{grid-template-columns:1fr 1fr;gap:0 18px}.tool{font-size:.92rem;column-gap:6px}.tool .ico{width:32px}
+ body:not(.exam-mode):not(.gate-open) .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:5;background:#101B2E;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:58px;background:none;border:0;color:var(--graphite);font:500 .72rem var(--sans);text-decoration:none;cursor:pointer}
+ .tabbar i{font:italic 1.25rem/1.2 var(--serif)}
+ .tabbar .on{color:var(--gold-hi)}
+ .mainwrap main{padding-bottom:110px}.menu-btn{display:none !important}
+}
+#startCard .ptitle{line-height:1.2}
+/* small laptops and tablets */
+@media (min-width:861px) and (max-width:1180px){.tcard p{display:none}.tcard .ico,.tcard small{grid-row:auto}.pg{padding:28px 32px 28px 26px}.pg+.pg{padding:28px 26px 28px 36px}.book h1{font-size:2.1rem !important}}
+@media (min-width:861px) and (max-width:1000px){
+ .book{display:flex !important;flex-direction:column;padding:30px 34px !important}.book::after{display:none}.pg{display:contents}
+ .book h1{align-self:flex-start}.book #startCard{order:1;margin-top:10px}.book .ch{order:2}.book .tcards{order:3}.book .daily{order:4}
+ .under,.under .todo ul{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.book .tcard:last-child{border-bottom:0 !important}
+#fbSide{background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
 </style>
 </head>
 <body>
@@ -991,16 +1073,25 @@ body.exam-mode .cdw-note{display:none}
     <a class="nav-item" href="#stats" data-view="stats" id="statsLink" hidden><span class="ico">#</span><span class="lbl" data-i18n="navStats">Stats</span></a>
   </nav>
   <button class="nav-item install-btn" id="installBtn" type="button" hidden><span class="ico">⇩</span><span class="lbl" data-i18n="installApp">Install app</span></button>
+  <button class="nav-item small" id="fbSide" type="button"><span class="ico">✉</span><span class="lbl" data-i18n="feedback">Feedback</span></button>
   <a class="nav-item small" href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener"><span class="ico"><svg class="ig-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span class="lbl">@theprofessorcalc</span></a>
   <a class="nav-item small" href="#privacy" data-view="privacy"><span class="ico">i</span><span class="lbl" data-i18n="privTitle">Privacy</span></a>
   <button class="collapse" id="collapseBtn" type="button"><span class="ico">«</span><span class="lbl" data-i18n="navCollapse">Collapse</span></button>
 </aside>
+<nav class="tabbar" id="tabbar" aria-label="Quick menu">
+  <a href="#home" data-v="home"><i aria-hidden="true">⌂</i><span data-i18n="navHome">Home</span></a>
+  <a href="#home" data-v="topics"><i aria-hidden="true">∫</i><span data-i18n="navTopics">Topics</span></a>
+  <a href="#practice" data-v="practice"><i aria-hidden="true">✎</i><span data-i18n="navPractice">Practice</span></a>
+  <a href="#formulas" data-v="formulas"><i aria-hidden="true">≡</i><span data-i18n="tabFormulas">Formulas</span></a>
+  <button type="button" id="tabMenu" aria-controls="side"><i aria-hidden="true">☰</i><span data-i18n="tabMenu">Menu</span></button>
+</nav>
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="side">☰</button>
   <a class="brand brand-m" href="#home"><span class="mk" aria-hidden="true">∂</span>Professor Calc</a>
   <span class="crumb" id="crumb"></span>
+  <button class="fab" id="fbOpen" type="button" data-i18n="feedback">Feedback</button>
   <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
   <button class="signin-btn" id="signInTop" type="button" hidden><span class="sl-long" data-i18n="saveProgress">Save my progress</span><span class="sl-short" data-i18n="signUpShort">Sign up</span></button>
   <div class="account" id="account" hidden><span class="who" id="who"></span><button id="signOutBtn" type="button" data-i18n="signOut">Sign out</button></div>
@@ -1010,22 +1101,21 @@ body.exam-mode .cdw-note{display:none}
   <!-- ================= HOME ================= -->
   <section class="view hero" data-view="home" id="home">
     <div class="wrap">
-      <div class="home-top">
-        <div class="panel lined taped tilt-l home-card">
+      <div class="panel lined book">
+        <div class="pg">
           <h1 id="homeHi" class="scribble"></h1>
-          <p class="lede" data-i18n="homeSub"></p>
-          <div id="startCard"></div>
+          <h2 class="ch" id="homeTopics" data-i18n="topicsH">Topics</h2>
+          <div class="tcards" id="topicCards"></div>
         </div>
-        <div class="home-side">
-          <div class="sticky" id="countdown" role="timer"></div>
-          <div class="panel lined taped tilt-r todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
+        <div class="pg">
+          <div id="startCard"></div>
+          <div class="daily" id="dailyCard"></div>
         </div>
       </div>
-      <div class="panel lined taped tilt-r daily" id="dailyCard"></div>
-      <p class="home-sig" data-i18n="sig"></p>
-      <h2 class="hh" data-i18n="topicsH">Topics</h2>
-      <div class="tcards" id="topicCards"></div>
-      <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
+      <div class="under">
+        <div class="sticky" id="countdown" role="timer"></div>
+        <div class="panel lined taped tilt-r todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
+      </div>
       <h2 class="hh" data-i18n="toolsH">Study tools</h2>
       <div class="tools">
         <a class="tool" href="#formulas"><span class="ico big">≡</span><b data-i18n="navFormulas"></b><span data-i18n="toolFormulas"></span></a>
@@ -1037,6 +1127,8 @@ body.exam-mode .cdw-note{display:none}
         <a class="tool" href="#frq"><span class="ico big">§</span><b data-i18n="navFrq"></b><span data-i18n="toolFrq"></span></a>
       </div>
       <div class="panel lined taped follow" id="followCard"></div>
+      <p class="home-sig" data-i18n="sig"></p>
+      <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
     </div>
   </section>
 
@@ -1044,19 +1136,26 @@ body.exam-mode .cdw-note{display:none}
   <section class="view block" data-view="topic" id="topicView" hidden>
     <div class="wrap">
       <div class="tv-head"><span class="ico huge" id="tvGlyph"></span><div><h2 id="tvName"></h2><p class="sub" id="tvNote"></p><div class="tv-prog" id="tvProg"></div><div class="sharebar" id="tvShare"></div></div></div>
-      <h3 class="sh first" data-i18n="tLessons">Lessons</h3>
-      <div id="tvLessons" class="lessons"></div>
-      <p class="lsrc" data-i18n="footSrc"></p>
-      <div class="tv-grid">
+      <div class="jump" id="tvTabs" role="tablist"><button type="button" role="tab" id="tab-gLessons" aria-controls="gLessons" data-g="gLessons" data-i18n="tLessons">Lessons</button><button type="button" role="tab" id="tab-gWorked" aria-controls="gWorked" data-g="gWorked" data-i18n="tWorked">Worked examples</button><button type="button" role="tab" id="tab-gSee" aria-controls="gSee" data-g="gSee" data-i18n="tSee">See it in action</button><button type="button" role="tab" id="tab-gKey" aria-controls="gKey" data-g="gKey" data-i18n="tKey">Key formulas</button><button type="button" role="tab" id="tab-gPractice" aria-controls="gPractice" data-g="gPractice" data-i18n="tPractice">Test yourself</button></div>
+      <div class="grp" id="gLessons" role="tabpanel" aria-labelledby="tab-gLessons">
+        <div id="tvLessons" class="lessons"></div>
+        <p class="lsrc" data-i18n="footSrc"></p>
+      </div>
+      <div class="grp" id="gWorked" role="tabpanel" aria-labelledby="tab-gWorked">
+        <div id="tvWorked"></div>
+      </div>
+      <div class="grp" id="gSee" role="tabpanel" aria-labelledby="tab-gSee">
+        <div id="tvExplorer"></div>
+      </div>
+      <div class="grp" id="gKey" role="tabpanel" aria-labelledby="tab-gKey">
+        <div id="tvFormulas"></div>
+      </div>
+      <div class="grp" id="gPractice" role="tabpanel" aria-labelledby="tab-gPractice">
+        <div class="tv-grid">
         <div class="panel"><h3 class="ptitle" data-i18n="tPractice">Test yourself</h3><p class="psub" id="tvPracticeSub"></p><button class="btn" id="tvPracticeBtn" type="button" data-i18n="practice10">Practice 10 questions</button><button class="btn ghost" id="tvFrpBtn" type="button" hidden></button></div>
         <div class="panel"><h3 class="ptitle" data-i18n="tFrq">On past AP exams</h3><ul class="tvfrq" id="tvFrq"></ul></div>
       </div>
-      <h3 class="sh" data-i18n="tWorked">Worked examples</h3>
-      <div id="tvWorked"></div>
-      <h3 class="sh" data-i18n="tSee">See it in action</h3>
-      <div id="tvExplorer"></div>
-      <h3 class="sh" data-i18n="tKey">Key formulas</h3>
-      <div id="tvFormulas"></div>
+      </div>
     </div>
   </section>
 
@@ -1359,7 +1458,6 @@ body.exam-mode .cdw-note{display:none}
   <div id="privDialogBody"></div>
   <div class="fbrow"><button class="btn" id="privDialogClose" type="button" data-i18n="close">Close</button></div>
 </dialog>
-<button class="fab" id="fbOpen" type="button" data-i18n="feedback">Feedback</button>
 <dialog id="fbDialog" aria-labelledby="fbTitle">
   <h2 id="fbTitle" data-i18n="fbTitle">Send feedback</h2>
   <div class="field"><span id="fbTypeLbl" data-i18n="fbType">What kind?</span>
@@ -1438,7 +1536,7 @@ en: {
   nbFromScratch:"Scratch work, {d}", toolNotes:"Draw and work out problems by hand.",
   skPen:"Pen", skHl:"Highlighter", skLine:"Straight line", skEraser:"Eraser", skUndo:"Undo", skRedo:"Redo", skPng:"Download", skClear:"Clear page", skClearQ:"Clear this page?", skGrid:"Grid paper", skLined:"Lined paper", skBlank:"Blank",
   scTitle:"Scratch paper", scOpen:"Scratch paper", scSave:"Save to notebook", scSaved:"Saved to your notebook.", exScratchL:"Scratch",
-  navHome:"Home", navTopics:"Topics", navTools:"Study tools", navCollapse:"Collapse",
+  navHome:"Home", tabFormulas:"Formulas", tabMenu:"Menu", navTopics:"Topics", navTools:"Study tools", navCollapse:"Collapse",
   homeHi:"Welcome back, {n}.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
   startHere:"Start here", startWeak:"Your weakest topic so far: {p}% correct.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re strong across every topic. Try a past FRQ under exam timing next.",
   openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Study tools",
@@ -1570,7 +1668,7 @@ mn: {
   nbFromScratch:"Ноорог, {d}", toolNotes:"Гараар зурж, бодлого бод.",
   skPen:"Үзэг", skHl:"Тодруулагч", skLine:"Шулуун шугам", skEraser:"Баллуур", skUndo:"Буцаах", skRedo:"Дахин хийх", skPng:"Татах", skClear:"Хуудас цэвэрлэх", skClearQ:"Энэ хуудсыг цэвэрлэх үү?", skGrid:"Тор цаас", skLined:"Шугамтай цаас", skBlank:"Хоосон",
   scTitle:"Ноорог цаас", scOpen:"Ноорог цаас", scSave:"Дэвтэрт хадгалах", scSaved:"Дэвтэрт хадгалагдлаа.", exScratchL:"Ноорог",
-  navHome:"Нүүр", navTopics:"Сэдвүүд", navTools:"Суралцах хэрэгсэл", navCollapse:"Хураах",
+  navHome:"Нүүр", tabFormulas:"Томьёо", tabMenu:"Цэс", navTopics:"Сэдвүүд", navTools:"Суралцах хэрэгсэл", navCollapse:"Хураах",
   homeHi:"Тавтай морил, {n}.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
   startHere:"Эндээс эхэл", startWeak:"Одоогоор хамгийн сул сэдэв: {p}% зөв.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Бүх сэдэв дээр сайн байна. Дараа нь өмнөх нээлттэй асуултыг шалгалтын цагтай бодоод үзээрэй.",
   openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Суралцах хэрэгсэл",
@@ -4345,6 +4443,7 @@ function renderNav(){
   markNav();
 }
 function markNav(){
+  document.querySelectorAll("#tabbar a").forEach(a => a.classList.toggle("on", a.dataset.v === currentView || (a.dataset.v === "topics" && TOPICS.includes(currentView))));
   document.querySelectorAll(".nav-item").forEach(a => {
     const on = a.dataset.view === currentView;
     a.classList.toggle("on", on);
@@ -4475,7 +4574,7 @@ function route(){
   if (v === "home") renderHome();
   if (v === "graph") saveJSON("pc-graphed", true);
   if (v !== "frq" && v !== "frp") closeCalc();
-  if (TOPICS.includes(v)) renderTopic(v);
+  if (TOPICS.includes(v)) { renderTopic(v); if (changed) showTopicTab("gLessons"); }
   if (v === "frq") renderFrq();
   if (v === "frp") renderFrp();
   if (v === "privacy") renderPrivacy();
@@ -4491,6 +4590,37 @@ function route(){
   else if (changed) window.scrollTo(0, 0);
   requestAnimationFrame(redraw);
 }
+/* topic page tabs */
+function showTopicTab(g){
+  document.querySelectorAll("#tvTabs button").forEach(b => {
+    const on = b.dataset.g === g;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
+    if (on) b.parentElement.scrollTo({ left: b.offsetLeft - 40 });
+    document.getElementById(b.dataset.g).hidden = !on;
+  });
+  requestAnimationFrame(redraw);
+}
+document.getElementById("tvTabs").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  showTopicTab(b.dataset.g);
+  const bar = document.getElementById("tvTabs"), start = bar.nextElementSibling.parentElement.querySelector(".tv-head").getBoundingClientRect().bottom + scrollY - 60;
+  if (scrollY > start) window.scrollTo({ top: start, behavior: "instant" });
+});
+document.getElementById("tvTabs").addEventListener("keydown", ev => {
+  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  const all = [...document.querySelectorAll("#tvTabs button")], i = all.indexOf(document.activeElement); if (i < 0) return;
+  const next = all[(i + (ev.key === "ArrowRight" ? 1 : all.length - 1)) % all.length];
+  showTopicTab(next.dataset.g); next.focus();
+});
+/* phone menu bar */
+document.querySelector('#tabbar [data-v="topics"]').onclick = ev => {
+  ev.preventDefault();
+  if (currentView !== "home") location.hash = "home";
+  setTimeout(() => document.getElementById("homeTopics").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+};
+document.getElementById("tabMenu").onclick = () => document.getElementById("menuBtn").click();
+document.getElementById("fbSide").onclick = () => { document.getElementById("app").classList.remove("side-open"); document.getElementById("fbOpen").click(); };
 window.addEventListener("hashchange", route);
 (function welcome(){
   const w = document.getElementById("welcome");
