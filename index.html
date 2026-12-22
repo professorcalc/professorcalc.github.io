@@ -348,7 +348,8 @@ footer .wrap{border-top-color:var(--line)}
 .mainwrap main{flex:1}
 .side{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:16px 14px;background:rgba(9,16,29,.55);border-right:1px solid rgba(201,162,90,.35);z-index:7}
 .side .brand{padding:4px 8px 16px;font-size:1.5rem;margin:0}
-.snav{display:flex;flex-direction:column;gap:2px;flex:1}
+.snav{display:flex;flex-direction:column;gap:2px;flex:1 0 auto}
+.side>*{flex-shrink:0}
 .nav-h{margin:16px 10px 6px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#8F8775}
 .nav-item{display:flex;align-items:center;gap:12px;padding:7px 10px;border-radius:4px;color:#CFC6B3;text-decoration:none;position:relative;font-size:.94rem}
 .nav-item:hover{background:rgba(201,162,90,.10);color:#F3ECDD}
@@ -852,12 +853,11 @@ body.exam-mode .cdw-note{display:none}
 .follow .btns{display:flex;flex-wrap:wrap;gap:10px}
 .follow .btn{margin-top:0}
 .ig-ico{width:16px;height:16px;flex-shrink:0}
-.founder-line{margin:0;padding:0 20px 32px;text-align:center;font-size:.95rem;color:var(--graphite)}
 /* ================= OPEN NOTEBOOK LAYOUT ================= */
 @media (min-width:861px){
  .side{padding:12px 12px;gap:1px}
  .side .brand{padding:2px 8px 8px}
- .side .nav-item{padding-top:5px !important;padding-bottom:5px !important;min-height:0 !important;font-size:.92rem}
+ .side .nav-item{padding-top:5px !important;padding-bottom:5px !important;font-size:.92rem}
  .side .nav-item .ico{width:26px;height:26px;font-size:.8rem}
  .side .nav-h{margin:9px 0 3px !important}
 }
@@ -1130,7 +1130,7 @@ section.block#topicView{padding-top:36px}
         <a class="tool" href="#frq"><span class="ico big">§</span><b data-i18n="navFrq"></b><span data-i18n="toolFrq"></span></a>
       </div>
       <div class="panel lined taped follow" id="followCard"></div>
-      <p class="home-sig" data-i18n="sig"></p>
+      <p class="home-sig" data-i18n="sig">made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4</p>
       <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
     </div>
   </section>
@@ -1417,7 +1417,6 @@ section.block#topicView{padding-top:36px}
       <button class="btn ghost" id="sRefresh" type="button" data-i18n="refresh">Refresh</button>
     </div>
   </section>
-  <p class="founder-line" data-i18n="founderLine">Professor Calc was made by Anar Anand, a high school junior.</p>
 </main>
 
 </div>
@@ -1486,7 +1485,6 @@ section.block#topicView{padding-top:36px}
    ========================================================= */
 const STR = {
 en: {
-  founderLine:"Professor Calc was made by Anar Anand, a high school junior.",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
@@ -1529,7 +1527,7 @@ en: {
   errGeneric:"Something went wrong. Please try again.", setup:"Setup needed: paste your Firebase config into the code at the bottom of index.html.",
   hi:"Hi, {n}", signOut:"Sign out",
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
-  sig:"made with ♡ by a student who struggled with AP Calc AB, studied for one week and still scored a 4", tagline:"my calc notebook",
+  sig:"made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4", tagline:"my calc notebook",
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"This week’s to-do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
@@ -1620,7 +1618,6 @@ en: {
   footer:"Always double-check with your teacher and the College Board’s course description."
 },
 mn: {
-  founderLine:"Professor Calc-ийг ахлах ангийн сурагч Anar Anand бүтээсэн.",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
@@ -1663,7 +1660,7 @@ mn: {
   errGeneric:"Алдаа гарлаа. Дахин оролдоно уу.", setup:"Тохиргоо хийх шаардлагатай: index.html файлын доод хэсэгт Firebase config-оо хуулж оруулна уу.",
   hi:"Сайн уу, {n}", signOut:"Гарах",
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
-  sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч ♡-тэйгээр бүтээв", tagline:"миний калкулусын дэвтэр",
+  sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч Anar Anand ♡-тэйгээр бүтээв", tagline:"миний калкулусын дэвтэр",
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Энэ долоо хоногийн хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",

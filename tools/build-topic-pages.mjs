@@ -71,10 +71,10 @@ const PAGE = {
 const UI = {
   en: { toc: "On this page", start: "Study this topic interactively", formulas: "All formulas", check: "Check your answer", ans: "Answer:", other: "Other topics",
     more: "More practice", moreD: "The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.",
-    foot: "Professor Calc is a free AP Calculus AB and BC study site, made by", home: "Home", junior: "a high school junior" },
+    home: "Home" },
   mn: { toc: "Энэ хуудсанд", start: "Энэ сэдвийг интерактивээр үзэх", formulas: "Бүх томьёо", check: "Хариугаа шалгах", ans: "Хариу:", other: "Бусад сэдэв",
     more: "Нэмэлт дасгал", moreD: "Үндсэн сайт дээр энэ сэдвийн илүү олон асуулт, чирж болдог график, үнэлгээний удирдамжтай нээлттэй асуултууд бий. Үнэгүй бөгөөд эхлэхэд бүртгэл хэрэггүй.",
-    foot: "Professor Calc бол AP Calculus AB, BC-ийн үнэгүй сайт. Үүсгэн байгуулагч:", home: "Нүүр", junior: "ахлах ангийн сурагч" }
+    home: "Нүүр" }
 };
 
 /* ---------- figures ---------- */
@@ -165,7 +165,7 @@ function page(id, lang){
 <link rel="icon" href="${up}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:wght@500;600&family=Caveat:wght@500&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}topics.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
@@ -199,7 +199,7 @@ function page(id, lang){
   <h2 class="out">${U.other}</h2>
   <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}.html"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>
 </main>
-<footer><p>${U.foot} Anar Anand, ${U.junior}.</p><p>${t("footSrc")}</p></footer>
+<footer><p class="sig">${t("sig")}</p><p>${t("footSrc")}</p></footer>
 <script>
 // hide the placement test line once it has been taken
 try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}

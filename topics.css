@@ -62,6 +62,7 @@ details .ans{color:var(--ok);font-weight:700}
 .others span{font-size:.92rem;color:#B9B09D}
 footer{max-width:860px;margin:0 auto;padding:10px 20px 50px;color:#B9B09D;font-size:.88rem}
 footer a{color:var(--gold)}
+.sig{font:500 1.5rem/1.2 "Caveat","Segoe Print","Bradley Hand",cursive;color:var(--gold);text-align:center;margin:0 0 16px}
 /* math pieces, as on the main site */
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;margin:0 .1em}
 .fr>span{padding:0 .25em;line-height:1.25}
