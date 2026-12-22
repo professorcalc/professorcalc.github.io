@@ -739,6 +739,34 @@ body.exam-mode .calc-drawer{top:0;z-index:40}
 @media (min-width:1101px){body.exam-mode.calc-open .exam,body.exam-mode.ref-open .exam{right:470px}}
 body.exam-mode .cdw-note{display:none}
 
+/* full mock exam */
+.fm-plan{max-width:620px;margin:6px 0 16px}
+.fm-plan h4{font:600 1.15rem var(--display);margin:14px 0 4px}
+.fm-row{display:grid;grid-template-columns:1.1fr 1.3fr .8fr 1.4fr;gap:10px;padding:8px 6px;border-top:1px solid var(--line);font-variant-numeric:lining-nums tabular-nums}
+.fm-row.now{background:rgba(201,162,90,.2);border-radius:4px}
+.fm-row.past{opacity:.5;text-decoration:line-through}
+.fm-card{border-left:3px solid var(--mark);padding:4px 0 4px 16px;margin:8px 0 14px;max-width:620px}
+.fm-last{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);max-width:620px}
+.fm-fr{padding:18px 2px}
+.fm-check{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-top:14px;border:1.5px solid #8C8676;border-radius:10px;background:#fff;cursor:pointer;font-weight:600}
+.fm-check input{width:20px;height:20px;accent-color:#16233A;flex-shrink:0}
+.fm-slope{max-width:330px}
+.fm-paper{margin-top:18px}
+.fm-res{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:18px 32px;align-items:center;margin:8px 0 14px}
+.fm-res>h3,.fm-why,.fm-frs{grid-column:1/-1}
+.fm-est{text-align:center;padding:18px 12px;background:#16233A;color:#F3ECDD;border-radius:6px}
+.fm-est p{margin:0;color:inherit}.fm-estl{font-weight:600}
+.fm-big{font:600 5.4rem/1.05 var(--display);color:#E7CC92 !important;font-variant-numeric:lining-nums}
+.fm-comp{margin:0 0 8px}
+.fm-scale{position:relative;display:flex;height:30px;margin:0 0 20px}
+.fm-scale span{display:grid;place-items:center;background:#E8DFCB;color:#1C2433;border-right:2px solid #FBF8F0;font-weight:700;font-size:.9rem;font-variant-numeric:lining-nums}
+.fm-scale span.on{background:#C9A25A}
+.fm-scale i{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:#9C2F2F;border-radius:2px}
+.fm-side .fm-row{grid-template-columns:1.2fr 1fr 1.2fr}
+.fm-why{padding:12px 16px;background:rgba(201,162,90,.13);border-radius:4px}.fm-why h4{margin:0 0 4px;font:600 1.15rem var(--display)}.fm-why p{margin:0;max-width:75ch}
+.fm-frs .fm-row{grid-template-columns:1fr 2.4fr .6fr;max-width:620px}
+@media (max-width:640px){.fm-res{grid-template-columns:1fr}.fm-row{gap:6px;font-size:.92rem;padding:8px 2px}}
+
 /* results overview */
 .res-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
 .res-sub{margin:2px 0 0;color:var(--graphite);font-size:.92rem}
@@ -1547,7 +1575,7 @@ en: {
   toolFormulas:"Every formula, searchable.", toolExplore:"Five interactive graphs.", toolPractice:"270+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
   qsDiff:"Difficulty", dAll:"All", dEasy:"Easy", dMed:"Medium", dHard:"Hard",
   mCalc:"Calculator section", dCalc:"10 questions where a graphing calculator is required, like Part B of the multiple-choice section. The calculator opens beside the questions.", gNoVal:"= (no value)",
-  qsMode:"Mode", mPractice:"Practice", mDiag:"Placement test", mMock:"Mock exam", mMistakes:"My mistakes ({n})",
+  qsMode:"Mode", mPractice:"Practice", mDiag:"Placement test", mMock:"Mock exam", mFull:"Full mock exam", fmLoad:"Loading the exam…", fmLoadErr:"The exam didn’t load. Check your connection and try again.", fmRetry:"Try again", dFull:"The whole AP exam: 42 multiple-choice and 6 free-response questions with the May 2027 timing. At the end you get an estimated score from 1 to 5.", mMistakes:"My mistakes ({n})",
   dPractice:"Pick a topic and answer 10 questions with instant feedback.", dDiag:"15 questions across every topic, no time limit. You’ll see your answers at the end, along with which topic to study first.",
   dMock:"20 questions in 40 minutes, the same pace as the real no-calculator section. No answers are shown until you finish.", dMistakes:"Every question you miss is saved here. Answer it correctly and it leaves the list.",
   noMistakes:"No mistakes saved yet. Questions you miss will show up here.", mistakesN:"{n} questions to review.",
@@ -1680,7 +1708,7 @@ mn: {
   toolFormulas:"Бүх томьёо, хайлттай.", toolExplore:"Таван интерактив график.", toolPractice:"270 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
   qsDiff:"Хүндрэл", dAll:"Бүгд", dEasy:"Хялбар", dMed:"Дунд", dHard:"Хүнд",
   mCalc:"Тооны машинтай хэсэг", dCalc:"Сонгох хэсгийн B хэсгийн адил график тооны машин шаардлагатай 10 асуулт. Тооны машин асуултын хажууд нээгдэнэ.", gNoVal:"= (утгагүй)",
-  qsMode:"Горим", mPractice:"Дасгал", mDiag:"Түвшин тогтоох", mMock:"Туршилтын шалгалт", mMistakes:"Миний алдаа ({n})",
+  qsMode:"Горим", mPractice:"Дасгал", mDiag:"Түвшин тогтоох", mMock:"Туршилтын шалгалт", mFull:"Бүтэн туршилтын шалгалт", fmLoad:"Шалгалт ачаалж байна…", fmLoadErr:"Шалгалт ачаалсангүй. Холболтоо шалгаад дахин оролдоно уу.", fmRetry:"Дахин оролдох", dFull:"AP шалгалт бүтнээрээ: 42 сонгох, 6 нээлттэй асуулт, 2027 оны 5-р сарын шалгалтын цагтай. Төгсгөлд нь 1–5 ойролцоо оноогоо харна.", mMistakes:"Миний алдаа ({n})",
   dPractice:"Сэдвээ сонгоод, шууд хариу авах 10 асуулт бод.", dDiag:"Бүх сэдвээс 15 асуулт, хугацаагүй. Төгсгөлд нь хариултаа болон аль сэдвийг эхэлж давтахаа харна.",
   dMock:"40 минутад 20 асуулт, жинхэнэ тооны машингүй хэсгийн хурдтай ижил. Дуустал хариу харагдахгүй.", dMistakes:"Алдсан асуулт бүр энд хадгалагдана. Зөв хариулбал жагсаалтаас гарна.",
   noMistakes:"Одоогоор алдаа алга. Алдсан асуултууд энд гарч ирнэ.", mistakesN:"Давтах {n} асуулт.",
@@ -2476,7 +2504,7 @@ const pool = () => qMode === "mistakes" ? Q.filter(q => wrong.includes(q.id)) : 
 const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
 const leastSeen = (arr, n) => arr.map(q => ({ q, k: (seen[q.id] || 0) + Math.random() * 0.9 })).sort((p1, p2) => p1.k - p2.k).slice(0, n).map(o => o.q);
 const roundSize = () => qMode === "diag" ? Object.values(DIAG_PER[qExam]).reduce((s1, s2) => s1 + s2, 0) : qMode === "mock" ? MOCK_N : Math.min(10, pool().length);
-const isExam = () => qMode === "diag" || qMode === "mock";
+const isExam = () => qMode === "diag" || qMode === "mock" || qMode === "full";
 const fmtClock = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 function buildRound(){
   if (qMode === "diag") { let r = []; for (const tp in DIAG_PER[qExam]) r = r.concat(leastSeen(Q.filter(q => !q.calc && q.tp === tp && byLevel(q)), DIAG_PER[qExam][tp])); return r; }
@@ -2496,6 +2524,7 @@ function initRound(list){
 function tickMock(){
   const left = Math.max(0, Math.round((mockEnd - Date.now()) / 1000));
   const el = document.getElementById("mockClock"); if (el) { el.textContent = fmtClock(left); el.classList.toggle("low", left <= 300); }
+  if (qMode === "full") TG.fullMock.tick();
   if (left <= 0 && qState === "round") finishRound();
 }
 function markResult(q, ok){
@@ -2507,6 +2536,7 @@ function markResult(q, ok){
 }
 function finishRound(){
   exClock(); clearInterval(mockTimer); mockTimer = null;
+  if (qMode === "full") { TG.fullMock.partDone(); return; }
   if (isExam()) { qScore = 0; round.forEach((q, i) => { const ok = answers[i] === q.a; if (ok) qScore++; markResult(q, ok); }); }
   if (qMode === "diag") {
     TG.setDiag({ date: todayKey(), score: qScore, n: round.length }); if (TG.persistDiag) TG.persistDiag(diagTaken);
@@ -2535,11 +2565,33 @@ TG.afterDiagSignIn = replaced => {
 };
 TG.startDiag = () => { qMode = "diag"; qState = "setup"; location.hash = "practice"; renderQ(); };
 
+// the full mock exam lives in its own file, loaded the first time it's opened
+let fullLoading = false;
+function openFullMock(box){
+  if (TG.fullMock) { TG.fullMock.setup(box); return; }
+  box.innerHTML = `<p class="hint">${t("fmLoad")}</p>`;
+  if (fullLoading) return;
+  fullLoading = true;
+  const s = document.createElement("script"); s.src = "mock-exam.js";
+  s.onload = () => { fullLoading = false; if (qMode === "full" && qState === "setup") renderQ(); };
+  s.onerror = () => {
+    fullLoading = false; s.remove(); const b = document.getElementById("fullBox"); if (!b) return;
+    b.innerHTML = `<p class="hint">${t("fmLoadErr")}</p><button class="btn" type="button">${t("fmRetry")}</button>`;
+    b.querySelector("button").onclick = () => openFullMock(b);
+  };
+  document.head.appendChild(s);
+}
 function renderSetup(){
-  const modes = [{ id: "practice", label: t("mPractice") }, { id: "calc", label: t("mCalc") }, { id: "diag", label: t("mDiag") }, { id: "mock", label: t("mMock") }, { id: "mistakes", label: t("mMistakes", { n: wrong.length }) }];
+  const modes = [{ id: "practice", label: t("mPractice") }, { id: "calc", label: t("mCalc") }, { id: "diag", label: t("mDiag") }, { id: "mock", label: t("mMock") }, { id: "full", label: t("mFull") }, { id: "mistakes", label: t("mMistakes", { n: wrong.length }) }];
   const n = roundSize();
   let html = `<div class="field"><span>${t("qsMode")}</span><div class="chips" id="qsMode" role="group"></div></div>
-    <p class="mode-desc">${t({ practice: "dPractice", calc: "dCalc", diag: "dDiag", mock: "dMock", mistakes: "dMistakes" }[qMode])}</p>`;
+    <p class="mode-desc">${t({ practice: "dPractice", calc: "dCalc", diag: "dDiag", mock: "dMock", full: "dFull", mistakes: "dMistakes" }[qMode])}</p>`;
+  if (qMode === "full") {
+    quiz.innerHTML = html + `<div id="fullBox"></div>`;
+    chips(document.getElementById("qsMode"), modes, modes.findIndex(o => o.id === qMode), i => { qMode = modes[i].id; renderSetup(); }, "chip sans");
+    openFullMock(document.getElementById("fullBox"));
+    return;
+  }
   if (qMode === "practice") html += `<div class="field"><span>${t("qsTopic")}</span><div class="chips" id="qsTopic" role="group"></div></div><div class="field"><span>${t("qsDiff")}</span><div class="chips" id="qsDiff" role="group"></div></div>`;
   if (qMode !== "mistakes") html += `<div class="field"><span>${t("qsExam")}</span><div class="chips" id="qsExam" role="group"></div></div>`;
   const hint = qMode === "practice" ? (pool().length ? t("qsCount", { n: pool().length }) : t("qsNone")) : qMode === "mistakes" ? (wrong.length ? t("mistakesN", { n: wrong.length }) : t("noMistakes")) : "";
@@ -2604,7 +2656,7 @@ function renderResults(){
       <div><p class="score">${correct} / ${n}</p><p class="res-sub">${Math.round(correct / n * 100)}% · ${t("resTime", { t: fmtDur(total) })} · ${t("resAvg", { t: fmtDur(total / n) })}</p></div>
       <div class="res-actions">
         <button class="btn" type="button" id="resReviewAll">${t("resReviewAll")}</button>
-        ${missed.length ? `<button class="btn ghost" type="button" id="resRetry">${t("resRetry", { n: missed.length })}</button>` : ""}
+        ${missed.length && qMode !== "full" ? `<button class="btn ghost" type="button" id="resRetry">${t("resRetry", { n: missed.length })}</button>` : ""}
       </div>
     </div>
     <p class="tip">${tip}</p>
@@ -2627,6 +2679,7 @@ function renderResults(){
   const rr = document.getElementById("resRetry"); if (rr) rr.onclick = () => startRetry(missed.map(i => round[i]));
   const nw = document.getElementById("resNew"); if (nw) nw.onclick = () => { if (qMode === "retry") qMode = "practice"; startRound(); };
   document.getElementById("backMenu").onclick = () => { if (qMode === "retry") qMode = "practice"; qState = "setup"; renderQ(); };
+  if (qMode === "full") TG.fullMock.decorate();
 }
 function startReview(list, pos){ if (!list.length) return; exReview = true; revList = list; revPos = Math.max(0, pos); qi = list[revPos]; qState = "review"; renderQ(); }
 function endReview(){ exReview = false; qState = "done"; qi = round.length; renderQ(); }
@@ -2636,6 +2689,7 @@ function renderQ(){
   if (qState === "review" || (qState === "round" && qi < round.length)) { renderExam(); return; }
   exitExam();
   if (qState === "setup") { renderSetup(); return; }
+  if (qState === "full") { TG.fullMock.screen(); return; }
   if (qState === "done" || qi >= round.length) { qState = "done"; renderResults(); return; }
   const it = round[qi];
   const answered = answers.filter(a => a !== null).length;
@@ -2695,26 +2749,30 @@ function exTitle(){
   if (qMode === "calc") return t("mCalc");
   if (qMode === "diag") return t("mDiag");
   if (qMode === "mock") return t("mMock");
+  if (qMode === "full") return TG.fullMock.title();
   if (qMode === "mistakes") return t("mMistakes", { n: wrong.length }).replace(/\s*\(\d+\)$/, "");
   const s = sections.find(x => x.id === qTopic);
   return t("mPractice") + (s ? " · " + L(s.short) : "");
 }
 const exAllowsTools = () => qMode === "practice" || qMode === "mistakes" || qMode === "retry" || qMode === "calc";
+const exAllowsCalc = () => exAllowsTools() || (qMode === "full" && TG.fullMock.calcOk());
 function renderExam(){
   enterExam();
   if (!exReview && exCurQi !== qi) { exClock(); exCurQi = qi; exT0 = Date.now(); }
   const it = round[qi], n = round.length, picked = answers[qi], locked = exReview || (!isExam() && picked !== null);
   exEl("exTitle").textContent = exReview ? t("revTitle", { t: resTitle() }) : exTitle();
   exEl("exExit").textContent = exReview ? t("revDone") : t("exExitL");
-  exEl("exCalc").hidden = !exAllowsTools(); exEl("exRef").hidden = !exAllowsTools();
-  // clock (mock only)
+  exEl("exCalc").hidden = !exAllowsCalc(); exEl("exRef").hidden = !exAllowsTools();
+  if (exEl("exCalc").hidden) closeCalc();
+  // clock (mock exams only)
   const cw = exEl("exClockWrap");
-  if (qMode === "mock" && !exReview) {
+  if ((qMode === "mock" || qMode === "full") && !exReview) {
     const left = Math.max(0, Math.round((mockEnd - Date.now()) / 1000));
     cw.innerHTML = `<b id="mockClock" class="${left <= 300 ? "low" : ""}" ${exClockHidden ? "hidden" : ""}>${fmtClock(left)}</b><button type="button" id="exHide">${exClockHidden ? t("exShow") : t("exHide")}</button>`;
     exEl("exHide").onclick = () => { exClockHidden = !exClockHidden; renderExam(); };
   } else cw.innerHTML = "";
-  const el = exElim[qi] || new Set();
+  const el = exElim[qi] || new Set(), paper = qMode === "full" && TG.fullMock.isPaper();
+  if (paper) TG.fullMock.paperCard(); else {
   exEl("exBody").innerHTML = `<div class="ex-card">
       <div class="ex-head"><span class="ex-num">${qi + 1}</span>
         <button type="button" class="ex-mark ${exMarked.has(qi) ? "on" : ""}" id="exMark" aria-pressed="${exMarked.has(qi)}" ${exReview ? "disabled" : ""}><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12v18l-6-5-6 5z" fill="${exMarked.has(qi) ? "#9C2F2F" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t("exMark")}</button>
@@ -2747,6 +2805,7 @@ function renderExam(){
     if (el.has(i) && answers[qi] === i && isExam()) answers[qi] = null;
     renderExam();
   });
+  }
   // footer
   if (exReview) {
     exEl("exNavBtn").innerHTML = `${t("revOf", { i: revPos + 1, n: revList.length })} <span class="caret">⌃</span>`;
@@ -2787,6 +2846,7 @@ function closeRef(){ refEl().hidden = true; document.body.classList.remove("ref-
     if (qi < round.length - 1) { qi++; renderExam(); return; }
     if (isExam()) {
       const un = answers.filter(a => a === null).length;
+      if (qMode === "full") { if (TG.fullMock.confirmEnd(un)) { exitExam(); finishRound(); } return; }
       if (un && !confirm(t("exConfirmFinish", { n: un }))) return;
       exitExam(); finishRound();
     } else { exClock(); exitExam(); qState = "done"; qi = round.length; renderQ(); }
@@ -2795,6 +2855,7 @@ function closeRef(){ refEl().hidden = true; document.body.classList.remove("ref-
   exEl("exExit").onclick = () => {
     exEl("exMenu").hidden = true;
     if (exReview) { endReview(); return; }
+    if (qMode === "full") { TG.fullMock.leave(); return; }
     if (!confirm(t("exConfirmExit"))) return;
     clearInterval(mockTimer); mockTimer = null; exitExam(); qState = "setup"; renderQ();
   };
@@ -4171,7 +4232,7 @@ const PRIV = [
   [N("What Professor Calc saves","Professor Calc юу хадгалдаг вэ"), [
     N("Your account: your name and email address, which come from signing in. Sign-in is handled by Google Firebase.","Таны бүртгэл: нэвтрэх үед авсан нэр, имэйл хаяг. Нэвтрэлтийг Google Firebase хариуцдаг."),
     N("What you tell the site: your school, grade and goal score.","Сайтад өгсөн мэдээлэл: сургууль, анги, зорилгын оноо."),
-    N("Your study data: quiz progress, your mistakes list, free-response scores, which questions you answered, and the days you practiced.","Суралцах өгөгдөл: дасгалын ахиц, алдааны жагсаалт, нээлттэй асуултын оноо, хариулсан асуултууд, давтсан өдрүүд."),
+    N("Your study data: quiz progress, your mistakes list, free-response scores, mock exam scores, which questions you answered, and the days you practiced.","Суралцах өгөгдөл: дасгалын ахиц, алдааны жагсаалт, нээлттэй асуултын оноо, туршилтын шалгалтын оноо, хариулсан асуултууд, давтсан өдрүүд."),
     N("Visits: how many times you’ve visited, and when.","Зочилсон байдал: хэдэн удаа, хэзээ зочилсон."),
     N("Feedback you choose to send.","Таны илгээсэн санал хүсэлт.")]],
   [N("Who can see it","Хэн харж чадах вэ"), [
@@ -4918,7 +4979,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); if (TG.fullMock) TG.fullMock.forget(); try { ["pc-daily", "pc-notes", "pc-scratch", "pc-fullmock", "pc-fullmock-past"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -4942,6 +5003,7 @@ async function loadProfile(user){
   if (d.progress) { TG.setProgress(d.progress); replaced = true; }
   else if (TG.persist) TG.persist(TG.getProgress());
   if (d.frq) TG.setFrq(d.frq);
+  if (Array.isArray(d.fullmock)) try { localStorage.setItem("pc-fullmock-past", JSON.stringify(d.fullmock)); } catch (e) {}
   if (Array.isArray(d.days)) TG.setDays([...new Set([...d.days, ...TG.getDays()])].sort().slice(-150));
   if (d.qstats) TG.setQstats(Object.keys(TG.getQstats()).length ? Object.assign({}, d.qstats, TG.getQstats()) : d.qstats);
   if (d.frp) TG.setFrp(d.frp);
@@ -4960,10 +5022,11 @@ TG.deleteAccount = async () => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
-  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag", "pc-fullmock", "pc-fullmock-past"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   location.hash = "home"; location.reload();
 };
 TG.persistDiag = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { diag: d }, { merge: true }); } catch (e) {} };
+TG.persistFullMock = async m => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { fullmock: m }, { merge: true }); } catch (e) { console.warn("Mock exam not saved", e); } };
 TG.persistDays = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { days: d }, { merge: true }); } catch (e) {} };
 TG.persistQstats = async q => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { qstats: q }, { merge: true }); } catch (e) {} };
 TG.persistWrong = async w => {
