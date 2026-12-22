@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Stop weekly emails · Professor Calc</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="topics.css">
+<style>[hidden]{display:none!important}main{max-width:560px}.card .btn{cursor:pointer;font:inherit;font-weight:700}#msg{margin:14px 0 0}</style>
+</head>
+<body>
+<div class="bar"><a class="brand" href="./">Professor Calc</a></div>
+<main>
+  <div class="card">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <button class="btn" id="stop" type="button"></button>
+    <p id="msg" role="status"></p>
+    <noscript>To stop the emails, turn on JavaScript or reply “stop” to any of them.</noscript>
+  </div>
+</main>
+<script src="reminders-config.js"></script>
+<script>
+const T = {
+  en: { title: "Stop the weekly emails?", text: "You won’t get any more study reminders, and your address will be removed from the list. Your Professor Calc account stays as it is.", stop: "Stop the emails",
+    wait: "One moment…", done: "Done. You won’t get any more weekly emails.", err: "That didn’t work. Check your internet and try again, or reply “stop” to the email.", bad: "This link is incomplete. Open it again from the bottom of the email, or reply “stop” to the email." },
+  mn: { title: "Долоо хоног тутмын имэйлийг болиулах уу?", text: "Танд сануулга дахин ирэхгүй бөгөөд таны хаягийг жагсаалтаас хасна. Professor Calc-ийн бүртгэл тань хэвээр үлдэнэ.", stop: "Имэйлийг болиулах",
+    wait: "Түр хүлээнэ үү…", done: "Боллоо. Танд долоо хоног тутмын имэйл дахин ирэхгүй.", err: "Болсонгүй. Интернэтээ шалгаад дахин оролдох, эсвэл имэйлд “stop” гэж хариулна уу.", bad: "Холбоос дутуу байна. Имэйлийн доод хэсгээс дахин нээх, эсвэл имэйлд “stop” гэж хариулна уу." }
+};
+const lang = new URLSearchParams(location.search).get("lang") === "mn" ? "mn" : "en", t = T[lang], $ = id => document.getElementById(id);
+const code = location.hash.slice(1);
+document.documentElement.lang = lang;
+$("title").textContent = t.title; $("text").textContent = t.text; $("stop").textContent = t.stop;
+if (!/^[0-9a-f]{64}$/.test(code) || !window.PC_REMIND_URL) { $("stop").hidden = true; $("msg").textContent = t.bad; }
+$("stop").onclick = async () => {
+  $("stop").disabled = true; $("msg").textContent = t.wait;
+  try {
+    const res = await fetch(window.PC_REMIND_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "stop", code }) });
+    if (!(await res.json()).ok) throw 0;
+    $("msg").textContent = t.done; $("stop").hidden = true;
+  } catch (e) { $("msg").textContent = t.err; $("stop").disabled = false; }
+};
+</script>
+</body>
+</html>

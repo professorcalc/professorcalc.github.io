@@ -217,6 +217,8 @@ body:not(.gate-open) #gate{display:none}
 .err{color:var(--pen);font-size:.9rem;min-height:1.2em;margin:10px 0 0 !important}
 .gate-card .forgot{margin:-4px 0 14px;font-size:.9rem}
 .gate-card .gate-ok{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ok);background:rgba(46,125,87,.1);color:var(--ink);font-size:.92rem;overflow-wrap:anywhere}
+.remind-row{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:.92rem;line-height:1.45;cursor:pointer}
+.remind-row input{width:20px;height:20px;margin:1px 0 0;flex-shrink:0;accent-color:var(--gold)}
 .fine{font-size:.82rem;color:var(--graphite);margin-top:18px !important}
 .combo{position:relative}
 #schoolList{position:absolute;left:0;right:0;top:100%;z-index:3;list-style:none;margin:4px 0 0;padding:4px;background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;max-height:260px;overflow-y:auto;box-shadow:4px 4px 0 var(--ink)}
@@ -1037,6 +1039,7 @@ section.block#topicView{padding-top:36px}
       <p class="stepnum" id="step3num" data-i18n="step4">Step 4 of 4</p>
       <h2 id="gateTitle"></h2>
       <p id="gateSub"></p>
+      <label class="remind-row" id="remindRow" hidden><input type="checkbox" id="remindBox"><span data-i18n="rmTick"></span></label>
       <button class="gbtn" id="googleBtn" type="button">
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         <span data-i18n="google">Continue with Google</span>
@@ -1380,6 +1383,12 @@ section.block#topicView{padding-top:36px}
         <p class="tip" id="prTip"></p>
         <div id="prAction"></div>
       </div>
+      <div class="panel" id="remindCard" style="max-width:720px" hidden>
+        <h3 class="sh" style="margin-top:0;color:var(--pen)" data-i18n="rmTitle">Weekly email reminder</h3>
+        <p data-i18n="rmDesc"></p>
+        <p class="hint" id="remindMsg" role="status"></p>
+        <button class="btn" id="remindBtn" type="button"></button>
+      </div>
     </div>
   </section>
 
@@ -1489,6 +1498,11 @@ en: {
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
   placeLine:"Not sure where to start?", placeB:"Take the 15-question placement test", homeDiagT2:"Find your level.",
+  rmTitle:"Weekly email reminder", rmDesc:"One email every Sunday evening until the exam: how many days are left, one idea to review, and a link to it. You can stop any time. If you’re under 18, ask a parent or guardian first.",
+  rmTick:"Email me a weekly study reminder until the exam (optional). If you’re under 18, ask a parent or guardian first.",
+  rmOn:"Turn on weekly emails", rmOff:"Turn off weekly emails", rmIsOn:"Weekly emails are on. They come on Sunday evenings until the exam.", rmIsOff:"You’ve stopped the weekly emails.",
+  rmWait:"One moment…", rmVerify:"One more step: we sent a link to {e}. Open it to confirm the address is yours, then come back to this page. Check your spam folder too.",
+  rmErr:"That didn’t work. Check your internet and try again.", whyRemind:"Create a free account to get the weekly email reminder.",
   whyExam:"Mock exams need a free account, so your score is saved and you can see which topics to work on.",
   whyFeedback:"Sign in to send feedback, so the teacher can reply to you.",
   saveNote:"Your progress is saved on this device only. Make a free account to keep it on your phone and computer.",
@@ -1531,7 +1545,7 @@ en: {
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"This week’s to-do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
-  privDate:"Last updated: November 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
+  privDate:"Last updated: December 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
   privDone:"Your account has been deleted.", privRelogin:"For security, please sign out, sign in again, and then delete your account.", close:"Close", installApp:"Install app",
   dailyT:"Question of the day", streakN:"{n}-day streak", streak0:"Answer today to start a streak", dailyBack:"Come back tomorrow for a new question.",
   mmTitle:"Most-missed questions", mmSub:"Across all students, questions with at least 3 attempts, hardest first. Good candidates for clearer explanations.", mmQ:"Question", colTopic:"Topic", mmTries:"Attempts", mmWrong:"Missed", mmNone:"Not enough answers yet.",
@@ -1622,6 +1636,11 @@ mn: {
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
   placeLine:"Хаанаас эхлэхээ мэдэхгүй байна уу?", placeB:"15 асуулттай түвшин тогтоох тест өгөх", homeDiagT2:"Түвшнээ тогтоо.",
+  rmTitle:"Долоо хоног тутмын имэйл сануулга", rmDesc:"Шалгалт хүртэл ням гараг бүрийн орой нэг имэйл: хэдэн хоног үлдсэн, давтах нэг сэдэв, түүний холбоос. Хүссэн үедээ болиулж болно. 18 нас хүрээгүй бол эхлээд эцэг эх, асран хамгаалагчаасаа зөвшөөрөл аваарай.",
+  rmTick:"Шалгалт хүртэл долоо хоног бүр имэйлээр сануулга авах (заавал биш). 18 нас хүрээгүй бол эхлээд эцэг эх, асран хамгаалагчаасаа зөвшөөрөл аваарай.",
+  rmOn:"Имэйл сануулга асаах", rmOff:"Имэйл сануулга унтраах", rmIsOn:"Имэйл сануулга асаалттай байна. Шалгалт хүртэл ням гараг бүрийн орой ирнэ.", rmIsOff:"Имэйл сануулга унтарлаа.",
+  rmWait:"Түр хүлээнэ үү…", rmVerify:"Үлдсэн нэг алхам: {e} хаяг руу холбоос илгээлээ. Хаяг таных гэдгийг батлахын тулд холбоосыг нээгээд, энэ хуудсанд буцаж ирээрэй. Спам хавтсаа бас шалгаарай.",
+  rmErr:"Болсонгүй. Интернэтээ шалгаад дахин оролдоно уу.", whyRemind:"Долоо хоног тутмын имэйл сануулга авахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyExam:"Туршилтын шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
   whyFeedback:"Санал илгээхийн тулд нэвтэрнэ үү. Ингэвэл багш танд хариу өгч чадна.",
   saveNote:"Таны ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. Утас, компьютер хоёр дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
@@ -1664,7 +1683,7 @@ mn: {
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Энэ долоо хоногийн хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
-  privDate:"Сүүлд шинэчилсэн: 2026 оны 11-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
+  privDate:"Сүүлд шинэчилсэн: 2026 оны 12-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
   privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Аюулгүй байдлын үүднээс гараад дахин нэвтэрч, дараа нь бүртгэлээ устгана уу.", close:"Хаах", installApp:"Апп болгон суулгах",
   dailyT:"Өдрийн асуулт", streakN:"{n} өдөр дараалан", streak0:"Өнөөдөр хариулж цуваагаа эхлүүл", dailyBack:"Маргааш шинэ асуулт ирнэ.",
   mmTitle:"Хамгийн их алддаг асуултууд", mmSub:"Бүх сурагчаас, дор хаяж 3 удаа хариулсан асуултууд, хамгийн хэцүүгээс нь. Тайлбарыг нь сайжруулах нэр дэвшигчид.", mmQ:"Асуулт", colTopic:"Сэдэв", mmTries:"Оролдлого", mmWrong:"Алдсан", mmNone:"Хангалттай хариулт алга.",
@@ -4185,8 +4204,13 @@ const PRIV = [
   [N("Deleting your account","Бүртгэлээ устгах"), [
     N("You can delete your account at any time with the button below. This permanently erases your profile and study data. Feedback you already sent isn’t deleted automatically; if you want it removed too, ask through the feedback button before deleting your account.","Доорх товчоор бүртгэлээ хүссэн үедээ устгаж болно. Энэ нь таны профайл ба суралцах өгөгдлийг бүрмөсөн устгана. Илгээсэн санал хүсэлт автоматаар устахгүй; түүнийг мөн устгуулахыг хүсвэл бүртгэлээ устгахаас өмнө санал хүсэлтийн товчоор хүсэлт илгээнэ үү.")]]
 ];
+const PRIV_REMIND = [N("Weekly email reminders","Долоо хоног тутмын имэйл сануулга"), [
+  N("Only if you turn them on. Then your email address, your language, the day you signed up and the date of the last email are kept in a private Google Sheet, and the emails are sent through Google. Only the person who runs the site can open the list.","Зөвхөн та өөрөө асаасан бол. Тэгвэл таны имэйл хаяг, хэл, бүртгүүлсэн өдөр, сүүлийн имэйлийн огноог хувийн Google Sheet-д хадгалж, имэйлийг Google-ээр илгээнэ. Жагсаалтыг зөвхөн сайтыг ажиллуулдаг хүн нээж чадна."),
+  N("You can stop with the link at the bottom of every email, or on the Progress page. Stopping, or deleting your account, removes you from the list right away. The emails end after the exam on May 10, 2027.","Имэйл бүрийн доод талын холбоосоор эсвэл Ахиц хуудаснаас болиулж болно. Болиулах эсвэл бүртгэлээ устгахад таныг жагсаалтаас шууд хасна. 2027 оны 5-р сарын 10-ны шалгалтын дараа имэйл ирэхээ болино."),
+  N("The emails don’t track whether you open them or what you click.","Та имэйлийг нээсэн эсэх, юу дарсныг бид хянадаггүй.")]];
 function privacyHTML(){
-  return `<p class="lede-s">${t("privIntro")}</p>` + PRIV.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("") + `<p class="priv-date">${t("privDate")}</p>`;
+  const PRIV_NOW = window.PC_REMIND_URL ? [...PRIV.slice(0, 2), PRIV_REMIND, ...PRIV.slice(2)] : PRIV;
+  return `<p class="lede-s">${t("privIntro")}</p>` + PRIV_NOW.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("") + `<p class="priv-date">${t("privDate")}</p>`;
 }
 function renderPrivacy(){
   document.getElementById("privBody").innerHTML = privacyHTML();
@@ -4731,6 +4755,7 @@ applyLang();
 route();
 </script>
 
+<script src="reminders-config.js"></script>
 <script type="module">
 /* =====================================================
    STEP 1: paste your Firebase config here (from the Firebase console)
@@ -4749,7 +4774,7 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
-         signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+         signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, serverTimestamp, increment, collection, getDocs,
          query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -4760,6 +4785,7 @@ const { t } = window.TG;
 let gateThen = null, gateWhyKey = "";
 function openGate(why, then){
   gateThen = then || null; gateWhyKey = why || "whySave";
+  $("remindBox").checked = why === "whyRemind"; // never ticked for them, except when they pressed "Turn on weekly emails"
   $("gateWhy").textContent = t(gateWhyKey); $("gateWhy").hidden = false;
   document.body.classList.add("gate-open");
   setMode("signup"); showStep(1);
@@ -4850,6 +4876,7 @@ function setMode(m){
   $("gateSub").textContent = up ? t("upSub") : t("inSub");
   $("nameField").hidden = !up;
   $("forgotRow").hidden = up;
+  $("remindRow").hidden = !window.PC_REMIND_URL || !(up || gateWhyKey === "whyRemind");
   $("step3num").hidden = !up;
   $("fPass").autocomplete = up ? "new-password" : "current-password";
   $("emailBtn").textContent = up ? t("signUp") : t("signIn");
@@ -4958,6 +4985,7 @@ TG.persist = async p => {
 };
 TG.deleteAccount = async () => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
+  if (window.PC_REMIND_URL) await remindCall("off"); // if this fails, stop here: a deleted account must not keep getting emails
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
   ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
@@ -4982,6 +5010,60 @@ TG.sendFeedback = async (type, message) => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
   await addDoc(collection(db, "feedback"), { uid: u.uid, name: u.displayName || "", type, message: message.slice(0, 1000), createdAt: serverTimestamp() });
 };
+
+/* ---------- weekly email reminders (the list and the sending live in Google Apps Script: tools/reminders) ---------- */
+let remindState = "", remindUid = ""; // "", "wait", "on", "off", "stopped", "verify", "error"
+const REMIND_KEY = "pc-remind-verify"; // the account waiting for its email address to be confirmed
+const remindPending = v => { try { if (v === undefined) return localStorage.getItem(REMIND_KEY); v ? localStorage.setItem(REMIND_KEY, v) : localStorage.removeItem(REMIND_KEY); } catch (e) {} return null; };
+async function remindCall(action){
+  const idToken = await auth.currentUser.getIdToken(action === "on"); // a fresh token, so a just-confirmed address counts
+  // text/plain keeps this a simple request, which is the only kind Apps Script accepts from another site
+  const res = await fetch(window.PC_REMIND_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, idToken, lang: TG.lang() }) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error);
+  return out.on;
+}
+function renderRemind(){
+  $("remindCard").hidden = !window.PC_REMIND_URL;
+  const u = auth.currentUser, s = u ? remindState : "";
+  $("remindMsg").textContent = s === "wait" ? t("rmWait") : s === "on" ? t("rmIsOn") : s === "stopped" ? t("rmIsOff") : s === "error" ? t("rmErr") : s === "verify" ? t("rmVerify", { e: u.email }) : "";
+  $("remindBtn").textContent = t(s === "on" ? "rmOff" : "rmOn");
+  $("remindBtn").disabled = s === "wait";
+}
+async function setRemind(on){
+  const u = auth.currentUser;
+  remindState = "wait"; renderRemind();
+  try {
+    if (on && !u.emailVerified) await u.reload();
+    if (on && !u.emailVerified) {
+      auth.languageCode = TG.lang();
+      await sendEmailVerification(u, { url: "https://professorcalc.com/#progress" });
+      remindPending(u.uid); remindState = "verify";
+    } else {
+      const isOn = await remindCall(on ? "on" : "off");
+      remindPending(""); remindState = isOn ? "on" : "stopped";
+    }
+  } catch (e) { console.warn("Reminder not changed", e); remindState = "error"; }
+  renderRemind();
+}
+// Finishes a sign-up that was waiting for the address to be confirmed, or looks up whether reminders are on.
+async function checkRemind(){
+  const u = auth.currentUser;
+  if (!window.PC_REMIND_URL || !u || remindState === "wait") return;
+  if (remindPending() === u.uid) {
+    try { if (!u.emailVerified) await u.reload(); } catch (e) {}
+    if (u.emailVerified) return setRemind(true);
+    remindState = "verify"; renderRemind(); return;
+  }
+  if (currentView !== "progress" || (remindUid === u.uid && remindState !== "error")) return;
+  remindUid = u.uid; remindState = "wait"; renderRemind();
+  try { remindState = await remindCall("status") ? "on" : "off"; } catch (e) { remindState = "error"; }
+  renderRemind();
+}
+$("remindBtn").onclick = () => auth.currentUser ? setRemind(remindState !== "on") : openGate("whyRemind");
+window.addEventListener("hashchange", checkRemind);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && remindState === "verify") checkRemind(); });
+renderRemind();
 
 /* ---------- admin stats ---------- */
 let adminFlag = false;
@@ -5045,6 +5127,7 @@ $("sRefresh").onclick = loadStats;
 TG.onLang.push(() => {
   setMode(mode);
   if (gateWhyKey) $("gateWhy").textContent = t(gateWhyKey);
+  renderRemind();
   $("gateClose").setAttribute("aria-label", t("gateClose"));
   const u = auth.currentUser;
   if (u) $("who").textContent = t("hi", { n: (u.displayName || "").split(" ")[0] || "👋" });
@@ -5054,6 +5137,8 @@ TG.onLang.push(() => {
 
 onAuthStateChanged(auth, async user => {
   TG.signedIn = !!user;
+  const wantsRemind = user && document.body.classList.contains("gate-open") && !$("remindRow").hidden && $("remindBox").checked;
+  $("remindBox").checked = false; remindState = ""; remindUid = ""; renderRemind();
   if (!user) {
     $("account").hidden = true; $("signInTop").hidden = false; adminFlag = false; TG.setAdmin(false); TG.setUser("");
     if (TG.refreshAll) TG.refreshAll();
@@ -5070,6 +5155,7 @@ onAuthStateChanged(auth, async user => {
   TG.afterDiagSignIn(replaced);
   if (TG.refreshAll) TG.refreshAll();
   if (after) after();
+  if (wantsRemind) { remindUid = user.uid; setRemind(true); } else checkRemind();
   adminFlag = await checkAdmin(user); TG.setAdmin(adminFlag); if (adminFlag) loadStats();
   window.dispatchEvent(new Event("resize"));
 });
