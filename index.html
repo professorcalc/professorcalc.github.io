@@ -215,6 +215,8 @@ body:not(.gate-open) #gate{display:none}
 .gate-card .btn{width:100%;margin-top:4px}
 .switch{background:none;border:none;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 .err{color:var(--pen);font-size:.9rem;min-height:1.2em;margin:10px 0 0 !important}
+.gate-card .forgot{margin:-4px 0 14px;font-size:.9rem}
+.gate-card .gate-ok{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ok);background:rgba(46,125,87,.1);color:var(--ink);font-size:.92rem;overflow-wrap:anywhere}
 .fine{font-size:.82rem;color:var(--graphite);margin-top:18px !important}
 .combo{position:relative}
 #schoolList{position:absolute;left:0;right:0;top:100%;z-index:3;list-style:none;margin:4px 0 0;padding:4px;background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;max-height:260px;overflow-y:auto;box-shadow:4px 4px 0 var(--ink)}
@@ -630,6 +632,7 @@ h3.sh{font-family:var(--hand) !important;font-weight:700 !important;font-size:2.
 .lesson{border:0 !important;border-radius:2px !important;box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
 .lessons{gap:14px}
 #tvName{display:inline-block;padding-bottom:12px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'><path d='M3 10 C 50 3, 110 14, 160 7 S 225 4, 237 9' fill='none' stroke='%23C9A25A' stroke-width='3' stroke-linecap='round'/></svg>") no-repeat left bottom/min(100%,240px) 14px}
+.guides{margin:16px 0 0;color:var(--graphite)} .guides a{color:var(--gold-hi)}
 .lsrc{font-size:.78rem;color:var(--graphite);opacity:.85;margin:-30px 0 44px;max-width:80ch}
 .mainwrap main{padding-bottom:72px}
 .frx{font-family:var(--serif);font-size:.92em;margin:0 .12em;line-height:1.15}
@@ -963,8 +966,10 @@ body.exam-mode .cdw-note{display:none}
       <label class="field" id="nameField"><span data-i18n="name">Your name</span><input id="fName" autocomplete="name" maxlength="60"></label>
       <label class="field"><span data-i18n="email">Email</span><input id="fEmail" type="email" autocomplete="email"></label>
       <label class="field"><span data-i18n="password">Password</span><input id="fPass" type="password" autocomplete="new-password" minlength="6"></label>
+      <p class="forgot" id="forgotRow" hidden><button class="switch" id="forgotBtn" type="button" data-i18n="forgot">Forgot password?</button></p>
       <button class="btn" id="emailBtn" type="button"></button>
       <p class="err" id="gateErr" role="alert"></p>
+      <p class="gate-ok" id="gateOk" role="status" hidden></p>
       <p style="margin:6px 0 0"><span id="switchText"></span> <button class="switch" id="switchBtn" type="button"></button></p>
       <p style="margin:6px 0 0"><button class="switch" id="back3" type="button" data-i18n="backArrow">← Back</button></p>
       <p class="fine"><span data-i18n="fine"></span> <a href="#privacy" data-open-privacy data-i18n="privLink">Read the privacy page.</a></p>
@@ -1028,6 +1033,7 @@ body.exam-mode .cdw-note{display:none}
       <p class="founder-line"><a href="#about" data-i18n="founderLine">Professor Calc was founded by Anar Anand, a high school junior.</a></p>
       <h2 class="hh" data-i18n="topicsH">Topics</h2>
       <div class="tcards" id="topicCards"></div>
+      <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
       <h2 class="hh" data-i18n="toolsH">Study tools</h2>
       <div class="tools">
         <a class="tool" href="#formulas"><span class="ico big">≡</span><b data-i18n="navFormulas"></b><span data-i18n="toolFormulas"></span></a>
@@ -1441,6 +1447,9 @@ en: {
   errEmail:"That email doesn’t look right.", errWeak:"Pick a password with at least 6 characters.",
   errCred:"Wrong email or password.", errPopup:"The Google window was closed before finishing.",
   errDomain:"This web address isn’t allowed yet. Add it under Authentication → Settings → Authorized domains.",
+  forgot:"Forgot password?", resetNeedEmail:"Type your email in the box above, then press “Forgot password?” again.",
+  resetSent:"If {e} has an account here, a link to set a new password is on its way. It can take a few minutes, so check your spam folder too.",
+  errTooMany:"Too many tries. Wait a few minutes, then try again.", errNetwork:"No internet connection. Check it and try again.",
   errGeneric:"Something went wrong. Please try again.", setup:"Setup needed: paste your Firebase config into the code at the bottom of index.html.",
   hi:"Hi, {n}", signOut:"Sign out",
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
@@ -1460,7 +1469,7 @@ en: {
   navHome:"Home", navTopics:"Topics", navTools:"Study tools", navCollapse:"Collapse",
   homeHi:"Welcome back, {n}.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
   startHere:"Start here", startWeak:"Your weakest topic so far: {p}% correct.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re strong across every topic. Try a past FRQ under exam timing next.",
-  openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", toolsH:"Study tools",
+  openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Study tools",
   toolFormulas:"Every formula, searchable.", toolExplore:"Five interactive graphs.", toolPractice:"270+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
   qsDiff:"Difficulty", dAll:"All", dEasy:"Easy", dMed:"Medium", dHard:"Hard",
   mCalc:"Calculator section", dCalc:"10 questions where a graphing calculator is required, like Part B of the multiple-choice section. The calculator opens beside the questions.", gNoVal:"= (no value)",
@@ -1574,6 +1583,9 @@ mn: {
   errEmail:"Имэйл буруу бичигдсэн байна.", errWeak:"Дор хаяж 6 тэмдэгттэй нууц үг сонгоно уу.",
   errCred:"Имэйл эсвэл нууц үг буруу байна.", errPopup:"Google-ийн цонх дуусахаас өмнө хаагдлаа.",
   errDomain:"Энэ хаягийг хараахан зөвшөөрөөгүй байна. Authentication → Settings → Authorized domains хэсэгт нэмнэ үү.",
+  forgot:"Нууц үгээ мартсан уу?", resetNeedEmail:"Дээрх талбарт имэйлээ бичээд “Нууц үгээ мартсан уу?” дээр дахин дарна уу.",
+  resetSent:"Хэрэв {e} энд бүртгэлтэй бол шинэ нууц үг тохируулах холбоос илгээгдэнэ. Хэдэн минут болж магадгүй тул спам хавтсаа бас шалгаарай.",
+  errTooMany:"Хэт олон удаа оролдлоо. Хэдэн минут хүлээгээд дахин оролдоно уу.", errNetwork:"Интернэт холболтгүй байна. Холболтоо шалгаад дахин оролдоно уу.",
   errGeneric:"Алдаа гарлаа. Дахин оролдоно уу.", setup:"Тохиргоо хийх шаардлагатай: index.html файлын доод хэсэгт Firebase config-оо хуулж оруулна уу.",
   hi:"Сайн уу, {n}", signOut:"Гарах",
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
@@ -1593,7 +1605,7 @@ mn: {
   navHome:"Нүүр", navTopics:"Сэдвүүд", navTools:"Суралцах хэрэгсэл", navCollapse:"Хураах",
   homeHi:"Тавтай морил, {n}.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
   startHere:"Эндээс эхэл", startWeak:"Одоогоор хамгийн сул сэдэв: {p}% зөв.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Бүх сэдэв дээр сайн байна. Дараа нь өмнөх нээлттэй асуултыг шалгалтын цагтай бодоод үзээрэй.",
-  openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", toolsH:"Суралцах хэрэгсэл",
+  openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Суралцах хэрэгсэл",
   toolFormulas:"Бүх томьёо, хайлттай.", toolExplore:"Таван интерактив график.", toolPractice:"270 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
   qsDiff:"Хүндрэл", dAll:"Бүгд", dEasy:"Хялбар", dMed:"Дунд", dHard:"Хүнд",
   mCalc:"Тооны машинтай хэсэг", dCalc:"Сонгох хэсгийн B хэсгийн адил график тооны машин шаардлагатай 10 асуулт. Тооны машин асуултын хажууд нээгдэнэ.", gNoVal:"= (утгагүй)",
@@ -4419,6 +4431,7 @@ function renderHome(){
     fc.querySelector(".btns span").textContent = t("followIg");
     shareBar(document.getElementById("homeShare"), "", t("shareSite"));
   }
+  document.getElementById("guideLinks").innerHTML = sections.map(s => `<a href="${lang === "mn" ? "mn/" : ""}${s.id}.html">${L(s.short)}</a>`).join(" · ");
   const grid = document.getElementById("topicCards"); grid.innerHTML = "";
   sections.forEach(s => {
     const v = pct(s.id), p = progress[s.id] || { c: 0, t: 0 }, a = document.createElement("a");
@@ -4595,7 +4608,7 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
-         signInWithEmailAndPassword, updateProfile, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+         signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, serverTimestamp, increment, collection, getDocs,
          query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -4620,7 +4633,7 @@ $("signInTop").onclick = () => openGate("whySave");
 /* ---------- onboarding steps ---------- */
 function showStep(n){
   ["gateLoading", "step1", "stepHeard", "step2", "gateForm"].forEach((id, i) => $(id).hidden = (i !== n));
-  const first = [null, "fSchool", null, null, null][n];
+  const first = [null, "gateClose", null, null, null][n]; // not the school box: its list would open over the "Sign in" link
   if (first) setTimeout(() => $(first).focus(), 50);
 }
 let onboard = { school: "", grade: "", heard: "", goal: "" };
@@ -4695,12 +4708,13 @@ function setMode(m){
   $("gateTitle").textContent = up ? t("upTitle") : t("inTitle");
   $("gateSub").textContent = up ? t("upSub") : t("inSub");
   $("nameField").hidden = !up;
+  $("forgotRow").hidden = up;
   $("step3num").hidden = !up;
   $("fPass").autocomplete = up ? "new-password" : "current-password";
   $("emailBtn").textContent = up ? t("signUp") : t("signIn");
   $("switchText").textContent = up ? t("haveAccount") : t("newHere");
   $("switchBtn").textContent = up ? t("signIn") : t("createAccount");
-  $("gateErr").textContent = "";
+  $("gateErr").textContent = ""; $("gateOk").hidden = true;
 }
 setMode("signup");
 $("next1").onclick = () => showStep(2);
@@ -4724,7 +4738,8 @@ const db = getFirestore(app);
 
 const friendly = e => t({
   "auth/email-already-in-use": "errInUse", "auth/invalid-email": "errEmail", "auth/weak-password": "errWeak",
-  "auth/invalid-credential": "errCred", "auth/popup-closed-by-user": "errPopup", "auth/unauthorized-domain": "errDomain"
+  "auth/invalid-credential": "errCred", "auth/popup-closed-by-user": "errPopup", "auth/unauthorized-domain": "errDomain",
+  "auth/too-many-requests": "errTooMany", "auth/network-request-failed": "errNetwork"
 }[e.code] || "errGeneric");
 
 $("googleBtn").onclick = async () => {
@@ -4734,6 +4749,7 @@ $("googleBtn").onclick = async () => {
 $("emailBtn").onclick = async () => {
   const name = $("fName").value.trim(), email = $("fEmail").value.trim(), pass = $("fPass").value;
   if (mode === "signup" && !name) { $("gateErr").textContent = t("errName"); return; }
+  $("gateErr").textContent = ""; $("gateOk").hidden = true;
   $("emailBtn").disabled = true;
   try {
     if (mode === "signup") {
@@ -4745,6 +4761,21 @@ $("emailBtn").onclick = async () => {
     }
   } catch (e) { $("gateErr").textContent = friendly(e); }
   $("emailBtn").disabled = false;
+};
+// Password reset: Firebase emails a link. The message is the same whether or not the address has an account,
+// so nobody can use this form to find out who is signed up.
+$("forgotBtn").onclick = async () => {
+  const email = $("fEmail").value.trim(), btn = $("forgotBtn");
+  $("gateErr").textContent = ""; $("gateOk").hidden = true;
+  if (!email) { $("gateErr").textContent = t("resetNeedEmail"); $("fEmail").focus(); return; }
+  btn.disabled = true;
+  try {
+    auth.languageCode = TG.lang();
+    try { await sendPasswordResetEmail(auth, email); }
+    catch (e) { if (e.code !== "auth/user-not-found") throw e; }
+    $("gateOk").textContent = t("resetSent", { e: email }); $("gateOk").hidden = false;
+  } catch (e) { $("gateErr").textContent = friendly(e); }
+  btn.disabled = false;
 };
 $("signOutBtn").onclick = async () => { await signOut(auth); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 

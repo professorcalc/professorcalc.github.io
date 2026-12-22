@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script. -->
+<title>Applications of Derivatives and Integrals for AP Calculus</title>
+<meta name="description" content="Related rates, optimization, motion, differential equations, area and volume for AP Calculus AB and BC, with step-by-step worked examples and practice questions.">
+<link rel="canonical" href="https://professorcalc.com/applications.html">
+<link rel="alternate" hreflang="en" href="https://professorcalc.com/applications.html">
+<link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/applications.html">
+<link rel="alternate" hreflang="x-default" href="https://professorcalc.com/applications.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Professor Calc">
+<meta property="og:url" content="https://professorcalc.com/applications.html">
+<meta property="og:title" content="Applications of Derivatives and Integrals for AP Calculus">
+<meta property="og:description" content="Related rates, optimization, motion, differential equations, area and volume for AP Calculus AB and BC, with step-by-step worked examples and practice questions.">
+<meta property="og:image" content="https://professorcalc.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16233A">
+<link rel="icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./topics.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Applications of derivatives and integrals","description":"Related rates, optimization, motion, differential equations, area and volume for AP Calculus AB and BC, with step-by-step worked examples and practice questions.","url":"https://professorcalc.com/applications.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"High school","about":{"@type":"Thing","name":"AP Calculus"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@id":"https://professorcalc.com/#website"},"author":{"@id":"https://professorcalc.com/about.html#anar"},"publisher":{"@id":"https://professorcalc.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Professor Calc","item":"https://professorcalc.com/"},{"@type":"ListItem","position":2,"name":"Applications of derivatives and integrals","item":"https://professorcalc.com/applications.html"}]}]}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">∂ Professor Calc</a>
+  <nav><a href="./">Home</a><a href="./about.html">About</a><a href="mn/applications.html" lang="mn" hreflang="mn" data-lang="mn">Монгол</a></nav>
+</header>
+<main>
+  <div class="head">
+    <h1>Applications of derivatives and integrals</h1>
+    <p class="lede">This is where derivatives and integrals answer real questions: how fast, how big, how far. It covers related rates, optimization, motion, differential equations, area and volume.</p>
+    <div class="btns"><a class="btn" href="./#applications">Study this topic interactively</a><a class="btn ghost" href="#practice">Test yourself</a></div>
+  </div>
+  <nav class="card toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol><li><a href="#lesson-1">Rates of change in context</a></li><li><a href="#lesson-2">Related rates</a></li><li><a href="#lesson-3">Linear approximation</a></li><li><a href="#lesson-4">MVT, EVT and where f increases</a></li><li><a href="#lesson-5">Concavity and the second derivative</a></li><li><a href="#lesson-6">Optimization</a></li><li><a href="#lesson-7">Differential equations</a></li><li><a href="#lesson-8">Area and volume</a></li><li><a href="#examples">Worked examples</a></li><li><a href="#formulas">Key formulas</a></li><li><a href="#practice">Test yourself</a></li></ol>
+  </nav>
+  <figure class="card fig"><svg viewBox="0 0 560 300" role="img" aria-label="The area between two curves is the integral of the top function minus the bottom one."><path d="M0 255.6L560 255.6" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M124.4 300L124.4 0" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M124.4 255.6L128.3 252.8L132.2 250L136.1 247.2L140 244.4L143.9 241.7L147.8 238.9L151.7 236.1L155.6 233.3L159.4 230.6L163.3 227.8L167.2 225L171.1 222.2L175 219.4L178.9 216.7L182.8 213.9L186.7 211.1L190.6 208.3L194.4 205.6L198.3 202.8L202.2 200L206.1 197.2L210 194.4L213.9 191.7L217.8 188.9L221.7 186.1L225.6 183.3L229.4 180.6L233.3 177.8L237.2 175L241.1 172.2L245 169.4L248.9 166.7L252.8 163.9L256.7 161.1L260.6 158.3L264.4 155.6L268.3 152.8L272.2 150L276.1 147.2L280 144.4L283.9 141.7L287.8 138.9L291.7 136.1L295.6 133.3L299.4 130.6L303.3 127.8L307.2 125L311.1 122.2L315 119.4L318.9 116.7L322.8 113.9L326.7 111.1L330.6 108.3L334.4 105.6L338.3 102.8L342.2 100L346.1 97.2L350 94.4L353.9 91.7L357.8 88.9L361.7 86.1L365.6 83.3L369.4 80.6L373.3 77.8L377.2 75L381.1 72.2L385 69.4L388.9 66.7L392.8 63.9L396.7 61.1L400.6 58.3L404.4 55.6L408.3 52.8L412.2 50L416.1 47.2L420 44.4L423.9 41.7L427.8 38.9L431.7 36.1L435.6 33.3L435.6 33.3L431.7 38.9L427.8 44.3L423.9 49.7L420 55L416.1 60.2L412.2 65.4L408.3 70.5L404.4 75.6L400.6 80.5L396.7 85.4L392.8 90.2L388.9 95L385 99.7L381.1 104.3L377.2 108.9L373.3 113.3L369.4 117.7L365.6 122.1L361.7 126.4L357.8 130.6L353.9 134.7L350 138.8L346.1 142.7L342.2 146.7L338.3 150.5L334.4 154.3L330.6 158L326.7 161.7L322.8 165.2L318.9 168.8L315 172.2L311.1 175.6L307.2 178.9L303.3 182.1L299.4 185.2L295.6 188.3L291.7 191.4L287.8 194.3L283.9 197.2L280 200L276.1 202.7L272.2 205.4L268.3 208L264.4 210.6L260.6 213L256.7 215.4L252.8 217.7L248.9 220L245 222.2L241.1 224.3L237.2 226.4L233.3 228.3L229.4 230.2L225.6 232.1L221.7 233.9L217.8 235.6L213.9 237.2L210 238.8L206.1 240.2L202.2 241.7L198.3 243L194.4 244.3L190.6 245.5L186.7 246.7L182.8 247.7L178.9 248.8L175 249.7L171.1 250.6L167.2 251.4L163.3 252.1L159.4 252.7L155.6 253.3L151.7 253.9L147.8 254.3L143.9 254.7L140 255L136.1 255.2L132.2 255.4L128.3 255.5L124.4 255.6Z" fill="rgba(201,162,90,.4)"/><path d="M77.8 288.9L82.7 285.3L87.7 281.8L92.7 278.3L97.6 274.7L102.6 271.2L107.5 267.6L112.5 264.1L117.4 260.6L122.4 257L127.4 253.5L132.3 249.9L137.3 246.4L142.2 242.8L147.2 239.3L152.2 235.8L157.1 232.2L162.1 228.7L167 225.1L172 221.6L176.9 218.1L181.9 214.5L186.9 211L191.8 207.4L196.8 203.9L201.7 200.3L206.7 196.8L211.7 193.3L216.6 189.7L221.6 186.2L226.5 182.6L231.5 179.1L236.4 175.6L241.4 172L246.4 168.5L251.3 164.9L256.3 161.4L261.2 157.8L266.2 154.3L271.2 150.8L276.1 147.2L281.1 143.7L286 140.1L291 136.6L295.9 133.1L300.9 129.5L305.9 126L310.8 122.4L315.8 118.9L320.7 115.3L325.7 111.8L330.7 108.3L335.6 104.7L340.6 101.2L345.5 97.6L350.5 94.1L355.4 90.6L360.4 87L365.4 83.5L370.3 79.9L375.3 76.4L380.2 72.8L385.2 69.3L390.2 65.8L395.1 62.2L400.1 58.7L405 55.1L410 51.6L414.9 48.1L419.9 44.5L424.9 41L429.8 37.4L434.8 33.9L439.7 30.3L444.7 26.8L449.7 23.3L454.6 19.7L459.6 16.2L464.5 12.6L469.5 9.1L474.4 5.6" fill="none" stroke="#9C2F2F" stroke-width="3" stroke-linecap="round" /><path d="M15.6 228.3L21 231L26.4 233.5L31.9 235.9L37.3 238.1L42.8 240.2L48.2 242.2L53.7 244.1L59.1 245.8L64.6 247.3L70 248.8L75.4 250L80.9 251.2L86.3 252.2L91.8 253.1L97.2 253.9L102.7 254.5L108.1 254.9L113.6 255.3L119 255.5L124.4 255.6L129.9 255.5L135.3 255.3L140.8 254.9L146.2 254.5L151.7 253.9L157.1 253.1L162.6 252.2L168 251.2L173.4 250L178.9 248.8L184.3 247.3L189.8 245.8L195.2 244.1L200.7 242.2L206.1 240.2L211.6 238.1L217 235.9L222.4 233.5L227.9 231L233.3 228.3L238.8 225.5L244.2 222.6L249.7 219.6L255.1 216.4L260.6 213L266 209.6L271.4 205.9L276.9 202.2L282.3 198.3L287.8 194.3L293.2 190.2L298.7 185.9L304.1 181.4L309.6 176.9L315 172.2L320.4 167.4L325.9 162.4L331.3 157.3L336.8 152L342.2 146.7L347.7 141.2L353.1 135.5L358.6 129.7L364 123.8L369.4 117.7L374.9 111.6L380.3 105.2L385.8 98.8L391.2 92.2L396.7 85.4L402.1 78.5L407.6 71.5L413 64.4L418.4 57.1L423.9 49.7L429.3 42.1L434.8 34.4L440.2 26.6L445.7 18.7L451.1 10.6" fill="none" stroke="#16233A" stroke-width="3" stroke-linecap="round" /><text x="194.4" y="127.8" fill="#9C2F2F" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">y = 2x</text><text x="396.7" y="150" fill="#16233A" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">y = x²</text></svg><figcaption>The area between two curves is the integral of the top function minus the bottom one.</figcaption></figure>
+  <h2 class="out" id="lessons">Lessons</h2>
+  <article class="card" id="lesson-1">
+    <p class="unit">AP Unit 4</p>
+    <h3>Rates of change in context</h3>
+    <p>A derivative is a rate, so its units are (output units) per (input unit). Position, velocity and acceleration are linked by v = s′ and a = v′.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Identify what the function measures and its units.</li><li>Interpret f′(a) as “the rate at which … is changing at time a.”</li><li>For motion, speed is |v|, and the particle speeds up when v and a have the same sign.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="v">V</span>(<span class="v">t</span>) is a volume in liters, <span class="v">t</span> in minutes, and <span class="v">V</span>′(3) = −2. What does that mean?</div><div class="m">→ At t = 3 minutes, the volume is decreasing at 2 liters per minute.</div></div>
+    <p class="warn"><b>Watch out:</b> Always include units and the time in your interpretation.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.4</a></p>
+  </article>
+  <article class="card" id="lesson-2">
+    <p class="unit">AP Unit 4</p>
+    <h3>Related rates</h3>
+    <p>When two quantities are linked by an equation and both change over time, differentiate the equation with respect to t to link their rates.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Draw a picture and name the variables.</li><li>Write an equation relating them, then differentiate both sides with respect to t.</li><li>Substitute the known values only after differentiating.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">A 10 ft ladder slides down a wall, and its base moves away at 1 ft/s. How fast is the top falling when the base is 6 ft from the wall?</div><div class="m">→ <span class="v">x</span><sup>2</sup> + <span class="v">y</span><sup>2</sup> = 100 ⇒ 2(6)(1) + 2(8)<span class="fr"><span><span class="v">dy</span></span><span><span class="v">dt</span></span></span> = 0 ⇒ <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dt</span></span></span> = −<span class="fr"><span>3</span><span>4</span></span> ft/s</div></div>
+    <p class="warn"><b>Watch out:</b> Plugging in numbers before differentiating turns changing quantities into constants, and their rates become 0.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.1</a></p>
+  </article>
+  <article class="card" id="lesson-3">
+    <p class="unit">AP Unit 4</p>
+    <h3>Linear approximation</h3>
+    <p>Near x = a, a function is close to its tangent line L(x) = f(a) + f′(a)(x − a). Use it to estimate values that are hard to compute.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Pick a nearby point a where f(a) is easy to find.</li><li>Find f′(a) and write L(x).</li><li>Evaluate L at the target value.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">Estimate √<span class="rt">4.1</span>.</div><div class="m">→ <span class="v">L</span>(<span class="v">x</span>) = 2 + <span class="fr"><span>1</span><span>4</span></span>(<span class="v">x</span> − 4) &nbsp;⇒&nbsp; <span class="v">L</span>(4.1) = 2.025</div></div>
+    <p class="warn"><b>Watch out:</b> If f is concave down, the tangent lies above the curve, so the estimate is an overestimate. Concave up gives an underestimate.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.2</a></p>
+  </article>
+  <article class="card" id="lesson-4">
+    <p class="unit">AP Unit 5</p>
+    <h3>MVT, EVT and where f increases</h3>
+    <p>MVT: if f is continuous on [a, b] and differentiable on (a, b), some c has f′(c) equal to the average rate of change. EVT: a continuous function on a closed interval has an absolute max and min. f increases where f′ > 0 and decreases where f′ < 0.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Find critical points, where f′ = 0 or f′ is undefined.</li><li>Make a sign chart for f′. A relative max is where f′ changes from + to −; a relative min, from − to +.</li><li>For absolute extrema on [a, b], compare the critical points and the endpoints.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">The absolute max of <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>3</sup> − 3<span class="v">x</span> on [0, 2]</div><div class="m">→ <span class="v">f</span>(0) = 0, <span class="v">f</span>(1) = −2, <span class="v">f</span>(2) = 2, so the max is 2, at <span class="v">x</span> = 2.</div></div>
+    <p class="warn"><b>Watch out:</b> A critical point isn’t automatically an extremum. x³ has a horizontal tangent at 0 but no max or min there.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.3–4.4</a></p>
+  </article>
+  <article class="card" id="lesson-5">
+    <p class="unit">AP Unit 5</p>
+    <h3>Concavity and the second derivative</h3>
+    <p>f is concave up where f″ > 0 (slopes increasing) and concave down where f″ < 0. A point of inflection is where the concavity changes.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Find where f″ = 0 or is undefined.</li><li>Check the sign of f″ on each side.</li><li>Second derivative test: if f′(c) = 0 and f″(c) > 0, f has a relative min at c; if f″(c) < 0, a relative max.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">The inflection point of <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>3</sup> − 6<span class="v">x</span><sup>2</sup></div><div class="m">→ <span class="v">f</span>″(<span class="v">x</span>) = 6<span class="v">x</span> − 12 changes sign at <span class="v">x</span> = 2.</div></div>
+    <p class="warn"><b>Watch out:</b> Reading a graph of f′: where f′ increases, f is concave up, and the peaks and valleys of f′ are inflection points of f.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.5</a></p>
+  </article>
+  <article class="card" id="lesson-6">
+    <p class="unit">AP Unit 5</p>
+    <h3>Optimization</h3>
+    <p>To maximize or minimize a quantity, write it as a function of one variable, then find its absolute extremum on the allowed interval.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Write the quantity to optimize and any constraint equation.</li><li>Use the constraint to get a function of one variable, with its domain.</li><li>Compare the critical points with the endpoints, and justify why your answer is a max or min.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">A rectangle has perimeter 40. Which dimensions give the largest area?</div><div class="m">→ <span class="v">A</span> = <span class="v">x</span>(20 − <span class="v">x</span>), <span class="v">A</span>′ = 20 − 2<span class="v">x</span> = 0 ⇒ <span class="v">x</span> = 10, a 10 × 10 square.</div></div>
+    <p class="warn"><b>Watch out:</b> Don’t forget the domain. A critical point outside it doesn’t count.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.7</a></p>
+  </article>
+  <article class="card" id="lesson-7">
+    <p class="unit">AP Unit 7</p>
+    <h3>Differential equations</h3>
+    <p>A differential equation relates a function to its derivative. Slope fields show the slope at each point, and separation of variables finds exact solutions.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Separate: move all y’s (with dy) to one side and all x’s (with dx) to the other.</li><li>Integrate both sides and add + C right away.</li><li>Use the initial condition to find C, then solve for y.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">Solve <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> = <span class="v">x</span><span class="v">y</span>, <span class="v">y</span>(0) = 3.</div><div class="m">→ ln|<span class="v">y</span>| = <span class="fr"><span><span class="v">x</span><sup>2</sup></span><span>2</span></span> + <span class="v">C</span> &nbsp;⇒&nbsp; <span class="v">y</span> = 3<span class="v">e</span><sup>x²/2</sup></div></div>
+    <p class="warn"><b>Watch out:</b> Adding + C at the end instead of right after integrating gives a wrong solution.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-2" rel="noopener">Read more: OpenStax Calculus Vol. 2, §4.1–4.3</a></p>
+  </article>
+  <article class="card" id="lesson-8">
+    <p class="unit">AP Unit 8</p>
+    <h3>Area and volume</h3>
+    <p>Area between curves is ∫(top − bottom) dx. Volumes come from adding up slices: discs and washers for solids of revolution, and known cross-sections for other solids.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Sketch the region and find the intersection points.</li><li>Choose dx (vertical slices) or dy (horizontal slices).</li><li>Write the area of one slice, then integrate across the region.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">The volume when the region under <span class="v">y</span> = <span class="v">x</span><sup>2</sup> on [0, 1] is spun around the <span class="v">x</span>-axis</div><div class="m">→ π<span class="int"><span class="sym">∫</span><span class="bd"><span>1</span><span>0</span></span></span> <span class="v">x</span><sup>4</sup> <span class="v">dx</span> = <span class="fr"><span>π</span><span>5</span></span></div></div>
+    <p class="warn"><b>Watch out:</b> For washers, use π(R² − r²), not π(R − r)².</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §6.1–6.2</a></p>
+  </article>
+  <h2 class="out" id="examples">Worked examples</h2>
+  <article class="card">
+    <h3>Example 1</h3>
+    <div class="m">Find the area between <span class="v">y</span> = <span class="v">x</span> + 2 and <span class="v">y</span> = <span class="v">x</span><sup>2</sup>.</div>
+    <ol class="steps"><li><div class="m"><span class="v">x</span><sup>2</sup> = <span class="v">x</span> + 2 &nbsp;⇒&nbsp; <span class="v">x</span> = −1, &nbsp;<span class="v">x</span> = 2</div><div class="n">Set the curves equal to find where they cross.</div></li><li><div class="m"><span class="v">x</span> + 2 ≥ <span class="v">x</span><sup>2</sup> on [−1, 2]</div><div class="n">Test x = 0: the line gives 2 and the parabola gives 0, so the line is on top.</div></li><li><div class="m"><span class="int"><span class="sym">∫</span><span class="bd"><span>2</span><span>−1</span></span></span> (<span class="v">x</span> + 2 − <span class="v">x</span><sup>2</sup>) <span class="v">dx</span></div><div class="n">Area = ∫ (top − bottom) dx.</div></li><li><div class="m">[<span class="fr"><span><span class="v">x</span><sup>2</sup></span><span>2</span></span> + 2<span class="v">x</span> − <span class="fr"><span><span class="v">x</span><sup>3</sup></span><span>3</span></span>]<sub>−1</sub><sup>2</sup> = <span class="fr"><span>10</span><span>3</span></span> − (−<span class="fr"><span>7</span><span>6</span></span>) = <span class="fr"><span>9</span><span>2</span></span></div><div class="n">Evaluate the antiderivative at both ends. The area is <span class="fr frx"><span>9</span><span>2</span></span>.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 2</h3>
+    <div class="m">A particle moves with velocity <span class="v">v</span>(<span class="v">t</span>) = <span class="v">t</span><sup>2</sup> − 4<span class="v">t</span> + 3 for 0 ≤ <span class="v">t</span> ≤ 3. Find the total distance traveled.</div>
+    <ol class="steps"><li><div class="m"><span class="v">t</span><sup>2</sup> − 4<span class="v">t</span> + 3 = (<span class="v">t</span> − 1)(<span class="v">t</span> − 3) = 0</div><div class="n">Find when the particle stops: t = 1 and t = 3.</div></li><li><div class="m"><span class="v">v</span> > 0 on (0, 1), &nbsp; <span class="v">v</span> < 0 on (1, 3)</div><div class="n">It moves right, then turns around and moves left.</div></li><li><div class="m"><span class="int"><span class="sym">∫</span><span class="bd"><span>1</span><span>0</span></span></span> <span class="v">v</span> <span class="v">dt</span> = <span class="fr"><span>4</span><span>3</span></span>, &nbsp; <span class="int"><span class="sym">∫</span><span class="bd"><span>3</span><span>1</span></span></span> <span class="v">v</span> <span class="v">dt</span> = −<span class="fr"><span>4</span><span>3</span></span></div><div class="n">Integrate each piece separately.</div></li><li><div class="m"><span class="fr"><span>4</span><span>3</span></span> + <span class="fr"><span>4</span><span>3</span></span> = <span class="fr"><span>8</span><span>3</span></span></div><div class="n">Distance adds the sizes, so it’s <span class="fr frx"><span>8</span><span>3</span></span>. The displacement is 0, because the particle ends where it started.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 3</h3>
+    <div class="m">A spherical balloon is inflated at 100 cm³/s. How fast is the radius increasing when r = 5 cm?</div>
+    <ol class="steps"><li><div class="m"><span class="v">V</span> = <span class="fr"><span>4</span><span>3</span></span>π<span class="v">r</span><sup>3</sup></div><div class="n">Write the equation that links the quantities.</div></li><li><div class="m"><span class="fr"><span><span class="v">dV</span></span><span><span class="v">dt</span></span></span> = 4π<span class="v">r</span><sup>2</sup> <span class="fr"><span><span class="v">dr</span></span><span><span class="v">dt</span></span></span></div><div class="n">Differentiate with respect to t.</div></li><li><div class="m">100 = 4π(25)<span class="fr"><span><span class="v">dr</span></span><span><span class="v">dt</span></span></span> &nbsp;⇒&nbsp; <span class="fr"><span><span class="v">dr</span></span><span><span class="v">dt</span></span></span> = <span class="fr"><span>1</span><span>π</span></span></div><div class="n">Now substitute. The radius grows at <span class="fr frx"><span>1</span><span>π</span></span> <span class="fr frx"><span>cm</span><span>s</span></span>.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 4</h3>
+    <div class="m">A farmer has 240 m of fencing to enclose a rectangle along a river (no fence on the river side). What is the largest possible area?</div>
+    <ol class="steps"><li><div class="m"><span class="v">A</span> = <span class="v">x</span>(240 − 2<span class="v">x</span>)</div><div class="n">Let x be the sides perpendicular to the river; the side parallel to it is 240 − 2x.</div></li><li><div class="m"><span class="v">A</span>′ = 240 − 4<span class="v">x</span> = 0 &nbsp;⇒&nbsp; <span class="v">x</span> = 60</div><div class="n">Find the critical point on 0 < x < 120.</div></li><li><div class="m"><span class="v">A</span>″ = −4 < 0</div><div class="n">Concave down, so this is a maximum.</div></li><li><div class="m">A = 60 · 120 = 7200 m²</div><div class="n">The largest area is 7200 square meters.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 5</h3>
+    <div class="m">A substance decays with <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dt</span></span></span> = −0.2<span class="v">y</span> and <span class="v">y</span>(0) = 50. Find <span class="v">y</span>(<span class="v">t</span>) and the half-life.</div>
+    <ol class="steps"><li><div class="m"><span class="v">y</span> = 50<span class="v">e</span><sup>−0.2t</sup></div><div class="n">Rate proportional to amount: y = y₀eᵏᵗ.</div></li><li><div class="m">25 = 50<span class="v">e</span><sup>−0.2t</sup> &nbsp;⇒&nbsp; <span class="v">e</span><sup>−0.2t</sup> = <span class="fr"><span>1</span><span>2</span></span></div><div class="n">Half-life: the time when half remains.</div></li><li><div class="m"><span class="v">t</span> = <span class="fr"><span>ln 2</span><span>0.2</span></span> = 5 ln 2 ≈ 3.47</div><div class="n">Take ln of both sides.</div></li></ol>
+  </article>
+  <h2 class="out" id="formulas">Key formulas</h2>
+  <div class="card"><ul class="formulas">
+    <li><div class="m"><span class="v">A</span> = <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> [top − bottom] <span class="v">dx</span></div><div><b>Area between curves</b><span class="n">Use right − left with dy if the curves are functions of y.</span></div></li>
+    <li><div class="m"><span class="v">V</span> = π <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> [<span class="v">R</span>(<span class="v">x</span>)]<sup>2</sup> <span class="v">dx</span></div><div><b>Disc method</b><span class="n">R is the distance from the axis of rotation to the curve.</span></div></li>
+    <li><div class="m"><span class="v">V</span> = π <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> ([<span class="v">R</span>(<span class="v">x</span>)]<sup>2</sup> − [<span class="v">r</span>(<span class="v">x</span>)]<sup>2</sup>) <span class="v">dx</span></div><div><b>Washer method</b><span class="n">Square each radius before subtracting, not after.</span></div></li>
+    <li><div class="m"><span class="v">V</span> = <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> <span class="v">A</span>(<span class="v">x</span>) <span class="v">dx</span></div><div><b>Known cross-sections</b><span class="n">Squares: A = s². Semicircles: A = (<span class="fr frx"><span>π</span><span>8</span></span>)s². Equilateral triangles: A = (<span class="fr frx"><span>√3</span><span>4</span></span>)s².</span></div></li>
+    <li><div class="m"><span class="v">v</span>(<span class="v">t</span>) = <span class="v">s</span>′(<span class="v">t</span>) &nbsp;&nbsp; <span class="v">a</span>(<span class="v">t</span>) = <span class="v">v</span>′(<span class="v">t</span>)</div><div><b>Position, velocity, acceleration</b><span class="n">Speeding up when v and a have the same sign.</span></div></li>
+    <li><div class="m"><span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> <span class="v">v</span>(<span class="v">t</span>) <span class="v">dt</span> &nbsp; vs. &nbsp; <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> |<span class="v">v</span>(<span class="v">t</span>)| <span class="v">dt</span></div><div><b>Displacement vs. total distance</b><span class="n">Displacement can be negative. Distance never is.</span></div></li>
+    <li><div class="m"><span class="fr"><span><span class="v">dy</span></span><span><span class="v">dt</span></span></span> = <span class="v">ky</span> &nbsp;⇒&nbsp; <span class="v">y</span> = <span class="v">y</span><sub>0</sub><span class="v">e</span><sup>kt</sup></div><div><b>Exponential growth</b><span class="n">Rate proportional to amount.</span></div></li>
+    <li><div class="m"><span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> = <span class="v">g</span>(<span class="v">x</span>)<span class="v">h</span>(<span class="v">y</span>) &nbsp;⇒&nbsp; <span class="int"><span class="sym">∫</span></span> <span class="fr"><span>1</span><span><span class="v">h</span>(<span class="v">y</span>)</span></span> <span class="v">dy</span> = <span class="int"><span class="sym">∫</span></span> <span class="v">g</span>(<span class="v">x</span>) <span class="v">dx</span></div><div><b>Separation of variables</b><span class="n">Add C right after integrating, then use the initial condition.</span></div></li>
+    <li><div class="m"><span class="fr"><span><span class="v">dP</span></span><span><span class="v">dt</span></span></span> = <span class="v">kP</span>(1 − <span class="fr"><span><span class="v">P</span></span><span><span class="v">L</span></span></span>)</div><div><b>Logistic growth<span class="tag">BC</span></b><span class="n">L is the carrying capacity. Growth is fastest at P = <span class="fr frx"><span>L</span><span>2</span></span>.</span></div></li>
+    <li><div class="m"><span class="v">y</span><sub>n+1</sub> = <span class="v">y</span><sub>n</sub> + Δ<span class="v">x</span> · <span class="v">f</span>′(<span class="v">x</span><sub>n</sub>, <span class="v">y</span><sub>n</sub>)</div><div><b>Euler’s method<span class="tag">BC</span></b><span class="n">Small tangent-line steps along a slope field.</span></div></li>
+    <li><div class="m"><span class="v">L</span> = <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> √<span class="rt">1 + [<span class="v">f</span>′(<span class="v">x</span>)]<sup>2</sup></span> <span class="v">dx</span></div><div><b>Arc length<span class="tag">BC</span></b></div></li>
+  </ul></div>
+  <h2 class="out" id="practice">Test yourself</h2>
+  <div class="card">
+    <div class="q"><div class="m">If <span class="v">v</span>(<span class="v">t</span>) is velocity, then <span class="int"><span class="sym">∫</span><span class="bd"><span><span class="v">b</span></span><span><span class="v">a</span></span></span></span> |<span class="v">v</span>(<span class="v">t</span>)| <span class="v">dt</span> gives</div><ol><li>displacement</li><li>average acceleration</li><li>total distance traveled</li><li>final position</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: C.</span> The absolute value counts backwards motion as positive distance. Without it, you get displacement.</p></details></div>
+    <div class="q"><div class="m"><span class="v">y</span> = <span class="v">x</span><sup>3</sup> − 6<span class="v">x</span><sup>2</sup> has a point of inflection at <span class="v">x</span> =</div><ol><li>0</li><li>2</li><li>4</li><li>6</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> y″ = 6x − 12 changes sign at x = 2.</p></details></div>
+    <div class="q"><div class="m"><span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>3</sup> − 3<span class="v">x</span> has a relative maximum at <span class="v">x</span> =</div><ol><li>−1</li><li>0</li><li>1</li><li>√3</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: A.</span> f′(x) = 3x² − 3 = 0 at x = ±1. f′ changes from + to − at x = −1, so that’s the maximum.</p></details></div>
+    <div class="q"><div class="m">A particle’s position is <span class="v">s</span>(<span class="v">t</span>) = <span class="v">t</span><sup>3</sup> − 6<span class="v">t</span><sup>2</sup> + 9<span class="v">t</span>. It is at rest when</div><ol><li>t = 1 only</li><li>t = 3 only</li><li>t = 1 and t = 3</li><li>t = 0 and t = 3</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: C.</span> At rest means v(t) = 0: 3t² − 12t + 9 = 3(t − 1)(t − 3) = 0.</p></details></div>
+    <div class="q"><div class="m">A particle has velocity <span class="v">v</span>(<span class="v">t</span>) = 3<span class="v">t</span><sup>2</sup> − 12. At <span class="v">t</span> = 1, it is</div><ol><li>speeding up</li><li>slowing down</li><li>at rest</li><li>changing direction</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> v(1) = −9 and a(1) = 6t = 6. Opposite signs mean the particle is slowing down.</p></details></div>
+    <div class="q"><div class="m"><span class="v">v</span>(<span class="v">t</span>) = <span class="v">t</span><sup>2</sup> − 6<span class="v">t</span> + 8. The total distance traveled from <span class="v">t</span> = 0 to <span class="v">t</span> = 5 is</div><ol><li><span class="fr"><span>20</span><span>3</span></span></li><li>8</li><li>4</li><li><span class="fr"><span>28</span><span>3</span></span></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: D.</span> v changes sign at t = 2 and t = 4. The pieces are <span class="fr frx"><span>20</span><span>3</span></span>, −<span class="fr frx"><span>4</span><span>3</span></span> and <span class="fr frx"><span>4</span><span>3</span></span>, so the distance is <span class="fr frx"><span>20</span><span>3</span></span> + <span class="fr frx"><span>4</span><span>3</span></span> + <span class="fr frx"><span>4</span><span>3</span></span> = <span class="fr frx"><span>28</span><span>3</span></span>.</p></details></div>
+  </div>
+  <div class="card"><h2>More practice</h2><p>The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.</p><div class="btns"><a class="btn" href="./#applications">Study this topic interactively</a><a class="btn ghost" href="./#formulas">All formulas</a></div></div>
+  <h2 class="out">Other topics</h2>
+  <ul class="others"><li><a href="limits.html"><b>Limits</b><span>Where calculus starts: what a function approaches.</span></a></li><li><a href="derivatives.html"><b>Derivatives</b><span>Rates of change and slopes.</span></a></li><li><a href="integrals.html"><b>Integrals</b><span>Accumulation and antiderivatives.</span></a></li><li><a href="series.html"><b>Series (BC)</b><span>BC topics.</span></a></li></ul>
+</main>
+<footer><p>Professor Calc is a free AP Calculus AB and BC study site, made by <a href="./about.html">Anar Anand</a>.</p><p>Lessons draw on OpenStax Calculus Volumes 1 and 2 (Gilbert Strang, Edwin Herman et al.), licensed CC BY-NC-SA 4.0. Lesson text on this site is shared under the same license.</p></footer>
+<script>
+// open the main site in the language of this page
+document.querySelectorAll("a[href^='./']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "en"); } catch (e) {} }); });
+</script>
+</body>
+</html>

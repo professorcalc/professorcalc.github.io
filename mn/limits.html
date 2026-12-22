@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script. -->
+<title>Хязгаар ба тасралтгүй чанар: AP Calculus хичээл, жишээ, дасгал</title>
+<meta name="description" content="AP Calculus AB, BC-ийн хязгаар ба тасралтгүй чанарын үнэгүй хичээл монгол хэлээр: томьёо, алхам алхмаар бодсон жишээ, хариутай дасгал.">
+<link rel="canonical" href="https://professorcalc.com/mn/limits.html">
+<link rel="alternate" hreflang="en" href="https://professorcalc.com/limits.html">
+<link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/limits.html">
+<link rel="alternate" hreflang="x-default" href="https://professorcalc.com/limits.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Professor Calc">
+<meta property="og:url" content="https://professorcalc.com/mn/limits.html">
+<meta property="og:title" content="Хязгаар ба тасралтгүй чанар: AP Calculus хичээл, жишээ, дасгал">
+<meta property="og:description" content="AP Calculus AB, BC-ийн хязгаар ба тасралтгүй чанарын үнэгүй хичээл монгол хэлээр: томьёо, алхам алхмаар бодсон жишээ, хариутай дасгал.">
+<meta property="og:image" content="https://professorcalc.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16233A">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../topics.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Хязгаар ба тасралтгүй чанар","description":"AP Calculus AB, BC-ийн хязгаар ба тасралтгүй чанарын үнэгүй хичээл монгол хэлээр: томьёо, алхам алхмаар бодсон жишээ, хариутай дасгал.","url":"https://professorcalc.com/mn/limits.html","inLanguage":"mn","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"High school","about":{"@type":"Thing","name":"AP Calculus"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@id":"https://professorcalc.com/#website"},"author":{"@id":"https://professorcalc.com/about.html#anar"},"publisher":{"@id":"https://professorcalc.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Professor Calc","item":"https://professorcalc.com/"},{"@type":"ListItem","position":2,"name":"Хязгаар ба тасралтгүй чанар","item":"https://professorcalc.com/mn/limits.html"}]}]}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../">∂ Professor Calc</a>
+  <nav><a href="../">Нүүр</a><a href="../about.html">Бидний тухай</a><a href="../limits.html" lang="en" hreflang="en" data-lang="en">English</a></nav>
+</header>
+<main>
+  <div class="head">
+    <h1>Хязгаар ба тасралтгүй чанар</h1>
+    <p class="lede">Калкулусын эхлэл: функц юу руу тэмүүлж байна вэ.</p>
+    <div class="btns"><a class="btn" href="../#limits">Энэ сэдвийг интерактивээр үзэх</a><a class="btn ghost" href="#practice">Өөрийгөө шалга</a></div>
+  </div>
+  <nav class="card toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">Энэ хуудсанд</h2>
+    <ol><li><a href="#lesson-1">Хязгаар гэж юу вэ</a></li><li><a href="#lesson-2">Хязгаарыг алгебрын аргаар бодох</a></li><li><a href="#lesson-3">Хязгааргүйтэй холбоотой хязгаар</a></li><li><a href="#lesson-4">Тасралтгүй чанар</a></li><li><a href="#lesson-5">Завсрын утгын ба хавчих теорем</a></li><li><a href="#examples">Жишээ бодолт</a></li><li><a href="#formulas">Гол томьёонууд</a></li><li><a href="#practice">Өөрийгөө шалга</a></li></ol>
+  </nav>
+  <figure class="card fig"><svg viewBox="0 0 560 300" role="img" aria-label="Функц x = 1 дээр тодорхойлогдоогүй ч хоёр талаас график 2 руу ойртож байна. Тиймээс хязгаар нь 2."><path d="M0 242.3L560 242.3" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M168 300L168 0" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M280 242.3L280 126.9" fill="none" stroke="#5E574A" stroke-width="1.5" stroke-dasharray="6 6"/><path d="M168 126.9L280 126.9" fill="none" stroke="#5E574A" stroke-width="1.5" stroke-dasharray="6 6"/><path d="M11.2 265.4L17.5 262.1L23.8 258.9L30.1 255.6L36.4 252.4L42.7 249.2L49 245.9L55.3 242.7L61.6 239.4L67.9 236.2L74.2 232.9L80.5 229.7L86.8 226.4L93.1 223.2L99.4 220L105.7 216.7L112 213.5L118.3 210.2L124.6 207L130.9 203.7L137.2 200.5L143.5 197.2L149.8 194L156.1 190.7L162.4 187.5L168.7 184.3L175 181L181.3 177.8L187.6 174.5L193.9 171.3L200.2 168L206.5 164.8L212.8 161.5L219.1 158.3L225.4 155L231.7 151.8L238 148.6L244.3 145.3L250.6 142.1L256.9 138.8L263.2 135.6L269.5 132.3L275.8 129.1L282.1 125.8L288.4 122.6L294.7 119.4L301 116.1L307.3 112.9L313.6 109.6L319.9 106.4L326.2 103.1L332.5 99.9L338.8 96.6L345.1 93.4L351.4 90.1L357.7 86.9L364 83.7L370.3 80.4L376.6 77.2L382.9 73.9L389.2 70.7L395.5 67.4L401.8 64.2L408.1 60.9L414.4 57.7L420.7 54.4L427 51.2L433.3 48L439.6 44.7L445.9 41.5L452.2 38.2L458.5 35L464.8 31.7L471.1 28.5L477.4 25.2L483.7 22L490 18.8L496.3 15.5L502.6 12.3L508.9 9L515.2 5.8" fill="none" stroke="#16233A" stroke-width="3" stroke-linecap="round" /><circle cx="280" cy="126.9" r="7" fill="#F7F1E3" stroke="#9C2F2F" stroke-width="3"/><text x="273.3" y="268.3" fill="#1C2433" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">1</text><text x="143.4" y="132.7" fill="#1C2433" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">2</text><text x="364" y="129.8" fill="#1C2433" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">y = (x² − 1)/(x − 1)</text></svg><figcaption>Функц x = 1 дээр тодорхойлогдоогүй ч хоёр талаас график 2 руу ойртож байна. Тиймээс хязгаар нь 2.</figcaption></figure>
+  <h2 class="out" id="lessons">Хичээлүүд</h2>
+  <article class="card" id="lesson-1">
+    <p class="unit">AP-ийн 1-р бүлэг</p>
+    <h3>Хязгаар гэж юу вэ</h3>
+    <p>lim x→a f(x) = L гэдэг нь x нь a-д хоёр талаас ойртоход f(x) нь L-д хүссэнээрээ ойртоно гэсэн үг. f(a)-ийн утга нөлөөлөхгүй, тэр цэгт f тодорхойлогдоогүй ч болно.</p>
+    <h4>Хэрхэн бодох вэ</h4>
+    <ol class="steps"><li>Зүүн талын (x → a⁻) ба баруун талын (x → a⁺) хязгаарыг ол.</li><li>Хоёулаа оршин байж тэнцүү бол хязгаар оршин байх бөгөөд тэр тоотой тэнцүү.</li><li>Ялгаатай, эсвэл аль нэг тал нь хязгааргүй өсвөл хоёр талын хязгаар оршин байхгүй.</li></ol>
+    <div class="ex"><p class="lbl">Жишээ</p><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>|<span class="v">x</span>|</span><span><span class="v">x</span></span></span></div><div class="m">→ Зүүн тал −1, баруун тал 1 тул хязгаар оршин байхгүй.</div></div>
+    <p class="warn"><b>Анхаар:</b> Графикт нүх байх нь хязгаар оршин байхад саад болохгүй. Цэгийг биш, муруй хаашаа чиглэж байгааг хар.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Дэлгэрэнгүй: OpenStax Calculus, 1-р боть, §2.2</a></p>
+  </article>
+  <article class="card" id="lesson-2">
+    <p class="unit">AP-ийн 1-р бүлэг</p>
+    <h3>Хязгаарыг алгебрын аргаар бодох</h3>
+    <p>Эхлээд шууд орлуулж үз. Тоо гарвал тэр нь хязгаар. <span class="fr frx"><span>0</span><span>0</span></span> гарвал орлуулахаасаа өмнө илэрхийллийг өөрчилж бичих хэрэгтэй.</p>
+    <h4>Хэрхэн бодох вэ</h4>
+    <ol class="steps"><li>Үржигдэхүүнд задлаад ерөнхий үржигдэхүүнийг хураа.</li><li>Квадрат язгуур байвал хосмогоор үржүүл.</li><li>Тригонометрт <span class="fr frx"><span>sin x</span><span>x</span></span> → 1, <span class="fr frx"><span>1 − cos x</span><span>x</span></span> → 0 тусгай хязгаарыг ашигла.</li></ol>
+    <div class="ex"><p class="lbl">Жишээ</p><div class="m"><span class="lim">lim<span>x→4</span></span> <span class="fr"><span>√<span class="rt"><span class="v">x</span></span> − 2</span><span><span class="v">x</span> − 4</span></span></div><div class="m">→ <span class="lim">lim<span>x→4</span></span> <span class="fr"><span>1</span><span>√<span class="rt"><span class="v">x</span></span> + 2</span></span> = <span class="fr"><span>1</span><span>4</span></span></div></div>
+    <p class="warn"><b>Анхаар:</b> <span class="fr frx"><span>0</span><span>0</span></span> нь хязгаар 0 эсвэл тодорхойгүй гэсэн үг биш. “Үргэлжлүүлэн бод” гэсэн үг.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Дэлгэрэнгүй: OpenStax Calculus, 1-р боть, §2.3</a></p>
+  </article>
+  <article class="card" id="lesson-3">
+    <p class="unit">AP-ийн 1-р бүлэг</p>
+    <h3>Хязгааргүйтэй холбоотой хязгаар</h3>
+    <p>x → ±∞ үеийн хязгаар нь төгсгөлийн төлөвийг харуулж, хэвтээ асимптотыг өгнө. x → a үед ±∞ руу тэмүүлбэл x = a дээр босоо асимптот байна.</p>
+    <h4>Хэрхэн бодох вэ</h4>
+    <ol class="steps"><li>Рационал функцэд хүртвэр, хуваарийн зэргийг харьцуул.</li><li>Хүртвэрийн зэрэг бага: хязгаар 0. Тэнцүү: ахлах коэффициентүүдийн харьцаа. Хүртвэрийнх их: төгсгөлөг хязгаар байхгүй.</li><li>Босоо асимптотыг олохдоо хуваарь 0, харин хүртвэр 0 биш цэгийг ол.</li></ol>
+    <div class="ex"><p class="lbl">Жишээ</p><div class="m"><span class="lim">lim<span>x→∞</span></span> <span class="fr"><span>3<span class="v">x</span><sup>2</sup> + 1</span><span>5<span class="v">x</span><sup>2</sup> − <span class="v">x</span></span></span></div><div class="m">→ <span class="fr"><span>3</span><span>5</span></span></div></div>
+    <p class="warn"><b>Анхаар:</b> x → ∞ үед илтгэгч функц олон гишүүнтээс, олон гишүүнт логарифмаас хурдан өснө.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Дэлгэрэнгүй: OpenStax Calculus, 1-р боть, §4.6</a></p>
+  </article>
+  <article class="card" id="lesson-4">
+    <p class="unit">AP-ийн 1-р бүлэг</p>
+    <h3>Тасралтгүй чанар</h3>
+    <p>f(a) оршин байх, x → a үеийн хязгаар оршин байх, хоёр нь тэнцүү байх үед f нь x = a дээр тасралтгүй. Олон гишүүнт, илтгэгч, синус, косинус функцүүд хаа сайгүй тасралтгүй.</p>
+    <h4>Хэрхэн бодох вэ</h4>
+    <ol class="steps"><li>Арилгаж болох тасралт: нүх, хязгаар оршин байгаа ч f(a)-тай таарахгүй.</li><li>Үсрэлттэй тасралт: нэг талын хязгаарууд ялгаатай.</li><li>Хязгааргүй тасралт: босоо асимптот.</li></ol>
+    <div class="ex"><p class="lbl">Жишээ</p><div class="m"><span class="v">x</span> < 1 үед <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>2</sup> + <span class="v">k</span>, <span class="v">x</span> ≥ 1 үед <span class="v">f</span>(<span class="v">x</span>) = 3<span class="v">x</span> бол <span class="v">k</span> хэд байхад <span class="v">f</span> тасралтгүй вэ?</div><div class="m">→ 1 + <span class="v">k</span> = 3 &nbsp;⇒&nbsp; <span class="v">k</span> = 2</div></div>
+    <p class="warn"><b>Анхаар:</b> Нээлттэй хариултад гурван нөхцөлийг бүгдийг бич. “Холбогдсон харагдаж байна” гэвэл оноо авахгүй.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Дэлгэрэнгүй: OpenStax Calculus, 1-р боть, §2.4</a></p>
+  </article>
+  <article class="card" id="lesson-5">
+    <p class="unit">AP-ийн 1-р бүлэг</p>
+    <h3>Завсрын утгын ба хавчих теорем</h3>
+    <p>Завсрын утгын теорем: f нь [a, b] дээр тасралтгүй бол f(a), f(b)-ийн хоорондох бүх утгыг авна. Хавчих теорем: a-ийн орчимд g ≤ f ≤ h бөгөөд g, h ижил L хязгаартай бол f-ийн хязгаар мөн L.</p>
+    <h4>Хэрхэн бодох вэ</h4>
+    <ol class="steps"><li>Ашиглаж буй теоремоо нэрлэ.</li><li>Нөхцөлийг шалга: битүү интервал дээрх тасралтгүй чанар.</li><li>Дүгнэлтээ нөхцөлтэй нь холбож бич, жишээ нь “(2, 5)-д температур 60° байх c хугацаа олдоно.”</li></ol>
+    <div class="ex"><p class="lbl">Жишээ</p><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="v">x</span><sup>2</sup> sin(<span class="fr"><span>1</span><span><span class="v">x</span></span></span>)</div><div class="m">→ −<span class="v">x</span><sup>2</sup> ≤ <span class="v">x</span><sup>2</sup> sin(1/<span class="v">x</span>) ≤ <span class="v">x</span><sup>2</sup> бөгөөд хоёр тал 0 руу тэмүүлэх тул хязгаар 0.</div></div>
+    <p class="warn"><b>Анхаар:</b> Завсрын утгын теорем утга авна гэж хэлдэг. Хаана, хэдэн удаа гэдгийг хэлэхгүй.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Дэлгэрэнгүй: OpenStax Calculus, 1-р боть, §2.3–2.4</a></p>
+  </article>
+  <h2 class="out" id="examples">Жишээ бодолт</h2>
+  <article class="card">
+    <h3>Жишээ 1</h3>
+    <div class="m"><span class="lim">lim<span>x→2</span></span> <span class="fr"><span><span class="v">x</span><sup>2</sup> − 4</span><span><span class="v">x</span> − 2</span></span>-ийг ол.</div>
+    <ol class="steps"><li><div class="m"><span class="fr"><span>4 − 4</span><span>2 − 2</span></span> = <span class="fr"><span>0</span><span>0</span></span></div><div class="n">Эхлээд орлуул. <span class="fr frx"><span>0</span><span>0</span></span> гарвал хязгаарыг олохоос өмнө хялбарчлах хэрэгтэй.</div></li><li><div class="m"><span class="fr"><span>(<span class="v">x</span> − 2)(<span class="v">x</span> + 2)</span><span><span class="v">x</span> − 2</span></span></div><div class="n">Хүртвэрийг квадратуудын ялгавраар задал.</div></li><li><div class="m"><span class="v">x</span> + 2</div><div class="n">Ерөнхий үржигдэхүүнийг хураа. Хязгаарын дотор x ≠ 2 тул болно.</div></li><li><div class="m">2 + 2 = 4</div><div class="n">Одоо x = 2-ыг орлуул. Хязгаар нь 4.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Жишээ 2</h3>
+    <div class="m"><span class="lim">lim<span>x→∞</span></span> <span class="fr"><span>5<span class="v">x</span><sup>3</sup> − <span class="v">x</span></span><span>2<span class="v">x</span><sup>3</sup> + 7</span></span>-ийг ол.</div>
+    <ol class="steps"><li><div class="m"><span class="fr"><span>5 − <span class="fr"><span>1</span><span><span class="v">x</span><sup>2</sup></span></span></span><span>2 + <span class="fr"><span>7</span><span><span class="v">x</span><sup>3</sup></span></span></span></span></div><div class="n">Гишүүн бүрийг хуваарийн хамгийн их зэрэг x³-д хуваа.</div></li><li><div class="m"><span class="fr"><span>5 − 0</span><span>2 + 0</span></span></div><div class="n">x → ∞ үед <span class="fr frx"><span>1</span><span>x²</span></span>, <span class="fr frx"><span>7</span><span>x³</span></span> зэрэг гишүүд 0 руу тэмүүлнэ.</div></li><li><div class="m"><span class="fr"><span>5</span><span>2</span></span></div><div class="n">Хязгаар нь <span class="fr frx"><span>5</span><span>2</span></span>, ахлах коэффициентүүдийн харьцаа.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Жишээ 3</h3>
+    <div class="m"><span class="v">x</span> ≤ 2 үед <span class="v">f</span>(<span class="v">x</span>) = <span class="v">k</span><span class="v">x</span><sup>2</sup>, <span class="v">x</span> > 2 үед <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span> + <span class="v">k</span> функц тасралтгүй байх <span class="v">k</span>-г ол.</div>
+    <ol class="steps"><li><div class="m"><span class="lim">lim<span>x→2⁻</span></span> <span class="v">f</span>(<span class="v">x</span>) = 4<span class="v">k</span></div><div class="n">Зүүн талын хязгаар, эхний хэсгээс. Энэ нь мөн f(2)-тэй тэнцүү.</div></li><li><div class="m"><span class="lim">lim<span>x→2⁺</span></span> <span class="v">f</span>(<span class="v">x</span>) = 2 + <span class="v">k</span></div><div class="n">Баруун талын хязгаар, хоёр дахь хэсгээс.</div></li><li><div class="m">4<span class="v">k</span> = 2 + <span class="v">k</span> &nbsp;⇒&nbsp; <span class="v">k</span> = <span class="fr"><span>2</span><span>3</span></span></div><div class="n">Хязгаар оршин байж f(2)-тэй таарахын тулд тэнцүүл.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Жишээ 4</h3>
+    <div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>1 − cos 2<span class="v">x</span></span><span><span class="v">x</span><sup>2</sup></span></span>-ийг ол.</div>
+    <ol class="steps"><li><div class="m"><span class="fr"><span>0</span><span>0</span></span></div><div class="n">Шууд орлуулахад тодорхойгүй хэлбэр гарна.</div></li><li><div class="m">1 − cos 2<span class="v">x</span> = 2 sin<sup>2</sup><span class="v">x</span></div><div class="n">Давхар өнцгийн томьёог ашигла.</div></li><li><div class="m">2 · (<span class="fr"><span>sin <span class="v">x</span></span><span><span class="v">x</span></span></span>)<sup>2</sup> → 2 · 1<sup>2</sup> = 2</div><div class="n"><span class="fr frx"><span>sin x</span><span>x</span></span> → 1 тусгай хязгаарыг ашигла. Хязгаар нь 2.</div></li></ol>
+  </article>
+  <h2 class="out" id="formulas">Гол томьёонууд</h2>
+  <div class="card"><ul class="formulas">
+    <li><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>sin <span class="v">x</span></span><span><span class="v">x</span></span></span> = 1</div><div><b>Тусгай тригонометрийн хязгаар</b><span class="n">Байнга гардаг. <span class="fr frx"><span>sin(kx)</span><span>x</span></span> → k ч мөн адил.</span></div></li>
+    <li><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>1 − cos <span class="v">x</span></span><span><span class="v">x</span></span></span> = 0</div><div><b>Хоёр дахь тригонометрийн хязгаар</b><span class="n">Дээрх хязгаарын косинустай хос нь.</span></div></li>
+    <li><div class="m"><span class="lim">lim<span>n→∞</span></span> (1 + <span class="fr"><span>1</span><span><span class="v">n</span></span></span>)<sup>n</sup> = <span class="v">e</span></div><div><b>e тооны тодорхойлолт</b><span class="n">e ≈ 2.71828.</span></div></li>
+    <li><div class="m"><span class="v">f</span>′(<span class="v">x</span>) = <span class="lim">lim<span>h→0</span></span> <span class="fr"><span><span class="v">f</span>(<span class="v">x</span> + <span class="v">h</span>) − <span class="v">f</span>(<span class="v">x</span>)</span><span><span class="v">h</span></span></span></div><div><b>Уламжлалын тодорхойлолт</b><span class="n">Ийм хэлбэртэй хязгаар харвал энэ нь нууцхан уламжлал юм.</span></div></li>
+    <li><div class="m"><span class="lim">lim<span>x→a</span></span> <span class="v">f</span>(<span class="v">x</span>) = <span class="v">f</span>(<span class="v">a</span>)</div><div><b>Цэг дээрх тасралтгүй чанар</b><span class="n">Гурван шалгуур: f(a) оршин байх, хязгаар оршин байх, хоёулаа тэнцүү байх.</span></div></li>
+    <li><div class="m"><span class="lim">lim<span>x→a</span></span> <span class="fr"><span><span class="v">f</span>(<span class="v">x</span>)</span><span><span class="v">g</span>(<span class="v">x</span>)</span></span> = <span class="lim">lim<span>x→a</span></span> <span class="fr"><span><span class="v">f</span>′(<span class="v">x</span>)</span><span><span class="v">g</span>′(<span class="v">x</span>)</span></span></div><div><b>Лопиталийн дүрэм</b><span class="n">Шууд орлуулахад <span class="fr frx"><span>0</span><span>0</span></span> эсвэл <span class="fr frx"><span>∞</span><span>∞</span></span> гарвал л хэрэглэнэ.</span></div></li>
+    <li><div class="m"><span class="v">f</span> нь [<span class="v">a</span>, <span class="v">b</span>] дээр тасралтгүй ⇒ <span class="v">f</span>(<span class="v">a</span>) ба <span class="v">f</span>(<span class="v">b</span>)-ийн хоорондох бүх утгыг авна</div><div><b>Завсрын утгын теорем</b><span class="n">Шийд оршин байгааг батлахад хэрэглэнэ. Нээлттэй хариултад теоремын нэр болон тасралтгүй чанарыг заавал дурд.</span></div></li>
+  </ul></div>
+  <h2 class="out" id="practice">Өөрийгөө шалга</h2>
+  <div class="card">
+    <div class="q"><div class="m"><span class="lim">lim<span>x→3</span></span> <span class="fr"><span><span class="v">x</span><sup>2</sup> − 9</span><span><span class="v">x</span> − 3</span></span> =</div><ol><li>0</li><li>3</li><li>6</li><li>оршин байхгүй</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: C.</span> Үржигдэхүүнд задал: <span class="fr frx"><span>(x − 3)(x + 3)</span><span>x − 3</span></span> = x + 3 тул 6 руу тэмүүлнэ.</p></details></div>
+    <div class="q"><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>|<span class="v">x</span>|</span><span><span class="v">x</span></span></span> =</div><ol><li>1</li><li>−1</li><li>0</li><li>оршин байхгүй</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: D.</span> Баруун талаас 1, зүүн талаас −1. Нэг талын хязгаарууд ялгаатай.</p></details></div>
+    <div class="q"><div class="m"><span class="lim">lim<span>x→∞</span></span> <span class="fr"><span>3<span class="v">x</span><sup>2</sup> − 5<span class="v">x</span></span><span>7 − 2<span class="v">x</span><sup>2</sup></span></span> =</div><ol><li><span class="fr"><span>3</span><span>2</span></span></li><li>−<span class="fr"><span>3</span><span>2</span></span></li><li>0</li><li>∞</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: B.</span> Хүртвэр, хуваарийн зэрэг ижил тул ахлах коэффициентүүдийн харьцаа: <span class="fr frx"><span>3</span><span>−2</span></span>.</p></details></div>
+    <div class="q"><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>tan 2<span class="v">x</span></span><span><span class="v">x</span></span></span> =</div><ol><li>0</li><li><span class="fr"><span>1</span><span>2</span></span></li><li>1</li><li>2</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: D.</span> <span class="fr frx"><span>tan(2x)</span><span>x</span></span> = 2 · [<span class="fr frx"><span>sin(2x)</span><span>2x</span></span>] · [<span class="fr frx"><span>1</span><span>cos(2x)</span></span>] → 2 · 1 · 1.</p></details></div>
+    <div class="q"><div class="m">Хэрэв <span class="lim">lim<span>x→a</span></span> <span class="v">f</span>(<span class="v">x</span>) = 5 бол аль нь заавал үнэн бэ?<br>I. <span class="v">f</span>(<span class="v">a</span>) = 5 &nbsp; II. <span class="v">f</span> нь <span class="v">a</span> цэгт тодорхойлогдсон &nbsp; III. <span class="lim">lim<span>x→a⁺</span></span> <span class="v">f</span>(<span class="v">x</span>) = 5</div><ol><li>Зөвхөн I</li><li>Зөвхөн III</li><li>II ба III</li><li>I, II ба III</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: B.</span> Хязгаар нь a цэг дээрх утгын талаар юу ч хэлэхгүй. Харин хоёр талын хязгаар оршин байвал нэг талын хязгаар бүр түүнтэй тэнцүү.</p></details></div>
+    <div class="q"><div class="m"><span class="v">x</span> → ∞ үед <span class="v">y</span> = <span class="fr"><span>4<span class="v">x</span> + 1</span><span>√<span class="rt"><span class="v">x</span><sup>2</sup> + 3</span></span></span> функцийн график ямар хэвтээ шулуун руу ойртох вэ?</div><ol><li><span class="v">y</span> = 1</li><li><span class="v">y</span> = 2</li><li><span class="v">y</span> = 4</li><li>байхгүй</li></ol>
+      <details><summary>Хариугаа шалгах</summary><p><span class="ans">Хариу: C.</span> Их эерэг x-д √(x² + 3) нь x шиг болох тул харьцаа <span class="fr frx"><span>4x</span><span>x</span></span> = 4 руу ойртоно.</p></details></div>
+  </div>
+  <div class="card"><h2>Нэмэлт дасгал</h2><p>Үндсэн сайт дээр энэ сэдвийн илүү олон асуулт, чирж болдог график, үнэлгээний удирдамжтай нээлттэй асуултууд бий. Үнэгүй бөгөөд эхлэхэд бүртгэл хэрэггүй.</p><div class="btns"><a class="btn" href="../#limits">Энэ сэдвийг интерактивээр үзэх</a><a class="btn ghost" href="../#formulas">Бүх томьёо</a></div></div>
+  <h2 class="out">Бусад сэдэв</h2>
+  <ul class="others"><li><a href="derivatives.html"><b>Уламжлал</b><span>Өөрчлөлтийн хурд ба налалт.</span></a></li><li><a href="integrals.html"><b>Интеграл</b><span>Хуримтлал ба эх функц.</span></a></li><li><a href="applications.html"><b>Хэрэглээ</b><span>Талбай, эзлэхүүн, хөдөлгөөн ба дифференциал тэгшитгэл.</span></a></li><li><a href="series.html"><b>Цуваа (BC)</b><span>BC сэдвүүд.</span></a></li></ul>
+</main>
+<footer><p>Professor Calc бол AP Calculus AB, BC-ийн үнэгүй сайт. Үүсгэн байгуулагч: <a href="../about.html">Anar Anand</a>.</p><p>Хичээлүүд нь OpenStax Calculus 1, 2-р боть (Gilbert Strang, Edwin Herman нар, CC BY-NC-SA 4.0 лиценз)-д тулгуурласан. Энэ сайтын хичээлийн текст мөн ижил лицензээр хуваалцагдана.</p></footer>
+<script>
+// open the main site in the language of this page
+document.querySelectorAll("a[href^='../']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "mn"); } catch (e) {} }); });
+</script>
+</body>
+</html>

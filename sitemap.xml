@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://professorcalc.com/</loc>
     <changefreq>weekly</changefreq>
@@ -9,5 +9,75 @@
     <loc>https://professorcalc.com/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/limits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/limits.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/limits.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/limits.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/limits.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/derivatives.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/derivatives.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/derivatives.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/derivatives.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/derivatives.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/derivatives.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/integrals.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/integrals.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/integrals.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/integrals.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/integrals.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/integrals.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/applications.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/applications.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/applications.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/applications.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/applications.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/applications.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/series.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/series.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/series.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/series.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/series.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/series.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

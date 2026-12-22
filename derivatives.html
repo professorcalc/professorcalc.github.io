@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script. -->
+<title>AP Calculus Derivatives: Rules, Worked Examples, Practice</title>
+<meta name="description" content="Learn derivatives for AP Calculus AB and BC: the limit definition, product, quotient and chain rules, implicit differentiation and inverse functions, with worked examples and practice.">
+<link rel="canonical" href="https://professorcalc.com/derivatives.html">
+<link rel="alternate" hreflang="en" href="https://professorcalc.com/derivatives.html">
+<link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/derivatives.html">
+<link rel="alternate" hreflang="x-default" href="https://professorcalc.com/derivatives.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Professor Calc">
+<meta property="og:url" content="https://professorcalc.com/derivatives.html">
+<meta property="og:title" content="AP Calculus Derivatives: Rules, Worked Examples, Practice">
+<meta property="og:description" content="Learn derivatives for AP Calculus AB and BC: the limit definition, product, quotient and chain rules, implicit differentiation and inverse functions, with worked examples and practice.">
+<meta property="og:image" content="https://professorcalc.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16233A">
+<link rel="icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./topics.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Derivatives","description":"Learn derivatives for AP Calculus AB and BC: the limit definition, product, quotient and chain rules, implicit differentiation and inverse functions, with worked examples and practice.","url":"https://professorcalc.com/derivatives.html","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"High school","about":{"@type":"Thing","name":"AP Calculus"},"license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","isPartOf":{"@id":"https://professorcalc.com/#website"},"author":{"@id":"https://professorcalc.com/about.html#anar"},"publisher":{"@id":"https://professorcalc.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Professor Calc","item":"https://professorcalc.com/"},{"@type":"ListItem","position":2,"name":"Derivatives","item":"https://professorcalc.com/derivatives.html"}]}]}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">∂ Professor Calc</a>
+  <nav><a href="./">Home</a><a href="./about.html">About</a><a href="mn/derivatives.html" lang="mn" hreflang="mn" data-lang="mn">Монгол</a></nav>
+</header>
+<main>
+  <div class="head">
+    <h1>Derivatives</h1>
+    <p class="lede">A derivative is the slope of a curve at one point, or how fast something is changing right now. This page covers AP Units 2 and 3, plus L’Hôpital’s rule: the definition, every rule you need, and implicit differentiation.</p>
+    <div class="btns"><a class="btn" href="./#derivatives">Study this topic interactively</a><a class="btn ghost" href="#practice">Test yourself</a></div>
+  </div>
+  <nav class="card toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol><li><a href="#lesson-1">The derivative as a limit</a></li><li><a href="#lesson-2">Basic derivative rules</a></li><li><a href="#lesson-3">Product and quotient rules</a></li><li><a href="#lesson-4">The chain rule</a></li><li><a href="#lesson-5">Implicit differentiation</a></li><li><a href="#lesson-6">Inverse functions and inverse trig</a></li><li><a href="#lesson-7">Higher derivatives and L’Hôpital’s rule</a></li><li><a href="#examples">Worked examples</a></li><li><a href="#formulas">Key formulas</a></li><li><a href="#practice">Test yourself</a></li></ol>
+  </nav>
+  <figure class="card fig"><svg viewBox="0 0 560 300" role="img" aria-label="The derivative at a point is the slope of the tangent line there. For f(x) = x², the slope at x = 1 is 2."><path d="M0 230L560 230" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M256.7 300L256.7 0" fill="none" stroke="#5E574A" stroke-width="1.5" /><path d="M17.5 19.9L23.6 30.4L29.6 40.6L35.7 50.6L41.7 60.3L47.8 69.7L53.8 78.8L59.9 87.7L65.9 96.3L72 104.7L78 112.8L84.1 120.6L90.1 128.1L96.2 135.4L102.2 142.4L108.3 149.1L114.3 155.6L120.4 161.8L126.4 167.7L132.5 173.4L138.5 178.7L144.6 183.9L150.6 188.7L156.7 193.3L162.8 197.6L168.8 201.6L174.9 205.4L180.9 208.9L187 212.1L193 215.1L199.1 217.8L205.1 220.2L211.2 222.4L217.2 224.3L223.3 225.9L229.3 227.3L235.4 228.3L241.4 229.1L247.5 229.7L253.5 230L259.6 230L265.6 229.7L271.7 229.2L277.7 228.4L283.8 227.3L289.8 226L295.9 224.3L301.9 222.5L308 220.3L314.1 217.9L320.1 215.2L326.2 212.3L332.2 209L338.3 205.5L344.3 201.8L350.4 197.7L356.4 193.4L362.5 188.9L368.5 184L374.6 178.9L380.6 173.6L386.7 167.9L392.7 162L398.8 155.8L404.8 149.4L410.9 142.6L416.9 135.6L423 128.4L429 120.8L435.1 113.1L441.1 105L447.2 96.6L453.3 88L459.3 79.2L465.4 70L471.4 60.6L477.5 50.9L483.5 41L489.6 30.7L495.6 20.3L501.7 9.5" fill="none" stroke="#16233A" stroke-width="3" stroke-linecap="round" /><path d="M245 290L248.8 286.8L252.6 283.5L256.4 280.3L260.2 277L264 273.8L267.8 270.5L271.5 267.3L275.3 264L279.1 260.8L282.9 257.5L286.7 254.3L290.5 251L294.3 247.8L298.1 244.5L301.9 241.3L305.7 238L309.5 234.8L313.3 231.5L317 228.3L320.8 225L324.6 221.8L328.4 218.5L332.2 215.3L336 212L339.8 208.8L343.6 205.5L347.4 202.3L351.2 199L355 195.8L358.7 192.5L362.5 189.3L366.3 186L370.1 182.8L373.9 179.5L377.7 176.3L381.5 173L385.3 169.8L389.1 166.5L392.9 163.3L396.7 160L400.5 156.8L404.2 153.5L408 150.3L411.8 147L415.6 143.8L419.4 140.5L423.2 137.3L427 134L430.8 130.8L434.6 127.5L438.4 124.3L442.2 121L446 117.8L449.8 114.5L453.5 111.3L457.3 108L461.1 104.8L464.9 101.5L468.7 98.3L472.5 95L476.3 91.8L480.1 88.5L483.9 85.3L487.7 82L491.5 78.8L495.2 75.5L499 72.3L502.8 69L506.6 65.8L510.4 62.5L514.2 59.3L518 56L521.8 52.8L525.6 49.5L529.4 46.3L533.2 43L537 39.8L540.7 36.5L544.5 33.3L548.3 30" fill="none" stroke="#9C2F2F" stroke-width="3" stroke-linecap="round" /><circle cx="373.3" cy="180" r="7" fill="#9C2F2F"/><text x="52.5" y="45" fill="#16233A" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">y = x²</text><text x="414.2" y="182.5" fill="#9C2F2F" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">f′(1) = 2</text></svg><figcaption>The derivative at a point is the slope of the tangent line there. For f(x) = x², the slope at x = 1 is 2.</figcaption></figure>
+  <h2 class="out" id="lessons">Lessons</h2>
+  <article class="card" id="lesson-1">
+    <p class="unit">AP Unit 2</p>
+    <h3>The derivative as a limit</h3>
+    <p>The derivative f′(a) is the slope of the tangent line at x = a. It’s defined as the limit of the difference quotient <span class="fr frx"><span>f(a + h) − f(a)</span><span>h</span></span> as h → 0, and it measures the instantaneous rate of change.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Write the difference quotient.</li><li>Simplify until the h in the denominator cancels.</li><li>Let h → 0.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m">Use the definition to find <span class="v">f</span>′(<span class="v">x</span>) for <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>2</sup>.</div><div class="m">→ <span class="lim">lim<span>h→0</span></span> <span class="fr"><span>2<span class="v">x</span><span class="v">h</span> + <span class="v">h</span><sup>2</sup></span><span><span class="v">h</span></span></span> = <span class="lim">lim<span>h→0</span></span> (2<span class="v">x</span> + <span class="v">h</span>) = 2<span class="v">x</span></div></div>
+    <p class="warn"><b>Watch out:</b> Differentiable implies continuous, but not the other way around. |x| is continuous at 0 but has a corner, so it has no derivative there.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.1–3.2</a></p>
+  </article>
+  <article class="card" id="lesson-2">
+    <p class="unit">AP Unit 2</p>
+    <h3>Basic derivative rules</h3>
+    <p>The power, constant multiple and sum rules handle polynomials. Memorize the derivatives of eˣ, ln x, sin x and cos x; everything else is built from these.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Rewrite roots and fractions as powers first: √x = x^(<span class="fr frx"><span>1</span><span>2</span></span>), <span class="fr frx"><span>1</span><span>x³</span></span> = x^(−3).</li><li>Differentiate term by term.</li><li>Simplify only if the question asks you to.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="fr"><span>d</span><span>dx</span></span> (4<span class="v">x</span><sup>3</sup> − √<span class="rt"><span class="v">x</span></span> + <span class="fr"><span>2</span><span><span class="v">x</span></span></span>)</div><div class="m">→ 12<span class="v">x</span><sup>2</sup> − <span class="fr"><span>1</span><span>2√<span class="rt"><span class="v">x</span></span></span></span> − <span class="fr"><span>2</span><span><span class="v">x</span><sup>2</sup></span></span></div></div>
+    <p class="warn"><b>Watch out:</b> The power rule doesn’t apply to aˣ. With the variable in the exponent, use <span class="fr frx"><span>d</span><span>dx</span></span> aˣ = aˣ ln a.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.3, 3.5, 3.9</a></p>
+  </article>
+  <article class="card" id="lesson-3">
+    <p class="unit">AP Unit 2</p>
+    <h3>Product and quotient rules</h3>
+    <p>For a product, (uv)′ = u′v + uv′. For a quotient, (<span class="fr frx"><span>u</span><span>v</span></span>)′ = <span class="fr frx"><span>u′v − uv′</span><span>v²</span></span>. The order matters in the quotient rule because of the minus sign.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Label u and v.</li><li>Find u′ and v′ separately.</li><li>Substitute into the rule, then simplify.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="fr"><span>d</span><span>dx</span></span> <span class="fr"><span><span class="v">x</span><sup>2</sup></span><span><span class="v">x</span> + 1</span></span></div><div class="m">→ <span class="fr"><span>2<span class="v">x</span>(<span class="v">x</span> + 1) − <span class="v">x</span><sup>2</sup></span><span>(<span class="v">x</span> + 1)<sup>2</sup></span></span> = <span class="fr"><span><span class="v">x</span><sup>2</sup> + 2<span class="v">x</span></span><span>(<span class="v">x</span> + 1)<sup>2</sup></span></span></div></div>
+    <p class="warn"><b>Watch out:</b> The derivative of a product is NOT the product of the derivatives.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.3</a></p>
+  </article>
+  <article class="card" id="lesson-4">
+    <p class="unit">AP Unit 3</p>
+    <h3>The chain rule</h3>
+    <p>For a composition f(g(x)), differentiate the outside function, keep the inside the same, then multiply by the derivative of the inside: f′(g(x)) · g′(x).</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Identify the outer and inner functions.</li><li>Differentiate the outer one, leaving the inner one untouched.</li><li>Multiply by the derivative of the inner function. Repeat for each nested layer.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="fr"><span>d</span><span>dx</span></span> sin(<span class="v">x</span><sup>3</sup>)</div><div class="m">→ cos(<span class="v">x</span><sup>3</sup>) · 3<span class="v">x</span><sup>2</sup></div></div>
+    <p class="warn"><b>Watch out:</b> Forgetting the inner derivative is the most common chain rule mistake. Always ask: is there anything inside?</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.6</a></p>
+  </article>
+  <article class="card" id="lesson-5">
+    <p class="unit">AP Unit 3</p>
+    <h3>Implicit differentiation</h3>
+    <p>When y isn’t solved for, differentiate both sides with respect to x and treat y as a function of x. Each time you differentiate an expression in y, multiply by <span class="fr frx"><span>dy</span><span>dx</span></span>.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Differentiate every term on both sides.</li><li>Attach <span class="fr frx"><span>dy</span><span>dx</span></span> to each derivative of a y-term (that’s the chain rule).</li><li>Collect the <span class="fr frx"><span>dy</span><span>dx</span></span> terms on one side and solve.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> for <span class="v">x</span><sup>2</sup> + <span class="v">y</span><sup>2</sup> = 25</div><div class="m">→ 2<span class="v">x</span> + 2<span class="v">y</span><span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> = 0 &nbsp;⇒&nbsp; <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> = −<span class="fr"><span><span class="v">x</span></span><span><span class="v">y</span></span></span></div></div>
+    <p class="warn"><b>Watch out:</b> Product terms like xy need the product rule: <span class="fr frx"><span>d</span><span>dx</span></span> (xy) = y + x · <span class="fr frx"><span>dy</span><span>dx</span></span>.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.8</a></p>
+  </article>
+  <article class="card" id="lesson-6">
+    <p class="unit">AP Unit 3</p>
+    <h3>Inverse functions and inverse trig</h3>
+    <p>If g is the inverse of f, then g′(b) = <span class="fr frx"><span>1</span><span>f′(a)</span></span>, where f(a) = b. The derivatives of the inverse trig functions come from this idea.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Find a with f(a) = b (often from a table).</li><li>Compute f′(a).</li><li>Take the reciprocal.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="fr"><span>d</span><span>dx</span></span> arctan(2<span class="v">x</span>)</div><div class="m">→ <span class="fr"><span>2</span><span>1 + 4<span class="v">x</span><sup>2</sup></span></span></div></div>
+    <p class="warn"><b>Watch out:</b> g′(b) uses f′ at a, not at b. Swap the coordinates first.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §3.7</a></p>
+  </article>
+  <article class="card" id="lesson-7">
+    <p class="unit">AP Unit 4</p>
+    <h3>Higher derivatives and L’Hôpital’s rule</h3>
+    <p>The second derivative f″ is the derivative of f′, and measures how the slope changes. L’Hôpital’s rule: if a limit gives <span class="fr frx"><span>0</span><span>0</span></span> or <span class="fr frx"><span>∞</span><span>∞</span></span>, the limit of <span class="fr frx"><span>f</span><span>g</span></span> equals the limit of <span class="fr frx"><span>f′</span><span>g′</span></span>.</p>
+    <h4>How to do it</h4>
+    <ol class="steps"><li>Confirm the form is <span class="fr frx"><span>0</span><span>0</span></span> or <span class="fr frx"><span>∞</span><span>∞</span></span> first.</li><li>Differentiate the top and bottom separately (this is not the quotient rule).</li><li>Repeat if you still get an indeterminate form.</li></ol>
+    <div class="ex"><p class="lbl">Example</p><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span><span class="v">e</span><sup>x</sup> − 1 − <span class="v">x</span></span><span><span class="v">x</span><sup>2</sup></span></span></div><div class="m">→ <span class="lim">lim<span>x→0</span></span> <span class="fr"><span><span class="v">e</span><sup>x</sup> − 1</span><span>2<span class="v">x</span></span></span> = <span class="lim">lim<span>x→0</span></span> <span class="fr"><span><span class="v">e</span><sup>x</sup></span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span></div></div>
+    <p class="warn"><b>Watch out:</b> On the free response, show that the limit is <span class="fr frx"><span>0</span><span>0</span></span> or <span class="fr frx"><span>∞</span><span>∞</span></span> before you apply L’Hôpital.</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-1" rel="noopener">Read more: OpenStax Calculus Vol. 1, §4.8</a></p>
+  </article>
+  <h2 class="out" id="examples">Worked examples</h2>
+  <article class="card">
+    <h3>Example 1</h3>
+    <div class="m">Differentiate <span class="v">y</span> = <span class="v">x</span><sup>2</sup> sin <span class="v">x</span>.</div>
+    <ol class="steps"><li><div class="m"><span class="v">u</span> = <span class="v">x</span><sup>2</sup>, &nbsp; <span class="v">v</span> = sin <span class="v">x</span></div><div class="n">It’s a product, so name the two factors.</div></li><li><div class="m"><span class="v">u</span>′ = 2<span class="v">x</span>, &nbsp; <span class="v">v</span>′ = cos <span class="v">x</span></div><div class="n">Differentiate each factor.</div></li><li><div class="m"><span class="v">y</span>′ = <span class="v">u</span>′<span class="v">v</span> + <span class="v">u</span><span class="v">v</span>′</div><div class="n">Apply the product rule.</div></li><li><div class="m"><span class="v">y</span>′ = 2<span class="v">x</span> sin <span class="v">x</span> + <span class="v">x</span><sup>2</sup> cos <span class="v">x</span></div><div class="n">Substitute, and you’re done.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 2</h3>
+    <div class="m">Find <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> at (1, 2) for the curve <span class="v">x</span><sup>2</sup> + <span class="v">x</span><span class="v">y</span> + <span class="v">y</span><sup>2</sup> = 7.</div>
+    <ol class="steps"><li><div class="m">2<span class="v">x</span> + (<span class="v">y</span> + <span class="v">x</span><span class="v">y</span>′) + 2<span class="v">y</span><span class="v">y</span>′ = 0</div><div class="n">Differentiate both sides with respect to x. Use the product rule on xy, and write y′ every time you differentiate y.</div></li><li><div class="m"><span class="v">y</span>′(<span class="v">x</span> + 2<span class="v">y</span>) = −(2<span class="v">x</span> + <span class="v">y</span>)</div><div class="n">Collect the y′ terms on one side.</div></li><li><div class="m"><span class="v">y</span>′ = −<span class="fr"><span>2<span class="v">x</span> + <span class="v">y</span></span><span><span class="v">x</span> + 2<span class="v">y</span></span></span></div><div class="n">Solve for y′.</div></li><li><div class="m"><span class="v">y</span>′ = −<span class="fr"><span>2 + 2</span><span>1 + 4</span></span> = −<span class="fr"><span>4</span><span>5</span></span></div><div class="n">Plug in x = 1 and y = 2.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 3</h3>
+    <div class="m"><span class="v">f</span>(2) = 5 and <span class="v">f</span>′(2) = 4, and <span class="v">f</span> has an inverse <span class="v">g</span>. Find <span class="v">g</span>′(5).</div>
+    <ol class="steps"><li><div class="m"><span class="v">g</span>(5) = 2</div><div class="n">Since f(2) = 5, the inverse sends 5 back to 2.</div></li><li><div class="m"><span class="v">g</span>′(5) = <span class="fr"><span>1</span><span><span class="v">f</span>′(<span class="v">g</span>(5))</span></span> = <span class="fr"><span>1</span><span><span class="v">f</span>′(2)</span></span></div><div class="n">Inverse function rule.</div></li><li><div class="m">= <span class="fr"><span>1</span><span>4</span></span></div><div class="n">Substitute f′(2) = 4.</div></li></ol>
+  </article>
+  <article class="card">
+    <h3>Example 4</h3>
+    <div class="m">Find <span class="lim">lim<span>x→0</span></span> <span class="fr"><span>tan <span class="v">x</span> − <span class="v">x</span></span><span><span class="v">x</span><sup>3</sup></span></span>.</div>
+    <ol class="steps"><li><div class="m"><span class="fr"><span>0</span><span>0</span></span></div><div class="n">Check the form first: it’s <span class="fr frx"><span>0</span><span>0</span></span>, so L’Hôpital applies.</div></li><li><div class="m"><span class="lim">lim<span>x→0</span></span> <span class="fr"><span>sec<sup>2</sup><span class="v">x</span> − 1</span><span>3<span class="v">x</span><sup>2</sup></span></span> = <span class="lim">lim<span>x→0</span></span> <span class="fr"><span>tan<sup>2</sup><span class="v">x</span></span><span>3<span class="v">x</span><sup>2</sup></span></span></div><div class="n">Differentiate top and bottom, then use sec²x − 1 = tan²x.</div></li><li><div class="m"><span class="fr"><span>1</span><span>3</span></span> · (<span class="fr"><span>tan <span class="v">x</span></span><span><span class="v">x</span></span></span>)<sup>2</sup> → <span class="fr"><span>1</span><span>3</span></span></div><div class="n"><span class="fr frx"><span>tan x</span><span>x</span></span> → 1, so the limit is <span class="fr frx"><span>1</span><span>3</span></span>.</div></li></ol>
+  </article>
+  <h2 class="out" id="formulas">Key formulas</h2>
+  <div class="card"><ul class="formulas">
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> <span class="v">x</span><sup>n</sup> = <span class="v">n</span><span class="v">x</span><sup>n−1</sup></div><div><b>Power rule</b><span class="n">Works for any real n, including negatives and fractions.</span></div></li>
+    <li><div class="m">(<span class="v">uv</span>)′ = <span class="v">u</span>′<span class="v">v</span> + <span class="v">uv</span>′</div><div><b>Product rule</b><span class="n">First times derivative of second, plus second times derivative of first.</span></div></li>
+    <li><div class="m">(<span class="fr"><span><span class="v">u</span></span><span><span class="v">v</span></span></span>)′ = <span class="fr"><span><span class="v">u</span>′<span class="v">v</span> − <span class="v">uv</span>′</span><span><span class="v">v</span><sup>2</sup></span></span></div><div><b>Quotient rule</b><span class="n">“Low d-high minus high d-low, over the square of what’s below.”</span></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> <span class="v">f</span>(<span class="v">g</span>(<span class="v">x</span>)) = <span class="v">f</span>′(<span class="v">g</span>(<span class="v">x</span>)) · <span class="v">g</span>′(<span class="v">x</span>)</div><div><b>Chain rule</b><span class="n">Derivative of the outside, times derivative of the inside.</span></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> sin <span class="v">x</span> = cos <span class="v">x</span> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> cos <span class="v">x</span> = −sin <span class="v">x</span></div><div><b>Sine and cosine</b><span class="n">Watch the negative on cosine.</span></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> tan <span class="v">x</span> = sec<sup>2</sup><span class="v">x</span> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> cot <span class="v">x</span> = −csc<sup>2</sup><span class="v">x</span></div><div><b>Tangent and cotangent</b><span class="n">The “co-” functions get the minus sign.</span></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> sec <span class="v">x</span> = sec <span class="v">x</span> tan <span class="v">x</span> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> csc <span class="v">x</span> = −csc <span class="v">x</span> cot <span class="v">x</span></div><div><b>Secant and cosecant</b></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> <span class="v">e</span><sup>x</sup> = <span class="v">e</span><sup>x</sup> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> <span class="v">a</span><sup>x</sup> = <span class="v">a</span><sup>x</sup> ln <span class="v">a</span></div><div><b>Exponentials</b><span class="n">e^x is its own derivative.</span></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> ln <span class="v">x</span> = <span class="fr"><span>1</span><span><span class="v">x</span></span></span> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> log<sub>a</sub><span class="v">x</span> = <span class="fr"><span>1</span><span><span class="v">x</span> ln <span class="v">a</span></span></span></div><div><b>Logarithms</b></div></li>
+    <li><div class="m"><span class="fr"><span>d</span><span>dx</span></span> arcsin <span class="v">x</span> = <span class="fr"><span>1</span><span>√<span class="rt">1 − <span class="v">x</span><sup>2</sup></span></span></span> &nbsp;&nbsp; <span class="fr"><span>d</span><span>dx</span></span> arctan <span class="v">x</span> = <span class="fr"><span>1</span><span>1 + <span class="v">x</span><sup>2</sup></span></span></div><div><b>Inverse trig</b><span class="n">arccos x is the negative of arcsin’s derivative.</span></div></li>
+    <li><div class="m">(<span class="v">f</span><sup>−1</sup>)′(<span class="v">a</span>) = <span class="fr"><span>1</span><span><span class="v">f</span>′(<span class="v">f</span><sup>−1</sup>(<span class="v">a</span>))</span></span></div><div><b>Derivative of an inverse function</b><span class="n">Find the x that gives f(x) = a first, then flip the slope.</span></div></li>
+    <li><div class="m"><span class="v">f</span>′(<span class="v">c</span>) = <span class="fr"><span><span class="v">f</span>(<span class="v">b</span>) − <span class="v">f</span>(<span class="v">a</span>)</span><span><span class="v">b</span> − <span class="v">a</span></span></span></div><div><b>Mean Value Theorem</b><span class="n">Needs continuous on [a, b] and differentiable on (a, b). Some point’s slope equals the average slope.</span></div></li>
+    <li><div class="m"><span class="v">L</span>(<span class="v">x</span>) = <span class="v">f</span>(<span class="v">a</span>) + <span class="v">f</span>′(<span class="v">a</span>)(<span class="v">x</span> − <span class="v">a</span>)</div><div><b>Linear approximation</b><span class="n">The tangent line, used to estimate nearby values.</span></div></li>
+  </ul></div>
+  <h2 class="out" id="practice">Test yourself</h2>
+  <div class="card">
+    <div class="q"><div class="m"><span class="fr"><span>d</span><span>dx</span></span> [sin(3<span class="v">x</span>)] =</div><ol><li>cos(3<span class="v">x</span>)</li><li>3 cos(3<span class="v">x</span>)</li><li>−3 cos(3<span class="v">x</span>)</li><li>3 sin(3<span class="v">x</span>)</li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> Chain rule: the derivative of the inside, 3x, is 3.</p></details></div>
+    <div class="q"><div class="m"><span class="fr"><span>d</span><span>dx</span></span> (3<span class="v">x</span> + 1)<sup>4</sup> =</div><ol><li>4(3<span class="v">x</span> + 1)<sup>3</sup></li><li>12(3<span class="v">x</span> + 1)<sup>3</sup></li><li>12(3<span class="v">x</span> + 1)<sup>4</sup></li><li>3(3<span class="v">x</span> + 1)<sup>3</sup></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> Chain rule: 4(3x + 1)³ times the inside derivative 3.</p></details></div>
+    <div class="q"><div class="m">If <span class="v">x</span><sup>2</sup> + <span class="v">y</span><sup>2</sup> = 25, then <span class="fr"><span><span class="v">dy</span></span><span><span class="v">dx</span></span></span> at (3, 4) is</div><ol><li><span class="fr"><span>3</span><span>4</span></span></li><li>−<span class="fr"><span>3</span><span>4</span></span></li><li><span class="fr"><span>4</span><span>3</span></span></li><li>−<span class="fr"><span>4</span><span>3</span></span></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> Implicit differentiation: 2x + 2y·y′ = 0, so y′ = −<span class="fr frx"><span>x</span><span>y</span></span> = −<span class="fr frx"><span>3</span><span>4</span></span>.</p></details></div>
+    <div class="q"><div class="m">The tangent line to <span class="v">y</span> = <span class="v">x</span><sup>3</sup> − 6<span class="v">x</span> at <span class="v">x</span> = 1 is</div><ol><li><span class="v">y</span> = −3<span class="v">x</span> − 2</li><li><span class="v">y</span> = −3<span class="v">x</span> + 2</li><li><span class="v">y</span> = 3<span class="v">x</span> − 8</li><li><span class="v">y</span> = −5<span class="v">x</span></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: A.</span> The point is (1, −5) and the slope is 3(1)² − 6 = −3, so y + 5 = −3(x − 1).</p></details></div>
+    <div class="q"><div class="m">If <span class="v">f</span>(<span class="v">x</span>) = <span class="v">x</span><sup>3</sup> + <span class="v">x</span>, then (<span class="v">f</span><sup>−1</sup>)′(2) =</div><ol><li><span class="fr"><span>1</span><span>13</span></span></li><li><span class="fr"><span>1</span><span>4</span></span></li><li>4</li><li><span class="fr"><span>1</span><span>2</span></span></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: B.</span> f(1) = 2, so f⁻¹(2) = 1. Then (f⁻¹)′(2) = <span class="fr frx"><span>1</span><span>f′(1)</span></span> = <span class="fr frx"><span>1</span><span>3 + 1</span></span> = <span class="fr frx"><span>1</span><span>4</span></span>.</p></details></div>
+    <div class="q"><div class="m"><span class="fr"><span>d</span><span>dx</span></span> <span class="v">x</span><sup>x</sup> (<span class="v">x</span> > 0) =</div><ol><li><span class="v">x</span> · <span class="v">x</span><sup>x−1</sup></li><li><span class="v">x</span><sup>x</sup> ln <span class="v">x</span></li><li><span class="v">x</span><sup>x</sup>(ln <span class="v">x</span> + 1)</li><li><span class="v">x</span><sup>x</sup></li></ol>
+      <details><summary>Check your answer</summary><p><span class="ans">Answer: C.</span> Take logs: ln y = x ln x, so <span class="fr frx"><span>y′</span><span>y</span></span> = ln x + 1 and y′ = xˣ(ln x + 1).</p></details></div>
+  </div>
+  <div class="card"><h2>More practice</h2><p>The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.</p><div class="btns"><a class="btn" href="./#derivatives">Study this topic interactively</a><a class="btn ghost" href="./#formulas">All formulas</a></div></div>
+  <h2 class="out">Other topics</h2>
+  <ul class="others"><li><a href="limits.html"><b>Limits</b><span>Where calculus starts: what a function approaches.</span></a></li><li><a href="integrals.html"><b>Integrals</b><span>Accumulation and antiderivatives.</span></a></li><li><a href="applications.html"><b>Applications</b><span>Area, volume, motion and differential equations.</span></a></li><li><a href="series.html"><b>Series (BC)</b><span>BC topics.</span></a></li></ul>
+</main>
+<footer><p>Professor Calc is a free AP Calculus AB and BC study site, made by <a href="./about.html">Anar Anand</a>.</p><p>Lessons draw on OpenStax Calculus Volumes 1 and 2 (Gilbert Strang, Edwin Herman et al.), licensed CC BY-NC-SA 4.0. Lesson text on this site is shared under the same license.</p></footer>
+<script>
+// open the main site in the language of this page
+document.querySelectorAll("a[href^='./']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "en"); } catch (e) {} }); });
+</script>
+</body>
+</html>
