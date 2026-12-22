@@ -75,4 +75,116 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://professorcalc.com/chain-rule.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/chain-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/chain-rule.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/chain-rule.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/chain-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/chain-rule.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/implicit-differentiation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/implicit-differentiation.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/implicit-differentiation.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/implicit-differentiation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/implicit-differentiation.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/implicit-differentiation.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/lhopitals-rule.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/lhopitals-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/lhopitals-rule.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/lhopitals-rule.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/lhopitals-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/lhopitals-rule.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/related-rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/related-rates.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/related-rates.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/related-rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/related-rates.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/related-rates.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/optimization.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/optimization.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/optimization.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/optimization.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/optimization.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/optimization.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/u-substitution.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/u-substitution.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/u-substitution.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/u-substitution.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/u-substitution.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/u-substitution.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/disk-washer-method.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/disk-washer-method.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/disk-washer-method.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/disk-washer-method.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/disk-washer-method.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/disk-washer-method.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/convergence-tests.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/convergence-tests.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/convergence-tests.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://professorcalc.com/mn/convergence-tests.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://professorcalc.com/convergence-tests.html"/>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://professorcalc.com/mn/convergence-tests.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

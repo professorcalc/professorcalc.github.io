@@ -1,8 +1,10 @@
-// Builds the topic pages (limits.html, mn/limits.html, ...) and sitemap.xml from the lessons inside index.html.
+// Builds the topic pages (limits.html, mn/limits.html, ...) and sitemap.xml from the lessons inside index.html,
+// and the narrower pages (chain-rule.html, mn/chain-rule.html, ...) from tools/guides.mjs.
 // After changing a lesson, example, formula or question in index.html, run:  node tools/build-topic-pages.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { GUIDES } from "./guides.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const html = readFileSync(root + "index.html", "utf8");
@@ -71,10 +73,10 @@ const PAGE = {
 const UI = {
   en: { toc: "On this page", start: "Study this topic interactively", formulas: "All formulas", check: "Check your answer", ans: "Answer:", other: "Other topics",
     more: "More practice", moreD: "The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.",
-    home: "Home" },
+    home: "Home", deeper: "One idea at a time", more1: "More on this:", spot: "Practice questions", steps: "How to do it", mist: "Common mistakes", wrong: "Wrong", right: "Right", exam: "On the AP exam", rel: "Related pages", part: "Part of" },
   mn: { toc: "Энэ хуудсанд", start: "Энэ сэдвийг интерактивээр үзэх", formulas: "Бүх томьёо", check: "Хариугаа шалгах", ans: "Хариу:", other: "Бусад сэдэв",
     more: "Нэмэлт дасгал", moreD: "Үндсэн сайт дээр энэ сэдвийн илүү олон асуулт, чирж болдог график, үнэлгээний удирдамжтай нээлттэй асуултууд бий. Үнэгүй бөгөөд эхлэхэд бүртгэл хэрэггүй.",
-    home: "Нүүр" }
+    home: "Нүүр", deeper: "Нэг санааг дэлгэрэнгүй", more1: "Дэлгэрэнгүй:", spot: "Дасгал асуултууд", steps: "Хэрхэн бодох вэ", mist: "Түгээмэл алдаа", wrong: "Буруу", right: "Зөв", exam: "AP шалгалт дээр", rel: "Холбоотой хуудсууд", part: "Сэдэв:" }
 };
 
 /* ---------- figures ---------- */
@@ -103,53 +105,17 @@ function pickQuestions(id){
   const level = q => q.d || DIFF[q.id] || 2, all = Q.filter(q => q.tp === id && !q.calc);
   return [1, 2, 3].flatMap(d => all.filter(q => level(q) === d).slice(0, 2));
 }
-function page(id, lang){
-  const P = { ...PAGE[id].en, ...PAGE[id][lang] }, U = UI[lang], sec = sections.find(s => s.id === id);
-  const L = o => o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en;
-  const t = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), STR[lang][k]);
-  const h1 = lang === "en" ? P.h1 : L(sec.name), lede = lang === "en" ? P.lede : L(sec.note);
-  const up = lang === "mn" ? "../" : "./", app = `${up}#${id}`, other = lang === "mn" ? "en" : "mn";
+function shell({ id, lang, title, desc, ld, body, from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
+  const U = UI[lang], up = lang === "mn" ? "../" : "./", other = lang === "mn" ? "en" : "mn";
   const otherHref = lang === "mn" ? `../${id}.html` : `mn/${id}.html`;
-  const tag = bc => bc ? '<span class="tag">BC</span>' : "";
-  const ld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "LearningResource", name: h1, description: P.desc, url: url(id, lang), inLanguage: lang, isAccessibleForFree: true, learningResourceType: "Lesson", educationalLevel: "High school",
-      about: { "@type": "Thing", name: "AP Calculus" }, license: "https://creativecommons.org/licenses/by-nc-sa/4.0/", isPartOf: { "@id": SITE + "#website" }, author: { "@id": SITE + "#anar" }, publisher: { "@id": SITE + "#org" } },
-    { "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Professor Calc", item: SITE }, { "@type": "ListItem", position: 2, name: h1, item: url(id, lang) }] }] };
-
-  const lessons = LESSONS[id].map((ls, i) => { const [vol, ch] = ls.r.split("·"); return `
-  <article class="card" id="lesson-${i + 1}">
-    <p class="unit">${t("apUnit", { n: ls.u })}${tag(ls.bc)}</p>
-    <h3>${esc(L(ls.t))}</h3>
-    <p>${fx(L(ls.idea))}</p>
-    <h4>${t("lHow")}</h4>
-    <ol class="steps">${ls.steps.map(s => `<li>${fx(L(s))}</li>`).join("")}</ol>
-    <div class="ex"><p class="lbl">${t("lExample")}</p><div class="m">${L(ls.ex.q)}</div><div class="m">→ ${fx(L(ls.ex.a))}</div></div>
-    <p class="warn"><b>${t("lWatch")}</b> ${fx(L(ls.warn))}</p>
-    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-${vol}" rel="noopener">${t("lRead", { v: vol, s: ch })}</a></p>
-  </article>`; }).join("");
-
-  const worked = (WX[id] || []).map((ex, i) => `
-  <article class="card">
-    <h3>${t("wxEx", { i: i + 1 })}</h3>
-    <div class="m">${L(ex.q)}</div>
-    <ol class="steps">${ex.s.map(s => `<li><div class="m">${L(s[0])}</div><div class="n">${fx(L(s[1]))}</div></li>`).join("")}</ol>
-  </article>`).join("");
-
-  const formulas = F.filter(r => r[0] === id).map(r => `<li><div class="m">${L(r[3])}</div><div><b>${esc(L(r[2]))}${tag(r[1] === "BC")}</b>${L(r[4]) ? `<span class="n">${fx(L(r[4]))}</span>` : ""}</div></li>`).join("\n    ");
-
-  const practice = pickQuestions(id).map(q => `
-    <div class="q"><div class="m">${L(q.q)}</div><ol>${q.o.map(o => `<li>${L(o)}</li>`).join("")}</ol>
-      <details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCDE"[q.a]}.</span> ${fx(L(q.e))}</p></details></div>`).join("");
-
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script. -->
-<title>${esc(P.title)}</title>
-<meta name="description" content="${esc(P.desc)}">
+<!-- ${from} -->
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url(id, lang)}">
 <link rel="alternate" hreflang="en" href="${url(id, "en")}">
 <link rel="alternate" hreflang="mn" href="${url(id, "mn")}">
@@ -157,8 +123,8 @@ function page(id, lang){
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Professor Calc">
 <meta property="og:url" content="${url(id, lang)}">
-<meta property="og:title" content="${esc(P.title)}">
-<meta property="og:description" content="${esc(P.desc)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070D24">
@@ -176,7 +142,60 @@ function page(id, lang){
   <nav><a href="${up}">${U.home}</a><a href="${otherHref}" lang="${other}" hreflang="${other}" data-lang="${other}">${other === "mn" ? "Монгол" : "English"}</a></nav>
 </header>
 <main>
-  <div class="head">
+${body}
+</main>
+<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p></footer>
+<script>
+// hide the placement test line once it has been taken
+try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}
+// open the main site in the language of this page
+document.querySelectorAll("a[href^='${up}']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "${lang}"); } catch (e) {} }); });
+</script>
+</body>
+</html>
+`;
+}
+
+function page(id, lang){
+  const P = { ...PAGE[id].en, ...PAGE[id][lang] }, U = UI[lang], sec = sections.find(s => s.id === id);
+  const L = o => o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en;
+  const t = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), STR[lang][k]);
+  const h1 = lang === "en" ? P.h1 : L(sec.name), lede = lang === "en" ? P.lede : L(sec.note);
+  const up = lang === "mn" ? "../" : "./", app = `${up}#${id}`;
+  const tag = bc => bc ? '<span class="tag">BC</span>' : "";
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "LearningResource", name: h1, description: P.desc, url: url(id, lang), inLanguage: lang, isAccessibleForFree: true, learningResourceType: "Lesson", educationalLevel: "High school",
+      about: { "@type": "Thing", name: "AP Calculus" }, license: "https://creativecommons.org/licenses/by-nc-sa/4.0/", isPartOf: { "@id": SITE + "#website" }, author: { "@id": SITE + "#anar" }, publisher: { "@id": SITE + "#org" } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Professor Calc", item: SITE }, { "@type": "ListItem", position: 2, name: h1, item: url(id, lang) }] }] };
+
+  const lessons = LESSONS[id].map((ls, i) => { const [vol, ch] = ls.r.split("·"); return `
+  <article class="card" id="lesson-${i + 1}">
+    <p class="unit">${t("apUnit", { n: ls.u })}${tag(ls.bc)}</p>
+    <h3>${esc(L(ls.t))}</h3>
+    <p>${fx(L(ls.idea))}</p>
+    <h4>${t("lHow")}</h4>
+    <ol class="steps">${ls.steps.map(s => `<li>${fx(L(s))}</li>`).join("")}</ol>
+    <div class="ex"><p class="lbl">${t("lExample")}</p><div class="m">${L(ls.ex.q)}</div><div class="m">→ ${fx(L(ls.ex.a))}</div></div>
+    <p class="warn"><b>${t("lWatch")}</b> ${fx(L(ls.warn))}</p>
+    <p class="n"><a href="https://openstax.org/details/books/calculus-volume-${vol}" rel="noopener">${t("lRead", { v: vol, s: ch })}</a></p>${GUIDES.filter(g => g.parent === id && g.lesson === i + 1).map(g => `
+    <p class="n"><b>${U.more1}</b> <a href="${g.id}.html">${esc(pick(g.name, lang))}</a></p>`).join("")}
+  </article>`; }).join("");
+
+  const worked = (WX[id] || []).map((ex, i) => `
+  <article class="card">
+    <h3>${t("wxEx", { i: i + 1 })}</h3>
+    <div class="m">${L(ex.q)}</div>
+    <ol class="steps">${ex.s.map(s => `<li><div class="m">${L(s[0])}</div><div class="n">${fx(L(s[1]))}</div></li>`).join("")}</ol>
+  </article>`).join("");
+
+  const formulas = F.filter(r => r[0] === id).map(r => `<li><div class="m">${L(r[3])}</div><div><b>${esc(L(r[2]))}${tag(r[1] === "BC")}</b>${L(r[4]) ? `<span class="n">${fx(L(r[4]))}</span>` : ""}</div></li>`).join("\n    ");
+
+  const practice = pickQuestions(id).map(q => `
+    <div class="q"><div class="m">${L(q.q)}</div><ol>${q.o.map(o => `<li>${L(o)}</li>`).join("")}</ol>
+      <details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCDE"[q.a]}.</span> ${fx(L(q.e))}</p></details></div>`).join("");
+
+  return shell({ id, lang, title: P.title, desc: P.desc, ld, body: `  <div class="head">
     <h1>${esc(h1)}</h1>
     <p class="lede">${esc(lede)}</p>
     <div class="btns"><a class="btn" href="${app}">${U.start}</a><a class="btn ghost" href="#practice">${t("tPractice")}</a></div>
@@ -197,19 +216,170 @@ function page(id, lang){
   <div class="card">${practice}
   </div>
   <div class="card"><h2>${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a><a class="btn ghost" href="${up}#formulas">${U.formulas}</a></div></div>
+  <h2 class="out">${U.deeper}</h2>
+  <ul class="others">${GUIDES.filter(g => g.parent === id || g.also === id).map(g => guideLink(g, lang)).join("")}</ul>
   <h2 class="out">${U.other}</h2>
-  <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}.html"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>
-</main>
-<footer><p class="sig">${t("sig")}</p><p>${t("footSrc")}</p></footer>
-<script>
-// hide the placement test line once it has been taken
-try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}
-// open the main site in the language of this page
-document.querySelectorAll("a[href^='${up}']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "${lang}"); } catch (e) {} }); });
-</script>
-</body>
-</html>
-`;
+  <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}.html"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>` });
+}
+
+/* ---------- the narrower pages ---------- */
+const pick = (o, lang) => Array.isArray(o) ? o[lang === "mn" ? 1 : 0] : o;
+const FN = new Set(["sin", "cos", "tan", "sec", "csc", "cot", "ln", "lim"]);
+function group(s, i){ // s[i] is "{": returns [inside, index after "}"]
+  if (s[i] !== "{") throw new Error(`Expected { at ${i} in: ${s}`);
+  let depth = 0;
+  for (let k = i; k < s.length; k++) { if (s[k] === "{") depth++; else if (s[k] === "}" && --depth === 0) return [s.slice(i + 1, k), k + 1]; }
+  throw new Error(`Missing } in: ${s}`);
+}
+function math(s){
+  let out = "", i = 0;
+  const arg = () => { const [g, n] = group(s, i); i = n; return g; };
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "\\") {
+      const name = s[i + 1]; i += 2;
+      if (name === "f") { const n = arg(), d = arg(); out += `<span class="fr"><span>${math(n)}</span><span>${math(d)}</span></span>`; }
+      else if (name === "r") out += `√<span class="rt">${math(arg())}</span>`;
+      else if (name === "L") out += `<span class="lim">lim<span>${math(arg())}</span></span>`;
+      else if (name === "i") out += '<span class="int"><span class="sym">∫</span></span>';
+      else if (name === "I") { const lo = arg(), hi = arg(); out += `<span class="int"><span class="sym">∫</span><span class="bd"><span>${math(hi)}</span><span>${math(lo)}</span></span></span>`; }
+      else if (name === "S") { const lo = arg(), hi = arg(); out += `<span class="sum"><small>${math(hi)}</small><span class="s">Σ</span><small>${math(lo)}</small></span>`; }
+      else if (name === "t") out += esc(arg());
+      else throw new Error(`Unknown \\${name} in: ${s}`);
+    } else if (c === "^" || c === "_") {
+      i++; const tag = c === "^" ? "sup" : "sub";
+      if (s[i] === "{") out += `<${tag}>${math(arg())}</${tag}>`; else out += `<${tag}>${math(s[i++])}</${tag}>`;
+    } else if (/[A-Za-z]/.test(c)) {
+      const w = s.slice(i).match(/^[A-Za-z]+/)[0]; i += w.length;
+      out += FN.has(w) ? w + (/^ ?[A-Za-zθ0-9\\]/.test(s.slice(i)) ? " " : "") : `<span class="v">${w}</span>`;
+      if (FN.has(w) && s[i] === " ") i++;
+    } else if (c === " " && s[i + 1] === " ") { out += "&emsp;"; while (s[i] === " ") i++; }
+    else { out += esc(c); i++; }
+  }
+  return out;
+}
+// prose with $math$ in it
+function rich(s){
+  const parts = s.split("$");
+  if (parts.length % 2 === 0) throw new Error(`Unpaired $ in: ${s}`);
+  return parts.map((p, i) => i % 2 ? `<span class="im">${math(p)}</span>` : esc(p)).join("");
+}
+const guideLink = (g, lang) => `<li><a href="${g.id}.html"><b>${esc(pick(g.name, lang))}${g.bc ? '<i class="tag">BC</i>' : ""}</b><span>${esc(pick(g.hook, lang))}</span></a></li>`;
+
+function guideFig(id, alt, lang){
+  const INK = "#F3ECDD", PEN = "#F4604E", GREY = "#7083BD", NOTE = "#A9B3D0", GOLD = "#E2C58C", FILL = "rgba(226,197,140,.22)", DOTS = 'stroke-width="5" stroke-dasharray="0 8.5"', DASH = 'stroke-dasharray="6 6"';
+  const n = v => +v.toFixed(1);
+  // a set of axes: box in graph units, drawn inside the pixel rectangle px
+  const plot = (box, px = [0, 0, W, H]) => {
+    const X = x => n(px[0] + (x - box[0]) / (box[1] - box[0]) * px[2]), Y = y => n(px[1] + px[3] - (y - box[2]) / (box[3] - box[2]) * px[3]);
+    const param = (f, a, b, k = 90) => Array.from({ length: k + 1 }, (_, i) => { const [x, y] = f(a + (b - a) * i / k); return (i ? "L" : "M") + X(x) + " " + Y(y); }).join("");
+    return { X, Y, param,
+      axes: `<path d="M${X(box[0])} ${Y(0)}L${X(box[1])} ${Y(0)}M${X(0)} ${Y(box[2])}L${X(0)} ${Y(box[3])}" fill="none" stroke="${GREY}" stroke-width="1.5"/>`,
+      line: (f, a, b, c, extra = "") => `<path d="${param(x => [x, f(x)], a, b)}" fill="none" stroke="${c}" ${DOTS} stroke-linecap="round" ${extra}/>`,
+      area: (hi, lo, a, b) => `<path d="${param(x => [x, hi(x)], a, b)}${param(x => [x, lo(x)], b, a).replace("M", "L")}Z" fill="${FILL}"/>`,
+      seg: (x1, y1, x2, y2, c = GREY, extra = "", w = 1.5) => `<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`,
+      dot: (x, y, c = PEN, r = 6) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${c}"/>`,
+      txt: (x, y, s, c = NOTE, anchor = "start") => text(X(x), Y(y), s, c, anchor) };
+  };
+  const text = (x, y, s, c = NOTE, anchor = "middle", size = 19) => `<text x="${n(x)}" y="${n(y)}" fill="${c}" text-anchor="${anchor}" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="${size}">${s}</text>`;
+  let s = "";
+  if (id === "chain-rule") {
+    [["x", "", 70], ["u", "3x² + 1", 280], ["y", "u⁵", 490]].forEach(([v, d, x]) => { s += `<circle cx="${x}" cy="160" r="46" fill="#18244F" stroke="${INK}" stroke-width="3"/>` + text(x, d ? 156 : 168, v, INK, "middle", 28) + (d ? text(x, 182, d, NOTE, "middle", 18) : ""); });
+    [[122, 228, "× 6x"], [332, 438, "× 5u⁴"]].forEach(([a, b, l]) => { s += `<path d="M${a} 160L${b} 160M${b - 12} 152L${b} 160L${b - 12} 168" fill="none" stroke="${PEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` + text((a + b) / 2, 142, l, PEN, "middle", 22); });
+    s += `<path d="M70 226C70 280 490 280 490 226" fill="none" stroke="${GOLD}" stroke-width="3"/>` + text(280, 252, "5u⁴ · 6x", INK, "middle", 22);
+  }
+  if (id === "implicit-differentiation") {
+    const p = plot([-5.04, 5.04, -2.7, 2.7]);
+    s = p.axes + `<path d="${p.param(t => { const a = Math.sqrt(3) * Math.cos(t), b = Math.sin(t); return [a + b, a - b]; }, 0, 2 * Math.PI, 120)}Z" fill="none" stroke="${INK}" ${DOTS} stroke-linecap="round"/>`
+      + p.seg(-.6, 2, 2.6, 2, PEN, "", 3) + p.seg(-2.6, -2, .6, -2, PEN, "", 3) + p.dot(1, 2) + p.dot(-1, -2)
+      + p.txt(1.15, 2.2, "(1, 2)", PEN) + p.txt(-1.15, -2.5, "(−1, −2)", PEN, "end") + p.txt(2.1, .5, "x² − xy + y² = 3", INK);
+  }
+  if (id === "lhopitals-rule") {
+    const p = plot([-.5, 3.2, -1.3, 1.75]);
+    s = p.axes + p.line(x => x - 1, -.2, 2.6, PEN) + p.line(Math.log, .29, 3.1, INK) + p.dot(1, 0, INK) + p.txt(1.02, -.24, "1") + p.txt(1.75, 1.2, "x − 1", PEN, "end") + p.txt(2.55, .68, "ln x", INK);
+  }
+  if (id === "related-rates") {
+    const cx = 250, top = 40, bot = 275, R = 118, w = 135, r = R * (bot - w) / (bot - top);
+    s = `<path d="M${n(cx - r)} ${w}L${cx} ${bot}L${n(cx + r)} ${w}Z" fill="${FILL}"/><ellipse cx="${cx}" cy="${w}" rx="${n(r)}" ry="13" fill="#4A4A55" stroke="${GOLD}" stroke-width="2"/>`
+      + `<ellipse cx="${cx}" cy="${top}" rx="${R}" ry="20" fill="none" stroke="${INK}" stroke-width="3"/><path d="M${cx - R} ${top}L${cx} ${bot}L${cx + R} ${top}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`
+      + `<path d="M${cx} ${w}L${n(cx + r)} ${w}" stroke="${PEN}" stroke-width="3"/><path d="M${cx} ${w}L${cx} ${bot}" stroke="${PEN}" stroke-width="2" ${DASH}/>`
+      + text(cx + r / 2, w - 17, "r", PEN) + text(cx - 14, 205, "h", PEN) + `<path d="M${cx} ${top}L${cx + R} ${top}" stroke="${GREY}" stroke-width="1.5" ${DASH}/>` + text(cx + R / 2, top + 15, "5", NOTE, "middle", 17)
+      + `<path d="M400 ${top}L400 ${bot}M392 ${top}L408 ${top}M392 ${bot}L408 ${bot}" stroke="${GREY}" stroke-width="1.5"/>` + text(422, 163, "10", NOTE);
+  }
+  if (id === "optimization") {
+    const p = plot([-1, 7.4, -22, 152]), V = x => x * (12 - 2 * x) ** 2;
+    s = p.axes + p.seg(2, 0, 2, 128, GREY, DASH) + p.seg(.9, 128, 3.1, 128, PEN, "", 3) + p.line(V, 0, 6, INK) + p.dot(2, 128) + p.dot(0, 0, INK, 5) + p.dot(6, 0, INK, 5)
+      + p.txt(2, -15, "2", NOTE, "middle") + p.txt(6, -15, "6", NOTE, "middle") + p.txt(3.25, 128, "V(2) = 128", PEN) + p.txt(4.1, 72, "V = x(12 − 2x)²", INK);
+  }
+  if (id === "u-substitution") {
+    const l = plot([-.3, 2.3, -.18, 1.25], [0, 20, 250, 260]), r = plot([-.4, 5.6, -.18, 1.25], [300, 20, 260, 260]), f = x => 2 * x / (x * x + 1), g = u => 1 / u;
+    s = l.area(f, () => 0, 0, 2) + l.axes + l.line(f, 0, 2.2, INK) + l.txt(2, -.13, "2", NOTE, "middle") + l.txt(.12, -.13, "0") + l.txt(.75, .4, "ln 5", PEN) + l.txt(1.05, 1.1, "2x/(x² + 1)", INK)
+      + r.area(g, () => 0, 1, 5) + r.axes + r.line(g, .82, 5.5, INK) + r.txt(1, -.13, "1", NOTE, "middle") + r.txt(5, -.13, "5", NOTE, "middle") + r.txt(1.35, .22, "ln 5", PEN) + r.txt(1.6, .8, "1/u", INK)
+      + text(276, 140, "=", PEN, "middle", 30);
+  }
+  if (id === "disk-washer-method") {
+    const p = plot([-.15, 1.2, -.14, 1.15], [10, 10, 270, 280]), hi = x => x, lo = x => x * x;
+    s = p.area(hi, lo, 0, 1) + p.axes + p.line(hi, 0, 1.08, PEN) + p.line(lo, 0, 1.05, INK) + p.seg(.6, .36, .6, .6, INK, "", 7) + p.seg(.6, 0, .6, .36, GREY, DASH) + p.txt(.3, .55, "y = x", PEN, "middle") + p.txt(.76, .36, "y = x²", INK) + p.txt(.6, -.11, "x", NOTE, "middle");
+    s += `<path d="M320 150L346 150M338 143L346 150L338 157" fill="none" stroke="${GREY}" stroke-width="2.5"/>`;
+    const cx = 455, cy = 150, Ro = 92, ri = 55;
+    s += `<path fill-rule="evenodd" d="M${cx - Ro} ${cy}a${Ro} ${Ro} 0 1 0 ${2 * Ro} 0a${Ro} ${Ro} 0 1 0 ${-2 * Ro} 0ZM${cx - ri} ${cy}a${ri} ${ri} 0 1 0 ${2 * ri} 0a${ri} ${ri} 0 1 0 ${-2 * ri} 0Z" fill="${FILL}" stroke="${INK}" stroke-width="2.5"/>`
+      + `<path d="M${cx} ${cy}L${cx} ${cy - Ro}" stroke="${PEN}" stroke-width="3"/><path d="M${cx} ${cy}L${cx + ri} ${cy}" stroke="${INK}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${INK}"/>` + text(cx - 14, cy - 22, "R", PEN) + text(cx + 28, cy + 21, "r", INK);
+  }
+  if (id === "convergence-tests") {
+    const p = plot([-1.2, 21, -.45, 4.1]); let a = 0, b = 0; s = p.axes + p.seg(0, Math.PI ** 2 / 6, 20.5, Math.PI ** 2 / 6, GOLD, DASH, 2.5);
+    for (let k = 1; k <= 20; k++) { a += 1 / k; b += 1 / k ** 2; s += p.dot(k, a, PEN, 5) + p.dot(k, b, INK, 5); }
+    s += p.txt(9, 3.35, "Σ 1/n", PEN, "end") + p.txt(12, 1.1, "Σ 1/n²", INK) + p.txt(20, -.36, "n = 20", NOTE, "end");
+  }
+  const box = id === "chain-rule" ? "0 90 560 195" : `0 0 ${W} ${H}`;
+  return `<figure class="card fig"><svg viewBox="${box}" role="img" aria-label="${esc(alt)}">${s}</svg><figcaption>${esc(alt)}</figcaption></figure>`;
+}
+
+function guide(g, lang){
+  const L = o => pick(o, lang), U = UI[lang], S = STR[lang], up = lang === "mn" ? "../" : "./", app = `${up}#${g.parent}`;
+  const sec = sections.find(s => s.id === g.parent), secName = typeof sec.name === "string" ? sec.name : sec.name[lang] ?? sec.name.en;
+  const name = L(g.name);
+  const ld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "LearningResource", name, description: L(g.desc), url: url(g.id, lang), inLanguage: lang, isAccessibleForFree: true, learningResourceType: "Lesson", educationalLevel: "High school",
+      about: { "@type": "Thing", name: g.name[0] }, license: "https://creativecommons.org/licenses/by-nc-sa/4.0/", isPartOf: { "@id": SITE + "#website" }, author: { "@id": SITE + "#anar" }, publisher: { "@id": SITE + "#org" } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Professor Calc", item: SITE }, { "@type": "ListItem", position: 2, name: secName, item: url(g.parent, lang) }, { "@type": "ListItem", position: 3, name, item: url(g.id, lang) }] }] };
+  const wide = o => rich(L(o));
+  const examples = g.examples.map((x, i) => `
+  <article class="card" id="example-${i + 1}">
+    <h3>${i + 1}. ${esc(L(x.t))}</h3>
+    <p>${wide(x.q)}</p>
+    <ol class="steps">${x.s.map(([m, why, mMn]) => `<li><div class="m">${rich(lang === "mn" && mMn || m)}</div><div class="n">${wide(why)}</div></li>`).join("")}</ol>
+  </article>`).join("");
+  const table = `<div class="scroll"><table${g.table.phone ? ` class="${g.table.phone}"` : ""}><thead><tr>${g.table.head.map(h => `<th scope="col">${wide(h)}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(L(g.table.head[i]).replaceAll("$", ""))}">${wide(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const mistakes = g.mistakes.map(([bad, good, why]) => `
+    <div class="miss"><p><b class="no">${U.wrong}</b> ${wide(bad)}</p><p><b class="yes">${U.right}</b> ${wide(good)}</p><p class="n">${wide(why)}</p></div>`).join("");
+  const practice = g.practice.map(q => `
+    <div class="q"><div class="m">${wide(q.q)}</div><ol>${q.o.map(o => `<li>${wide(o)}</li>`).join("")}</ol>
+      <details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCD"[q.a]}.</span> ${wide(q.e)}</p></details></div>`).join("");
+  const body = `  <div class="head">
+    <p class="crumbs"><a href="${up}">${U.home}</a> › <a href="${g.parent}.html">${esc(secName)}</a> › ${esc(name)}</p>
+    <h1>${esc(name)}</h1>
+    <p class="lede">${wide(g.lede)}</p>
+    <div class="btns"><a class="btn" href="#practice">${U.spot}</a><a class="btn ghost" href="#examples">${S.tWorked}</a></div>
+  </div>
+  <div class="card rule"><p class="unit">${S.apUnit.replaceAll("{n}", g.unit)}${g.bc ? '<span class="tag">BC</span>' : ""}</p>
+    <div class="m">${rich(lang === "mn" && g.ruleMn || g.rule[0])}</div>
+    <p>${wide(g.rule[1])}</p></div>
+  ${guideFig(g.id, L(g.fig), lang)}
+  <div class="card"><h2>${U.steps}</h2><ol class="steps">${g.steps.map(x => `<li>${wide(x)}</li>`).join("")}</ol></div>
+  <div class="card"><h2>${esc(L(g.table.h))}</h2>${table}</div>
+  <h2 class="out" id="examples">${S.tWorked}</h2>${examples}
+  <h2 class="out" id="mistakes">${U.mist}</h2>
+  <div class="card">${mistakes}
+  </div>
+  <div class="card"><h2>${U.exam}</h2><ul class="exam">${g.exam.map(x => `<li>${wide(x)}</li>`).join("")}</ul></div>
+  <h2 class="out" id="practice">${U.spot}</h2>
+  <div class="card">${practice}
+  </div>
+  <div class="card"><h2>${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a><a class="btn ghost" href="${g.parent}.html">${esc(secName)}</a></div></div>
+  <h2 class="out">${U.rel}</h2>
+  <ul class="others">${g.related.map(r => guideLink(GUIDES.find(x => x.id === r), lang)).join("")}</ul>`;
+  return shell({ id: g.id, lang, title: L(g.title), desc: L(g.desc), ld, body, from: "Generated from tools/guides.mjs by tools/build-topic-pages.mjs. Change the text there, then run that script." });
 }
 
 mkdirSync(root + "mn", { recursive: true });
@@ -218,11 +388,17 @@ for (const s of sections) for (const lang of ["en", "mn"]) {
   if (/[>"\/]undefined|\[object Object\]|>null</.test(out)) throw new Error(`Bad text in ${lang} ${s.id}`);
   writeFileSync(`${root}${lang === "mn" ? "mn/" : ""}${s.id}.html`, out);
 }
+for (const g of GUIDES) for (const lang of ["en", "mn"]) {
+  for (const q of g.practice) if (q.o.length !== 4 || !(q.a in q.o)) throw new Error(`Bad practice question in ${g.id}`);
+  const out = guide(g, lang);
+  if (/[>"\/ ]undefined|\[object Object\]|>null</.test(out)) throw new Error(`Bad text in ${lang} ${g.id}`);
+  writeFileSync(`${root}${lang === "mn" ? "mn/" : ""}${g.id}.html`, out);
+}
 
 const alt = id => ["en", "mn"].map(l => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${url(id, l)}"/>`).join("");
 const entry = (loc, freq, pri, extra = "") => `  <url>\n    <loc>${loc}</loc>${extra}\n    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>\n`;
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entry(SITE, "weekly", "1.0")}${sections.flatMap(s => ["en", "mn"].map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id)))).join("")}</urlset>
+${entry(SITE, "weekly", "1.0")}${[...sections, ...GUIDES].flatMap(s => ["en", "mn"].map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id)))).join("")}</urlset>
 `);
-console.log("Built", sections.length * 2, "topic pages and sitemap.xml");
+console.log("Built", (sections.length + GUIDES.length) * 2, "topic pages and sitemap.xml");

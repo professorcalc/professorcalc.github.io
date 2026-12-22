@@ -61,6 +61,29 @@ details .ans{color:var(--ok);font-weight:700}
 footer{max-width:860px;margin:0 auto;padding:10px 20px 50px;color:#A9B3D0;font-size:.88rem}
 footer a{color:var(--gold)}
 .sig{font:500 1.5rem/1.2 "Science Gothic",system-ui,sans-serif;color:var(--gold);text-align:center;margin:0 0 16px}
+/* narrower pages (chain rule, related rates, ...) */
+.im{font-family:var(--serif);font-size:1.08em}
+.lede .im,.btns .im{font-size:1.05em}
+.rule{border-color:var(--gold)}
+.rule>.m{font-size:1.45rem}
+.rule>p:last-child,.miss p:last-child{margin-bottom:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:middle;padding:11px 16px 11px 0;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:.92rem;color:var(--grey)}
+.miss{padding:16px 0;border-top:1px solid var(--line)}
+.miss:first-child{border-top:0;padding-top:0}
+.miss p{margin:0 0 6px;overflow-x:auto;overflow-y:hidden}
+.miss b{display:inline-block;min-width:4.6em}
+.no{color:var(--pen)}
+.yes{color:var(--ok)}
+td .im{white-space:nowrap}
+@media (max-width:620px){table.stack thead{display:none}table.stack tr{display:block;padding:12px 0;border-top:1px solid var(--line)}table.stack tr:first-child{border-top:0}table.stack td{display:block;border:0;padding:3px 0}table.stack td:nth-child(2){font-weight:700}
+  table.labels thead{display:none}table.labels tr{display:block;padding:10px 0;border-top:1px solid var(--line)}table.labels tr:first-child{border-top:0}table.labels td{display:grid;grid-template-columns:7em 1fr;align-items:center;border:0;padding:3px 0}table.labels td::before{content:attr(data-h);font-size:.92rem;font-weight:500;color:var(--grey)}
+  th,td{padding-right:10px}}
+ul.exam{margin:0;padding-left:1.2em}
+ul.exam li{margin-bottom:10px}
+.others i.tag{font-style:normal;font-family:var(--sans)}
 /* math pieces, as on the main site */
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.88em;margin:0 .1em}
 .fr>span{padding:0 .25em;line-height:1.25}
