@@ -943,6 +943,25 @@ section.block#topicView{padding-top:36px}
 }
 .book .tcard:last-child{border-bottom:0 !important}
 #fbSide{background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+/* weekly study plan */
+.ptask{display:flex !important;justify-content:flex-start !important;align-items:flex-start !important;gap:12px;padding:5px 0}
+.ptask input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#16233A;cursor:pointer}
+.ptask button,.ptask>span{font:inherit;font-size:1rem;line-height:1.5;background:none;border:0;padding:0;color:#1C2433;text-align:left}
+.ptask button{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(156,47,47,.35);text-underline-offset:3px}.ptask button:hover{color:#9C2F2F}
+.ptask .done{text-decoration:line-through;text-decoration-color:#9C2F2F;color:#7A7364}
+.todo-plan{display:inline-block;margin-top:12px;color:#9C2F2F;font-weight:600}
+#planBody{max-width:820px}
+.pl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 24px !important;margin-bottom:18px}.pl-top .psub{margin:4px 0 0}.pl-top .btn{margin:0}
+.pl-form{padding:28px 30px !important}.pl-form .hint a{color:#9C2F2F;font-weight:600}
+.pl-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 18px;padding:12px 16px;border:1.5px dashed rgba(201,162,90,.7);border-radius:4px}.pl-note p{margin:0;flex:1 1 320px}
+#planBody .lessons{margin-bottom:20px}
+.pweek .ltitle small{display:block;margin-top:3px;font:400 .88rem var(--sans);color:#5E574A}.pweek .ltitle b{color:#9C2F2F}
+.pweek.now{outline:2px solid #E2C58C;outline-offset:2px}
+.pcount{font:700 1.3rem var(--hand);color:#9C2F2F;white-space:nowrap}
+.ptasks{list-style:none;margin:0;padding:0 18px 18px 62px}
+@media (max-width:560px){.ptasks{padding:0 16px 16px}.pl-form{padding:22px 18px !important}}
+.pl-exam{font:600 1.5rem var(--hand);color:var(--gold-hi);margin:0 0 16px}
+.pl-save{font-size:.92rem;color:var(--graphite)}.pl-save button{font:inherit;background:none;border:0;padding:0;color:var(--gold-hi);text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1062,6 +1081,7 @@ section.block#topicView{padding-top:36px}
   <a class="brand" href="#home"><span class="mk" aria-hidden="true">∂</span><span class="lbl">Professor Calc<small class="tagline" data-i18n="tagline">my calc notebook</small></span></a>
   <nav class="snav">
     <a class="nav-item" href="#home" data-view="home"><span class="ico">⌂</span><span class="lbl" data-i18n="navHome">Home</span></a>
+    <a class="nav-item" href="#plan" data-view="plan"><span class="ico">✓</span><span class="lbl" data-i18n="navPlan">Study plan</span></a>
     <p class="nav-h" data-i18n="navTopics">Topics</p>
     <div id="navTopics"></div>
     <p class="nav-h" data-i18n="navTools">Study tools</p>
@@ -1117,10 +1137,11 @@ section.block#topicView{padding-top:36px}
       </div>
       <div class="under">
         <div class="sticky" id="countdown" role="timer"></div>
-        <div class="panel lined taped tilt-r todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
+        <div class="panel lined taped tilt-r todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul><a class="todo-plan" id="todoPlan" href="#plan"></a></div>
       </div>
       <h2 class="hh" data-i18n="toolsH">Study tools</h2>
       <div class="tools">
+        <a class="tool" href="#plan"><span class="ico big">✓</span><b data-i18n="navPlan"></b><span data-i18n="toolPlan"></span></a>
         <a class="tool" href="#formulas"><span class="ico big">≡</span><b data-i18n="navFormulas"></b><span data-i18n="toolFormulas"></span></a>
         <a class="tool" href="#graph"><span class="ico big">y=</span><b data-i18n="navGraph"></b><span data-i18n="toolGraph"></span></a>
         <a class="tool" href="#notes"><span class="ico big">¶</span><b data-i18n="nbTitleH"></b><span data-i18n="toolNotes"></span></a>
@@ -1163,6 +1184,15 @@ section.block#topicView{padding-top:36px}
     </div>
   </section>
 
+
+  <!-- ================= STUDY PLAN ================= -->
+  <section class="block view" id="plan" data-view="plan" hidden>
+    <div class="wrap">
+      <h2 data-i18n="plTitle">Your study plan</h2>
+      <p class="sub" data-i18n="plSub"></p>
+      <div id="planBody"></div>
+    </div>
+  </section>
 
   <!-- ================= FORMULAS ================= -->
   <section class="block view" id="formulas" data-view="formulas" hidden>
@@ -1529,6 +1559,19 @@ en: {
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
   sig:"made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4", tagline:"my calc notebook",
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
+  navPlan:"Study plan", toolPlan:"What to do each week until the exam.",
+  plTitle:"Your study plan", plSub:"What to do each week, from now until the exam on May 10. Tap a task to open it, and tick it when you’re done.",
+  plExamQ:"Which exam are you taking?", plFirstQ:"Which topic do you want to start with?", plMake:"Make my plan", plUpdate:"Update my plan",
+  plNoTest:"Not sure where to start?", plSugTest:"Your placement test says to start with {topic}. It’s the earliest topic you still need, and later topics build on it. You can pick another one.",
+  plSugPractice:"From your practice so far, {topic} is a good place to start. You can pick another one.",
+  plKeeps:"The plan starts again from this week. Lessons you’ve ticked stay finished.",
+  plWeekOf:"Week {i} of {n}", plAbout:"Calculus {lvl}, starting with {topic}.", plCount:"{d} of {n} tasks done.", plNow:"this week", plChange:"Change my plan",
+  plMove:"You’ve taken the placement test since you made this plan. It says to start with {topic}.", plMoveYes:"Update my plan", plMoveNo:"Keep it as it is",
+  plLate:"Tasks left from earlier weeks: {n}. You can spread the lessons you haven’t done over the weeks that are left.", plAgain:"Re-plan from this week",
+  plReview:"Review", plLast:"Last week before the exam", plExam:"Mon, May 10, 8:00 AM: exam day. Good luck! ♡",
+  plSave:"Your plan is saved on this device only.", plCard:"Week {i}: {t}", plSeeAll:"See the whole plan", plOffer:"Make a week-by-week plan to May 10", plFromTest:"Make my study plan",
+  plLesson:"Lesson: {t}", plKey:"Key formulas: {topic}", plWorked:"Worked examples: {topic}", plPractice:"Practice 10 questions: {topic}", plFr:"Free response: {t}", plMistakes:"Retry my mistakes",
+  plMock:"Take a mock exam", plCalc:"Practice the calculator section", plWeak:"Practice my weakest topic: {topic}", plMixed:"Practice 10 mixed questions", plFrq:"Past exam questions: {y} {lvl}", plSheet:"Read through the formula sheet", plRest:"Rest and sleep well the night before",
   todoT:"This week’s to-do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
   privDate:"Last updated: November 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
@@ -1662,6 +1705,19 @@ mn: {
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
   sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч Anar Anand ♡-тэйгээр бүтээв", tagline:"миний калкулусын дэвтэр",
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
+  navPlan:"Суралцах төлөвлөгөө", toolPlan:"Шалгалт хүртэл долоо хоног бүр юу хийх вэ.",
+  plTitle:"Таны суралцах төлөвлөгөө", plSub:"Одооноос 5-р сарын 10-ны шалгалт хүртэл долоо хоног бүр хийх зүйлс. Даалгавар дээр дарж нээгээд, дуусгасныхаа дараа тэмдэглээрэй.",
+  plExamQ:"Аль шалгалтыг өгөх вэ?", plFirstQ:"Аль сэдвээс эхлэх вэ?", plMake:"Төлөвлөгөө гаргах", plUpdate:"Төлөвлөгөөгөө шинэчлэх",
+  plNoTest:"Хаанаас эхлэхээ мэдэхгүй байна уу?", plSugTest:"Түвшин тогтоох тестийн дүнгээр {topic} сэдвээс эхлэхийг зөвлөж байна. Энэ нь танд давтах шаардлагатай хамгийн эхний сэдэв бөгөөд дараагийн сэдвүүд үүн дээр тулгуурладаг. Өөр сэдэв сонгож болно.",
+  plSugPractice:"Одоог хүртэл бодсон дасгалаас харахад {topic} сэдвээс эхлэх нь зөв. Өөр сэдэв сонгож болно.",
+  plKeeps:"Төлөвлөгөө энэ долоо хоногоос дахин эхэлнэ. Тэмдэглэсэн хичээлүүд дууссан хэвээр үлдэнэ.",
+  plWeekOf:"Долоо хоног {i}/{n}", plAbout:"Calculus {lvl}, эхлэх сэдэв: {topic}.", plCount:"{n} даалгавраас {d} дууссан.", plNow:"энэ долоо хоног", plChange:"Төлөвлөгөөгөө өөрчлөх",
+  plMove:"Энэ төлөвлөгөөг гаргаснаас хойш та түвшин тогтоох тест өгсөн байна. Дүнгээр {topic} сэдвээс эхлэхийг зөвлөж байна.", plMoveYes:"Төлөвлөгөөгөө шинэчлэх", plMoveNo:"Хэвээр үлдээх",
+  plLate:"Өмнөх долоо хоногуудаас үлдсэн даалгавар: {n}. Үзээгүй хичээлүүдээ үлдсэн долоо хоногуудад хувааж болно.", plAgain:"Энэ долоо хоногоос дахин төлөвлөх",
+  plReview:"Давталт", plLast:"Шалгалтын өмнөх сүүлийн долоо хоног", plExam:"5-р сарын 10, Даваа, 08:00: шалгалтын өдөр. Амжилт хүсье! ♡",
+  plSave:"Таны төлөвлөгөө зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна.", plCard:"{i}-р долоо хоног: {t}", plSeeAll:"Төлөвлөгөөг бүтнээр нь харах", plOffer:"5-р сарын 10 хүртэлх төлөвлөгөө гаргах", plFromTest:"Суралцах төлөвлөгөө гаргах",
+  plLesson:"Хичээл: {t}", plKey:"Гол томьёо: {topic}", plWorked:"Жишээ бодолт: {topic}", plPractice:"10 асуулт бодох: {topic}", plFr:"Нээлттэй асуулт: {t}", plMistakes:"Алдаагаа давтах",
+  plMock:"Туршилтын шалгалт өгөх", plCalc:"Тооны машинтай хэсгийг дасгалжуулах", plWeak:"Хамгийн сул сэдвээ давтах: {topic}", plMixed:"Холимог 10 асуулт бодох", plFrq:"Өмнөх шалгалтын асуултууд: {y} {lvl}", plSheet:"Томьёоны хуудсыг бүтнээр нь унших", plRest:"Шалгалтын өмнөх шөнө сайн амарч унтах",
   todoT:"Энэ долоо хоногийн хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
   privDate:"Сүүлд шинэчилсэн: 2026 оны 11-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
@@ -2509,7 +2565,8 @@ function finishRound(){
   exClock(); clearInterval(mockTimer); mockTimer = null;
   if (isExam()) { qScore = 0; round.forEach((q, i) => { const ok = answers[i] === q.a; if (ok) qScore++; markResult(q, ok); }); }
   if (qMode === "diag") {
-    TG.setDiag({ date: todayKey(), score: qScore, n: round.length }); if (TG.persistDiag) TG.persistDiag(diagTaken);
+    const by = sections.map(s => ({ tp: s.id, c: round.filter((q, i) => q.tp === s.id && answers[i] === q.a).length, t: round.filter(q => q.tp === s.id).length })).filter(o => o.t);
+    TG.setDiag({ date: todayKey(), score: qScore, n: round.length, lvl: qExam, by }); if (TG.persistDiag) TG.persistDiag(diagTaken);
     if (!TG.signedIn) diagPending = round.map((q, i) => ({ q, ok: answers[i] === q.a }));
   }
   qState = "done"; qi = round.length; renderQ();
@@ -2593,7 +2650,7 @@ function renderResults(){
     quiz.innerHTML = `<p class="eyebrow">${resTitle()}</p><p class="score">${correct} / ${n}</p><p class="res-sub">${Math.round(correct / n * 100)}% · ${t("resTime", { t: fmtDur(total) })}</p>
       <p class="tip">${tip}</p>
       <div class="diag-lock"><h3 class="ptitle">${t("diagLockT")}</h3><p>${t("whyDiag")}</p><button class="btn" type="button" id="diagUnlock">${t("diagLockB")}</button></div>
-      <div class="navrow" style="max-width:560px;margin-top:18px">${weakest && weakest.r < 0.8 ? `<a class="btn ghost" href="#${weakest.s.id}">${t("openStudy", { topic: L(weakest.s.short) })}</a>` : ""}<button class="btn ghost" type="button" id="backMenu">${t("backMenu")}</button></div>`;
+      <div class="navrow" style="max-width:560px;margin-top:18px">${weakest && weakest.r < 0.8 ? `<a class="btn ghost" href="#${weakest.s.id}">${t("openStudy", { topic: L(weakest.s.short) })}</a>` : ""}<a class="btn ghost" href="#plan">${t("plFromTest")}</a><button class="btn ghost" type="button" id="backMenu">${t("backMenu")}</button></div>`;
     quiz.scrollIntoView({ behavior: "instant", block: "start" });
     document.getElementById("diagUnlock").onclick = () => TG.needAccount("whyDiag");
     document.getElementById("backMenu").onclick = () => { qState = "setup"; renderQ(); };
@@ -2614,6 +2671,7 @@ function renderResults(){
     <div class="res-tablewrap"><table class="res-table"><thead><tr><th>#</th><th>${t("resTopic")}</th><th>${t("qsDiff")}</th><th>${t("yourAns")}</th><th>${t("correctAns")}</th><th>${t("resTimeCol")}</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="navrow" style="max-width:560px;margin-top:22px">
       ${weakest && weakest.r < 0.8 ? `<a class="btn ghost" href="#${weakest.s.id}">${t("openStudy", { topic: L(weakest.s.short) })}</a>` : ""}
+      ${qMode === "diag" ? `<a class="btn ghost" href="#plan">${t("plFromTest")}</a>` : ""}
       ${!isExam() ? `<button class="btn ghost" type="button" id="resNew">${t("newSet")}</button>` : ""}
       <button class="btn ghost" type="button" id="backMenu">${t("backMenu")}</button>
     </div>`;
@@ -4171,7 +4229,7 @@ const PRIV = [
   [N("What Professor Calc saves","Professor Calc юу хадгалдаг вэ"), [
     N("Your account: your name and email address, which come from signing in. Sign-in is handled by Google Firebase.","Таны бүртгэл: нэвтрэх үед авсан нэр, имэйл хаяг. Нэвтрэлтийг Google Firebase хариуцдаг."),
     N("What you tell the site: your school, grade and goal score.","Сайтад өгсөн мэдээлэл: сургууль, анги, зорилгын оноо."),
-    N("Your study data: quiz progress, your mistakes list, free-response scores, which questions you answered, and the days you practiced.","Суралцах өгөгдөл: дасгалын ахиц, алдааны жагсаалт, нээлттэй асуултын оноо, хариулсан асуултууд, давтсан өдрүүд."),
+    N("Your study data: quiz progress, your mistakes list, free-response scores, which questions you answered, the days you practiced, and your study plan.","Суралцах өгөгдөл: дасгалын ахиц, алдааны жагсаалт, нээлттэй асуултын оноо, хариулсан асуултууд, давтсан өдрүүд, суралцах төлөвлөгөө."),
     N("Visits: how many times you’ve visited, and when.","Зочилсон байдал: хэдэн удаа, хэзээ зочилсон."),
     N("Feedback you choose to send.","Таны илгээсэн санал хүсэлт.")]],
   [N("Who can see it","Хэн харж чадах вэ"), [
@@ -4446,6 +4504,202 @@ TG.openScratch = openScratch;
 document.getElementById("frqScratchBtn").onclick = () => { if (document.getElementById("scratchDrawer").hidden) openScratch(); else closeScratch(); };
 
 /* =========================================================
+   WEEKLY STUDY PLAN: from this Monday to exam day
+   Saved as { lvl, first, start, at, skip, done }. The weeks are worked out from that each time.
+   skip and done are arrays because Firestore merges maps, which would bring unticked tasks back.
+   ========================================================= */
+// Course order. "Applications" is split because half of it needs derivatives and half needs integrals.
+const PLAN_BLOCKS = [
+  { id: "limits", tp: "limits" },
+  { id: "derivatives", tp: "derivatives" },
+  { id: "applications", tp: "applications", ls: u => u <= 5, qs: q => !APP_INT.has(q.id), name: N("Applications of derivatives", "Уламжлалын хэрэглээ") },
+  { id: "integrals", tp: "integrals" },
+  { id: "applications2", tp: "applications", ls: u => u > 5, qs: q => APP_INT.has(q.id), name: N("Differential equations, area and volume", "Дифференциал тэгшитгэл, талбай ба эзлэхүүн") },
+  { id: "series", tp: "series", bc: true }
+];
+// applications questions that need integrals or differential equations
+const APP_INT = new Set("A1 A7 A8 A9 A13 A15 A16 A17 A20 A21 A31 A32 A33 A34 A35 A36 A37 A38 A39 A43 A48 A49".split(" "));
+const PLAN_FR = { limits: "P9", derivatives: "P15", integrals: "P2", applications2: "P5", series: "P7" };
+const WEEK_MS = 7 * 86400000;
+const mondayOf = d => { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - (m.getDay() + 6) % 7); return m; };
+const weeksBetween = (a, b) => Math.round((b - a) / WEEK_MS); // rounded, so a clock change can't shift it
+const okPlan = p => p && ["AB", "BC"].includes(p.lvl) && PLAN_BLOCKS.some(b => b.id === p.first) && /^\d{4}-\d\d-\d\d$/.test(p.start) && Array.isArray(p.done) && Array.isArray(p.skip) ? p : null;
+let plan = okPlan(loadJSON("pc-plan", null)), planForm = null;
+TG.getPlan = () => plan;
+TG.setPlan = p => { plan = okPlan(p); planForm = null; saveJSON("pc-plan", plan); refreshViews(); };
+function savePlan(){ plan.at = Date.now(); saveJSON("pc-plan", plan); if (TG.persistPlan) TG.persistPlan(plan); }
+const examDayHere = () => todayKey() >= todayKey(EXAM);
+const planStart = () => new Date(plan.start + "T00:00:00");
+const planWeekNow = n => Math.max(0, Math.min(n - 1, weeksBetween(planStart(), mondayOf(new Date()))));
+const blockName = b => L(b.name || sections.find(s => s.id === b.tp).short);
+
+// Where to start: the earliest topic that is still weak (under 60%) or untried, because later topics build on it.
+// Uses the placement test when there is one, otherwise all practice so far. null = nothing to go on yet.
+function planSuggest(lvl){
+  const by = {};
+  if (diagTaken && Array.isArray(diagTaken.by)) diagTaken.by.forEach(o => { by[o.tp] = o; });
+  else sections.forEach(s => { const p = progress[s.id]; if (p && p.t >= 3) by[s.id] = p; });
+  if (!Object.keys(by).length) return null;
+  const order = PLAN_BLOCKS.filter(b => b.id !== "applications2" && (lvl === "BC" || !b.bc));
+  const low = order.find(b => !by[b.tp] || by[b.tp].c / by[b.tp].t < 0.6);
+  return (low || order.reduce((m, b) => by[b.tp].c / by[b.tp].t < by[m.tp].c / by[m.tp].t ? b : m)).id;
+}
+function makePlan(lvl, first){
+  const lessons = plan ? [...new Set([...plan.skip, ...plan.done.filter(k => k.startsWith("l:"))])] : [];
+  // on a Saturday or Sunday the plan starts the next day or two, not with a week that's nearly over
+  const today = new Date(), soon = mondayOf(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2));
+  plan = { lvl, first, start: todayKey(soon < mondayOf(EXAM) ? soon : mondayOf(today)), at: 0, skip: lessons, done: [], diag: diagTaken ? diagTaken.date : "" };
+  planForm = null; savePlan();
+}
+function planWeeks(){
+  const n = Math.max(1, weeksBetween(planStart(), mondayOf(EXAM)));
+  let review = n >= 16 ? 4 : n >= 10 ? 3 : n >= 6 ? 2 : 1;
+  const all = PLAN_BLOCKS.filter(b => plan.lvl === "BC" || !b.bc), at = Math.max(0, all.findIndex(b => b.id === plan.first));
+  const blocks = all.slice(at).concat(all.slice(0, at)).map(b => {
+    const ls = (LESSONS[b.tp] || []).map((l, i) => ({ l, i, key: `l:${b.tp}:${i}` }))
+      .filter(o => (plan.lvl === "BC" || !o.l.bc) && (!b.ls || b.ls(o.l.u)) && !plan.skip.includes(o.key));
+    return { b, ls, w: 1, weight: ls.length * (all.indexOf(b) < at ? 0.5 : 1) }; // topics before the start get a lighter pass
+  }).filter(o => o.ls.length);
+  const learn = Math.min(n - review, n), weeks = [];
+  if (blocks.length && learn >= blocks.length) {
+    for (let left = learn - blocks.length; left > 0; left--) {
+      const next = blocks.filter(o => o.w < o.ls.length).sort((x1, x2) => x2.weight / x2.w - x1.weight / x1.w)[0];
+      if (!next) break;
+      next.w++;
+    }
+    blocks.forEach(o => { for (let k = 0; k < o.w; k++) weeks.push({ parts: [{ b: o.b, ls: o.ls.slice(Math.floor(k * o.ls.length / o.w), Math.floor((k + 1) * o.ls.length / o.w)) }], firstOf: k === 0, lastOf: k === o.w - 1 }); });
+  } else if (blocks.length) {
+    for (let k = 0; k < learn; k++) weeks.push({ parts: blocks.slice(Math.floor(k * blocks.length / learn), Math.floor((k + 1) * blocks.length / learn)), firstOf: true, lastOf: true });
+  }
+  review = n - weeks.length;
+  weeks.forEach((w, i) => { w.title = w.parts.map(p => blockName(p.b)).join(" + "); w.tasks = learnTasks(w, i); });
+  for (let r = review - 1; r >= 0; r--) weeks.push({ title: t(r ? "plReview" : "plLast"), tasks: reviewTasks(r, weeks.length) });
+  return weeks;
+}
+function learnTasks(w, i){
+  const out = [], many = w.parts.reduce((s, p) => s + p.ls.length, 0) > (w.parts.length > 1 ? 4 : 5); // too many lessons for one week: formulas and practice instead
+  w.parts.forEach(({ b, ls }) => {
+    if (many) out.push({ key: `${i}:key:${b.id}`, txt: t("plKey", { topic: blockName(b) }), go: () => openTopicAt(b.tp, "gKey") });
+    else ls.forEach(o => out.push({ key: o.key, txt: t("plLesson", { t: L(o.l.t) }), go: () => openTopicAt(b.tp, "gLessons", o.i) }));
+    if (!many && w.firstOf && b.id !== "applications2") out.push({ key: `${i}:wx:${b.id}`, txt: t("plWorked", { topic: blockName(b) }), go: () => openTopicAt(b.tp, "gWorked") });
+    out.push({ key: `${i}:q:${b.id}`, txt: t("plPractice", { topic: blockName(b) }), go: () => planPractice(b) });
+  });
+  const fr = w.parts.length === 1 && w.lastOf && PLAN_FR[w.parts[0].b.id];
+  out.push(fr ? frTask(fr, i) : mistakesTask(i));
+  return out;
+}
+const mistakesTask = i => ({ key: `${i}:mis`, txt: t("plMistakes"), go: () => openMode("mistakes") });
+const frTask = (id, i) => { const k = FRP.findIndex(p => p.id === id); return { key: `${i}:fr`, txt: t("plFr", { t: L(FRP[k].t) }), go: () => { frpIdx = k; location.hash = "frp"; } }; };
+// r = weeks left after this one
+function reviewTasks(r, i){
+  const sug = suggestTopic(), weak = sug && (plan.lvl === "BC" || sug.s.id !== "series") ? sug.s : null;
+  const pastFrq = yr => ({ key: `${i}:frq`, txt: t("plFrq", { y: yr, lvl: plan.lvl }), go: () => { frqSet = `${yr}-${plan.lvl}`; location.hash = "frq"; } });
+  const mock = { key: `${i}:mock`, txt: t("plMock"), go: () => openMode("mock") };
+  const weakest = { key: `${i}:weak`, txt: weak ? t("plWeak", { topic: L(weak.short) }) : t("plMixed"), go: () => { qExam = plan.lvl; TG.practiceTopic(weak ? weak.id : "all"); } };
+  if (r === 0) return [{ key: `${i}:sheet`, txt: t("plSheet"), go: () => { location.hash = "formulas"; } }, pastFrq(2026), mistakesTask(i), { key: `${i}:rest`, txt: t("plRest") }];
+  if (r % 3 === 1) return [mock, pastFrq(2025), weakest];
+  if (r % 3 === 2) return [{ key: `${i}:calc`, txt: t("plCalc"), go: () => openMode("calc") }, frTask("P12", i), mistakesTask(i)];
+  return [mock, frTask("P10", i), weakest];
+}
+function openMode(mode){ qMode = mode; if (mode !== "mistakes") qExam = plan.lvl; qState = "setup"; location.hash = "practice"; }
+function planPractice(b){
+  qMode = "practice"; qDiff = 0; qTopic = b.tp; qExam = plan.lvl;
+  initRound(shuffle(leastSeen(pool().filter(q => !b.qs || b.qs(q)), 10))); location.hash = "practice";
+}
+function openTopicAt(tp, tab, lesson){
+  // this listener runs after route(), which has drawn the topic page by then
+  window.addEventListener("hashchange", () => {
+    showTopicTab(tab);
+    const d = lesson === undefined ? null : document.querySelectorAll("#tvLessons .lesson")[lesson];
+    if (d) { d.open = true; d.scrollIntoView({ block: "center" }); }
+  }, { once: true });
+  location.hash = tp;
+}
+function weekDates(i){
+  const a = planStart(); a.setDate(a.getDate() + 7 * i); const b = new Date(a); b.setDate(b.getDate() + 6);
+  if (lang === "mn") { const f = d => `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`; return `${f(a)} – ${f(b)}`; }
+  const f = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return `${f(a)} – ${a.getMonth() === b.getMonth() ? b.getDate() : f(b)}`;
+}
+const planDone = w => w.tasks.filter(k => plan.done.includes(k.key)).length;
+// one task: a box to tick, and its name, which opens the right page
+function planRows(ul, w, onTick){
+  ul.innerHTML = "";
+  w.tasks.forEach(k => {
+    const li = document.createElement("li"), box = document.createElement("input"), name = document.createElement(k.go ? "button" : "span");
+    li.className = "ptask"; box.type = "checkbox"; box.checked = plan.done.includes(k.key); box.setAttribute("aria-label", k.txt);
+    name.textContent = k.txt; if (k.go) { name.type = "button"; name.onclick = k.go; }
+    name.classList.toggle("done", box.checked);
+    box.onchange = () => {
+      plan.done = plan.done.filter(x => x !== k.key); if (box.checked) plan.done.push(k.key);
+      name.classList.toggle("done", box.checked); savePlan(); if (onTick) onTick();
+    };
+    li.append(box, name); ul.appendChild(li);
+  });
+}
+function renderPlan(){
+  const box = document.getElementById("planBody");
+  if (examDayHere()) { box.innerHTML = `<div class="panel"><p style="margin:0">${t(Date.now() - EXAM < 10 * 3600000 ? "cdToday" : "cdPast")}</p></div>`; return; }
+  if (!plan || planForm) { renderPlanForm(box); return; }
+  const weeks = planWeeks(), now = planWeekNow(weeks.length);
+  const total = weeks.reduce((s, w) => s + w.tasks.length, 0);
+  const late = weeks.slice(0, now).reduce((s, w) => s + w.tasks.length - planDone(w), 0);
+  const sug = diagTaken && diagTaken.by && diagTaken.date !== plan.diag ? planSuggest(plan.lvl) : null, move = sug && sug !== plan.first ? sug : null;
+  box.innerHTML = `<div class="panel pl-top"><div><h3 class="ptitle">${t("plWeekOf", { i: now + 1, n: weeks.length })}</h3><p class="psub">${t("plAbout", { lvl: plan.lvl, topic: L(sections.find(s => s.id === plan.first).short) })} <span id="plCount"></span></p></div><button class="btn ghost" type="button" id="plChange">${t("plChange")}</button></div>
+    ${move ? `<div class="pl-note"><p>${t("plMove", { topic: L(sections.find(s => s.id === move).short) })}</p><div><button class="btn-sm" type="button" id="plMoveYes">${t("plMoveYes")}</button> <button class="btn-sm" type="button" id="plMoveNo">${t("plMoveNo")}</button></div></div>` : ""}
+    ${late ? `<div class="pl-note"><p>${t("plLate", { n: late })}</p><button class="btn-sm" type="button" id="plAgain">${t("plAgain")}</button></div>` : ""}
+    <div class="lessons" id="plWeeks"></div>
+    <p class="pl-exam">${t("plExam")}</p>
+    ${TG.signedIn ? "" : `<p class="pl-save">${t("plSave")} <button type="button" id="plSaveBtn">${t("saveBtn")}</button></p>`}`;
+  const count = () => { document.getElementById("plCount").textContent = t("plCount", { d: weeks.reduce((s, w) => s + planDone(w), 0), n: total }); };
+  count();
+  weeks.forEach((w, i) => {
+    const d = document.createElement("details"); d.className = "lesson pweek" + (i === now ? " now" : ""); d.open = i === now;
+    d.innerHTML = `<summary><span class="lnum">${i + 1}</span><span class="ltitle"><span></span><small>${weekDates(i)}${i === now && Date.now() >= planStart() ? ` · <b>${t("plNow")}</b>` : ""}</small></span><span class="pcount"></span></summary><ul class="ptasks"></ul>`;
+    d.querySelector(".ltitle span").textContent = w.title;
+    const upd = () => { const c = planDone(w); d.querySelector(".pcount").textContent = c === w.tasks.length ? "✓" : `${c}/${w.tasks.length}`; };
+    upd(); planRows(d.querySelector("ul"), w, () => { upd(); count(); });
+    document.getElementById("plWeeks").appendChild(d);
+  });
+  const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
+  on("plChange", () => { planForm = { lvl: plan.lvl, first: plan.first }; renderPlan(); window.scrollTo(0, 0); });
+  on("plMoveYes", () => { makePlan(plan.lvl, move); renderPlan(); });
+  on("plMoveNo", () => { plan.diag = diagTaken.date; savePlan(); renderPlan(); });
+  on("plAgain", () => { makePlan(plan.lvl, plan.first); renderPlan(); });
+  on("plSaveBtn", () => TG.needAccount("whySave"));
+}
+function renderPlanForm(box){
+  // the placement test runs on AB + BC unless changed, so only an AB test tells us which exam they take
+  if (!planForm) planForm = { lvl: diagTaken && diagTaken.lvl === "AB" ? "AB" : "", first: "" };
+  const f = planForm, sug = planSuggest(f.lvl || "AB");
+  const opts = sections.filter(s => f.lvl === "BC" || s.id !== "series");
+  if (f.first === "series" && f.lvl !== "BC") f.first = "";
+  const first = f.first || sug || "limits";
+  box.innerHTML = `<div class="panel lined pl-form">
+    <div class="field"><span>${t("plExamQ")}</span><div class="chips" id="plLvl" role="group"></div></div>
+    <div class="field"><span>${t("plFirstQ")}</span><div class="chips" id="plFirst" role="group"></div></div>
+    <p class="hint">${sug ? t(diagTaken && diagTaken.by ? "plSugTest" : "plSugPractice", { topic: L(sections.find(s => s.id === sug).short) }) : `${t("plNoTest")} <a href="#placement">${t("placeB")}</a>`}</p>
+    <div class="navrow"><button class="btn" type="button" id="plMake" ${f.lvl ? "" : "disabled"}>${t(plan ? "plUpdate" : "plMake")}</button>${plan ? `<button class="btn ghost" type="button" id="plCancel">${t("cancel")}</button>` : ""}</div>
+    ${plan ? `<p class="hint">${t("plKeeps")}</p>` : ""}</div>`;
+  const lv = [{ id: "AB", label: "Calculus AB" }, { id: "BC", label: "Calculus BC" }];
+  chips(document.getElementById("plLvl"), lv, lv.findIndex(o => o.id === f.lvl), i => { f.lvl = lv[i].id; renderPlan(); }, "chip sans");
+  chips(document.getElementById("plFirst"), opts.map(s => ({ label: L(s.short) })), opts.findIndex(s => s.id === first), i => { f.first = opts[i].id; renderPlan(); }, "chip sans");
+  document.getElementById("plMake").onclick = () => { makePlan(f.lvl, first); renderPlan(); window.scrollTo(0, 0); };
+  const c = document.getElementById("plCancel"); if (c) c.onclick = () => { planForm = null; renderPlan(); };
+}
+// home page card: this week's part of the plan. Returns false when there is no plan to show.
+function renderPlanCard(ul){
+  const card = ul.parentElement, over = examDayHere(), link = document.getElementById("todoPlan");
+  link.hidden = over; link.textContent = t(plan ? "plSeeAll" : "plOffer") + " →";
+  const title = card.querySelector("h3"); title.textContent = t("todoT");
+  if (!plan || over) return false;
+  const weeks = planWeeks(), now = planWeekNow(weeks.length);
+  title.textContent = t("plCard", { i: now + 1, t: weeks[now].title });
+  planRows(ul, weeks[now]);
+  return true;
+}
+
+/* =========================================================
    PAGES & NAVIGATION (sidebar, hash routing)
    ========================================================= */
 const TOPICS = sections.map(s => s.id);
@@ -4455,7 +4709,7 @@ const EXPLORE_ORDER = ["tangentPanel", "limit", "riemann", "taylor", "slopefield
 const TOPIC_TAGS = { limits: ["limits", "limInf", "ivt"], derivatives: ["roc", "tangent", "chain", "implicit", "related", "mvt", "inflect", "extrema"],
   integrals: ["riemann", "accum", "ftc", "improper"], applications: ["area", "volume", "motion", "diffeq", "slopefield", "euler", "avg", "arclen", "interp"],
   series: ["series", "taylor", "lagrange", "polar"] };
-const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "stats"];
+const VIEWS = ["home", "plan", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "stats"];
 let currentView = "home", adminOn = false, userName = "";
 TG.setAdmin = on => { adminOn = !!on; document.getElementById("statsLink").hidden = !adminOn; if (!adminOn && currentView === "stats") location.hash = "home"; };
 TG.setUser = n => { userName = n || ""; renderHome(); };
@@ -4490,6 +4744,7 @@ function markNav(){
 }
 function renderTodo(){
   const ul = document.getElementById("todo"); if (!ul) return;
+  if (renderPlanCard(ul)) return;
   const any = sections.some(sec => pct(sec.id) !== null), sug = suggestTopic();
   const items = [
     { done: !needsDiag(), txt: t("todo1"), go: () => TG.startDiag() },
@@ -4590,11 +4845,12 @@ function placeExplorers(view){
 }
 function viewTitle(v){
   if (TOPICS.includes(v)) return L(sections.find(s => s.id === v).name);
-  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
+  return t({ home: "navHome", plan: "navPlan", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
 }
 function refreshViews(){
   renderNav();
   if (currentView === "home") renderHome();
+  if (currentView === "plan") renderPlan();
   if (TOPICS.includes(currentView)) renderTopic(currentView);
 }
 const HOME_TITLE = document.title;
@@ -4615,6 +4871,7 @@ function route(){
   });
   placeExplorers(v);
   if (v === "home") renderHome();
+  if (v === "plan") renderPlan();
   if (v === "graph") saveJSON("pc-graphed", true);
   if (v !== "frq" && v !== "frp") closeCalc();
   if (TOPICS.includes(v)) { renderTopic(v); if (changed) showTopicTab("gLessons"); }
@@ -4918,7 +5175,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setPlan(null); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); try { ["pc-daily", "pc-notes", "pc-scratch"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -4939,6 +5196,8 @@ async function loadProfile(user){
   const snap = await getDoc(doc(db, "users", user.uid));
   const d = snap.exists() ? snap.data() : {};
   if (d.diag) TG.setDiag(d.diag); else if (TG.getDiag()) TG.persistDiag(TG.getDiag());
+  // the plan changed last wins: this device's or the account's
+  if (TG.getPlan() && !(d.plan && d.plan.at >= TG.getPlan().at)) TG.persistPlan(TG.getPlan()); else if (d.plan) TG.setPlan(d.plan);
   if (d.progress) { TG.setProgress(d.progress); replaced = true; }
   else if (TG.persist) TG.persist(TG.getProgress());
   if (d.frq) TG.setFrq(d.frq);
@@ -4960,10 +5219,11 @@ TG.deleteAccount = async () => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
-  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-notes", "pc-scratch", "pc-diag", "pc-plan"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
   location.hash = "home"; location.reload();
 };
 TG.persistDiag = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { diag: d }, { merge: true }); } catch (e) {} };
+TG.persistPlan = async p => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { plan: p }, { merge: true }); } catch (e) { console.warn("Study plan not saved", e); } };
 TG.persistDays = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { days: d }, { merge: true }); } catch (e) {} };
 TG.persistQstats = async q => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { qstats: q }, { merge: true }); } catch (e) {} };
 TG.persistWrong = async w => {
