@@ -4985,6 +4985,7 @@ function route(){
   if (v === "privacy") renderPrivacy();
   if (v === "notes") renderNotebook();
   if (!["practice", "frp", "frq"].includes(v) && typeof closeScratch === "function") closeScratch();
+  if (v === "formulas") renderSheet(); // drawn on arrival: the wall needs its real width, and moving.js loads after the first render
   if (v === "practice") renderQ(); else if (typeof exitExam === "function") exitExam();
   if (v === "progress") renderProgress();
   markNav();
