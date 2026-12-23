@@ -358,9 +358,9 @@ figureIn("derivatives", 3, f => {
     const a = word(40, y1, ["y = "], N), b = word(40 + a.w + 12, y1, ["sin("], N), c = word(b.x + b.w + 6, y1, [pow("x", "3")], H), d = word(c.x + c.w + 6, y1, [")"], N);
     const a2 = word(40, y2, ["y′ = "], N), b2 = word(40 + a2.w + 12, y2, ["cos("], N), c2 = word(b2.x + b2.w + 6, y2, [pow("x", "3")], H), d2 = word(c2.x + c2.w + 6, y2, [") ·"], N), e2 = word(d2.x + d2.w + 18, y2, [pow("3x", "2")], H);
     const mx = c.x + c.w / 2, circ = `M${mx + 26} ${y1 - 52} C ${mx - 30} ${y1 - 66},${mx - 46} ${y1 - 6},${mx - 24} ${y1 + 12} C ${mx + 6} ${y1 + 30},${mx + 48} ${y1 + 6},${mx + 42} ${y1 - 28} C ${mx + 38} ${y1 - 54},${mx + 10} ${y1 - 62},${mx - 6} ${y1 - 56}`;
-    const lab = (x, y, s, col) => word(x, y, [s], col, 31);
+    const lab = (x, y, s, col) => word(x, y, [s], col, 29);
     const l1 = lab(d.x + 54, y1 - 26, tr("inside: x³", "дотоод: x³"), H), l2 = lab(d.x + 54, y1 + 12, tr("outside: sin", "гаднах: sin"), N), l3 = lab(e2.x - 22, y2 + 62, tr("derivative of the inside", "дотоодын уламжлал"), H), l4 = lab(b2.x - 34, y2 + 62, tr("inside stays the same", "дотоод хэвээрээ"), N);
-    const L4w = l4.w; if (l4.x + L4w > l3.x - 14) { l3.g.setAttribute("transform", "translate(0 40)"); }
+    const back = Math.min(0, 622 - (l3.x + l3.w)), low = l4.x + l4.w > l3.x + back - 14 ? 40 : 0; l3.g.setAttribute("transform", `translate(${back} ${low})`); // keep the last note on the paper, under the other one if they would touch
     const ex = Math.min(e2.x + e2.w / 2, 600), arrow = `M${mx + 34} ${y1 + 22} C ${mx + 90} ${y1 + 70},${ex} ${y1 + 50},${ex} ${y2 - 62}`, tip = `M${ex - 11} ${y2 - 76} L${ex} ${y2 - 60} L${ex + 11} ${y2 - 77}`;
     const say = s => () => { note.textContent = s; };
     tl = gsap.timeline({ paused: true, onComplete: () => { nx.disabled = true; } });
@@ -373,7 +373,7 @@ figureIn("derivatives", 3, f => {
   let t0; function hold(){ nx.disabled = false; }
   const next = () => { if (!tl) return; nx.disabled = true; tl.play(); };
   nx.onclick = next; f.querySelector(".ag").onclick = () => { if (CALM || !tl) return; tl.pause(0); next(); };
-  document.fonts.load('700 60px Caveat', "sin x³").then(() => { build(); if (!CALM) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); next(); } }, { threshold: .4 }); io.observe(svg); } });
+  document.fonts.load('700 60px "Shantell Sans"', "sin x³").then(() => { build(); if (!CALM) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); next(); } }, { threshold: .4 }); io.observe(svg); } });
   return () => { dead = true; if (tl) tl.kill(); };
 });
 
@@ -617,11 +617,11 @@ async function certificate(after){
   after.after(box); box.querySelector("button").onclick = () => openStory("practice");
   const cv = box.querySelector("canvas"), g = cv.getContext("2d"), T = document.createElement("canvas"), c = T.getContext("2d"), W = T.width = 760, H = T.height = 500, title = exTitle().split(" · ").pop(), day = new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   cv.setAttribute("aria-label", `${t("ctT")}: ${title}, ${qScore} / ${n}`);
-  const NUM = '"STIX Two Text", serif', D = '"Cormorant Garamond", Georgia, serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `600 60px ${NUM}`, "700 40px Caveat"].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
+  const D = '"Shantell Sans", Georgia, serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `500 60px ${D}`].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
   c.fillStyle = "#FBF6EA"; c.fillRect(0, 0, W, H); c.strokeStyle = "rgba(22,35,58,.06)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= W; i += 20) { c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); } c.stroke();
   c.strokeStyle = "#C9A25A"; c.lineWidth = 5; c.strokeRect(20, 20, W - 40, H - 40); c.lineWidth = 1.5; c.strokeRect(30, 30, W - 60, H - 60);
   const say = (txt, y, font, col) => { c.font = font; c.fillStyle = col; c.textAlign = "center"; c.fillText(txt, W / 2, y, W - 110); };
-  say("Professor Calc", 88, `600 38px ${D}`, "#16233A"); say(title, 158, "700 52px Caveat, cursive", "#9C2F2F"); say(`${qScore} / ${n}`, 300, `600 118px ${NUM}`, "#16233A"); say(day, 366, `400 24px ${NUM}`, "#5E574A");
+  say("Professor Calc", 88, `600 38px ${D}`, "#16233A"); say(title, 158, `600 50px ${D}`, "#9C2F2F"); say(`${qScore} / ${n}`, 300, `600 130px ${D}`, "#16233A"); say(day, 366, `500 27px ${D}`, "#5E574A");
   c.beginPath(); c.arc(W / 2, 428, 28, 0, 7); c.fillStyle = "#16233A"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#C9A25A"; c.stroke(); say("∂", 441, `italic 600 40px ${D}`, "#E2C58C");
   const SH = document.createElement("canvas"), sh = SH.getContext("2d"); SH.width = 390; SH.height = 270; sh.shadowColor = "rgba(28,36,51,.5)"; sh.shadowBlur = 18; sh.shadowOffsetX = 500; sh.fillRect(-480, 20, 350, 230);
   const draw = (ph, amp, turn) => {
