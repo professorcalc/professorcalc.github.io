@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-design="d">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Professor Calc: free AP Calculus AB &amp; BC in English and Mongolian</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%222%22 y=%222%22 width=%2260%22 height=%2260%22 rx=%2214%22 fill=%22%2316233A%22/%3E%3Crect x=%225%22 y=%225%22 width=%2254%22 height=%2254%22 rx=%2211%22 fill=%22none%22 stroke=%22%23C9A25A%22 stroke-width=%222%22/%3E%3Cpath d=%22M188 -11Q143 -11 105.5 14.0Q68 39 47.0 88.0Q26 137 29 209Q34 301 70.5 367.5Q107 434 162.5 469.5Q218 505 279 503Q307 502 332.5 491.0Q358 480 377 459Q376 510 366.0 558.5Q356 607 331.0 645.0Q306 683 261.0 705.0Q216 727 145 725L147 758Q239 766 300.5 736.5Q362 707 397.0 649.0Q432 591 445.5 514.0Q459 437 454 348Q449 247 425.0 178.0Q401 109 364.5 67.5Q328 26 282.5 7.5Q237 -11 188 -11ZM208 27Q237 27 261.5 43.0Q286 59 306.0 90.0Q326 121 340.5 166.0Q355 211 364.0 269.5Q373 328 377 398Q361 433 336.0 448.0Q311 463 277 463Q242 463 206.0 435.5Q170 408 144.0 354.0Q118 300 114 220Q109 127 137.0 77.0Q165 27 208 27Z%22 fill=%22%23E2C58C%22 transform=%22translate%2817.56,54.34%29 scale%280.05969,-0.05969%29%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
-<meta name="theme-color" content="#16233A">
+<meta name="theme-color" content="#070D24">
 <meta name="description" content="Professor Calc is a free AP Calculus AB & BC study site in English and Mongolian, founded by high school student Anar Anand: lessons, 270+ practice questions, free-response problems and a graphing calculator.">
 <meta name="author" content="Anar Anand">
 <meta property="og:type" content="website">
@@ -33,8 +33,8 @@
 <meta name="apple-mobile-web-app-title" content="Prof Calc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="fonts/shantell.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/science.css" rel="stylesheet">
 <style>
 :root{
   --paper:#16233A; --surface:#1D2C47; --ink:#EDE6D6; --graphite:#B9B09D; --grid:rgba(201,162,90,.10);
@@ -42,8 +42,8 @@
   --gold:#C9A25A; --gold-hi:#E2C58C; --gold-grad:linear-gradient(180deg,#E7CC92,#B38A44);
   --chip-on:var(--gold-grad); --chip-on-fg:#16233A;
   --serif:"STIX Two Text","Cambria Math","Times New Roman",serif;
-  --display:"Shantell Sans","STIX Two Text",Georgia,serif;
-  --sans:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Science Gothic",system-ui,sans-serif;
+  --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -579,7 +579,7 @@ footer p{margin:0 0 8px} .fsrc{font-size:.8rem;opacity:.8}
 .frsvg .fl{font:italic 15px var(--serif);fill:#16233A}
 
 /* ================= STUDY JOURNAL LOOK ================= */
-:root{--hand:"Shantell Sans","Segoe Print","Bradley Hand",cursive}
+:root{--hand:"Science Gothic",system-ui,sans-serif}
 .panel,dialog{border:0 !important;border-radius:2px !important;box-shadow:0 2px 0 rgba(0,0,0,.04),0 20px 38px -16px rgba(0,0,0,.7) !important}
 .panel + .panel{margin-top:44px}
 .lined{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),repeating-linear-gradient(transparent 0 31px,rgba(150,128,86,.32) 31px 32px) !important;background-size:260px 260px,auto !important}
@@ -1133,7 +1133,7 @@ section.block#topicView{padding-top:36px}
 #gLessons{overflow-x:clip}@media (max-width:860px){#gLessons{margin-inline:-20px;padding-inline:20px}}
 #tvMove{margin-top:26px}#tvMove .fig{border-radius:4px}
 /* ================= HANDMADE LOOK: drawn lines, flat colour, plain menu ================= */
-:root{--gold-grad:#E2C58C;--drawn:255px 14px 225px 16px/16px 225px 14px 255px}
+:root{--gold-grad:#E2C58C;--drawn:5px}
 .brand .mk{border-radius:52% 48% 55% 45%/48% 55% 45% 52%}
 /* menu: words only; the symbols come back when it is collapsed */
 @media (min-width:861px){
@@ -1196,8 +1196,7 @@ section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !
  .kit{grid-template-columns:1fr 1fr;gap:16px 12px}
 }
 /* one flat blue for the first page, the sign-up page and the main page */
-:root{--night:#0E1D44;--paper:var(--night);--surface:color-mix(in srgb,var(--night),#fff 7%)}
-[data-design=b]{--night:#0A1633}[data-design=c]{--night:#142B63}[data-design=d]{--night:#070D24}
+:root{--night:#070D24;--paper:var(--night);--surface:color-mix(in srgb,var(--night),#fff 7%)}
 body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.top{background:var(--night)}.topbar{box-shadow:none}
 .side,.tabbar{background:color-mix(in srgb,var(--night),#000 22%)}.exam.play{background:var(--night)}.fw.chalk{background:color-mix(in srgb,var(--night),#000 30%)}
 /* the first page (opening.js) */
@@ -1210,32 +1209,27 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 .fr-txt{pointer-events:none}.fr-do{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .fr-do .btn{margin:0;min-width:148px;min-height:54px;font-size:1.4rem;background:#E2C58C;color:#0E1D44;border:2px solid #E2C58C}.fr-do .btn:hover{background:#F3DDB0}.fr-do .btn.ghost{background:var(--night);color:#F3ECDD;border-color:#F3ECDD}.fr-do .btn.ghost:hover{background:#F3ECDD;color:#0E1D44}
 #frLook{font:500 1rem var(--sans);color:#C5CBDD;background:none;border:0;padding:12px 6px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}#frLook:hover{color:#fff}
-.fr-slope{position:absolute;z-index:2;margin:0;width:max-content;font:600 1.5rem/1.15 var(--display);color:#0E1D44;background:#F7F1E3;padding:5px 16px 7px;font-variant-numeric:tabular-nums;pointer-events:none}.fr-slope.zero{background:#E2C58C}
-[data-design=a] .fr-slope,[data-design=d] .fr-slope,.fr-slope:empty,html:not([data-design]) .fr-slope{display:none}
-/* a: the name behind the coaster */
-[data-design=a] .fr-top .brand{visibility:hidden}
-[data-design=a] .fr-txt{position:absolute;left:0;right:0;top:11vh;text-align:center;font-size:min(13.2vw,25vh)}[data-design=a] .fr-txt p{display:none}
-[data-design=a] #front canvas{z-index:1}[data-design=a] .fr-do{left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom,0px));justify-content:center}
-/* b: the front seat, words on the left */
-[data-design=b] .fr-top .brand{visibility:hidden}
-[data-design=b] .fr-txt{position:absolute;z-index:2;left:max(28px,6vw);top:24vh;font-size:clamp(3.4rem,8vw,7.4rem)}[data-design=b] .fr-txt h1 span{display:block}[data-design=b] .fr-txt p{margin-top:22px}
-[data-design=b] .fr-do{left:max(28px,6vw);top:calc(24vh + 2*clamp(3.4rem,8vw,7.4rem) + 118px)}[data-design=b] .fr-slope{right:7vw;top:15vh;font-size:2.3rem;transform:rotate(2deg)}
-/* c: one long curve */
-[data-design=c] .fr-txt{position:absolute;z-index:2;left:0;right:0;top:15vh;text-align:center;font-size:clamp(3rem,7.4vw,6.6rem)}[data-design=c] .fr-txt p{margin:14px auto 0}[data-design=c] .fr-top .brand{visibility:hidden}
-[data-design=c] .fr-do{left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom,0px));justify-content:center}[data-design=c] .fr-slope{left:0;top:0}
-/* d: dots */
-[data-design=d] .fr-txt{position:absolute;z-index:2;left:max(28px,5vw);bottom:calc(5vh + 84px);font-size:clamp(3rem,6.6vw,6rem)}[data-design=d] .fr-txt h1 span{display:block}[data-design=d] .fr-txt p{margin-top:16px;max-width:30ch}[data-design=d] .fr-do{left:max(28px,5vw);bottom:5vh}[data-design=d] .fr-top .brand{visibility:hidden}
-@media (max-width:759px){.fr-top{padding:14px 18px}.fr-do .btn{flex:1 1 40%;min-width:0}.fr-do #frLook{flex:1 1 100%}
+.fr-txt{position:absolute;z-index:2;left:max(28px,5vw);bottom:calc(5vh + 84px);font-size:clamp(2.7rem,5.7vw,5.3rem)}.fr-txt h1 span{display:block}.fr-txt p{margin-top:16px;max-width:30ch}.fr-do{left:max(28px,5vw);bottom:5vh}.fr-top .brand{visibility:hidden}
+.fr-r{display:flex;align-items:center;gap:20px;pointer-events:auto}#frIn2{font:600 1.05rem var(--display);color:#F3ECDD;background:none;border:0;padding:12px 4px;cursor:pointer}#frIn2:hover{color:#E2C58C}
+/* before the ride: only the train can be pressed; the buttons come after it */
+#frRide{position:absolute;z-index:4;left:-60px;top:-60px;width:120px;height:120px;padding:0;border:0;border-radius:50%;background:none;color:#0E1D44;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .35s}#frRide.ready{visibility:visible;opacity:1}
+#frRide i{position:absolute;inset:0}
+#frRide i::before,#frRide i::after{content:"";position:absolute;inset:14px;border:2.5px solid #E2C58C;border-radius:50%}#frRide i::after{animation:frping 1.9s ease-out infinite}@keyframes frping{from{transform:scale(1);opacity:.9}to{transform:scale(1.75);opacity:0}}
+#frRide span{position:absolute;left:50%;bottom:126px;transform:translateX(-50%);white-space:nowrap;font:600 1.25rem/1 var(--display);background:#E2C58C;padding:12px 16px;border-radius:5px}#frRide:hover span{background:#F3DDB0}#frRide:hover i::before{border-color:#F3ECDD}
+#frRide:focus-visible{outline:3px solid #F3ECDD}
+#front:not(.aboard) .fr-do{visibility:hidden;opacity:0;transform:translateY(14px)}.fr-do{transition:opacity .45s,transform .45s}.fr-txt{transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .3s}#front:not(.aboard):not(.riding) .fr-txt{transform:translateY(74px)}
+#front.riding .fr-txt,#front.riding .fr-r{opacity:0;pointer-events:none}#front.riding #frRide,#front.aboard #frRide,#front.aboard #frIn2{display:none}
+@media (prefers-reduced-motion:reduce){#frRide i::after{animation:none}.fr-do,.fr-txt{transition:none}}
+@media (max-width:759px){.fr-top{padding:14px 18px;justify-content:flex-end}.fr-top .brand{display:none}.fr-do .btn{flex:1 1 40%;min-width:0}.fr-do #frLook{flex:1 1 100%}
  #front .fr-do{left:20px;right:20px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;gap:10px 12px}
  #front .fr-txt{left:20px;right:20px;text-align:center}#front .fr-txt p{margin-left:auto;margin-right:auto;font-size:1.02rem}
- [data-design=a] .fr-txt{top:12vh;font-size:22vw}[data-design=a] .fr-txt h1 span{display:block}
- [data-design=b] .fr-txt,[data-design=c] .fr-txt{top:11vh;font-size:17vw}[data-design=b] .fr-txt p,[data-design=c] .fr-txt p{margin-top:12px}[data-design=b] .fr-slope{right:auto;left:50%;top:43vh;transform:translateX(-50%) rotate(-2deg);font-size:1.6rem}[data-design=c] .fr-txt h1 span{display:block}
- [data-design=d] .fr-txt{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:15vw}}
+ .fr-txt{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:15vw}}
+.dk h3,h1.ptitle,.lead-h{overflow-wrap:break-word}@media (max-width:759px){.dk .cd h3{font-size:1.22rem;hyphens:auto}}
 .pt-side{display:flex;align-items:center}.pt-top{margin-bottom:16px}
 #ride3d{width:430px;height:430px;margin:-130px -44px -124px -92px}.lead-p{text-wrap:balance}#ride3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#ride3d canvas:active{cursor:grabbing}
 @media (max-width:1180px){.pt-side{flex-direction:column}#ride3d{width:300px;height:300px;margin:-80px 0 -70px}}
 @media (max-width:860px){.pt-top{gap:4px}.pt-side{flex-direction:row;justify-content:space-between}.pt-top{grid-template-columns:minmax(0,1fr)}#ride3d{width:min(57vw,300px);height:min(57vw,300px);margin:-40px -30px -36px -20px;flex:none}
- .pt-side .sticky{display:block;padding:12px 14px !important}.pt-side .st-time,.pt-side .st-until{font-size:.8rem !important;white-space:nowrap}}
+ .pt-side .sticky{display:block;padding:12px 14px !important}.pt-side .st-time,.pt-side .st-until{font-size:.72rem !important;white-space:nowrap}}
 #ride3d canvas:focus-visible{outline-offset:-64px;border-radius:0}.side .tagline{font-size:.86rem;white-space:normal}
 @media (max-width:860px){#ride3d canvas:focus-visible{outline-offset:-26px}}@media (max-width:380px){#ride3d{width:46vw;height:46vw;margin:-22px -22px -20px -16px}}
 </style>
@@ -1245,8 +1239,8 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 <script>/* the first page shows once per visit, only on the bare address and only without an account (opening.js) */
 try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&localStorage.getItem("pc-account")!=="1")document.documentElement.classList.add("fronted")}catch(e){}</script>
 <div id="front">
-  <div class="fr-top"><span class="brand"><span class="mk" aria-hidden="true">∂</span>Professor Calc</span><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div>
-  <p class="fr-slope" aria-hidden="true"></p>
+  <div class="fr-top"><span class="brand"><span class="mk" aria-hidden="true">∂</span>Professor Calc</span><div class="fr-r"><button id="frIn2" type="button" data-i18n="frLogin"></button><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div></div>
+  <button id="frRide" type="button"><i></i><span data-i18n="frRide"></span></button>
   <div class="fr-txt"><h1>Professor <span>Calc</span></h1><p data-i18n="frSub"></p></div>
   <div class="fr-do"><button class="btn" id="frUp" type="button" data-i18n="signUp"></button><button class="btn ghost" id="frIn" type="button" data-i18n="frLogin"></button><button id="frLook" type="button" data-i18n="frLook"></button></div>
 </div>
@@ -1784,7 +1778,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
-  frSub:"Free AP Calculus lessons for AB and BC, in English and Mongolian.", frLogin:"Log in", frLook:"Look around first",
+  frSub:"Free AP Calculus lessons for AB and BC, in English and Mongolian.", frLogin:"Log in", frLook:"Look around first", frRide:"Press to ride",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
@@ -1924,7 +1918,7 @@ en: {
   footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
-  frSub:"AP Calculus AB, BC-ийн үнэгүй хичээл, англи, монгол хэлээр.", frLogin:"Нэвтрэх", frLook:"Эхлээд үзэж сонирхох",
+  frSub:"AP Calculus AB, BC-ийн үнэгүй хичээл, англи, монгол хэлээр.", frLogin:"Нэвтрэх", frLook:"Эхлээд үзэж сонирхох", frRide:"Дараад суугаарай",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
@@ -2115,20 +2109,20 @@ function storyText(hash){
 async function drawStory(hash){
   const { art, head, sub } = storyText(hash), W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), all = head + sub + "Professor Calc.com";
-  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'Shantell Sans'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
+  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'Science Gothic'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
   g.fillStyle = "#16233A"; g.fillRect(0, 0, W, H);
   const grid = (x, y, w, h, n, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = x; i <= x + w; i += n) { g.moveTo(i, y); g.lineTo(i, y + h); } for (let i = y; i <= y + h; i += n) { g.moveTo(x, i); g.lineTo(x + w, i); } g.stroke(); };
   grid(0, 0, W, H, 60, "rgba(201,162,90,.09)");
   // wrap the headline, smaller if it is long
   let size = 104, lines;
   for (; size > 60; size -= 6) {
-    g.font = `600 ${size}px "Shantell Sans", Georgia, serif`; lines = [""];
+    g.font = `600 ${size}px "Science Gothic", sans-serif`; lines = [""];
     head.split(" ").forEach(w => { const s = (lines[lines.length - 1] + " " + w).trim(); if (g.measureText(s).width > 900 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = s; });
     if (lines.length <= 3) break;
   }
   g.textAlign = "left"; g.fillStyle = "#EFE7D6"; let y = 300 + size;
   lines.forEach(s => { g.fillText(s, 90, y); y += size * 1.06; });
-  g.font = '500 62px "Shantell Sans", cursive'; g.fillStyle = "#E2C58C"; g.fillText(sub, 90, y + 14);
+  g.font = '500 62px "Science Gothic", sans-serif'; g.fillStyle = "#E2C58C"; g.fillText(sub, 90, y + 14);
   // the picture on a taped sheet of paper
   const top = Math.max(y + 90, 830);
   g.save(); g.translate(W / 2, top + 290); g.rotate(-.022); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 50; g.shadowOffsetY = 24; g.fillStyle = "#F9F4E9"; g.fillRect(-460, -290, 920, 580); g.shadowColor = "transparent";
@@ -2136,7 +2130,7 @@ async function drawStory(hash){
   if (art) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(art.svg); try { await im.decode(); g.drawImage(im, -460, -276, 920, 552); } catch (e) {} }
   else { g.fillStyle = "#9C2F2F"; g.textAlign = "center"; g.font = 'italic 400 340px "STIX Two Text", serif'; g.fillText("∂", 0, 120); g.textAlign = "left"; }
   g.restore(); g.rotate(-.03); g.fillStyle = "rgba(231,204,146,.75)"; g.fillRect(-120, -326, 240, 66); g.restore();
-  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "Shantell Sans", Georgia, serif'; g.fillText("professorcalc.com", W / 2, 1562);
+  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "Science Gothic", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 async function openStory(hash){
