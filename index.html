@@ -1132,9 +1132,74 @@ section.block#topicView{padding-top:36px}
 .sharebar [data-a=story]{background:#16233A;color:#E9D3A0;border-color:#C9A25A}
 #gLessons{overflow-x:clip}@media (max-width:860px){#gLessons{margin-inline:-20px;padding-inline:20px}}
 #tvMove{margin-top:26px}#tvMove .fig{border-radius:4px}
+/* ================= HANDMADE LOOK: drawn lines, flat colour, plain menu ================= */
+:root{--gold-grad:#E2C58C;--drawn:255px 14px 225px 16px/16px 225px 14px 255px}
+.brand .mk{border-radius:52% 48% 55% 45%/48% 55% 45% 52%}
+/* menu: words only; the symbols come back when it is collapsed */
+@media (min-width:861px){
+ .app:not(.collapsed) .side .ico{display:none}
+ .app:not(.collapsed) .side .nav-item,.app:not(.collapsed) .side .collapse{padding-left:14px;gap:0}
+ .side #navTopics .nav-item{font:500 1.12rem/1.3 var(--display)}
+}
+@media (max-width:860px){.side .ico{display:none}.side .nav-item{padding-left:14px}}
+.nav-h{font:600 .88rem var(--sans);letter-spacing:0;text-transform:none;color:#A79D88;margin-left:14px !important}
+.np:not(:has(i:not([style="width:0%"]))){display:none}
+.nav-item.on{background:none;color:#E2C58C}
+.nav-item.on::before{left:0;top:50%;bottom:auto;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#E2C58C}
+.stepnum,.eyebrow,.lunit,.lbody h4,.tvfrq b,.sharebar .sb-l,.res-table th{letter-spacing:0 !important;text-transform:none !important}
+.eyebrow{font-size:.95rem}
+.scribble{background:none;padding-bottom:0}
+/* buttons drawn with a pen */
+.btn,.lp button.pri,.fc-btns .btn,.lp .dk .ft button{border-radius:var(--drawn);font-family:var(--display);font-weight:600}
+.btn{padding:10px 20px;font-size:1.22rem;line-height:1.3}.lp button.pri,.lp .dk .ft button{font-size:1.2rem}
+section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !important}
+.sharebar .sb-l{display:none}
+.sharebar{gap:6px 20px}
+.sharebar button,.sharebar a{background:none !important;border:0 !important;padding:6px 0;border-radius:0;color:inherit !important;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sharebar button:hover,.sharebar a:hover{text-decoration-thickness:2px}
+/* topic page head */
+.tv-head .ico.huge{display:none}.tv-head{margin-bottom:18px}
+/* home: sheets pinned on the desk, no two the same */
+.lead-h{font-weight:600 !important}
+.pt{grid-template-columns:repeat(24,minmax(0,1fr));gap:26px 18px;margin-bottom:46px}
+.pt a,.pt a:hover{background:#F7F1E3;border-radius:2px;overflow:visible;position:relative;box-shadow:0 2px 3px rgba(0,0,0,.35),0 14px 22px -16px rgba(0,0,0,.8)}
+.pt a:nth-child(1){grid-column:span 14;transform:rotate(-.7deg)}.pt a:nth-child(2){grid-column:span 10;transform:rotate(.9deg) translateY(9px)}
+.pt a:nth-child(3){grid-column:span 8;transform:rotate(.6deg)}.pt a:nth-child(4){grid-column:span 9;transform:rotate(-1deg) translateY(7px)}.pt a:nth-child(5){grid-column:span 7;transform:rotate(1.2deg)}
+.pt a:hover,.pt a:focus-visible{transform:rotate(0) translateY(-2px)}.pt a{transition:transform .18s}
+.pt a:nth-child(1)::before,.pt a:nth-child(4)::before{content:"";position:absolute;z-index:1;top:-11px;left:44%;width:84px;height:23px;background:rgba(226,197,140,.72);transform:rotate(-3deg)}
+.pt a:nth-child(4)::before{left:auto;right:-20px;top:4px;width:66px;transform:rotate(38deg)}
+.pt .pic{overflow:hidden;border-bottom:0}.pt .txt{padding:10px 20px 18px}
+.pt .pic svg,.kit svg,.dk .cd.hook .gp svg,.pr-pic svg{filter:url(#hand)}
+.pt h3{font-size:1.6rem}.pt p{font-size:.95rem}
+.todo li{justify-content:flex-start;gap:12px}
+.tick{width:17px;height:17px;flex:none;border:1.8px solid #16233A;border-radius:3px 5px 2px 6px/5px 2px 6px 3px;transform:rotate(-3deg);position:relative}
+.tick.yes::after{content:"";position:absolute;left:4px;top:-7px;width:7px;height:15px;border:solid #9C2F2F;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kit a{background:#E2C58C;color:#16233A;text-decoration:none;padding:12px 14px 14px;text-align:center;box-shadow:0 2px 3px rgba(0,0,0,.35);transform:rotate(-1.1deg);transition:transform .18s}
+.kit a:nth-child(2){background:#F7F1E3;transform:rotate(.8deg) translateY(5px)}.kit a:nth-child(3){background:#F7F1E3;transform:rotate(-.5deg)}.kit a:nth-child(4){transform:rotate(1.4deg) translateY(4px)}
+.kit a:hover,.kit a:focus-visible{transform:none}
+.kit svg{display:block;width:100%;max-width:210px;margin:0 auto 4px}.kit path{fill:none;stroke:#16233A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.kit .l2{stroke-width:1.3;opacity:.6}
+.kit text{font:600 25px var(--hand);fill:#16233A}.kit .sm{font-size:16px}.kit path.hot{stroke:#9C2F2F}.kit text.hot{fill:#9C2F2F}
+.kit b{font:600 1.16rem/1.2 var(--display)}
+.kit-more{display:flex;flex-wrap:wrap;gap:8px 26px;margin:26px 0 0}.kit-more a{color:#E2C58C;text-underline-offset:4px;padding:4px 0}
+/* phone bar icons */
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* free-response list */
+.frpitem .pn{border:0;width:auto;font-size:1.05rem}.frpitem{grid-template-columns:20px 1fr auto;background:none;border:0;border-bottom:1px solid rgba(201,162,90,.25);border-radius:0;padding:10px 4px}.frp-nav{gap:0}
+.frpitem.on{background:none;color:#E2C58C}.frpitem.on .pname{text-decoration:underline;text-underline-offset:4px}
+.frqtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.frqtop .btn{margin:0 !important}
+.welcome-card .navrow{display:grid;gap:10px}
+.frp-promo .ico{display:none}
+@media (max-width:860px){
+ .pt{gap:18px 12px;margin-bottom:34px}.pt a:nth-child(1){grid-column:span 24}.pt a:nth-child(2){grid-column:span 13}.pt a:nth-child(3){grid-column:span 11}.pt a:nth-child(4){grid-column:span 11}.pt a:nth-child(5){grid-column:span 13}
+ .pt .txt{padding:6px 12px 13px}.pt h3{font-size:1.22rem}
+ .kit{grid-template-columns:1fr 1fr;gap:16px 12px}
+}
 </style>
+
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <!-- ================= INSTAGRAM STORY ================= -->
 <dialog id="storyDlg" aria-labelledby="storyH">
@@ -1153,16 +1218,12 @@ section.block#topicView{padding-top:36px}
       <div class="brand" aria-hidden="true"><span class="mk">∂</span>Professor Calc</div>
       <div class="gate-top-r"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div><button class="gate-x" id="wClose" type="button" aria-label="Close">×</button></div>
     </div>
-    <h2 id="wTitle" data-i18n="wTitle">Welcome to Professor Calc</h2>
-    <p data-i18n="wSub">A free place to study AP Calculus AB and BC, in English and Mongolian.</p>
-    <ul class="w-list">
-      <li><span class="w-ico" aria-hidden="true">∫</span><div><b data-i18n="wWhatT">What it is</b><span data-i18n="wWhatD">Lessons for every unit, 270+ practice questions, free-response problems and a graphing calculator. No account needed to start.</span></div></li>
-      <li><span class="w-ico" aria-hidden="true">✎</span><div><b data-i18n="wHowT">How it was made</b><span data-i18n="wHowD">Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.</span></div></li>
-      <li><span class="w-ico" aria-hidden="true">☺</span><div><b data-i18n="wWhoT">Who made it</b><span data-i18n="wWhoD">Anar Anand, a high school student who wanted calculus to be easier to see.</span></div></li>
-    </ul>
+    <h2 id="wTitle" data-i18n="wTitle">Hi, I’m Anar.</h2>
+    <p data-i18n="wSub">I’m a high school student. I struggled with AP Calc AB, studied for one week and still got a 4, so I made this site.</p>
+    <p data-i18n="wWhatD">It has lessons for AB and BC, 270+ practice questions, free-response problems and a graphing calculator. It’s free, and you don’t need an account to look around.</p>
     <div class="navrow">
-      <button class="btn" id="wDiag" type="button" data-i18n="wDiag">Find your level: 15 questions</button>
-      <button class="btn ghost" id="wStart" type="button" data-i18n="wStart">Just browsing</button>
+      <button class="btn" id="wDiag" type="button" data-i18n="wDiag">Take the 15-question placement test</button>
+      <button class="btn ghost" id="wStart" type="button" data-i18n="wStart">Look around first</button>
     </div>
   </div>
 </div>
@@ -1179,8 +1240,8 @@ section.block#topicView{padding-top:36px}
 
     <div id="step1" hidden>
       <p class="stepnum" data-i18n="step1">Step 1 of 3</p>
-      <h2 data-i18n="s1Title">Tell us about you</h2>
-      <p data-i18n="s1Sub">This helps us see who’s studying with Professor Calc.</p>
+      <h2 data-i18n="s1Title">About you</h2>
+      <p data-i18n="s1Sub">So I can see who’s using the site.</p>
       <label class="field combo"><span data-i18n="from">Where are you from?</span>
         <input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh">
         <ul class="combo-list" id="fromList" role="listbox" hidden></ul>
@@ -1204,7 +1265,7 @@ section.block#topicView{padding-top:36px}
 
     <div id="stepHeard" hidden>
       <p class="stepnum" data-i18n="step2">Step 2 of 4</p>
-      <h2 data-i18n="hTitle">How did you hear about us?</h2>
+      <h2 data-i18n="hTitle">How did you find this site?</h2>
       <p data-i18n="hSub">Pick the one that fits best.</p>
       <div class="chips pick heard-pick" id="heardPick" role="group" aria-label="How did you hear about us?">
         <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
@@ -1285,11 +1346,11 @@ section.block#topicView{padding-top:36px}
   <button class="collapse" id="collapseBtn" type="button"><span class="ico">«</span><span class="lbl" data-i18n="navCollapse">Collapse</span></button>
 </aside>
 <nav class="tabbar" id="tabbar" aria-label="Quick menu">
-  <a href="#home" data-v="home"><i aria-hidden="true">⌂</i><span data-i18n="navHome">Home</span></a>
-  <a href="#home" data-v="topics"><i aria-hidden="true">∫</i><span data-i18n="navTopics">Topics</span></a>
-  <a href="#practice" data-v="practice"><i aria-hidden="true">✎</i><span data-i18n="navPractice">Practice</span></a>
-  <a href="#formulas" data-v="formulas"><i aria-hidden="true">≡</i><span data-i18n="tabFormulas">Formulas</span></a>
-  <button type="button" id="tabMenu" aria-controls="side"><i aria-hidden="true">☰</i><span data-i18n="tabMenu">Menu</span></button>
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.6 7.2M6 10v9.8l12-.3V10"/></svg><span data-i18n="navHome">Home</span></a>
+  <a href="#home" data-v="topics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5c-2.500-3-4.500-1-4.500 3v8c0 4-2 6-4.500 3"/></svg><span data-i18n="navTopics">Topics</span></a>
+  <a href="#practice" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4.500L16 4.500l3.500 3.300L8.500 19Z"/></svg><span data-i18n="navPractice">Practice</span></a>
+  <a href="#formulas" data-v="formulas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500l16-.5M4 12.300l12-.3M4 18l14.500-.4"/></svg><span data-i18n="tabFormulas">Formulas</span></a>
+  <button type="button" id="tabMenu" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v6H4zM14 5l6 .2v5.800h-6zM4 14.500h6V20H4zM14 14.500h6V20l-6-.2z"/></svg><span data-i18n="tabMenu">Menu</span></button>
 </nav>
 <div class="scrim" id="scrim"></div>
 <div class="mainwrap">
@@ -1308,7 +1369,7 @@ section.block#topicView{padding-top:36px}
   <section class="view hero" data-view="home" id="home">
     <div class="wrap">
       <div class="pt-top">
-        <div><h1 class="lead-h" data-i18n="picH">See what every AP Calc topic is about.</h1><p class="lead-p" data-i18n="picP">Pick a picture to open its lessons. Free, for AB and BC, in English and Mongolian.</p></div>
+        <div><h1 class="lead-h" data-i18n="picH">Free AP Calc lessons, mostly pictures.</h1><p class="lead-p" data-i18n="picP">AB and BC, in English and Mongolian. Tap a picture to start.</p></div>
         <div class="sticky" id="countdown" role="timer"></div>
       </div>
       <div class="pt" id="homeTopics"></div>
@@ -1316,20 +1377,18 @@ section.block#topicView{padding-top:36px}
         <div class="pg">
           <h2 id="homeHi" class="scribble bk-hi"></h2>
           <div id="startCard"></div>
-          <div class="panel todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
+          <div class="panel todo"><h3 class="ptitle" data-i18n="todoT">To do</h3><ul id="todo"></ul></div>
         </div>
         <div class="pg"><div class="daily" id="dailyCard"></div></div>
       </div>
-      <h2 class="hh" data-i18n="toolsH">Study tools</h2>
-      <div class="tools">
-        <a class="tool" href="#formulas"><span class="ico big">≡</span><b data-i18n="navFormulas"></b><span data-i18n="toolFormulas"></span></a>
-        <a class="tool" href="#graph"><span class="ico big">y=</span><b data-i18n="navGraph"></b><span data-i18n="toolGraph"></span></a>
-        <a class="tool" href="#notes"><span class="ico big">¶</span><b data-i18n="nbTitleH"></b><span data-i18n="toolNotes"></span></a>
-        <a class="tool" href="#explore"><span class="ico big">∿</span><b data-i18n="navExplore"></b><span data-i18n="toolExplore"></span></a>
-        <a class="tool" href="#practice"><span class="ico big">✎</span><b data-i18n="navPractice"></b><span data-i18n="toolPractice"></span></a>
-        <a class="tool" href="#frp"><span class="ico big">FR</span><b data-i18n="navFrp"></b><span data-i18n="toolFrp"></span></a>
-        <a class="tool" href="#frq"><span class="ico big">§</span><b data-i18n="navFrq"></b><span data-i18n="toolFrq"></span></a>
+      <h2 class="hh" data-i18n="toolsH">Other things in here</h2>
+      <div class="kit">
+        <a href="#formulas"><svg viewBox="0 0 160 104" aria-hidden="true"><text x="80" y="42" text-anchor="middle">∫ u dv =</text><text x="80" y="74" text-anchor="middle">uv − ∫ v du</text></svg><b data-i18n="navFormulas"></b></a>
+        <a href="#graph"><svg viewBox="0 0 160 104" aria-hidden="true"><path class="l2" d="M10 78H150M34 8V94"/><path d="M18 92C40 -30 66 110 92 52S128 20 146 12"/><text x="100" y="92" class="sm">y = f(x)</text></svg><b data-i18n="navGraph"></b></a>
+        <a href="#notes"><svg viewBox="0 0 160 104" aria-hidden="true"><path d="M30 78L118 78L118 22Z"/><path d="M108 78V68H118"/><text x="124" y="54" class="sm">3</text><text x="72" y="96" class="sm">4</text><text x="58" y="44" class="sm hot">5?</text></svg><b data-i18n="nbTitleH"></b></a>
+        <a href="#practice"><svg viewBox="0 0 160 104" aria-hidden="true"><text x="26" y="62">A</text><text x="58" y="62">B</text><text x="90" y="62">C</text><text x="122" y="62">D</text><path class="hot" d="M84 52C84 28 118 26 118 52S86 80 82 48"/></svg><b data-i18n="navPractice"></b></a>
       </div>
+      <p class="kit-more"><a href="#explore" data-i18n="navExplore"></a><a href="#frp" data-i18n="navFrp"></a><a href="#frq" data-i18n="navFrq"></a><a href="#progress" data-i18n="navProgress"></a></p>
       <div class="panel lined taped follow" id="followCard"></div>
       <p class="home-sig" data-i18n="sig">made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4</p>
       <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
@@ -1390,7 +1449,7 @@ section.block#topicView{padding-top:36px}
   <!-- ================= EXPLORE ================= -->
   <section class="block view" id="explore" data-view="explore" hidden>
     <div class="wrap">
-      <h2 data-i18n="exTitle">See the ideas move</h2>
+      <h2 data-i18n="exTitle">Graph explorer</h2>
       <p class="sub" data-i18n="exSub"></p>
       <div id="exploreSlot">
       <div class="panel" id="tangentPanel">
@@ -1694,7 +1753,7 @@ en: {
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
-  placeLine:"Not sure where to start?", placeB:"Take the 15-question placement test", homeDiagT2:"Find your level.",
+  placeLine:"Not sure where to start?", placeB:"Take the 15-question placement test", homeDiagT2:"You haven’t taken the placement test yet.",
   whyExam:"Mock exams need a free account, so your score is saved and you can see which topics to work on.",
   whyFeedback:"Sign in to send feedback, so the teacher can reply to you.",
   saveNote:"Your progress is saved on this device only. Make a free account to keep it on your phone and computer.",
@@ -1702,28 +1761,28 @@ en: {
   shareL:"Share", shareBtn:"Share", copyLink:"Copy link", copied:"Link copied",
   stBtn:"Instagram story", stHead:"Share to your story", stWait:"Making your picture…", stShare:"Share to Instagram", stSave:"Save the picture", stSaved:"Saved to your downloads", stClose:"Close",
   stHowPhone:"Tap the button, pick Instagram, then Story. To let friends tap through, copy the link and add a Link sticker.", stHowPc:"Save the picture, send it to your phone and post it as a story. Copy the link for a Link sticker.",
-  stHome:"AP Calc, one moving picture at a time.", stHomeSub:"Free lessons for AB and BC", stDaily:"Can you solve today’s AP Calc question?", stStreak:"I’m on a {n}-day AP Calc streak.", stTurn:"Your turn!",
+  stHome:"Free AP Calc lessons, mostly pictures.", stHomeSub:"AB and BC, English and Mongolian", stDaily:"Can you solve today’s AP Calc question?", stStreak:"I’m on a {n}-day AP Calc streak.", stTurn:"Your turn!",
   shareTopic:"Learn {t} on Professor Calc, a free AP Calculus site in English and Mongolian.",
   shareDaily:"Can you solve today’s AP Calculus question? Answer it on Professor Calc.",
   shareSite:"Professor Calc: free AP Calculus AB & BC lessons, practice and visuals in English and Mongolian.",
-  followT:"Study with friends", followD:"Follow @theprofessorcalc on Instagram for a calc tip every week, and send this site to a classmate.",
+  followT:"I post calc on Instagram too", followD:"It’s @theprofessorcalc. If someone in your class is stuck, send them this site.",
   followIg:"Follow on Instagram", shareSiteB:"Share the site",
   loading:"Loading…", step1:"Step 1 of 4", step2:"Step 2 of 4", step3:"Step 3 of 4", step4:"Step 4 of 4",
-  hTitle:"How did you hear about us?", hSub:"Pick the one that fits best.", hIg:"Instagram", hFriend:"A friend or classmate", hTeacher:"A teacher", hGoogle:"Google search", hFb:"Facebook", colHeard:"Heard from",
-  wTitle:"Welcome to Professor Calc", wSub:"A free place to study AP Calculus AB and BC, in English and Mongolian.",
-  wWhatT:"What it is", wWhatD:"Lessons for every unit, 270+ practice questions, free-response problems and a graphing calculator. No account needed to start.",
+  hTitle:"How did you find this site?", hSub:"Pick the one that fits best.", hIg:"Instagram", hFriend:"A friend or classmate", hTeacher:"A teacher", hGoogle:"Google search", hFb:"Facebook", colHeard:"Heard from",
+  wTitle:"Hi, I’m Anar.", wSub:"I’m a high school student. I struggled with AP Calc AB, studied for one week and still got a 4, so I made this site.",
+  wWhatT:"What it is", wWhatD:"It has lessons for AB and BC, 270+ practice questions, free-response problems and a graphing calculator. It’s free, and you don’t need an account to look around.",
   wHowT:"How it was made", wHowD:"Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.",
   wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
-  wDiag:"Find your level: 15 questions", wStart:"Just browsing",
-  s1Title:"Tell us about you", s1Sub:"This helps us see who’s studying with Professor Calc.",
+  wDiag:"Take the 15-question placement test", wStart:"Look around first",
+  s1Title:"About you", s1Sub:"So I can see who’s using the site.",
   from:"Where are you from?", fromPh:"City or country", colFrom:"From",
   school:"Your school", schoolPh:"School name or number, e.g. 23", schoolPhAny:"Type your school’s name", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
   continue:"Continue", haveAccount:"Already have an account?", signIn:"Sign in", back:"Back", backArrow:"← Back",
   s2Title:"What score are you aiming for?", s2Sub:"AP Calculus exams are scored from 1 to 5.",
   q5:"Extremely well qualified", q4:"Very well qualified", q3:"Qualified", notSure:"Not sure yet",
-  upTitle:"Create your free account", upSub:"Sign up to use the formula sheet, graphs and practice quiz.",
-  inTitle:"Welcome back", inSub:"Sign in to keep studying.",
+  upTitle:"Make a free account", upSub:"It saves your progress and your streak.",
+  inTitle:"Welcome back", inSub:"Sign in and your progress will be here.",
   google:"Continue with Google", orEmail:"or use email", name:"Your name", email:"Email", password:"Password",
   signUp:"Sign up", newHere:"New here?", createAccount:"Create an account",
   fine:"Professor Calc saves your name, where you’re from, school, grade, goal, quiz progress and when you visit, so the site’s creator can see who uses it. Nothing else is shared.",
@@ -1739,21 +1798,21 @@ en: {
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
   sig:"made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4", tagline:"my calc notebook",
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
-  todoT:"This week’s to-do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
+  todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
   privDate:"Last updated: December 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
   privDone:"Your account has been deleted.", privRelogin:"For security, please sign out, sign in again, and then delete your account.", close:"Close", installApp:"Install app",
   dailyT:"Question of the day", streakN:"{n}-day streak", streak0:"Answer today to start a streak", dailyBack:"Come back tomorrow for a new question.",
   mmTitle:"Most-missed questions", mmSub:"Across all students, questions with at least 3 attempts, hardest first. Good candidates for clearer explanations.", mmQ:"Question", colTopic:"Topic", mmTries:"Attempts", mmWrong:"Missed", mmNone:"Not enough answers yet.",
-  nbTitleH:"Notebook", nbSub:"Draw graphs, work out problems and keep your notes. Use a mouse, your finger or a stylus. Notes save automatically.", nbNew:"+ New note",
+  nbTitleH:"Notebook", nbSub:"Draw with a mouse, finger or stylus. It saves by itself.", nbNew:"+ New note",
   nbLocal:"Notes are saved on this device only.", nbUntitled:"Untitled note", nbDelete:"Delete", nbDeleteQ:"Delete this note? This can’t be undone.", nbFull:"This device’s storage is full, so the latest changes couldn’t be saved. Delete or download older notes.",
   nbFromScratch:"Scratch work, {d}", toolNotes:"Draw and work out problems by hand.",
   skPen:"Pen", skHl:"Highlighter", skLine:"Straight line", skEraser:"Eraser", skUndo:"Undo", skRedo:"Redo", skPng:"Download", skClear:"Clear page", skClearQ:"Clear this page?", skGrid:"Grid paper", skLined:"Lined paper", skBlank:"Blank",
   scTitle:"Scratch paper", scOpen:"Scratch paper", scSave:"Save to notebook", scSaved:"Saved to your notebook.", exScratchL:"Scratch",
   navHome:"Home", tabFormulas:"Formulas", tabMenu:"Menu", navTopics:"Topics", navTools:"Study tools", navCollapse:"Collapse",
-  homeHi:"Welcome back, {n}.", picH:"See what every AP Calc topic is about.", picP:"Pick a picture to open its lessons. Free, for AB and BC, in English and Mongolian.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
-  startHere:"Start here", startWeak:"Your weakest topic so far: {p}% correct.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re strong across every topic. Try a past FRQ under exam timing next.",
-  openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Study tools",
+  homeHi:"Welcome back, {n}.", picH:"Free AP Calc lessons, mostly pictures.", picP:"AB and BC, in English and Mongolian. Tap a picture to start.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
+  startHere:"Start here", startWeak:"{p}% correct so far, your lowest topic.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re at 80% or better on every topic. Try a past FRQ with the timer on.",
+  openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Other things in here",
   toolFormulas:"Every formula, searchable.", toolExplore:"Five interactive graphs.", toolPractice:"270+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
   qsDiff:"Difficulty", dAll:"All", dEasy:"Easy", dMed:"Medium", dHard:"Hard",
   mCalc:"Calculator section", dCalc:"10 questions where a graphing calculator is required, like Part B of the multiple-choice section. The calculator opens beside the questions.", gNoVal:"= (no value)",
@@ -1762,14 +1821,14 @@ en: {
   dMock:"20 questions in 40 minutes, the same pace as the real no-calculator section. No answers are shown until you finish.", dMistakes:"Every question you miss is saved here. Answer it correctly and it leaves the list.",
   noMistakes:"No mistakes saved yet. Questions you miss will show up here.", mistakesN:"{n} questions to review.",
   prev:"Previous", finish:"Finish", answeredOf:"{a} of {n} answered", timeLeft:"Time left",
-  resTitleDiag:"Placement test results", resTitleMock:"Mock exam results", resByTopic:"By topic", resStudy:"Study {topic} first. That’s where you’ll gain the most.", resAllGood:"Strong across the board. Try a past FRQ under exam timing next.",
+  resTitleDiag:"Placement test results", resTitleMock:"Mock exam results", resByTopic:"By topic", resStudy:"Study {topic} first. That was your lowest one.", resAllGood:"No weak topic here. Try a past FRQ with the timer on.",
   resReview:"Review your answers", yourAns:"Your answer", correctAns:"Correct answer", noAns:"no answer", backMenu:"Back to the practice menu", openStudy:"Open {topic}",
-  homeDiagT:"New here? Find your level.", homeDiagD:"Take the 15-question placement test to see which topic to start with.", homeDiagB:"Start the placement test", homeBrowse:"Browse topics",
+  homeDiagT:"Not sure where to start?", homeDiagD:"Do 15 questions and it tells you which topic to study first.", homeDiagB:"Start the placement test", homeBrowse:"Browse topics",
   navFrp:"Free-response practice", toolFrp:"15 exam-style problems with solutions and scoring guides.",
-  frpTitle:"Free-response practice", frpSub:"Original multi-part problems in the style of Section II. Work each one on paper first (about 15 minutes), then open the solution for each part and check off the points you earned using the scoring guide.",
+  frpTitle:"Free-response practice", frpSub:"15 problems like the ones in Section II. Do one on paper first, about 15 minutes, then open the solution and give yourself points.",
   frpLabel:"Problem {n} · {lvl}", frp9:"9 points", frpTimer:"Start a 15-minute timer", frpPts:"{n} pt", frpHint:"Hint", frpHideHint:"Hide hint", frpSol:"Solution & scoring", frpHideSol:"Hide solution",
   frpSolution:"Solution", frpScore:"Scoring: check the points you earned", frpYour:"Your score", frpReset:"Reset score",
-  frpPromoT:"Ready for longer problems?", frpPromoD:"Try free-response practice: multi-part problems with step-by-step solutions and scoring guides.", tFrpBtn:"Free-response problems ({n})",
+  frpPromoT:"Want longer problems?", frpPromoD:"There are 15 free-response ones, with solutions and scoring.", tFrpBtn:"Free-response problems ({n})",
   revRight:"Correct", revWrong:"Incorrect", retryTitle:"Retry missed questions", revTitle:"Review · {t}", revOf:"Review {i} of {n}", revDone:"Back to results",
   resTime:"total time {t}", resAvg:"{t} per question", resReviewAll:"Review all questions", resRetry:"Retry the {n} I missed",
   resOverview:"Question overview", resTopic:"Topic", resTimeCol:"Time", resOpen:"Review", resNone:"Nothing here.",
@@ -1779,61 +1838,61 @@ en: {
   exConfirmFinish:"You have {n} unanswered question(s). Finish anyway?", exConfirmExit:"Exit this test? Your answers in this set won’t be saved.",
   calcOpen:"Open graphing calculator", calcUse:"Use calculator", calcNote:"Allowed on Part A (questions 1–2), just like the real exam. Close it for Part B.",
   navGraph:"Graphing calculator", toolGraph:"Plot functions, sliders and derivatives.",
-  gTitle:"Graphing calculator", gSub:"Type functions to graph them. Drag to move around, scroll or pinch to zoom, and hover or tap a curve to read its coordinates.",
+  gTitle:"Graphing calculator", gSub:"Type a function. Drag to move, scroll or pinch to zoom, tap a curve for its coordinates.",
   gAdd:"+ Add expression", gHelp:"Try: y = x^2, f(x) = sin(x) then f'(x), a slider like y = a x^2, a point like (1, 2), or x = 3. For calculator questions, define f(x) first, then type integral(f, 0, 2), deriv(f, 1) or root(f, 0, 3) to get a number.",
   gErr:"Can’t read this yet. Check the brackets and use * for multiplication if needed.", gLoading:"Loading the calculator…", gToggle:"Show or hide", gRemove:"Remove", gExpr:"Expression",
   tLessons:"Lessons", apUnit:"AP Unit {n}", lHow:"How to do it", lExample:"Example", lWatch:"Watch out:", lGraph:"Graph it", lRead:"Read more: OpenStax Calculus Vol. {v}, §{s}",
   footSrc:"Lessons draw on OpenStax Calculus Volumes 1 and 2 (Gilbert Strang, Edwin Herman et al.), licensed CC BY-NC-SA 4.0. Lesson text on this site is shared under the same license.",
-  tWorked:"Worked examples", wxEx:"Example {i}", wxTry:"Try it yourself first, then reveal one step at a time.", wxNext:"Next step", wxAll:"Show all steps", wxReset:"Start over",
+  tWorked:"Worked examples", wxEx:"Example {i}", wxTry:"Try it on paper first. Then open one step at a time.", wxNext:"Next step", wxAll:"Show all steps", wxReset:"Start over",
   tPractice:"Test yourself", tPracticeSub:"{n} questions on this topic. Answer 10 at a time.", tFrq:"On past AP exams", tFrqNone:"No 2025–2026 free-response questions focus on this topic.", tSee:"See it in action", tKey:"Key formulas",
   cdTitle:"Until the AP Calculus exam", cdD:"days", cdH:"hours", cdM:"minutes", cdS:"seconds", cdDate:"Mon, May 10, 2027 · 8:00 AM", cdToday:"The AP Calculus exam is today. Good luck!", cdPast:"The 2027 AP Calculus exam has passed.", goal:"goal: a {g}", goalNS:"goal: not set yet",
   heroTitle:"Every AP Calc formula, with the picture behind it.",
   heroLede:"A formula sheet for AB and BC, plus graphs you can drag to see what a derivative or an integral actually means.",
   tanTitle:"The derivative is the slope of the tangent line", tanSlide:"Drag the point, or slide", slope:"slope, f′(x)", meaning:"what that means",
   inc:"f is increasing here", dec:"f is decreasing here", flat:"horizontal tangent: possible max or min",
-  fTitle:"Formula sheet", fSub:"Every formula to know for the exam. Watch each one move, or test yourself with flash cards.",
+  fTitle:"Formula sheet", fSub:"58 formulas, each with a drawing. The flash cards are good the week before the exam.",
   fsSheet:"Sheet", fsCardsL:"Flash cards", fsLesson:"Open the lesson", fsSay:"Write the formula down, then flip the card.", fsFlip:"Flip the card", fsNo:"Not yet", fsYes:"I knew it", fsLeft:"{a} of {n} learned", fsDone:"You knew all {n}!", fsRe:"Go again",
   searchPh:"Search formulas, like “chain rule” or “volume”", abOnly:"AB only", noMatch:"No formulas match “{q}”. Try a shorter word, like “volume” or “trig”.",
-  exTitle:"See the ideas move", exSub:"Five interactive graphs for the ideas that are hardest to picture from a formula alone.",
-  limTitle:"Limits: zoom in on the hole", limSub:"The function isn’t defined at the point, but the values on both sides close in on one number.",
+  exTitle:"Graph explorer", exSub:"Five graphs you can drag, for tangent lines, limits, Riemann sums, Taylor series and slope fields.",
+  limTitle:"Zoom in on the hole", limSub:"There’s no value at that point, but both sides head to the same number.",
   zoom:"Zoom", fromLeft:"From the left", fromRight:"From the right", limResult:"Both sides approach {L}, so the limit is {L}, even though f({a}) itself is undefined.",
-  rTitle:"An integral is area, added up", rSub:"Riemann sums slice the area under a curve into rectangles. More slices bring the estimate closer to the exact integral.",
+  rTitle:"Riemann sums", rSub:"Cut the area under the curve into strips. More strips, closer answer.",
   left:"Left", right:"Right", mid:"Midpoint", trap:"Trapezoid", slices:"Slices", estimate:"estimate", exact:"exact integral", error:"error",
-  rExactHint:"Basically exact. That’s the idea behind the definite integral: infinitely many infinitely thin slices.",
+  rExactHint:"Close enough that you can’t see the gap. The integral is what you get when the strips keep getting thinner.",
   rHigh:"This estimate is too high (an overestimate). Try more slices or another method.",
   rLow:"This estimate is too low (an underestimate). Try more slices or another method.",
-  tyTitle:"Taylor polynomials hug the curve", tySub:"Add terms and watch the polynomial match the function over a wider and wider range.",
+  tyTitle:"Taylor polynomials", tySub:"Add terms and see how far out it still matches the curve.",
   degree:"Degree", tyHintAll:"This series converges for every x, so with enough terms it matches the curve anywhere.",
-  tyHintLn:"This series only converges for −1 < x ≤ 1. Watch it blow up outside that range!",
-  sfTitle:"Slope fields: every little line is dy/dx", sfSub:"Tap anywhere on the graph to drop a starting point and draw the solution curve through it.", clear:"Clear curves",
-  pTitle:"Practice", pSub:"270+ questions. Pick a topic and start.",
+  tyHintLn:"This one only converges for −1 < x ≤ 1. Outside that it blows up.",
+  sfTitle:"Slope fields", sfSub:"Each little line is dy/dx at that spot. Tap the graph to draw a solution through it.", clear:"Clear curves",
+  pTitle:"Practice", pSub:"270+ questions. Pick a topic.",
   pcTests:"Tests and review", pcCalc:"10 questions", pcDiag:"15 questions, no timer", pcMock:"20 questions, 40 minutes", pcFull:"42 multiple choice, 6 free response", pcWrong:"The ones you missed", pcSoFar:"{c} of {t} correct so far.", pcNone:"No questions here", pcYes:"Got it!", pcNo:"It was this one", ctT:"Your certificate", ctD:"{s} out of {n}. Move across the paper to bend it.", stScore:"I got {s} / {n} on {x}.",
   qsTopic:"Topic", qsAll:"All topics", qsExam:"Exam", qsCount:"{n} questions available in this set.", qsStart:"Start {n} questions", qsNone:"No questions match. Series is a BC topic, so switch to AB + BC.", newSet:"New set", changeTopic:"Change topic", prPractice:"Practice {topic}",
   qOf:"Question {i} of {n}", score:"Score: {s}", correct:"Correct.", notQuite:"Not quite.", next:"Next question", results:"See results",
-  done:"Done", best:"Best set: {b} of {n}", rPerfect:"Perfect run. You’re ready for this part of the exam.",
-  rGood:"Solid. Look back at the formula sheet for the ones you missed.", rStart:"Good start. Review the formula sheet, then try again.", again:"Try again",
-  navFrq:"Past FRQs", frqTitle:"Past exam free-response questions", frqSub:"The official 2025 and 2026 AP Calculus AB and BC free-response questions, with a topic guide for each. Open the questions, work them on paper with the exam timer, check your work against the official scoring guidelines, then record your score out of 9.",
+  done:"Done", best:"Best set: {b} of {n}", rPerfect:"All of them right.",
+  rGood:"Not bad. Look up the ones you missed on the formula sheet.", rStart:"Rough one. Read the formula sheet for this topic, then go again.", again:"Try again",
+  navFrq:"Past FRQs", frqTitle:"Past exam free-response questions", frqSub:"The real 2025 and 2026 questions from College Board. Start the timer, do them on paper, then score yourself with the official guidelines.",
   frqOpen:"Open the questions (PDF)", frqSg:"Scoring guidelines & sample answers", frqTimer:"Exam timer", frqPartA:"Part A · 30 min (calculator)", frqPartB:"Part B · 60 min (no calculator)", frqStopT:"Stop",
   frqRunningA:"Part A: questions 1–2 with a graphing calculator.", frqRunningB:"Part B: questions 3–6, no calculator.", frqTimeUp:"Time’s up! Pencils down.",
   frqCalc:"Calculator", frqNoCalc:"No calculator", frqShared:"Also on the {x} exam", frqYour:"Your score", frqTotal:"Your total: {s} of {m} points ({n} questions scored)", frqNone:"Score yourself on each question to see your total.",
   frqCredit:"Questions and scoring guidelines © College Board. They open on College Board’s website, where they’re free to download.",
-  prTitle:"Your progress", prSub:"Based on every quiz question you’ve answered. It’s saved to your account.",
-  prOf:"{c} of {t} correct", prNone:"not started", prTipStart:"Answer some practice questions to see your strengths and weak spots.",
-  prTipFocus:"Next, focus on {topic}. That’s your weakest topic so far.", prTipNew:"Try some {topic} questions. You haven’t practiced that topic yet.",
-  prTipGreat:"You’re doing great across every topic you’ve practiced. Keep it up!",
+  prTitle:"Your progress", prSub:"Every practice question you’ve answered, by topic.",
+  prOf:"{c} of {t} correct", prNone:"not started", prTipStart:"Nothing here yet. Do a few practice questions first.",
+  prTipFocus:"{topic} is your lowest so far, so do that next.", prTipNew:"Try some {topic} questions. You haven’t practiced that topic yet.",
+  prTipGreat:"80% or better on every topic you’ve tried.",
   feedback:"Feedback", fbTitle:"Send feedback", fbType:"What kind?", fbMistake:"Mistake", fbSuggestion:"Suggestion", fbMsg:"Your message",
-  fbPh:"What did you notice? If it’s a mistake, tell us which formula or question.", cancel:"Cancel", send:"Send",
+  fbPh:"If it’s a mistake, which formula or question is it?", cancel:"Cancel", send:"Send",
   fbThanks:"Thanks! Your feedback was sent.", fbErr:"Couldn’t send. Please try again.", fbEmpty:"Please write a message first.",
   stTitle:"Your site stats", stSub:"Only you can see this section.", stPeople:"people signed up", stVisits:"total visits", stToday:"visited today",
   colName:"Name", colSchool:"School", colGrade:"Grade", colGoal:"Goal", colVisits:"Visits", colFirst:"First visit", colLast:"Last visit",
   fbInbox:"Feedback inbox", refresh:"Refresh", stNobody:"No one has signed up yet.", stNoFb:"No feedback yet.", stErr:"Couldn’t load stats. Check your Firestore security rules.",
-  footer:"Always double-check with your teacher and the College Board’s course description."
+  footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
-  placeLine:"Хаанаас эхлэхээ мэдэхгүй байна уу?", placeB:"15 асуулттай түвшин тогтоох тест өгөх", homeDiagT2:"Түвшнээ тогтоо.",
+  placeLine:"Хаанаас эхлэхээ мэдэхгүй байна уу?", placeB:"15 асуулттай түвшин тогтоох тест өгөх", homeDiagT2:"Түвшин тогтоох тестээ хараахан өгөөгүй байна.",
   whyExam:"Туршилтын шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
   whyFeedback:"Санал илгээхийн тулд нэвтэрнэ үү. Ингэвэл багш танд хариу өгч чадна.",
   saveNote:"Таны ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. Утас, компьютер хоёр дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
@@ -1841,28 +1900,28 @@ mn: {
   shareL:"Хуваалцах", shareBtn:"Хуваалцах", copyLink:"Холбоос хуулах", copied:"Холбоос хуулагдлаа",
   stBtn:"Instagram стори", stHead:"Стори дээрээ хуваалц", stWait:"Зургийг бэлдэж байна…", stShare:"Instagram-д хуваалцах", stSave:"Зургийг хадгалах", stSaved:"Татаж авлаа", stClose:"Хаах",
   stHowPhone:"Товчийг дараад Instagram, дараа нь Story-г сонго. Найзууд чинь сайт руу орох боломжтой болгохын тулд холбоосыг хуулж, Link стикер нэм.", stHowPc:"Зургийг хадгалаад утас руугаа илгээж, стори болгож тавь. Link стикерт зориулж холбоосыг хуул.",
-  stHome:"AP Calc-ийг хөдөлгөөнт зургаар ойлго.", stHomeSub:"AB ба BC, үнэгүй хичээлүүд", stDaily:"Өнөөдрийн AP Calc асуултыг бодож чадах уу?", stStreak:"Би {n} өдөр дараалан AP Calc бодлоо.", stTurn:"Одоо чиний ээлж!",
+  stHome:"Үнэгүй AP Calc хичээл, ихэнх нь зургаар.", stHomeSub:"AB ба BC, англи, монгол хэлээр", stDaily:"Өнөөдрийн AP Calc асуултыг бодож чадах уу?", stStreak:"Би {n} өдөр дараалан AP Calc бодлоо.", stTurn:"Одоо чиний ээлж!",
   shareTopic:"{t} сэдвийг Professor Calc дээр үзээрэй. Англи, монгол хэлээр үнэгүй AP Calculus сайт.",
   shareDaily:"Өнөөдрийн AP Calculus асуултыг бодож чадах уу? Professor Calc дээр хариулаарай.",
   shareSite:"Professor Calc: AP Calculus AB & BC-ийн хичээл, дасгал, график англи, монгол хэлээр үнэгүй.",
-  followT:"Найзуудтайгаа хамт сур", followD:"Долоо хоног бүр calc-ийн зөвлөгөө авахын тулд Instagram дээр @theprofessorcalc-г дагаарай. Энэ сайтыг ангийнхандаа илгээгээрэй.",
+  followT:"Instagram дээр бас calc оруулдаг", followD:"@theprofessorcalc. Ангийн чинь хэн нэгэн гацсан бол энэ сайтыг илгээгээрэй.",
   followIg:"Instagram дээр дагах", shareSiteB:"Сайтыг хуваалцах",
   loading:"Ачаалж байна…", step1:"Алхам 1/4", step2:"Алхам 2/4", step3:"Алхам 3/4", step4:"Алхам 4/4",
-  hTitle:"Биднийг хаанаас сонссон бэ?", hSub:"Хамгийн тохирохыг нь сонгоорой.", hIg:"Instagram", hFriend:"Найз эсвэл ангийнхан", hTeacher:"Багш", hGoogle:"Google хайлт", hFb:"Facebook", colHeard:"Хаанаас сонссон",
-  wTitle:"Professor Calc-д тавтай морил", wSub:"AP Calculus AB, BC-г англи, монгол хэлээр үнэгүй үзэх газар.",
-  wWhatT:"Энэ юу вэ", wWhatD:"Бүлэг бүрийн хичээл, 270 гаруй дасгал, задгай хариулттай бодлого, график тооны машин. Эхлэхэд бүртгэл хэрэггүй.",
+  hTitle:"Энэ сайтыг хаанаас олсон бэ?", hSub:"Хамгийн тохирохыг нь сонгоорой.", hIg:"Instagram", hFriend:"Найз эсвэл ангийнхан", hTeacher:"Багш", hGoogle:"Google хайлт", hFb:"Facebook", colHeard:"Хаанаас сонссон",
+  wTitle:"Сайн уу, би Anar.", wSub:"Би ахлах ангийн сурагч. AP Calc AB-д хүндрэлтэй байсан ч долоо хоног давтаад 4 авсан. Тэгээд энэ сайтыг хийсэн.",
+  wWhatT:"Энэ юу вэ", wWhatD:"Энд AB, BC-ийн хичээл, 270 гаруй дасгал, задгай хариулттай бодлого, график тооны машин бий. Үнэгүй, бүртгэлгүйгээр үзэж болно.",
   wHowT:"Хэрхэн бүтсэн бэ", wHowD:"Сурагчийн өөрийн AP Calc тэмдэглэлээс хичээл бүрийг гараар бүтээсэн. Хичээлүүд нь үнэгүй OpenStax калкулусын номд тулгуурласан бөгөөд дасгал бүрийг энэ сайтад зориулж бичсэн.",
   wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
-  wDiag:"Түвшнээ тогтоох: 15 асуулт", wStart:"Зүгээр л үзэх",
-  s1Title:"Өөрийнхөө тухай хэлээрэй", s1Sub:"Энэ нь Professor Calc-аар хэн суралцаж байгааг харахад тусална.",
+  wDiag:"15 асуулттай түвшин тогтоох тест өгөх", wStart:"Эхлээд үзэж сонирхох",
+  s1Title:"Таны тухай", s1Sub:"Сайтыг хэн ашиглаж байгааг мэдэхийн тулд асууж байна.",
   from:"Та хаанаас вэ?", fromPh:"Хот эсвэл улс", colFrom:"Хаанаас",
   school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", schoolPhAny:"Сургуулийнхаа нэрийг бичнэ үү", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
   continue:"Үргэлжлүүлэх", haveAccount:"Бүртгэлтэй юу?", signIn:"Нэвтрэх", back:"Буцах", backArrow:"← Буцах",
   s2Title:"Ямар оноо авахыг зорьж байна вэ?", s2Sub:"AP Calculus шалгалтыг 1-ээс 5 хүртэл оноогоор дүгнэдэг.",
   q5:"Маш өндөр бэлтгэлтэй", q4:"Өндөр бэлтгэлтэй", q3:"Бэлтгэлтэй", notSure:"Одоохондоо мэдэхгүй",
-  upTitle:"Үнэгүй бүртгэл үүсгэх", upSub:"Томьёо, график, дасгалыг ашиглахын тулд бүртгүүлээрэй.",
-  inTitle:"Тавтай морил", inSub:"Үргэлжлүүлэн суралцахын тулд нэвтэрнэ үү.",
+  upTitle:"Үнэгүй бүртгэл үүсгэх", upSub:"Ахиц, цуваа чинь хадгалагдана.",
+  inTitle:"Тавтай морил", inSub:"Нэвтэрвэл ахиц чинь эндээ байна.",
   google:"Google-ээр үргэлжлүүлэх", orEmail:"эсвэл имэйлээр", name:"Таны нэр", email:"Имэйл", password:"Нууц үг",
   signUp:"Бүртгүүлэх", newHere:"Шинэ хэрэглэгч үү?", createAccount:"Бүртгэл үүсгэх",
   fine:"Professor Calc таны нэр, хаанаас гэдэг, сургууль, анги, зорилго, дасгалын ахиц болон зочилсон цагийг хадгалдаг бөгөөд сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
@@ -1878,21 +1937,21 @@ mn: {
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
   sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч Anar Anand ♡-тэйгээр бүтээв", tagline:"миний калкулусын дэвтэр",
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
-  todoT:"Энэ долоо хоногийн хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
+  todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
   privDate:"Сүүлд шинэчилсэн: 2026 оны 12-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
   privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Аюулгүй байдлын үүднээс гараад дахин нэвтэрч, дараа нь бүртгэлээ устгана уу.", close:"Хаах", installApp:"Апп болгон суулгах",
   dailyT:"Өдрийн асуулт", streakN:"{n} өдөр дараалан", streak0:"Өнөөдөр хариулж цуваагаа эхлүүл", dailyBack:"Маргааш шинэ асуулт ирнэ.",
   mmTitle:"Хамгийн их алддаг асуултууд", mmSub:"Бүх сурагчаас, дор хаяж 3 удаа хариулсан асуултууд, хамгийн хэцүүгээс нь. Тайлбарыг нь сайжруулах нэр дэвшигчид.", mmQ:"Асуулт", colTopic:"Сэдэв", mmTries:"Оролдлого", mmWrong:"Алдсан", mmNone:"Хангалттай хариулт алга.",
-  nbTitleH:"Дэвтэр", nbSub:"График зурж, бодлого бодож, тэмдэглэлээ хадгал. Хулгана, хуруу эсвэл үзэг ашиглаж болно. Автоматаар хадгалагдана.", nbNew:"+ Шинэ тэмдэглэл",
+  nbTitleH:"Дэвтэр", nbSub:"Хулгана, хуруу эсвэл үзгээр зур. Өөрөө хадгалагдана.", nbNew:"+ Шинэ тэмдэглэл",
   nbLocal:"Тэмдэглэл зөвхөн энэ төхөөрөмж дээр хадгалагдана.", nbUntitled:"Нэргүй тэмдэглэл", nbDelete:"Устгах", nbDeleteQ:"Энэ тэмдэглэлийг устгах уу? Буцаах боломжгүй.", nbFull:"Төхөөрөмжийн санах ой дүүрсэн тул сүүлийн өөрчлөлт хадгалагдсангүй. Хуучин тэмдэглэлээ устгах эсвэл татаж аваарай.",
   nbFromScratch:"Ноорог, {d}", toolNotes:"Гараар зурж, бодлого бод.",
   skPen:"Үзэг", skHl:"Тодруулагч", skLine:"Шулуун шугам", skEraser:"Баллуур", skUndo:"Буцаах", skRedo:"Дахин хийх", skPng:"Татах", skClear:"Хуудас цэвэрлэх", skClearQ:"Энэ хуудсыг цэвэрлэх үү?", skGrid:"Тор цаас", skLined:"Шугамтай цаас", skBlank:"Хоосон",
   scTitle:"Ноорог цаас", scOpen:"Ноорог цаас", scSave:"Дэвтэрт хадгалах", scSaved:"Дэвтэрт хадгалагдлаа.", exScratchL:"Ноорог",
   navHome:"Нүүр", tabFormulas:"Томьёо", tabMenu:"Цэс", navTopics:"Сэдвүүд", navTools:"Суралцах хэрэгсэл", navCollapse:"Хураах",
-  homeHi:"Тавтай морил, {n}.", picH:"AP Calc-ийн сэдэв бүр юуны тухай болохыг хар.", picP:"Зураг дээр дарж хичээлийг нь нээ. AB ба BC, англи, монгол хэлээр, үнэгүй.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
-  startHere:"Эндээс эхэл", startWeak:"Одоогоор хамгийн сул сэдэв: {p}% зөв.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Бүх сэдэв дээр сайн байна. Дараа нь өмнөх нээлттэй асуултыг шалгалтын цагтай бодоод үзээрэй.",
-  openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Суралцах хэрэгсэл",
+  homeHi:"Тавтай морил, {n}.", picH:"Үнэгүй AP Calc хичээл, ихэнх нь зургаар.", picP:"AB ба BC, англи, монгол хэлээр. Зураг дээр дарж эхэл.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
+  startHere:"Эндээс эхэл", startWeak:"Одоогоор {p}% зөв, хамгийн бага сэдэв чинь.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Сэдэв бүр дээр 80 хувиас дээш байна. Өмнөх нээлттэй асуултыг цагтай бодоод үз.",
+  openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Энд бас юу байгаа вэ",
   toolFormulas:"Бүх томьёо, хайлттай.", toolExplore:"Таван интерактив график.", toolPractice:"270 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
   qsDiff:"Хүндрэл", dAll:"Бүгд", dEasy:"Хялбар", dMed:"Дунд", dHard:"Хүнд",
   mCalc:"Тооны машинтай хэсэг", dCalc:"Сонгох хэсгийн B хэсгийн адил график тооны машин шаардлагатай 10 асуулт. Тооны машин асуултын хажууд нээгдэнэ.", gNoVal:"= (утгагүй)",
@@ -1901,14 +1960,14 @@ mn: {
   dMock:"40 минутад 20 асуулт, жинхэнэ тооны машингүй хэсгийн хурдтай ижил. Дуустал хариу харагдахгүй.", dMistakes:"Алдсан асуулт бүр энд хадгалагдана. Зөв хариулбал жагсаалтаас гарна.",
   noMistakes:"Одоогоор алдаа алга. Алдсан асуултууд энд гарч ирнэ.", mistakesN:"Давтах {n} асуулт.",
   prev:"Өмнөх", finish:"Дуусгах", answeredOf:"{n}-ээс {a} хариулсан", timeLeft:"Үлдсэн хугацаа",
-  resTitleDiag:"Түвшин тогтоох тестийн дүн", resTitleMock:"Туршилтын шалгалтын дүн", resByTopic:"Сэдвээр", resStudy:"Эхлээд {topic} сэдвийг давт. Хамгийн их ахиц гаргах газар энэ.", resAllGood:"Бүх сэдэв дээр сайн байна. Дараа нь өмнөх нээлттэй асуултыг шалгалтын цагтай бодоод үз.",
+  resTitleDiag:"Түвшин тогтоох тестийн дүн", resTitleMock:"Туршилтын шалгалтын дүн", resByTopic:"Сэдвээр", resStudy:"Эхлээд {topic} сэдвийг давт. Хамгийн бага оноо тэнд гарсан.", resAllGood:"Сул сэдэв алга. Өмнөх нээлттэй асуултыг цагтай бодоод үз.",
   resReview:"Хариултаа шалгах", yourAns:"Таны хариулт", correctAns:"Зөв хариулт", noAns:"хариулаагүй", backMenu:"Дасгалын цэс рүү буцах", openStudy:"{topic} нээх",
-  homeDiagT:"Шинэ үү? Түвшнээ тогтоо.", homeDiagD:"Аль сэдвээс эхлэхээ мэдэхийн тулд 15 асуулттай түвшин тогтоох тест өг.", homeDiagB:"Тест эхлүүлэх", homeBrowse:"Сэдвүүдийг үзэх",
+  homeDiagT:"Хаанаас эхлэхээ мэдэхгүй байна уу?", homeDiagD:"15 асуулт бодоход аль сэдвээс эхлэхийг хэлж өгнө.", homeDiagB:"Тест эхлүүлэх", homeBrowse:"Сэдвүүдийг үзэх",
   navFrp:"Нээлттэй асуултын дасгал", toolFrp:"Шийдэл ба үнэлгээний удирдамжтай шалгалтын загварын 15 бодлого.",
-  frpTitle:"Нээлттэй асуултын дасгал", frpSub:"II хэсгийн загвараар бичсэн олон хэсэгтэй бодлогууд. Эхлээд цаасан дээр бод (ойролцоогоор 15 минут), дараа нь хэсэг бүрийн шийдлийг нээж, үнэлгээний удирдамжаар авсан оноогоо тэмдэглэ.",
+  frpTitle:"Нээлттэй асуултын дасгал", frpSub:"II хэсгийнхтэй төстэй 15 бодлого. Эхлээд цаасан дээр 15 минут орчим бод, дараа нь шийдлийг нээж өөртөө оноо өг.",
   frpLabel:"Бодлого {n} · {lvl}", frp9:"9 оноо", frpTimer:"15 минутын цаг эхлүүлэх", frpPts:"{n} оноо", frpHint:"Санамж", frpHideHint:"Санамж нуух", frpSol:"Шийдэл ба оноо", frpHideSol:"Шийдэл нуух",
   frpSolution:"Шийдэл", frpScore:"Оноо: авсан оноогоо тэмдэглэ", frpYour:"Таны оноо", frpReset:"Оноо арилгах",
-  frpPromoT:"Урт бодлогод бэлэн үү?", frpPromoD:"Нээлттэй асуултын дасгалыг туршаарай: алхам алхмаар шийдэл, үнэлгээний удирдамжтай олон хэсэгтэй бодлогууд.", tFrpBtn:"Нээлттэй асуултын бодлого ({n})",
+  frpPromoT:"Урт бодлого бодох уу?", frpPromoD:"Шийдэл, үнэлгээтэй нээлттэй хариулттай 15 бодлого бий.", tFrpBtn:"Нээлттэй асуултын бодлого ({n})",
   revRight:"Зөв", revWrong:"Буруу", retryTitle:"Алдсан асуултуудаа дахин бодох", revTitle:"Шалгах · {t}", revOf:"Шалгах {n}-ээс {i}", revDone:"Дүн рүү буцах",
   resTime:"нийт хугацаа {t}", resAvg:"асуулт тутамд {t}", resReviewAll:"Бүх асуултыг шалгах", resRetry:"Алдсан {n} асуултаа дахин бодох",
   resOverview:"Асуултын тойм", resTopic:"Сэдэв", resTimeCol:"Хугацаа", resOpen:"Шалгах", resNone:"Энд юу ч алга.",
@@ -1918,55 +1977,55 @@ mn: {
   exConfirmFinish:"Хариулаагүй {n} асуулт байна. Дуусгах уу?", exConfirmExit:"Тестээс гарах уу? Энэ багцын хариултууд хадгалагдахгүй.",
   calcOpen:"График тооны машин нээх", calcUse:"Тооны машин ашиглах", calcNote:"Жинхэнэ шалгалтын адил A хэсэгт (1–2-р асуулт) зөвшөөрөгдөнө. B хэсэгт хаана уу.",
   navGraph:"График тооны машин", toolGraph:"Функц, гулсагч, уламжлалыг зур.",
-  gTitle:"График тооны машин", gSub:"Функц бичээд графикийг нь зур. Чирж хөдөлгөж, гүйлгэж эсвэл хоёр хуруугаар томруулж, муруй дээр заагаад координатыг нь хар.",
+  gTitle:"График тооны машин", gSub:"Функц бич. Чирж хөдөлгө, гүйлгэж эсвэл хоёр хуруугаар томруул, муруй дээр дарж координатыг нь хар.",
   gAdd:"+ Илэрхийлэл нэмэх", gHelp:"Жишээ: y = x^2, f(x) = sin(x) дараа нь f'(x), y = a x^2 гулсагч, (1, 2) цэг, эсвэл x = 3. Тооны машинтай асуултад эхлээд f(x)-ийг тодорхойлоод integral(f, 0, 2), deriv(f, 1) эсвэл root(f, 0, 3) гэж бичиж тоо гарга.",
   gErr:"Уншиж чадсангүй. Хаалтаа шалгаж, шаардлагатай бол үржвэрт * хэрэглэ.", gLoading:"Тооны машин ачаалж байна…", gToggle:"Харуулах эсвэл нуух", gRemove:"Устгах", gExpr:"Илэрхийлэл",
   tLessons:"Хичээлүүд", apUnit:"AP-ийн {n}-р бүлэг", lHow:"Хэрхэн бодох вэ", lExample:"Жишээ", lWatch:"Анхаар:", lGraph:"Графикаар харах", lRead:"Дэлгэрэнгүй: OpenStax Calculus, {v}-р боть, §{s}",
   footSrc:"Хичээлүүд нь OpenStax Calculus 1, 2-р боть (Gilbert Strang, Edwin Herman нар, CC BY-NC-SA 4.0 лиценз)-д тулгуурласан. Энэ сайтын хичээлийн текст мөн ижил лицензээр хуваалцагдана.",
-  tWorked:"Жишээ бодолт", wxEx:"Жишээ {i}", wxTry:"Эхлээд өөрөө бодоод, дараа нь алхам алхмаар нээ.", wxNext:"Дараагийн алхам", wxAll:"Бүх алхмыг харах", wxReset:"Дахин эхлэх",
+  tWorked:"Жишээ бодолт", wxEx:"Жишээ {i}", wxTry:"Эхлээд цаасан дээр бод. Дараа нь алхам алхмаар нээ.", wxNext:"Дараагийн алхам", wxAll:"Бүх алхмыг харах", wxReset:"Дахин эхлэх",
   tPractice:"Өөрийгөө шалга", tPracticeSub:"Энэ сэдвээр {n} асуулт. Нэг удаад 10-ыг бод.", tFrq:"Өмнөх AP шалгалтуудад", tFrqNone:"2025–2026 оны нээлттэй асуултуудад энэ сэдэв голлоогүй.", tSee:"Хөдөлгөөнөөр нь хар", tKey:"Гол томьёонууд",
   cdTitle:"AP Calculus шалгалт хүртэл", cdD:"хоног", cdH:"цаг", cdM:"минут", cdS:"секунд", cdDate:"2027.05.10, Даваа · 08:00", cdToday:"AP Calculus шалгалт өнөөдөр. Амжилт хүсье!", cdPast:"2027 оны AP Calculus шалгалт өнгөрсөн.", goal:"зорилго: {g}", goalNS:"зорилго: тодорхойгүй",
   heroTitle:"AP Calculus-ийн бүх томьёо, цаана нь буй зурагтайгаа.",
   heroLede:"AB болон BC-д зориулсан томьёоны хуудас, мөн уламжлал, интеграл гэж юу болохыг харуулах чирж болдог графикууд.",
   tanTitle:"Уламжлал бол шүргэгч шулууны налалт", tanSlide:"Цэгийг чирэх эсвэл гулсуулах", slope:"налалт, f′(x)", meaning:"энэ юу гэсэн үг вэ",
   inc:"f энд өсөж байна", dec:"f энд буурч байна", flat:"хэвтээ шүргэгч: максимум эсвэл минимум байж магадгүй",
-  fTitle:"Томьёоны хуудас", fSub:"Шалгалтад мэдэх ёстой бүх томьёо. Томьёо бүрийн хөдөлгөөнт зургийг үз, эсвэл картаар өөрийгөө шалга.",
+  fTitle:"Томьёоны хуудас", fSub:"58 томьёо, бүгд зурагтай. Шалгалтын өмнөх долоо хоногт картаар нь давтаарай.",
   fsSheet:"Жагсаалт", fsCardsL:"Цээжлэх карт", fsLesson:"Хичээлийг нээх", fsSay:"Томьёог цаасан дээр бичээд, картаа эргүүл.", fsFlip:"Картыг эргүүлэх", fsNo:"Арай үгүй", fsYes:"Мэдэж байсан", fsLeft:"{n}-аас {a} цээжилсэн", fsDone:"Чи бүх {n} томьёог мэдлээ!", fsRe:"Дахин эхлэх",
   searchPh:"Томьёо хайх, жишээ нь “гинжин дүрэм” эсвэл “эзлэхүүн”", abOnly:"Зөвхөн AB", noMatch:"“{q}”-д тохирох томьёо олдсонгүй. Илүү богино үгээр хайгаад үзээрэй.",
-  exTitle:"Санааг хөдөлгөөнөөр нь хар", exSub:"Зөвхөн томьёогоор төсөөлөхөд хамгийн хэцүү санаануудад зориулсан таван интерактив график.",
-  limTitle:"Хязгаар: нүх рүү ойртож хар", limSub:"Функц тэр цэгт тодорхойлогдоогүй ч хоёр талын утгууд нэг тоо руу ойртоно.",
+  exTitle:"График судлах", exSub:"Чирж болдог таван график: шүргэгч, хязгаар, Риманы нийлбэр, Тейлорын цуваа, налалтын талбар.",
+  limTitle:"Нүх рүү ойртуул", limSub:"Тэр цэгт утга байхгүй ч хоёр тал нь нэг тоо руу ойртоно.",
   zoom:"Ойртуулах", fromLeft:"Зүүн талаас", fromRight:"Баруун талаас", limResult:"Хоёр тал {L} руу ойртож байгаа тул f({a}) тодорхойлогдоогүй ч хязгаар нь {L}.",
-  rTitle:"Интеграл бол нэмэгдсэн талбай", rSub:"Риманы нийлбэр муруйн доорх талбайг тэгш өнцөгтүүдэд хуваадаг. Хэсэг олон байх тусам яг интегралд ойртоно.",
+  rTitle:"Риманы нийлбэр", rSub:"Муруйн доорх талбайг зурвасуудад хуваа. Зурвас олон байх тусам хариу ойртоно.",
   left:"Зүүн", right:"Баруун", mid:"Дунд цэг", trap:"Трапец", slices:"Хэсэг", estimate:"ойролцоо утга", exact:"яг интеграл", error:"алдаа",
-  rExactHint:"Бараг яг таарч байна. Тодорхой интегралын санаа ч энэ: хязгааргүй олон, хязгааргүй нимгэн хэсгүүд.",
+  rExactHint:"Зөрүү нь харагдахгүй болтлоо ойртлоо. Зурвасууд улам нимгэрсээр байвал интеграл гарна.",
   rHigh:"Энэ ойролцоо утга хэт их байна. Илүү олон хэсэг эсвэл өөр арга туршаад үз.",
   rLow:"Энэ ойролцоо утга хэт бага байна. Илүү олон хэсэг эсвэл өөр арга туршаад үз.",
-  tyTitle:"Тейлорын олон гишүүнт муруйг дагах нь", tySub:"Гишүүн нэмэх тусам олон гишүүнт функцтэй улам өргөн мужид давхцахыг ажигла.",
+  tyTitle:"Тейлорын олон гишүүнт", tySub:"Гишүүн нэмээд муруйтай хаа хүртэл таарч байгааг хар.",
   degree:"Зэрэг", tyHintAll:"Энэ цуваа бүх x-д нийлдэг тул хангалттай олон гишүүнтэй бол хаана ч муруйтай давхцана.",
-  tyHintLn:"Энэ цуваа зөвхөн −1 < x ≤ 1 үед нийлдэг. Энэ мужаас гадна задрахыг хар!",
-  sfTitle:"Налалтын талбар: жижиг зураас бүр dy/dx", sfSub:"График дээр хаана ч дарж эхлэх цэг тавиад, түүгээр дайрах шийдийн муруйг зур.", clear:"Муруйг арилгах",
-  pTitle:"Дасгал", pSub:"270 гаруй асуулт. Сэдвээ сонгоод эхэл.",
+  tyHintLn:"Энэ цуваа зөвхөн −1 < x ≤ 1 үед нийлдэг. Түүнээс гадна задарна.",
+  sfTitle:"Налалтын талбар", sfSub:"Жижиг зураас бүр тэр цэг дэх dy/dx. График дээр дарж шийдийн муруй зур.", clear:"Муруйг арилгах",
+  pTitle:"Дасгал", pSub:"270 гаруй асуулт. Сэдвээ сонго.",
   pcTests:"Шалгалт ба давталт", pcCalc:"10 асуулт", pcDiag:"15 асуулт, хугацаагүй", pcMock:"20 асуулт, 40 минут", pcFull:"42 сонгох, 6 нээлттэй асуулт", pcWrong:"Чиний алдсан асуултууд", pcSoFar:"Одоогоор {t}-аас {c} зөв.", pcNone:"Асуулт алга", pcYes:"Зөв!", pcNo:"Зөв нь энэ", ctT:"Чиний батламж", ctD:"{n}-аас {s} зөв. Цаасан дээгүүр гулсуулж нугалаарай.", stScore:"{x}: {n}-аас {s} зөв.",
   qsTopic:"Сэдэв", qsAll:"Бүх сэдэв", qsExam:"Шалгалт", qsCount:"Энэ багцад {n} асуулт байна.", qsStart:"{n} асуулт эхлүүлэх", qsNone:"Тохирох асуулт алга. Цуваа нь BC сэдэв тул AB + BC-г сонгоно уу.", newSet:"Шинэ багц", changeTopic:"Сэдэв солих", prPractice:"{topic} дасгал хийх",
   qOf:"Асуулт {i}/{n}", score:"Оноо: {s}", correct:"Зөв.", notQuite:"Буруу.", next:"Дараагийн асуулт", results:"Дүнг харах",
-  done:"Дууслаа", best:"Хамгийн өндөр: {n}-ээс {b}", rPerfect:"Төгс! Шалгалтын энэ хэсэгт бэлэн байна.",
-  rGood:"Сайн байна. Алдсан асуултуудаа томьёоны хуудаснаас дахин хар.", rStart:"Сайн эхлэл. Томьёоны хуудсыг давтаад дахин оролдоорой.", again:"Дахин оролдох",
-  navFrq:"Өмнөх асуултууд", frqTitle:"Өмнөх шалгалтын нээлттэй асуултууд", frqSub:"2025, 2026 оны AP Calculus AB ба BC шалгалтын албан ёсны нээлттэй асуултууд, асуулт бүрийн сэдвийн тойм. Асуултуудыг нээж, шалгалтын цаг хэмжигчээр цаасан дээр бодоод, албан ёсны үнэлгээний удирдамжтай тулгаж, 9 онооноос авсан оноогоо тэмдэглээрэй.",
+  done:"Дууслаа", best:"Хамгийн өндөр: {n}-ээс {b}", rPerfect:"Бүгд зөв.",
+  rGood:"Гайгүй байна. Алдсан асуултуудаа томьёоны хуудаснаас хар.", rStart:"Хэцүү байлаа. Энэ сэдвийн томьёог уншаад дахин оролдоорой.", again:"Дахин оролдох",
+  navFrq:"Өмнөх асуултууд", frqTitle:"Өмнөх шалгалтын нээлттэй асуултууд", frqSub:"College Board-ын 2025, 2026 оны жинхэнэ асуултууд. Цагаа асаагаад цаасан дээр бод, дараа нь албан ёсны удирдамжаар оноогоо тавь.",
   frqOpen:"Асуултуудыг нээх (PDF)", frqSg:"Үнэлгээний удирдамж ба жишээ хариулт", frqTimer:"Шалгалтын цаг", frqPartA:"A хэсэг · 30 мин (тооны машинтай)", frqPartB:"B хэсэг · 60 мин (тооны машингүй)", frqStopT:"Зогсоох",
   frqRunningA:"A хэсэг: 1–2-р асуулт, график тооны машинтай.", frqRunningB:"B хэсэг: 3–6-р асуулт, тооны машингүй.", frqTimeUp:"Цаг дууслаа! Харандаагаа тавь.",
   frqCalc:"Тооны машинтай", frqNoCalc:"Тооны машингүй", frqShared:"{x} шалгалтад мөн гарсан", frqYour:"Таны оноо", frqTotal:"Нийт: {m} онооноос {s} ({n} асуулт үнэлсэн)", frqNone:"Нийт оноогоо харахын тулд асуулт бүрт өөрийгөө үнэлээрэй.",
   frqCredit:"Асуулт ба үнэлгээний удирдамж © College Board. Тэдгээр нь College Board-ын вэбсайт дээр нээгдэх бөгөөд үнэгүй татаж авах боломжтой.",
-  prTitle:"Таны ахиц", prSub:"Таны хариулсан бүх асуултад үндэслэв. Таны бүртгэлд хадгалагдана.",
-  prOf:"{t}-ээс {c} зөв", prNone:"эхлээгүй", prTipStart:"Давуу болон сул талаа харахын тулд хэдэн дасгал бодоорой.",
-  prTipFocus:"Дараа нь {topic} сэдэв дээр анхаараарай. Одоогоор хамгийн сул сэдэв тань.", prTipNew:"{topic} сэдвийн асуулт бодоод үзээрэй. Энэ сэдвийг хараахан давтаагүй байна.",
-  prTipGreat:"Давтсан бүх сэдэв дээрээ маш сайн байна. Ингээд үргэлжлүүлээрэй!",
+  prTitle:"Таны ахиц", prSub:"Хариулсан бүх дасгал чинь сэдвээр.",
+  prOf:"{t}-ээс {c} зөв", prNone:"эхлээгүй", prTipStart:"Одоохондоо хоосон байна. Эхлээд хэдэн дасгал бодоорой.",
+  prTipFocus:"Одоогоор {topic} хамгийн бага байна. Дараа нь үүнийг давт.", prTipNew:"{topic} сэдвийн асуулт бодоод үзээрэй. Энэ сэдвийг хараахан давтаагүй байна.",
+  prTipGreat:"Бодсон сэдэв бүр дээрээ 80 хувиас дээш байна.",
   feedback:"Санал хүсэлт", fbTitle:"Санал хүсэлт илгээх", fbType:"Ямар төрлийн?", fbMistake:"Алдаа", fbSuggestion:"Санал", fbMsg:"Таны мессеж",
-  fbPh:"Юу анзаарсан бэ? Алдаа бол аль томьёо эсвэл асуулт болохыг бичнэ үү.", cancel:"Болих", send:"Илгээх",
+  fbPh:"Алдаа бол аль томьёо эсвэл асуулт вэ?", cancel:"Болих", send:"Илгээх",
   fbThanks:"Баярлалаа! Таны санал илгээгдлээ.", fbErr:"Илгээж чадсангүй. Дахин оролдоно уу.", fbEmpty:"Эхлээд мессежээ бичнэ үү.",
   stTitle:"Сайтын статистик", stSub:"Энэ хэсгийг зөвхөн та харна.", stPeople:"бүртгүүлсэн хүн", stVisits:"нийт зочилсон", stToday:"өнөөдөр зочилсон",
   colName:"Нэр", colSchool:"Сургууль", colGrade:"Анги", colGoal:"Зорилго", colVisits:"Зочилсон", colFirst:"Анх", colLast:"Сүүлд",
   fbInbox:"Ирсэн санал хүсэлт", refresh:"Шинэчлэх", stNobody:"Одоогоор хэн ч бүртгүүлээгүй.", stNoFb:"Одоогоор санал алга.", stErr:"Статистик ачаалж чадсангүй. Firestore-ийн дүрмээ шалгана уу.",
-  footer:"Томьёог багш болон College Board-ын хөтөлбөртэй үргэлж тулгаж шалгаарай."
+  footer:"Би алдаа гаргаж болзошгүй тул багш болон College Board-ын хөтөлбөртэй тулгаж шалгаарай."
 }};
 
 let lang = (() => {
@@ -2144,11 +2203,11 @@ function fx(s){
    FORMULA DATA: [section, level, name {en,mn}, math (string or {en,mn}), note {en,mn}]
    ========================================================= */
 const sections = [
-  { id: "limits", name: { en: "Limits & continuity", mn: "Хязгаар ба тасралтгүй чанар" }, short: { en: "Limits", mn: "Хязгаар" }, note: { en: "Where calculus starts: what a function approaches.", mn: "Калкулусын эхлэл: функц юу руу тэмүүлж байна вэ." } },
-  { id: "derivatives", name: { en: "Derivatives", mn: "Уламжлал" }, short: { en: "Derivatives", mn: "Уламжлал" }, note: { en: "Rates of change and slopes.", mn: "Өөрчлөлтийн хурд ба налалт." } },
-  { id: "integrals", name: { en: "Integrals", mn: "Интеграл" }, short: { en: "Integrals", mn: "Интеграл" }, note: { en: "Accumulation and antiderivatives.", mn: "Хуримтлал ба эх функц." } },
-  { id: "applications", name: { en: "Applications", mn: "Хэрэглээ" }, short: { en: "Applications", mn: "Хэрэглээ" }, note: { en: "Area, volume, motion and differential equations.", mn: "Талбай, эзлэхүүн, хөдөлгөөн ба дифференциал тэгшитгэл." } },
-  { id: "series", name: { en: "Series, parametric & polar", mn: "Цуваа, параметр ба туйлын координат" }, short: { en: "Series (BC)", mn: "Цуваа (BC)" }, note: { en: "BC topics.", mn: "BC сэдвүүд." } }
+  { id: "limits", name: { en: "Limits & continuity", mn: "Хязгаар ба тасралтгүй чанар" }, short: { en: "Limits", mn: "Хязгаар" }, note: { en: "One-sided limits, infinity, continuity, IVT.", mn: "Нэг талт хязгаар, хязгааргүй, тасралтгүй чанар, IVT." } },
+  { id: "derivatives", name: { en: "Derivatives", mn: "Уламжлал" }, short: { en: "Derivatives", mn: "Уламжлал" }, note: { en: "Chain rule, implicit, inverse trig, L’Hôpital.", mn: "Гинжин дүрэм, далд функц, урвуу тригонометр, Лопиталь." } },
+  { id: "integrals", name: { en: "Integrals", mn: "Интеграл" }, short: { en: "Integrals", mn: "Интеграл" }, note: { en: "Riemann sums, the FTC, u-substitution.", mn: "Риманы нийлбэр, FTC, u-орлуулга." } },
+  { id: "applications", name: { en: "Applications", mn: "Хэрэглээ" }, short: { en: "Applications", mn: "Хэрэглээ" }, note: { en: "Related rates, optimization, area, volume, motion.", mn: "Холбоотой хурд, оновчлол, талбай, эзлэхүүн, хөдөлгөөн." } },
+  { id: "series", name: { en: "Series, parametric & polar", mn: "Цуваа, параметр ба туйлын координат" }, short: { en: "Series (BC)", mn: "Цуваа (BC)" }, note: { en: "Convergence tests, Taylor series, polar curves. BC only.", mn: "Нийлэлтийн шинжүүр, Тейлорын цуваа, туйлын муруй. Зөвхөн BC." } }
 ];
 const N = (en, mn) => ({ en, mn });
 const F = [
@@ -4463,8 +4522,8 @@ function renderFrp(){
   const nav = document.getElementById("frpNav"); nav.innerHTML = "";
   FRP.forEach((p, i) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "frpitem" + (i === frpIdx ? " on" : "");
-    b.innerHTML = `<span class="pn">${i + 1}</span><span class="pt"></span><span class="ps">${frpTouched(p) ? frpTotal(p) + "/9" : (p.calc ? "🖩 " : "") + (p.lvl === "BC" ? "BC" : "AB")}</span>`;
-    b.querySelector(".pt").textContent = L(p.t);
+    b.innerHTML = `<span class="pn">${i + 1}</span><span class="pname"></span><span class="ps">${frpTouched(p) ? frpTotal(p) + "/9" : (p.calc ? "🖩 " : "") + (p.lvl === "BC" ? "BC" : "AB")}</span>`;
+    b.querySelector(".pname").textContent = L(p.t);
     b.onclick = () => { frpIdx = i; renderFrp(); document.getElementById("frpBody").scrollIntoView({ behavior: "smooth", block: "start" }); };
     nav.appendChild(b);
   });
@@ -4873,8 +4932,8 @@ function renderTodo(){
   items.forEach(it => {
     const li = document.createElement("li"), btn = document.createElement("button");
     btn.type = "button"; btn.className = it.done ? "done" : ""; btn.textContent = it.txt; btn.onclick = it.go;
-    const mark = document.createElement("span"); mark.className = "tick"; mark.textContent = it.done ? "✓" : "—";
-    li.append(btn, mark); ul.appendChild(li);
+    const mark = document.createElement("span"); mark.className = "tick"; mark.classList.toggle("yes", it.done);
+    li.append(mark, btn); ul.appendChild(li);
   });
 }
 function renderHome(){
@@ -4885,13 +4944,13 @@ function renderHome(){
   const sug = suggestTopic(), st = document.getElementById("startCard");
   const fresh = sections.every(sec => pct(sec.id) === null);
   if (needsDiag()) {
-    st.innerHTML = `<p class="eyebrow">${t("startHere")}</p><div class="st-row"><span class="ico big">?</span><div><h3 class="ptitle"></h3><p class="psub"></p></div></div>
+    st.innerHTML = `<h3 class="ptitle"></h3><p class="psub"></p>
       <div class="navrow"><button class="btn" type="button" id="stDiag">${t("homeDiagB")}</button>${fresh || !sug ? `<a class="btn ghost" href="#limits">${t("homeBrowse")}</a>` : `<a class="btn ghost" href="#${sug.s.id}">${t("openStudy", { topic: L(sug.s.short) })}</a>`}</div>`;
     st.querySelector("h3").textContent = t(fresh ? "homeDiagT" : "homeDiagT2");
     st.querySelector(".psub").textContent = t("homeDiagD");
     st.querySelector("#stDiag").onclick = () => TG.startDiag();
   } else if (sug) {
-    st.innerHTML = `<p class="eyebrow">${t("startHere")}</p><div class="st-row"><span class="ico big">${GLYPH[sug.s.id]}</span><div><h3 class="ptitle"></h3><p class="psub"></p></div></div>
+    st.innerHTML = `<p class="eyebrow">${t("startHere")}</p><h3 class="ptitle"></h3><p class="psub"></p>
       <div class="navrow"><a class="btn" href="#${sug.s.id}">${t("openTopic")}</a><button class="btn ghost" type="button" id="stPractice">${t("practice10")}</button></div>`;
     st.querySelector("h3").textContent = L(sug.s.name);
     st.querySelector(".psub").textContent = sug.why;
@@ -4927,7 +4986,7 @@ function renderTopic(id){
   document.getElementById("tvName").textContent = L(s.name);
   document.getElementById("tvNote").textContent = L(s.note);
   shareBar(document.getElementById("tvShare"), id, t("shareTopic", { t: L(s.name) }));
-  const prog = document.getElementById("tvProg");
+  const prog = document.getElementById("tvProg"); prog.hidden = !p.t;
   prog.innerHTML = `<div class="bar"><i style="width:${v ?? 0}%;background:${barColor(v)}"></i></div><small></small>`;
   prog.querySelector("small").textContent = p.t ? t("prOf", { c: p.c, t: p.t }) : t("prNone");
   document.getElementById("tvFormulas").innerHTML = rowsHtml(F.filter(r => r[0] === id));
