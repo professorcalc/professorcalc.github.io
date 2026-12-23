@@ -416,6 +416,70 @@ function swipeCards(box, fresh){
   go(0);
 }
 
+/* the picture for an Instagram story: the open lesson of a topic, or the derivative picture for the whole site */
+window.storyArt = topic => {
+  const s = sv("svg", { xmlns: NS, width: 920, height: 552 }), open = topic && topic === TP;
+  if (open) PC(deckL)(s)(TP === "applications" && deckL === 2 ? .15 : 1); else MINI[topic || "derivatives"](s, PAPER)(1);
+  return { svg: new XMLSerializer().serializeToString(s), head: open ? L(QS(deckL).h) : "" };
+};
+
+/* ================= PRACTICE ================= */
+/* pictures for the test cards, drawn in the same 200 x 120 box as the topics */
+const TESTPIC = {
+  calc(s, c){ // a graphing calculator tracing a curve
+    s.setAttribute("viewBox", "0 0 200 120"); sv("rect", { x: 62, y: 8, width: 76, height: 128, rx: 8, fill: c.ink }, s); sv("rect", { x: 69, y: 16, width: 62, height: 46, rx: 2, fill: "#E9F0E2" }, s);
+    let d = ""; for (let i = 0; i <= 62; i++) d += (i ? "L" : "M") + (69 + i) + " " + (39 - 15 * Math.sin(i / 9)).toFixed(1); const l = sv("path", { d, fill: "none", stroke: c.hot, "stroke-width": 2.4 }, s), keys = [];
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) keys.push(sv("rect", { x: 70 + k * 16, y: 71 + r * 13, width: 12, height: 8, rx: 2, fill: "#E2C58C" }, s));
+    return p => { gsap.set(l, { drawSVG: `0% ${p * 100}%` }); keys.forEach((k, i) => k.setAttribute("fill", p < 1 && Math.floor(p * 9) === i * 7 % 16 ? "#B23A32" : "#E2C58C")); };
+  },
+  diag(s, c){ // five topics, five levels
+    s.setAttribute("viewBox", "0 0 200 120"); sv("line", { x1: 26, x2: 174, y1: 104, y2: 104, stroke: c.ink, "stroke-width": 2.4 }, s);
+    const b = [62, 78, 40, 26, 52].map((h, i) => [h, sv("rect", { x: 34 + i * 28, width: 18, fill: i === 3 ? c.hot : c.ink }, s)]);
+    return p => b.forEach(([h, e], i) => { const v = Math.max(.5, h * clamp01(p * 1.8 - i * .2)); e.setAttribute("y", 103 - v); e.setAttribute("height", v); });
+  },
+  mock(s, c){ // a clock running 40 minutes
+    s.setAttribute("viewBox", "0 0 200 120"); const w = sv("path", { fill: c.fill }, s); sv("circle", { cx: 100, cy: 60, r: 48, fill: "none", stroke: c.ink, "stroke-width": 3 }, s);
+    for (let i = 0; i < 12; i++) sv("line", { x1: 100, x2: 100, y1: 17, y2: i % 3 ? 21 : 25, stroke: c.ink, "stroke-width": 2, transform: `rotate(${i * 30} 100 60)` }, s);
+    const h = sv("line", { x1: 100, y1: 60, x2: 100, y2: 25, stroke: c.hot, "stroke-width": 3.4, "stroke-linecap": "round" }, s); sv("circle", { cx: 100, cy: 60, r: 4, fill: c.hot }, s);
+    return p => { const a = p * 240, r = a * Math.PI / 180; h.setAttribute("transform", `rotate(${a} 100 60)`); w.setAttribute("d", `M100 60L100 14A46 46 0 ${a > 180 ? 1 : 0} 1 ${100 + 46 * Math.sin(r)} ${60 - 46 * Math.cos(r)}Z`); };
+  },
+  mistakes(s, c){ // a crossed-out line, then the tick
+    s.setAttribute("viewBox", "0 0 200 120"); [28, 60, 92].forEach((y, i) => sv("line", { x1: 48, x2: [150, 132, 144][i], y1: y, y2: y, stroke: c.ink, "stroke-width": 3, "stroke-linecap": "round" }, s));
+    const x = sv("path", { d: "M44 68 Q92 48 140 56", fill: "none", stroke: c.hot, "stroke-width": 3.4, "stroke-linecap": "round" }, s), k = sv("path", { d: "M152 60l9 11 20-27", fill: "none", stroke: "#2E7D57", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+    return p => { gsap.set(x, { drawSVG: `0% ${clamp01(p * 2) * 100}%` }); gsap.set(k, { drawSVG: `0% ${clamp01(p * 2 - 1) * 100}%`, opacity: p > .5 ? 1 : 0 }); };
+  }
+};
+/* "All topics" is the five topic pictures side by side */
+function allPic(host){
+  const s = sv("svg", { viewBox: "0 0 460 200", "aria-hidden": "true" }, host);
+  const sets = TOPICS.map((id, i) => { const top = i < 3, g = sv("svg", { x: top ? 12 + i * 150 : 87 + (i - 3) * 150, y: top ? 10 : 106, width: 136, height: 82 }, s); return MINI[id](g, PAPER); });
+  return p => sets.forEach(f => f(p));
+}
+let picTween = null;
+window.deckPic = host => {
+  const id = host.dataset.pic, fresh = deckPic.last !== id; deckPic.last = id; if (picTween) picTween.kill();
+  const set = id === "all" ? allPic(host) : (MINI[id] || TESTPIC[id])(sv("svg", { "aria-hidden": "true" }, host), PAPER), s = { p: 1 };
+  if (CALM || !fresh) return set(1);
+  set(0); picTween = gsap.fromTo(s, { p: 0 }, { p: 1, duration: 2.4, delay: .25, ease: "power2.inOut", onUpdate: () => set(s.p) });
+};
+/* the top card leans toward the mouse */
+document.addEventListener("pointermove", e => {
+  const deck = !CALM && e.pointerType === "mouse" && document.querySelector(".pr-deck:not(.flat)"); if (!deck || !deck.offsetParent) return;
+  const r = deck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, on = Math.abs(x) < .5 && Math.abs(y) < .5;
+  if (!on && !deck.dataset.lean) return; deck.dataset.lean = on ? 1 : "";
+  gsap.to(deck.querySelector(".pr-card:last-of-type"), { rotationY: on ? x * 9 : 0, rotationX: on ? -y * 7 : 0, duration: .6, ease: "power3.out", overwrite: "auto" });
+});
+/* the old top card goes to the bottom of the deck and the new one comes up */
+window.dealCard = old => {
+  const deck = quiz.querySelector(".pr-deck"), card = deck && deck.querySelector(".pr-card"); if (CALM || !old || !card) return;
+  old.setAttribute("aria-hidden", "true"); old.inert = true; old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  gsap.killTweensOf(old); gsap.set(old, { position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 3, rotationX: 0, rotationY: 0 }); deck.insertBefore(old, card); gsap.set(card, { zIndex: 1 });
+  gsap.timeline({ onComplete: () => old.remove() })
+    .to(old, { xPercent: 34, rotation: 9, duration: .26, ease: "power2.out" }).set(old, { zIndex: 0 })
+    .to(old, { xPercent: 0, rotation: 2, opacity: 0, duration: .26, ease: "power2.in" })
+    .fromTo(card, { y: 12, scale: .97 }, { y: 0, scale: 1, duration: .34, ease: "power3.out", clearProps: "zIndex,transform" }, .14);
+};
+
 /* ================= HOOK INTO THE PAGE ================= */
 const after = (name, fn) => { const old = window[name]; window[name] = function(...a){ const r = old.apply(this, a); fn(...a); return r; }; };
 after("renderLessons", id => { const box = $id("tvLessons"), fresh = TP !== id; box.classList.add("lp"); TP = id; clearFigs(); swipeCards(box, fresh); placeMove(); });
@@ -427,5 +491,26 @@ function placeMove(){
   const f = document.createElement("div"); f.className = "fig"; box.append(f); moveClean = FIGS.derivatives0[0](f); ScrollTrigger.refresh();
 }
 after("showTopicTab", placeMove);
-if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
+/* answering: the next question slides in, a right answer gets a tick, a wrong one shakes and the right one is circled */
+let shown = "";
+after("renderExam", () => {
+  const box = $id("exam"); if (!box.classList.contains("play")) { shown = ""; return; }
+  const card = box.querySelector(".ex-card"), a = answers[qi], ok = a === round[qi].a, key = round[qi].id + ":" + (a === null ? "" : "done"), was = shown; shown = key; if (!card) return;
+  if (a !== null) { // the note stays; only its animation is one-time
+    const right = card.querySelector(".ex-opt.right"); right.insertAdjacentHTML("beforeend", `<span class="ex-say">${t(ok ? "pcYes" : "pcNo")}</span>`);
+    const ring = sv("svg", { class: "ex-ring", viewBox: "0 0 64 64", "aria-hidden": "true" }, right), path = sv("path", { d: "M46 13C30 3 9 12 8 32c-1 19 20 28 36 21 17-8 17-33 1-42-6-3-13-4-19-2", fill: "none", stroke: ok ? "#2E7D57" : "#B23A32", "stroke-width": 3, "stroke-linecap": "round" }, ring);
+    if (CALM || was !== round[qi].id + ":") return;
+    gsap.from(path, { drawSVG: 0, duration: .5, delay: ok ? 0 : .3, ease: "power2.inOut" }); gsap.from(right.querySelector(".ex-say"), { opacity: 0, x: -14, duration: .3, delay: ok ? .3 : .65 }); gsap.from(card.querySelector(".feedback"), { opacity: 0, y: 10, duration: .35, delay: .3 });
+    if (!ok) gsap.fromTo(card.querySelector(".ex-opt.wrong"), { x: 0 }, { keyframes: { x: [0, -9, 8, -6, 4, 0] }, duration: .42, ease: "none" });
+  } else if (!CALM && was !== key) gsap.from(card, { x: 60, rotation: 1.4, opacity: 0, duration: .4, ease: "power3.out", clearProps: "transform,opacity" });
+});
+after("exitExam", () => { shown = ""; });
+let ringFor = null;
+after("renderResults", () => {
+  const sc = quiz.querySelector(".score"); if (!sc) return;
+  const s = sv("svg", { class: "sc-ring", viewBox: "0 0 200 80", preserveAspectRatio: "none", "aria-hidden": "true" }, sc), p = sv("path", { d: "M150 9C100-2 14 4 6 38c-7 32 78 40 124 36 48-4 74-24 62-44C180 9 120 1 70 8", fill: "none", stroke: "#B23A32", "stroke-width": 2.6, "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, s);
+  if (CALM || ringFor === round) return; ringFor = round; // once per round, not on every filter tap
+  gsap.from(p, { drawSVG: 0, duration: .9, delay: .25, ease: "power2.inOut" }); gsap.from(quiz.querySelectorAll(".topics .bar i"), { width: 0, duration: .7, delay: .4, stagger: .08, ease: "power2.out" });
+});
+if (currentView === "practice" && qState === "setup") renderSetup(); else if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
 })();
