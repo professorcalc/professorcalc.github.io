@@ -2,7 +2,7 @@
 // Pages and files from this site: network first, cached copy when offline.
 // Fonts, the math library and the Firebase SDK: cached after the first visit.
 // Sign-in and database traffic is never cached.
-const CACHE = "professor-calc-v7";
+const CACHE = "professor-calc-v8";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
   "./moving.js", "./opening.js", "./lib/gsap.min.js", "./lib/ScrollTrigger.min.js", "./lib/DrawSVGPlugin.min.js",
   "./fonts/science.css", "./fonts/science-latin.woff2", "./fonts/science-cyrillic.woff2", "./fonts/science-cyrillic-ext.woff2"];

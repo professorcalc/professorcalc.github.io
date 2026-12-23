@@ -84,15 +84,15 @@ function fig(id, alt){
   const X = x => +((x - box[0]) / (box[1] - box[0]) * W).toFixed(1), Y = y => +(H - (y - box[2]) / (box[3] - box[2]) * H).toFixed(1);
   const path = (f, a, b) => { let d = ""; for (let i = 0; i <= 80; i++) { const x = a + (b - a) * i / 80; d += (i ? "L" : "M") + X(x) + " " + Y(f(x)); } return d; };
   const line = (f, a, b, c, extra = "") => `<path d="${path(f, a, b)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" ${extra}/>`;
-  const seg = (x1, y1, x2, y2, extra = "") => `<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" fill="none" stroke="#5E574A" stroke-width="1.5" ${extra}/>`;
-  const txt = (x, y, s, c = "#1C2433") => `<text x="${X(x)}" y="${Y(y)}" fill="${c}" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">${s}</text>`;
-  const NAVY = "#16233A", PEN = "#9C2F2F", DASH = 'stroke-dasharray="6 6"';
+  const seg = (x1, y1, x2, y2, extra = "") => `<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" fill="none" stroke="#7083BD" stroke-width="1.5" ${extra}/>`;
+  const txt = (x, y, s, c = "#A9B3D0") => `<text x="${X(x)}" y="${Y(y)}" fill="${c}" font-family="STIX Two Text,Times New Roman,serif" font-style="italic" font-size="19">${s}</text>`;
+  const INK = "#F3ECDD", PEN = "#F4604E", DASH = 'stroke-dasharray="6 6"';
   let s = seg(box[0], 0, box[1], 0) + seg(0, box[2], 0, box[3]);
-  if (id === "limits") s += seg(1, 0, 1, 2, DASH) + seg(0, 2, 1, 2, DASH) + line(x => x + 1, -1.4, 3.1, NAVY) + `<circle cx="${X(1)}" cy="${Y(2)}" r="7" fill="#F7F1E3" stroke="${PEN}" stroke-width="3"/>` + txt(.94, -.45, "1") + txt(-.22, 1.9, "2") + txt(1.75, 1.95, "y = (x² − 1)/(x − 1)");
-  if (id === "derivatives") s += line(x => x * x, -2.05, 2.1, NAVY) + line(x => 2 * x - 1, -.1, 2.5, PEN) + `<circle cx="${X(1)}" cy="${Y(1)}" r="7" fill="${PEN}"/>` + txt(-1.75, 3.7, "y = x²", NAVY) + txt(1.35, .95, "f′(1) = 2", PEN);
-  if (id === "integrals") { const f = x => .25 * x * x + .4; for (let i = 0; i < 8; i++) { const x = i * .5, h = f(x + .25); s += `<rect x="${X(x)}" y="${Y(h)}" width="${+(X(.5) - X(0)).toFixed(1)}" height="${+(Y(0) - Y(h)).toFixed(1)}" fill="rgba(201,162,90,.35)" stroke="#C9A25A" stroke-width="1.5"/>`; } s += line(f, -.3, 3.85, NAVY) + txt(2.1, 2.7, "y = f(x)", NAVY); }
-  if (id === "applications") { const hi = x => 2 * x, lo = x => x * x; s += `<path d="${path(hi, 0, 2)}${path(lo, 2, 0).replace("M", "L")}Z" fill="rgba(201,162,90,.4)"/>` + line(hi, -.3, 2.25, PEN) + line(lo, -.7, 2.1, NAVY) + txt(.45, 2.3, "y = 2x", PEN) + txt(1.75, 1.9, "y = x²", NAVY); }
-  if (id === "series") s += line(x => Math.sin(x), -4.3, 4.3, NAVY) + line(x => x - x ** 3 / 6, -3.05, 3.05, PEN, 'stroke-dasharray="9 7"') + txt(3.0, .55, "sin x", NAVY) + txt(-2.75, 1.5, "x − x³/6", PEN);
+  if (id === "limits") s += seg(1, 0, 1, 2, DASH) + seg(0, 2, 1, 2, DASH) + line(x => x + 1, -1.4, 3.1, INK) + `<circle cx="${X(1)}" cy="${Y(2)}" r="7" fill="#0D1637" stroke="${PEN}" stroke-width="3"/>` + txt(.94, -.45, "1") + txt(-.22, 1.9, "2") + txt(1.75, 1.95, "y = (x² − 1)/(x − 1)");
+  if (id === "derivatives") s += line(x => x * x, -2.05, 2.1, INK) + line(x => 2 * x - 1, -.1, 2.5, PEN) + `<circle cx="${X(1)}" cy="${Y(1)}" r="7" fill="${PEN}"/>` + txt(-1.75, 3.7, "y = x²", INK) + txt(1.35, .95, "f′(1) = 2", PEN);
+  if (id === "integrals") { const f = x => .25 * x * x + .4; for (let i = 0; i < 8; i++) { const x = i * .5, h = f(x + .25); s += `<rect x="${X(x)}" y="${Y(h)}" width="${+(X(.5) - X(0)).toFixed(1)}" height="${+(Y(0) - Y(h)).toFixed(1)}" fill="rgba(201,162,90,.35)" stroke="#C9A25A" stroke-width="1.5"/>`; } s += line(f, -.3, 3.85, INK) + txt(2.1, 2.7, "y = f(x)", INK); }
+  if (id === "applications") { const hi = x => 2 * x, lo = x => x * x; s += `<path d="${path(hi, 0, 2)}${path(lo, 2, 0).replace("M", "L")}Z" fill="rgba(226,197,140,.3)"/>` + line(hi, -.3, 2.25, PEN) + line(lo, -.7, 2.1, INK) + txt(.45, 2.3, "y = 2x", PEN) + txt(1.75, 1.9, "y = x²", INK); }
+  if (id === "series") s += line(x => Math.sin(x), -4.3, 4.3, INK) + line(x => x - x ** 3 / 6, -3.05, 3.05, PEN, 'stroke-dasharray="9 7"') + txt(3.0, .55, "sin x", INK) + txt(-2.75, 1.5, "x − x³/6", PEN);
   return `<figure class="card fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${s}</svg><figcaption>${esc(alt)}</figcaption></figure>`;
 }
 
