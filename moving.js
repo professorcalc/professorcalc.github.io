@@ -388,6 +388,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-ans]
 let deckL = 0, deckC = 0;
 function swipeCards(box, fresh){
   if (fresh) deckL = deckC = 0;
+  if (want !== null) { deckL = want; deckC = 0; want = null; }
   box.innerHTML = `<div><div class="pk" style="--n:${NL()}">${LESSONS[TP].map((a, i) => `<button type="button" data-i="${i}"><span class="gp"></span><b></b></button>`).join("")}</div><div class="dk" tabindex="0" aria-label="${tr("Lesson cards. Use the arrow keys.", "Хичээлийн картууд. Сумтай товч ашиглана уу.")}"><div class="bars"></div><div class="cd" aria-live="polite"></div><div class="ft"><button type="button" class="bk">${tr("Back", "Буцах")}</button><span></span><button type="button" class="pri nx"></button></div></div></div>`;
   const pk = [...box.querySelectorAll(".pk button")], dk = box.querySelector(".dk"), cd = box.querySelector(".cd"), bk = box.querySelector(".bk"), nx = box.querySelector(".nx"); let tw;
   pk.forEach((b, i) => { b.querySelector("b").textContent = L(LS(i).t); PC(i)(sv("svg", { class: "mini", "aria-hidden": "true" }, b.querySelector(".gp")))(.6); b.onclick = () => { deckL = i; deckC = 0; go(1); }; });
@@ -464,21 +465,37 @@ window.deckPic = host => {
 };
 /* the top card leans toward the mouse */
 document.addEventListener("pointermove", e => {
-  const deck = !CALM && e.pointerType === "mouse" && document.querySelector(".pr-deck:not(.flat)"); if (!deck || !deck.offsetParent) return;
+  const deck = !CALM && e.pointerType === "mouse" && [...document.querySelectorAll(".pr-deck:not(.flat)")].find(d => d.offsetParent); if (!deck) return;
   const r = deck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, on = Math.abs(x) < .5 && Math.abs(y) < .5;
   if (!on && !deck.dataset.lean) return; deck.dataset.lean = on ? 1 : "";
-  gsap.to(deck.querySelector(".pr-card:last-of-type"), { rotationY: on ? x * 9 : 0, rotationX: on ? -y * 7 : 0, duration: .6, ease: "power3.out", overwrite: "auto" });
+  const top = deck.querySelector(".pr-card:last-of-type"); top.style.cssText += `;--lit:${on ? 1 : 0};--mx:${(x + .5) * 100}%;--my:${(y + .5) * 100}%;--turn:${x * 40}deg`;
+  gsap.to(top, { rotationY: on ? x * 9 : 0, rotationX: on ? -y * 7 : 0, duration: .6, ease: "power3.out", overwrite: "auto" });
 });
 /* the old top card goes to the bottom of the deck and the new one comes up */
-window.dealCard = old => {
-  const deck = quiz.querySelector(".pr-deck"), card = deck && deck.querySelector(".pr-card"); if (CALM || !old || !card) return;
+window.dealCard = (old, root = quiz, away) => {
+  const deck = root.querySelector(".pr-deck"), card = deck && deck.querySelector(".pr-card"); if (CALM || !old || !card) return;
   old.setAttribute("aria-hidden", "true"); old.inert = true; old.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
   gsap.killTweensOf(old); gsap.set(old, { position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 3, rotationX: 0, rotationY: 0 }); deck.insertBefore(old, card); gsap.set(card, { zIndex: 1 });
   gsap.timeline({ onComplete: () => old.remove() })
-    .to(old, { xPercent: 34, rotation: 9, duration: .26, ease: "power2.out" }).set(old, { zIndex: 0 })
-    .to(old, { xPercent: 0, rotation: 2, opacity: 0, duration: .26, ease: "power2.in" })
+    .to(old, away ? { xPercent: 70, rotation: 14, opacity: 0, duration: .3, ease: "power2.in" } : { xPercent: 34, rotation: 9, duration: .26, ease: "power2.out" }).set(old, { zIndex: 0 })
+    .to(old, { xPercent: away ? 70 : 0, rotation: away ? 14 : 2, opacity: 0, duration: .26, ease: "power2.in" })
     .fromTo(card, { y: 12, scale: .97 }, { y: 0, scale: 1, duration: .34, ease: "power3.out", clearProps: "zIndex,transform" }, .14);
 };
+
+/* ================= FORMULA SHEET ================= */
+let fpic = null;
+window.formulaPic = (box, ls, moved) => {
+  const s = sv("svg", { "aria-hidden": "true" }, box.querySelector(".fs-pic")); if (fpic) fpic.kill();
+  fpic = runPic(ls.i < 0 ? MINI[ls.tp](s, PAPER) : PICS[ls.tp][ls.i](s), 3, .15);
+  if (moved && !CALM) gsap.fromTo(box.querySelector(".fs-in .math"), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .7, ease: "power2.inOut", clearProps: "clipPath" });
+};
+/* turn a flash card over: the front swings away, the back swings in */
+window.flipCard = (card, front) => {
+  if (CALM) return; const deck = card.parentElement; front.inert = true; gsap.killTweensOf(front); gsap.set(front, { position: "absolute", inset: 0, zIndex: 3, rotationX: 0 }); deck.append(front);
+  gsap.timeline({ onComplete: () => front.remove() }).to(front, { rotationY: 90, duration: .2, ease: "power2.in" }).set(front, { opacity: 0 }).fromTo(card, { rotationY: -90 }, { rotationY: 0, duration: .32, ease: "power2.out" });
+};
+let want = null;
+window.openLesson = (tp, i) => { want = i; if (location.hash === "#" + tp) renderTopic(tp); else location.hash = tp; showTopicTab("gLessons"); };
 
 /* ================= HOOK INTO THE PAGE ================= */
 const after = (name, fn) => { const old = window[name]; window[name] = function(...a){ const r = old.apply(this, a); fn(...a); return r; }; };
@@ -505,12 +522,38 @@ after("renderExam", () => {
   } else if (!CALM && was !== key) gsap.from(card, { x: 60, rotation: 1.4, opacity: 0, duration: .4, ease: "power3.out", clearProps: "transform,opacity" });
 });
 after("exitExam", () => { shown = ""; });
+/* a certificate for 7 out of 10 or better, on a sheet of paper that bends. The idea comes from "3D Paper" on threeui.com, drawn here on a plain canvas */
+async function certificate(after){
+  const n = round.length, box = document.createElement("div"); box.className = "cert";
+  box.innerHTML = `<canvas width="860" height="640" role="img"></canvas><div><h3>${t("ctT")}</h3><p>${t("ctD", { s: qScore, n })}</p><button class="btn" type="button">${IG_SVG} ${t("stBtn")}</button></div>`;
+  after.after(box); box.querySelector("button").onclick = () => openStory("practice");
+  const cv = box.querySelector("canvas"), g = cv.getContext("2d"), T = document.createElement("canvas"), c = T.getContext("2d"), W = T.width = 760, H = T.height = 500, title = exTitle().split(" · ").pop(), day = new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { year: "numeric", month: "long", day: "numeric" });
+  cv.setAttribute("aria-label", `${t("ctT")}: ${title}, ${qScore} / ${n}`);
+  const NUM = '"STIX Two Text", serif', D = '"Cormorant Garamond", Georgia, serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `600 60px ${NUM}`, "700 40px Caveat"].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
+  c.fillStyle = "#FBF6EA"; c.fillRect(0, 0, W, H); c.strokeStyle = "rgba(22,35,58,.06)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= W; i += 20) { c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); } c.stroke();
+  c.strokeStyle = "#C9A25A"; c.lineWidth = 5; c.strokeRect(20, 20, W - 40, H - 40); c.lineWidth = 1.5; c.strokeRect(30, 30, W - 60, H - 60);
+  const say = (txt, y, font, col) => { c.font = font; c.fillStyle = col; c.textAlign = "center"; c.fillText(txt, W / 2, y, W - 110); };
+  say("Professor Calc", 88, `600 38px ${D}`, "#16233A"); say(title, 158, "700 52px Caveat, cursive", "#9C2F2F"); say(`${qScore} / ${n}`, 300, `600 118px ${NUM}`, "#16233A"); say(day, 366, `400 24px ${NUM}`, "#5E574A");
+  c.beginPath(); c.arc(W / 2, 428, 28, 0, 7); c.fillStyle = "#16233A"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#C9A25A"; c.stroke(); say("∂", 441, `italic 600 40px ${D}`, "#E2C58C");
+  const SH = document.createElement("canvas"), sh = SH.getContext("2d"); SH.width = 390; SH.height = 270; sh.shadowColor = "rgba(28,36,51,.5)"; sh.shadowBlur = 18; sh.shadowOffsetX = 500; sh.fillRect(-480, 20, 350, 230);
+  const draw = (ph, amp, turn) => {
+    g.clearRect(0, 0, 860, 640); const w = 700 * Math.cos(turn), x0 = 430 - w / 2, st = 4, z = u => amp * Math.sin(u * 4.2 + ph), at = u => { const d = 1 + z(u) * .0016 + (u - .5) * Math.sin(turn) * .32; return [x0 + u * w, 320 + z(u) * .34, 460 * d]; };
+const [, ym, hm] = at(.5); g.drawImage(SH, x0 - 40, ym - hm / 2 - 14, w + 80, hm + 80); // the shadow is blurred once, not every frame
+    for (let i = 0; i < W; i += st) { const u = i / W, [x, y, h] = at(u), x2 = at((i + st) / W)[0], s = Math.cos(u * 4.2 + ph) * amp / 60; g.drawImage(T, i, 0, st, H, x, y - h / 2, x2 - x + .8, h); g.fillStyle = s > 0 ? `rgba(28,36,51,${(s * .2).toFixed(3)})` : `rgba(255,255,255,${(-s * .4).toFixed(3)})`; g.fillRect(x, y - h / 2, x2 - x + .3, h); }
+  };
+  if (CALM) return draw(.6, 26, .08);
+  const s = { amp: 34, turn: .16, ph: 0 }; let seen = true; new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
+  const turn = gsap.quickTo(s, "turn", { duration: .7, ease: "power3" }), amp = gsap.quickTo(s, "amp", { duration: .7, ease: "power3" });
+  cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5; turn(-x * .9); amp(34 + Math.abs(x) * 60); }); cv.addEventListener("pointerleave", () => { turn(.16); amp(34); });
+  const tick = (time, dt) => { if (!cv.isConnected) return gsap.ticker.remove(tick); if (!seen || document.hidden || !cv.offsetParent) return; s.ph += dt * .0009; draw(s.ph, s.amp, s.turn); }; gsap.ticker.add(tick);
+}
 let ringFor = null;
 after("renderResults", () => {
   const sc = quiz.querySelector(".score"); if (!sc) return;
+  if (!isExam() && round.length >= 5 && qScore / round.length >= .7) certificate(quiz.querySelector(".res-top"));
   const s = sv("svg", { class: "sc-ring", viewBox: "0 0 200 80", preserveAspectRatio: "none", "aria-hidden": "true" }, sc), p = sv("path", { d: "M150 9C100-2 14 4 6 38c-7 32 78 40 124 36 48-4 74-24 62-44C180 9 120 1 70 8", fill: "none", stroke: "#B23A32", "stroke-width": 2.6, "stroke-linecap": "round", "vector-effect": "non-scaling-stroke" }, s);
   if (CALM || ringFor === round) return; ringFor = round; // once per round, not on every filter tap
   gsap.from(p, { drawSVG: 0, duration: .9, delay: .25, ease: "power2.inOut" }); gsap.from(quiz.querySelectorAll(".topics .bar i"), { width: 0, duration: .7, delay: .4, stagger: .08, ease: "power2.out" });
 });
-if (currentView === "practice" && qState === "setup") renderSetup(); else if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
+if (currentView === "formulas") renderSheet(); else if (currentView === "practice" && qState === "setup") renderSetup(); else if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
 })();
