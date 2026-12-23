@@ -1087,23 +1087,31 @@ section.block#topicView{padding-top:36px}
 .play .ex-mark{text-align:left;line-height:1.25}.play .ex-mark svg{flex:none}
 .play .ex-opt{position:relative}.ex-say{margin-left:auto;font:700 1.55rem/1 var(--hand);color:#2E7D57;white-space:nowrap}
 .ex-ring{position:absolute;left:0;top:50%;width:64px;height:64px;margin:-32px 0 0 -1px;overflow:visible;pointer-events:none}
-/* ---------- formula sheet: a list, the open formula with its moving picture, and flash cards ---------- */
+/* ---------- formula sheet: a wall of cards with moving drawings, and flash cards ---------- */
 .fs-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;margin-bottom:24px}.fs-top .pr-topics{grid-column:1/-1}
 .fs-top .search{min-width:0;width:100%;min-height:46px}.fs-chips{display:flex;flex-wrap:wrap;gap:10px 22px}.fs-top .chip{min-height:40px;padding:6px 14px}
-.fs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:start}
-.fs-list{padding:8px 0 !important;margin:0}.fs-list h3{font:700 1.6rem var(--hand);color:#9C2F2F;margin:16px 22px 4px}
-.fs-row{font:inherit;color:#1C2433;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 18px;align-items:center;text-align:left;padding:10px 22px;min-height:70px;background:none;border:0;border-bottom:1px solid rgba(22,35,58,.12);cursor:pointer}
-.fs-row:last-child{border-bottom:0}.fs-row:hover{background:rgba(255,255,255,.5)}.fs-row[aria-expanded=true]{background:#16233A;color:#EFE7D6}
-.fs-row b{font:600 1.25rem/1.2 var(--display)}.fs .tag,.fc .tag{margin-left:8px;vertical-align:middle}.fs-row .math{font-family:var(--serif);font-size:1.12rem;line-height:1.9;overflow-wrap:break-word}
-.fs-side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
-.fs-open{margin:0;padding:0 !important;overflow:hidden;background:#F7F1E3;color:#1C2433}
-.fs-pic{height:230px;background:#FBF6EA;background-image:linear-gradient(rgba(22,35,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,35,58,.07) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid rgba(22,35,58,.14)}.fs-pic:empty{display:none}.fs-pic svg{display:block;width:100%;height:100%}
-.fs-in{padding:18px 24px 24px}.fs-in h3{font:600 1.8rem/1.15 var(--display);margin:0;color:#16233A}.fs-in .math{font-family:var(--serif);font-size:1.5rem;line-height:2;margin:8px 0;overflow-x:auto}.fs-in p{margin:0 0 16px;color:#5E574A;line-height:1.8}.fs-in .btn{margin:0;display:inline-block;text-decoration:none}
+.fw-note{font:700 1.7rem/1.2 var(--hand);color:#E2C58C;margin:0 0 16px}
+.fw-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fw-top{grid-column:1/-1;font:700 1.8rem var(--hand);color:#E2C58C;margin:8px 0 -6px}
+.fw{--fi:#16233A;--fp:#5E574A;--fl:rgba(22,35,58,.08);--fa:#9C2F2F;display:flex;flex-direction:column;background:#F7F1E3;color:var(--fi);border-radius:5px;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.85);min-width:0}
+.fw.chalk{--fi:#F3ECDD;--fp:#B9B09D;--fl:rgba(226,197,140,.1);--fa:#E2C58C;background:#131E33;box-shadow:0 0 0 1px rgba(201,162,90,.55),0 18px 30px -18px rgba(0,0,0,.85)}
+.fw.kraft{--fp:#4A3F2A;--fl:rgba(22,35,58,.09);--fa:#7C221E;background:#E2C58C}
+.fw-pic{background-image:linear-gradient(var(--fl) 1px,transparent 1px),linear-gradient(90deg,var(--fl) 1px,transparent 1px);background-size:20px 20px;padding:10px 0}.fw-pic:empty{display:none}
+.fw-pic svg{display:block;width:100%;height:150px}
+.fw-in{padding:4px 20px 18px;display:flex;flex-direction:column;flex:1;min-width:0}
+.fw h3{font:600 1.45rem/1.15 var(--display);margin:0;color:var(--fi);font-variant-numeric:lining-nums}.fw .tag{margin-left:8px;vertical-align:middle;color:#16233A;border:0}
+.fw .math{font-family:var(--serif);font-size:1.22rem;line-height:1.95;margin:6px 0;color:var(--fi);overflow-wrap:break-word}
+.fw p{margin:0 0 10px;font-size:.93rem;line-height:1.75;color:var(--fp)}
+.fw a{margin-top:auto;align-self:start;padding:10px 0 4px;font:700 1.3rem/1 var(--hand);color:var(--fa);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.fw.big{grid-column:span 2}.fw.big h3{font-size:2rem}.fw.big .math{font-size:1.6rem}
+.fw.big,.fw.wide{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}.fw.big .fw-pic,.fw.wide .fw-pic{display:grid;align-items:center}.fw.big .fw-pic:empty,.fw.wide .fw-pic:empty{display:none}.fw.big .fw-pic svg,.fw.wide .fw-pic svg{height:210px}.fw.big .fw-in,.fw.wide .fw-in{padding:22px 24px 18px;justify-content:center}.fw.big a,.fw.wide a{margin-top:4px}
+@media (max-width:1240px){.fw-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.fw-wall{grid-template-columns:minmax(0,1fr);gap:16px}.fw.big,.fw.wide{grid-column:auto;display:flex}.fw-pic svg,.fw.big .fw-pic svg,.fw.wide .fw-pic svg{height:150px}.fw.big .fw-in,.fw.wide .fw-in{padding:6px 20px 18px}.fw.big h3{font-size:1.7rem}.fw.big .math{font-size:1.35rem}}
 .fc{max-width:620px;margin:0 auto}.fc .pr-card{min-height:320px;display:grid;place-items:center;text-align:center}.fc-face[data-side=front]{cursor:pointer}
 .fc-face{padding:28px;min-width:0;max-width:100%}.fc-face h3{font:600 2.6rem/1.1 var(--display);margin:0;color:#16233A;font-variant-numeric:lining-nums}.fc-face p{color:#5E574A;margin:12px 0 0;line-height:1.8}.fc-face .math{font-family:var(--serif);font-size:1.7rem;line-height:2}
+.fc-face .fw-pic{--fl:transparent;padding:0;margin-bottom:6px}.fc-face .fw-pic svg{height:170px}
 .fc-btns{display:flex;gap:12px}.fc-btns .btn{flex:1;margin:0;min-height:52px;background:#E2C58C;color:#16233A}.fc-btns .ghost{background:none;color:#EFE7D6;border-color:rgba(226,197,140,.6)}.fc-left{text-align:center;color:#B9B09D;margin:14px 0 0}
-@media (max-width:1240px){.fs-in .math{font-size:1.25rem}.fs-row{grid-template-columns:minmax(0,1fr);gap:2px}.fs{gap:20px}}
-@media (max-width:860px){.fs-top{grid-template-columns:minmax(0,1fr)}.fs{grid-template-columns:minmax(0,1fr)}.fs-side{display:none}.fs-row{grid-template-columns:minmax(0,1fr);padding:12px 18px;gap:2px}.fs-open{box-shadow:none !important}.fs-pic{height:180px}.fs-in{padding:14px 18px 20px}.fs-in h3{display:none}.fs-in .math{font-size:1.35rem}.fc-face{padding:22px 16px}.fc-face h3{font-size:2.1rem}.fc-face .math{font-size:1.3rem}}
+@media (max-width:860px){.fs-top{grid-template-columns:minmax(0,1fr)}.fc-face{padding:22px 16px}.fc-face h3{font-size:2.1rem}.fc-face .math{font-size:1.3rem}}
 .cert{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:8px 34px;align-items:center;margin:18px 0 4px}
 .cert canvas{display:block;width:100%;aspect-ratio:43/32;touch-action:pan-y;cursor:grab}
 .cert h3{font:600 1.8rem/1.15 var(--display);margin:0;color:#16233A}.cert p{margin:6px 0 16px;color:#5E574A}.cert .btn{margin:0}
@@ -1773,7 +1781,7 @@ en: {
   heroLede:"A formula sheet for AB and BC, plus graphs you can drag to see what a derivative or an integral actually means.",
   tanTitle:"The derivative is the slope of the tangent line", tanSlide:"Drag the point, or slide", slope:"slope, f′(x)", meaning:"what that means",
   inc:"f is increasing here", dec:"f is decreasing here", flat:"horizontal tangent: possible max or min",
-  fTitle:"Formula sheet", fSub:"Every formula to know for the exam. Tap one to see it move, or test yourself with flash cards.",
+  fTitle:"Formula sheet", fSub:"Every formula to know for the exam. Watch each one move, or test yourself with flash cards.",
   fsSheet:"Sheet", fsCardsL:"Flash cards", fsLesson:"Open the lesson", fsSay:"Write the formula down, then flip the card.", fsFlip:"Flip the card", fsNo:"Not yet", fsYes:"I knew it", fsLeft:"{a} of {n} learned", fsDone:"You knew all {n}!", fsRe:"Go again",
   searchPh:"Search formulas, like “chain rule” or “volume”", abOnly:"AB only", noMatch:"No formulas match “{q}”. Try a shorter word, like “volume” or “trig”.",
   exTitle:"See the ideas move", exSub:"Five interactive graphs for the ideas that are hardest to picture from a formula alone.",
@@ -1911,7 +1919,7 @@ mn: {
   heroLede:"AB болон BC-д зориулсан томьёоны хуудас, мөн уламжлал, интеграл гэж юу болохыг харуулах чирж болдог графикууд.",
   tanTitle:"Уламжлал бол шүргэгч шулууны налалт", tanSlide:"Цэгийг чирэх эсвэл гулсуулах", slope:"налалт, f′(x)", meaning:"энэ юу гэсэн үг вэ",
   inc:"f энд өсөж байна", dec:"f энд буурч байна", flat:"хэвтээ шүргэгч: максимум эсвэл минимум байж магадгүй",
-  fTitle:"Томьёоны хуудас", fSub:"Шалгалтад мэдэх ёстой бүх томьёо. Томьёон дээр дарж хөдөлгөөнт зургийг нь үз, эсвэл картаар өөрийгөө шалга.",
+  fTitle:"Томьёоны хуудас", fSub:"Шалгалтад мэдэх ёстой бүх томьёо. Томьёо бүрийн хөдөлгөөнт зургийг үз, эсвэл картаар өөрийгөө шалга.",
   fsSheet:"Жагсаалт", fsCardsL:"Цээжлэх карт", fsLesson:"Хичээлийг нээх", fsSay:"Томьёог цаасан дээр бичээд, картаа эргүүл.", fsFlip:"Картыг эргүүлэх", fsNo:"Арай үгүй", fsYes:"Мэдэж байсан", fsLeft:"{n}-аас {a} цээжилсэн", fsDone:"Чи бүх {n} томьёог мэдлээ!", fsRe:"Дахин эхлэх",
   searchPh:"Томьёо хайх, жишээ нь “гинжин дүрэм” эсвэл “эзлэхүүн”", abOnly:"Зөвхөн AB", noMatch:"“{q}”-д тохирох томьёо олдсонгүй. Илүү богино үгээр хайгаад үзээрэй.",
   exTitle:"Санааг хөдөлгөөнөөр нь хар", exSub:"Зөвхөн томьёогоор төсөөлөхөд хамгийн хэцүү санаануудад зориулсан таван интерактив график.",
@@ -2200,14 +2208,17 @@ const F = [
 /* =========================================================
    FORMULA SHEET
    ========================================================= */
-let lvl = "BC", query = "", fsTopic = "limits", fsPick = {}, fsCards = null; // fsPick: the open formula of each topic; fsCards: the flash-card round, null = the sheet
+let lvl = "BC", query = "", fsTopic = "limits", fsCards = null; // fsCards: the flash-card round, null = the sheet
 const strip = h => h.replace(/<[^>]+>/g, " ");
 const rowsHtml = rows => `<ul class="rows">` + rows.map(r => `<li class="row"><div class="math">${L(r[3])}</div><div><h4>${L(r[2])}${r[1] === "BC" ? '<span class="tag">BC</span>' : ""}</h4>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}</div></li>`).join("") + `</ul>`;
 // the lesson that teaches each formula, in the order of F (topic letter + lesson number); "" = no lesson of its own
 const F_LESSON = "L1 L1 L2 D0 L3 D6 L4 D1 D2 D2 D3 D1 D2 D2 D1 D1 D5 D5 A3 A2 I2 I2 I2 I2 I2 I3 I2 I1 I1 I1 I0 I4 I4 A7 A7 A7 A7 A0 A0 A6 A6 A6 A6 - S0 S1 S1 S1 S2 S2 S2 S3 S3 S3 S3 S4 S4 S5".split(" ")
   .map(x => x === "-" ? null : { tp: { L: "limits", D: "derivatives", I: "integrals", A: "applications", S: "series" }[x[0]], i: +x[1] });
 const inLevel = r => lvl === "BC" || r[1] === "AB";
-const twoLines = r => L(r[3]).replace(/ &nbsp;&nbsp; /g, "<br>"); // a pair of formulas goes on two lines
+const twoLines = r => { // a pair of formulas goes on two lines, and a condition like "n ≠ −1" stays in one piece
+  const m = L(r[3]).replace(/ &nbsp;&nbsp; /g, "<br>").replace(/, &nbsp;(.*)$/, ', <span style="white-space:nowrap">$1</span>');
+  return r === F[40] ? m.replace(" &nbsp;⇒&nbsp; ", "<br>⇒ ") : m; // separation of variables is too long for one line
+};
 function sheetRows(){
   const q = query.trim().toLowerCase();
   if (!q) return F.filter(r => r[0] === fsTopic && inLevel(r));
@@ -2232,35 +2243,43 @@ function renderSheet(){
   if (fsCards) { renderCards(); return; }
   const sheet = document.getElementById("sheet"), rows = sheetRows(), key = query.trim() ? "find" : fsTopic;
   if (!rows.length) { sheet.innerHTML = '<p class="empty"></p>'; sheet.firstChild.textContent = t("noMatch", { q: query.trim() }); return; }
-  if (!rows.some(r => F.indexOf(r) === fsPick[key])) fsPick[key] = F.indexOf(rows[0]);
-  let last = "";
-  sheet.innerHTML = `<div class="fs"><div class="fs-list panel">${rows.map(r => {
-    const i = F.indexOf(r), h = key === "find" && r[0] !== last ? `<h3>${L(sections.find(s => s.id === r[0]).name)}</h3>` : ""; last = r[0];
-    return `${h}<button type="button" class="fs-row" data-f="${i}" aria-expanded="false"><b>${L(r[2])}${bcTag(r)}</b><span class="math">${twoLines(r)}</span></button>`;
-  }).join("")}</div><div class="fs-side"></div></div>`;
-  sheet.querySelectorAll(".fs-row").forEach(b => b.onclick = () => { const again = narrow.matches && b.getAttribute("aria-expanded") === "true"; openFormula(key, again ? null : +b.dataset.f, true); });
-  openFormula(key, narrow.matches && !query.trim() ? null : fsPick[key], false);
+  let last = "", h = "";
+  const cards = rows.map(r => {
+    const i = F.indexOf(r), ls = F_LESSON[i], look = F_LOOK[i] || "";
+    h = key === "find" && r[0] !== last ? `<h3 class="fw-top">${L(sections.find(s => s.id === r[0]).name)}</h3>` : ""; last = r[0];
+    return `${h}<article class="fw ${look}" data-f="${i}"><div class="fw-pic"></div><div class="fw-in"><h3>${L(r[2])}${bcTag(r)}</h3><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
+  });
+  sheet.innerHTML = `${key === "find" ? "" : `<p class="fw-note">${L(sections.find(s => s.id === fsTopic).note)}</p>`}<div class="fw-wall">${cards.join("")}</div>`;
+  sheet.querySelectorAll("[data-l]").forEach(a => a.onclick = ev => { if (!window.openLesson) return; ev.preventDefault(); const ls = F_LESSON[+a.dataset.l]; openLesson(ls.tp, ls.i); });
+  fillWall(sheet); if (window.formulaWall) formulaWall(sheet);
 }
-const narrow = matchMedia("(max-width:860px)");
-narrow.addEventListener("change", () => { if (!fsCards) renderSheet(); });
-// the open formula: beside the list, or right under its row on phones
-function openFormula(key, i, moved){
-  const sheet = document.getElementById("sheet"), old = sheet.querySelector(".fs-open"); if (old) old.remove();
-  sheet.querySelectorAll(".fs-row").forEach(b => b.setAttribute("aria-expanded", +b.dataset.f === i));
-  if (i === null) return;
-  fsPick[key] = i; const r = F[i], ls = F_LESSON[i], box = document.createElement("article"); box.className = "fs-open panel";
-  box.innerHTML = `<div class="fs-pic"></div><div class="fs-in"><h3>${L(r[2])}${bcTag(r)}</h3><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a class="btn" href="#${ls.tp}">${t("fsLesson")}</a>` : ""}</div>`;
-  if (narrow.matches) sheet.querySelector(`[data-f="${i}"]`).after(box); else sheet.querySelector(".fs-side").append(box);
-  if (ls && window.openLesson) box.querySelector("a").onclick = ev => { ev.preventDefault(); openLesson(ls.tp, ls.i); };
-  if (window.formulaPic) formulaPic(box, ls || { tp: r[0], i: -1 }, moved);
+// how a card looks: "big" is two columns wide, "chalk" is navy, "kraft" is gold paper. The rest are graph paper
+const F_LOOK = { 0: "kraft", 2: "chalk", 3: "big chalk", 5: "big", 7: "kraft", 8: "big chalk", 10: "big", 13: "chalk", 15: "kraft", 18: "big chalk", 20: "kraft", 23: "chalk", 26: "kraft", 27: "big", 28: "big chalk", 30: "kraft", 31: "big", 34: "big chalk", 36: "kraft", 38: "big", 40: "big chalk", 41: "kraft", 43: "chalk", 44: "big chalk", 46: "kraft", 49: "big", 51: "kraft", 52: "big chalk", 55: "kraft", 57: "big chalk" };
+// lay the cards out row by row, stretching the last card of a row when the next one does not fit, so no row has a hole
+function fillWall(sheet){
+  const wall = sheet.querySelector(".fw-wall"); if (!wall) return;
+  const cols = getComputedStyle(wall).gridTemplateColumns.split(" ").length;
+  let left = cols, prev = null, span = 0;
+  const set = (c, n) => { c.style.gridColumn = n > 1 ? `span ${n}` : ""; c.classList.toggle("wide", n > 1); };
+  const endRow = () => { if (prev && left) set(prev, span + left); left = cols; prev = null; };
+  [...wall.children].forEach(c => {
+    if (!c.matches(".fw")) { endRow(); return; }
+    const want = Math.min(cols, c.classList.contains("big") ? 2 : 1);
+    if (want > left) endRow();
+    set(c, want); left -= want; prev = c; span = want;
+    if (!left) endRow();
+  });
+  endRow();
 }
+window.addEventListener("resize", () => { if (currentView === "formulas") fillWall(document.getElementById("sheet")); });
 // flash cards: the name first, then flip for the formula. "Not yet" cards come back at the end
 function dealRound(){ const list = F.filter(r => r[0] === fsTopic && inLevel(r)); fsCards = { left: shuffle(list), n: list.length, open: false }; }
 function renderCards(){
   const sheet = document.getElementById("sheet"), S = fsCards, r = S.left[0], under = '<i class="pr-under"></i>'.repeat(Math.min(3, Math.max(0, S.left.length - 1)));
-  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel">${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
+  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel">${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="fw-pic"></div><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
     <div class="fc-btns">${!r ? `<button class="btn" type="button" data-c="re">${t("fsRe")}</button>` : S.open ? `<button class="btn ghost" type="button" data-c="no">${t("fsNo")}</button><button class="btn" type="button" data-c="yes">${t("fsYes")}</button>` : `<button class="btn" type="button" data-c="flip">${t("fsFlip")}</button>`}</div>
     <p class="fc-left" role="status">${r ? t("fsLeft", { a: S.n - S.left.length, n: S.n }) : ""}</p></div>`;
+  if (r && S.open && window.formulaDraw) formulaDraw(sheet.querySelector(".fw-pic"), F.indexOf(r));
   const act = k => {
     const old = sheet.querySelector(".pr-card");
     if (k === "flip") S.open = true; else { S.open = false; if (k === "re") dealRound(); else { const c = S.left.shift(); if (k === "no") S.left.push(c); } }
