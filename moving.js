@@ -378,6 +378,7 @@ figureIn("derivatives", 3, f => {
 });
 
 /* ================= SWIPE CARDS ================= */
+TG.rpSource.qc = key => { const [tp, i] = key.split(":"), q = ASKS[tp][i]; return { id: `${tp} lesson ${+i + 1} quick check`, where: L(LESSONS[tp][i].t), q: L(q.q), a: L(q.o[q.a]) }; };
 let TP = ""; const LS = i => LESSONS[TP][i], QS = i => ASKS[TP][i], PC = i => PICS[TP][i], NL = () => LESSONS[TP].length;
 function runPic(set, sec, delay = 0){ const s = { p: 0 }; if (CALM) return set(1); set(0); return gsap.to(s, { p: 1, duration: sec, delay, ease: "power2.inOut", onUpdate: () => set(s.p) }); }
 const optsHtml = i => `<div class="opts">${QS(i).o.map((o, k) => `<button type="button" data-k="${k}">${L(o)}</button>`).join("")}</div>`;
@@ -398,7 +399,7 @@ function swipeCards(box, fresh){
     i => ["", `<div class="in"><p class="hand">${t("lHow")}</p><ol>${LS(i).steps.map(x => `<li>${fx(L(x))}</li>`).join("")}</ol></div>`],
     i => ["", `<div class="in">${exHtml(i)}<div class="more">${LS(i).g ? `<button type="button" data-graph="${LS(i).g}">${t("lGraph")}</button>` : ""}<a href="https://openstax.org/details/books/calculus-volume-${LS(i).r.split("·")[0]}" target="_blank" rel="noopener">${t("lRead", { v: LS(i).r.split("·")[0], s: LS(i).r.split("·")[1] })}</a></div></div>`],
     i => ["trap", `<div class="in"><p class="hand">${t("lWatch")}</p><h3 style="font-size:1.75rem;line-height:1.3">${fx(L(LS(i).warn))}</h3></div>`],
-    i => ["", `<div class="in"><p class="hand">${tr("Quick check", "Түргэн шалгалт")}</p><p style="font-size:1.25rem">${L(QS(i).q)}</p>${optsHtml(i)}<p class="tell" role="status"></p></div>`]
+    i => ["", `<div class="in"><p class="hand">${tr("Quick check", "Түргэн шалгалт")}</p><p style="font-size:1.25rem">${L(QS(i).q)}</p>${optsHtml(i)}<p class="tell" role="status"></p>${rpBtn("qc", TP + ":" + i)}</div>`]
   ];
   const FIG = i => FIGS[TP + i] ? FIGS[TP + i].length - 1 : -1; // the button version when a lesson has two
   const deck = i => FIG(i) < 0 ? CARDS : [...CARDS.slice(0, 2), () => ["figc", ""], ...CARDS.slice(2)];

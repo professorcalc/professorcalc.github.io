@@ -471,7 +471,7 @@ function scoring(){
     ${note && scoreAt === 0 ? `<p class="tip">${note}</p>` : ""}
     <h3 class="ptitle">${t("fmScoreT")}</h3><p>${t("fmScoreD")}</p>
     <p class="qmeta"><span>${t("fmScoreOf", { i: scoreAt + 1, n: list.length })}</span></p><div class="progress"><i style="width:${(scoreAt + 1) / list.length * 100}%"></i></div>
-    <div class="fm-paper">${partsHtml(p, true)}<div class="frp-total"><span>${t("fmYour")}</span><b id="fmPts">${ptsOf(p)} / 9</b></div></div>
+    <div class="fm-paper">${partsHtml(p, true)}<div class="frp-total"><span>${t("fmYour")}</span><b id="fmPts">${ptsOf(p)} / 9</b></div>${rpBtn("fm", p.id)}</div>
     <div class="navrow">${scoreAt ? `<button class="btn ghost" type="button" id="fmPrev">${t("fmPrevQ")}</button>` : ""}<button class="btn" type="button" id="fmNextB">${last ? t("fmSee") : t("fmNextQ")}</button></div>`;
   quiz.querySelectorAll("input[type=checkbox]").forEach(cb => cb.onchange = () => {
     const sc = st.fr[p.id] = st.fr[p.id] || {}, arr = sc[cb.dataset.i] = sc[cb.dataset.i] || [];
@@ -481,6 +481,7 @@ function scoring(){
   const pv = document.getElementById("fmPrev"); if (pv) pv.onclick = () => go(scoreAt - 1);
   document.getElementById("fmNextB").onclick = () => { if (!ptsOf(p) && !confirm(t("fmEmptyQ", { q: p.n }))) return; if (last) finish(); else go(scoreAt + 1); };
 }
+TG.rpSource.fm = id => { const p = frFor(st.ex).find(q => q.id === id); return { id, where: `${t("fmTitle")} ${st.ex}`, q: `${L(p.t)}. ${L(p.setup)}` }; };
 // one free-response question on the full-screen test page
 function paperCard(){
   const p = round[qi];

@@ -247,6 +247,15 @@ dialog h2{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:0 0 1
 .fbrow .btn{margin-top:4px}
 .fbmsg{min-height:1.3em;font-size:.9rem;margin:8px 0 0}
 
+/* report a mistake */
+.rp{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:10px;padding:0;font:inherit;font-size:.9rem;color:var(--graphite);background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.rp:hover,.rp:focus-visible{color:var(--ink);text-decoration-color:currentColor}
+.rp svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lp .cd button.rp{background:none;border:0;padding:0;min-height:44px;font-size:.9rem;font-weight:400;color:var(--graphite);width:auto}.lp .cd button.rp:hover,.lp .cd button.rp:focus-visible{color:var(--ink)}
+.rp-q{max-height:8.5em;overflow:auto;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line);font-family:var(--serif);line-height:1.9}
+#rpDialog{max-height:calc(100dvh - 32px);overflow-y:auto}#rpDialog .field textarea{min-height:84px}#rpDialog .chip{min-height:44px}
+body.exam-mode.gate-open #gate{z-index:45}
+
 /* stats */
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .statgrid div{background:var(--surface);border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px}
@@ -831,7 +840,7 @@ body.exam-mode .cdw-note{display:none}
 /* open-access upgrade: optional sign-in, share buttons, Instagram */
 .gate-x{font:inherit;font-size:1.5rem;line-height:1;background:none;border:none;color:var(--ink);cursor:pointer;padding:4px 8px;margin-left:6px}
 .gate-top-r{display:flex;align-items:center}
-.gate-why{background:#E9D3A0;color:var(--ink) !important;border-radius:6px;padding:10px 12px;font-size:.92rem;margin:0 0 16px !important}
+.gate-why{background:#E9D3A0;color:#1B2A4A !important;border-radius:6px;padding:10px 12px;font-size:.92rem;margin:0 0 16px !important}
 .signin-btn{font:inherit;font-size:.85rem;font-weight:700;white-space:nowrap;background:var(--gold-grad,#C9A25A);color:var(--ink);border:1px solid #B38A44;border-radius:4px;padding:6px 12px;cursor:pointer}
 .signin-btn .sl-short{display:none}
 @media (max-width:620px){.signin-btn .sl-long{display:none}.signin-btn .sl-short{display:inline}}
@@ -1772,7 +1781,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <button type="button" class="ex-tool" id="exScratch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span data-i18n="exScratchL">Scratch</span></button>
       <button type="button" class="ex-tool" id="exRef"><span class="xsq">x<sup>2</sup></span><span data-i18n="exRefL">Reference</span></button>
       <div class="ex-more"><button type="button" class="ex-tool" id="exMore"><span class="dots">⋮</span><span data-i18n="exMoreL">More</span></button>
-        <div class="ex-menu" id="exMenu" hidden><button type="button" id="exLang">EN / МН</button><button type="button" id="exExit" data-i18n="exExitL">Exit test</button></div></div>
+        <div class="ex-menu" id="exMenu" hidden><button type="button" id="exLang">EN / МН</button><button type="button" id="exReport" data-rp="ex" data-i18n="rpBtn">Report a mistake</button><button type="button" id="exExit" data-i18n="exExitL">Exit test</button></div></div>
     </div>
   </header>
   <div class="ex-body" id="exBody"></div>
@@ -1816,6 +1825,25 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <button class="btn" id="fbSend" type="button" data-i18n="send">Send</button>
   </div>
   <p class="fbmsg" id="fbMsg" role="status"></p>
+</dialog>
+
+<dialog id="rpDialog" aria-labelledby="rpTitle">
+  <h2 id="rpTitle" data-i18n="rpBtn">Report a mistake</h2>
+  <div class="rp-q" id="rpQ" tabindex="0"></div>
+  <div class="field"><span id="rpKindLbl" data-i18n="rpWhat">What’s wrong?</span>
+    <div class="chips" id="rpKinds" role="group" aria-labelledby="rpKindLbl">
+      <button type="button" class="chip sans" data-v="Math or answer" aria-pressed="true" data-i18n="rpMath">The math or the answer</button>
+      <button type="button" class="chip sans" data-v="Wording or translation" aria-pressed="false" data-i18n="rpWords">The wording or translation</button>
+      <button type="button" class="chip sans" data-v="How it looks" aria-pressed="false" data-i18n="rpLook">How it looks</button>
+      <button type="button" class="chip sans" data-v="Other" aria-pressed="false" data-i18n="other">Other</button>
+    </div>
+  </div>
+  <label class="field"><span data-i18n="rpMsg">What did you notice? (optional)</span><textarea id="rpText" maxlength="500" data-i18n-ph="rpPh"></textarea></label>
+  <div class="fbrow">
+    <button class="btn ghost" id="rpCancel" type="button" data-i18n="cancel">Cancel</button>
+    <button class="btn" id="rpSend" type="button" data-i18n="send">Send</button>
+  </div>
+  <p class="fbmsg" id="rpOut" role="status"></p>
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js" async onload="window.TG && TG.mathReady && TG.mathReady()"></script>
@@ -1960,6 +1988,9 @@ en: {
   feedback:"Feedback", fbTitle:"Send feedback", fbType:"What kind?", fbMistake:"Mistake", fbSuggestion:"Suggestion", fbMsg:"Your message",
   fbPh:"If it’s a mistake, which formula or question is it?", cancel:"Cancel", send:"Send",
   fbThanks:"Thanks! Your feedback was sent.", fbErr:"Couldn’t send. Please try again.", fbEmpty:"Please write a message first.",
+  rpBtn:"Report a mistake", rpWhat:"What’s wrong?", rpMath:"The math or the answer", rpWords:"The wording or translation", rpLook:"How it looks",
+  rpMsg:"What did you notice? (optional)", rpPh:"For example: I got 3, not 2.", rpNeed:"You need a free account to send this.", rpSending:"Sending…",
+  rpThanks:"Thanks! I’ll check it.", rpErr:"This wasn’t sent. Check your internet and try again.", whyReport:"Sign up or log in to send your report. What you wrote is still here.",
   stTitle:"Your site stats", stSub:"Only you can see this section.", stPeople:"people signed up", stVisits:"total visits", stToday:"visited today",
   colName:"Name", colSchool:"School", colGrade:"Grade", colGoal:"Goal", colVisits:"Visits", colFirst:"First visit", colLast:"Last visit",
   fbInbox:"Feedback inbox", refresh:"Refresh", stNobody:"No one has signed up yet.", stNoFb:"No feedback yet.", stErr:"Couldn’t load stats. Check your Firestore security rules.",
@@ -2101,6 +2132,9 @@ mn: {
   feedback:"Санал хүсэлт", fbTitle:"Санал хүсэлт илгээх", fbType:"Ямар төрлийн?", fbMistake:"Алдаа", fbSuggestion:"Санал", fbMsg:"Таны мессеж",
   fbPh:"Алдаа бол аль томьёо эсвэл асуулт вэ?", cancel:"Болих", send:"Илгээх",
   fbThanks:"Баярлалаа! Таны санал илгээгдлээ.", fbErr:"Илгээж чадсангүй. Дахин оролдоно уу.", fbEmpty:"Эхлээд мессежээ бичнэ үү.",
+  rpBtn:"Алдаа мэдэгдэх", rpWhat:"Юу буруу байна?", rpMath:"Бодолт эсвэл хариу", rpWords:"Үг хэллэг эсвэл орчуулга", rpLook:"Харагдах байдал",
+  rpMsg:"Юу анзаарсан бэ? (заавал биш)", rpPh:"Жишээ нь: надад 2 биш, 3 гарсан.", rpNeed:"Илгээхэд үнэгүй бүртгэл хэрэгтэй.", rpSending:"Илгээж байна…",
+  rpThanks:"Баярлалаа! Би шалгаад үзнэ.", rpErr:"Илгээгдсэнгүй. Интернэтээ шалгаад дахин оролдоно уу.", whyReport:"Мэдэгдлээ илгээхийн тулд бүртгүүлэх эсвэл нэвтэрнэ үү. Бичсэн зүйл чинь хэвээрээ байгаа.",
   stTitle:"Сайтын статистик", stSub:"Энэ хэсгийг зөвхөн та харна.", stPeople:"бүртгүүлсэн хүн", stVisits:"нийт зочилсон", stToday:"өнөөдөр зочилсон",
   colName:"Нэр", colSchool:"Сургууль", colGrade:"Анги", colGoal:"Зорилго", colVisits:"Зочилсон", colFirst:"Анх", colLast:"Сүүлд",
   fbInbox:"Ирсэн санал хүсэлт", refresh:"Шинэчлэх", stNobody:"Одоогоор хэн ч бүртгүүлээгүй.", stNoFb:"Одоогоор санал алга.", stErr:"Статистик ачаалж чадсангүй. Firestore-ийн дүрмээ шалгана уу.",
@@ -2113,6 +2147,7 @@ let lang = (() => {
 })();
 const t = (k, v = {}) => { let s = STR[lang][k] ?? STR.en[k] ?? k; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 const L = o => o == null ? "" : typeof o === "string" ? o : (o[lang] ?? o.en);
+const rpBtn = (kind, key = "") => `<button type="button" class="rp" data-rp="${kind}" data-rp-key="${key}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/></svg>${t("rpBtn")}</button>`;
 window.TG = { t, L, lang: () => lang, onLang: [], persist: null, sendFeedback: null };
 
 /* ---------- open access: ask for an account only to save or for exams ---------- */
@@ -3231,6 +3266,7 @@ function renderExam(){
         return `<div class="ex-row"><button type="button" class="${cls}" data-i="${i}" ${locked ? "disabled" : ""}><span class="ex-letter">${"ABCD"[i]}</span><span class="ex-otext">${L(o)}</span></button>${exElimMode && !locked ? `<button type="button" class="ex-x ${el.has(i) ? "on" : ""}" data-x="${i}" aria-label="${t("exElim")} ${"ABCD"[i]}"><span>${"ABCD"[i]}</span></button>` : ""}</div>`;
       }).join("")}</div>
       ${locked ? `<p class="feedback"><b>${picked === null ? t("noAns") + "." : picked === it.a ? t("correct") : t("notQuite")}</b> ${fx(L(it.e))}</p>` : ""}
+      ${isExam() && !exReview ? "" : rpBtn("ex")}
     </div>`;
   if (!exReview) exEl("exMark").onclick = () => { exMarked.has(qi) ? exMarked.delete(qi) : exMarked.add(qi); renderExam(); };
   exEl("exAbc").onclick = () => { exElimMode = !exElimMode; renderExam(); };
@@ -3510,6 +3546,61 @@ document.getElementById("fbSend").onclick = async () => {
 };
 
 /* =========================================================
+   REPORT A MISTAKE (a button on every question)
+   Saved the same way as feedback, so reports land in the feedback inbox on the Stats page.
+   ========================================================= */
+// Each kind of question says how to describe itself: { id, where, q, a }. moving.js and mock-exam.js add their own.
+TG.rpSource = {
+  ex: () => { const it = round[qi], opt = i => i == null || !it.o[i] ? "–" : "ABCD"[i] + ") " + L(it.o[i]);
+    return it.o ? { id: it.id, where: exTitle(), q: L(it.q), a: opt(it.a), pick: opt(answers[qi]) } : { id: it.id, where: exTitle(), q: `${L(it.t)}. ${L(it.setup)}` }; },
+  daily: () => { const q = dailyQuestion(dailyLvl); return { id: q.id, where: t("dailyT"), q: L(q.q), a: L(q.o[q.a]) }; },
+  frp: () => { const p = FRP[frpIdx]; return { id: p.id, where: t("frpLabel", { n: frpIdx + 1, lvl: p.lvl }), q: `${L(p.t)}. ${L(p.setup)}` }; },
+  wx: key => { const [tp, i] = key.split(":"); return { id: `${tp} example ${+i + 1}`, where: t("tWorked"), q: L(WX[tp][i].q) }; }
+};
+// math markup to one line of text: fractions become (a)/(b), powers ^(n), limits on integrals and sums _(a)^(b)
+function rpPlain(html){
+  const d = document.createElement("template"); d.innerHTML = html;
+  const kids = (el, sel) => [...el.querySelectorAll(sel)].reverse(); // inner ones first
+  kids(d.content, "svg,figure").forEach(e => e.remove());
+  kids(d.content, ".fr,.bd,.lim > span,.sum,.rt,sup,sub").forEach(e => {
+    const c = [...e.children].map(k => k.textContent.trim()), own = e.textContent.trim();
+    e.replaceWith(e.matches(".fr") ? `(${c[0]})/(${c[1]})` : e.matches(".bd") ? `_(${c[1]})^(${c[0]}) ` : e.matches(".sum") ? `Σ_(${c[2]})^(${c[0]}) ` : e.matches("sup") ? `^(${own})` : e.matches(".rt") ? `(${own})` : `_(${own}) `);
+  });
+  return d.content.textContent.replace(/\s+/g, " ").trim();
+}
+const rpD = document.getElementById("rpDialog"), rpText = document.getElementById("rpText"), rpOut = document.getElementById("rpOut"), rpSend = document.getElementById("rpSend");
+let rpNow = null, rpKind = "Math or answer", rpClose = 0;
+const rpPick = v => { rpKind = v; document.querySelectorAll("#rpKinds button").forEach(o => o.setAttribute("aria-pressed", o.dataset.v === v)); };
+document.getElementById("rpKinds").onclick = ev => { const b = ev.target.closest("button"); if (b) rpPick(b.dataset.v); };
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-rp]"); if (!b) return;
+  exEl("exMenu").hidden = true; clearTimeout(rpClose);
+  const c = TG.rpSource[b.dataset.rp](b.dataset.rpKey);
+  if (!rpNow || rpNow.id !== c.id || rpNow.where !== c.where) { rpText.value = ""; rpPick("Math or answer"); } // the same question again keeps what was typed
+  rpNow = Object.assign(c, { lang }); rpSend.disabled = false;
+  document.getElementById("rpQ").innerHTML = c.q;
+  rpOut.textContent = TG.signedIn ? "" : t("rpNeed");
+  rpD.showModal(); document.getElementById("rpQ").scrollTop = 0;
+});
+document.getElementById("rpCancel").onclick = () => rpD.close();
+async function sendReport(){
+  const c = rpNow, note = rpText.value.trim();
+  if (rpKind === "Other" && !note) { rpOut.textContent = t("fbEmpty"); return; }
+  if (!TG.signedIn && TG.openGate) { rpD.close(); TG.needAccount("whyReport", () => { rpD.showModal(); sendReport(); }); return; }
+  const msg = [`Question ${c.id} (${c.where}), site in ${c.lang === "mn" ? "Mongolian" : "English"}`, `Problem: ${rpKind}`, note ? `Student says: ${note}` : null, "", `Question: ${rpPlain(c.q).slice(0, 260)}`,
+    c.a && `Answer on the site: ${rpPlain(c.a).slice(0, 70)}`, c.pick && `Student picked: ${rpPlain(c.pick).slice(0, 70)}`].filter(x => x != null).join("\n");
+  rpSend.disabled = true; rpOut.textContent = t("rpSending");
+  try {
+    if (!TG.sendFeedback || !navigator.onLine) throw new Error("offline");
+    // the database waits quietly when the connection drops, so give up after 15 seconds and say so
+    await Promise.race([TG.sendFeedback("Mistake", msg), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000))]);
+    if (rpNow !== c) return; // another question's report was opened meanwhile
+    rpText.value = ""; rpNow = null; rpOut.textContent = t("rpThanks"); rpClose = setTimeout(() => rpD.close(), 1600);
+  } catch (err) { console.warn("Report not sent", err); if (rpNow === c) { rpOut.textContent = t("rpErr"); rpSend.disabled = false; } }
+}
+rpSend.onclick = sendReport;
+
+/* =========================================================
    WORKED EXAMPLES (original, step by step)
    ========================================================= */
 const WX = {
@@ -3593,8 +3684,8 @@ function renderWorked(topic){
       <ol class="wx-steps">${ex.s.map((st, i) => `<li ${i < shown ? "" : "hidden"}><div class="m">${L(st[0])}</div><div class="n">${fx(L(st[1]))}</div></li>`).join("")}</ol>
       <div class="navrow" style="max-width:460px">${shown < ex.s.length
         ? `<button class="btn" type="button" data-act="next">${t("wxNext")} (${shown + 1}/${ex.s.length})</button><button class="btn ghost" type="button" data-act="all">${t("wxAll")}</button>`
-        : `<button class="btn ghost" type="button" data-act="reset">${t("wxReset")}</button>`}</div>`;
-    card.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+        : `<button class="btn ghost" type="button" data-act="reset">${t("wxReset")}</button>`}</div>${rpBtn("wx", topic + ":" + idx)}`;
+    card.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => {
       const act = btn.dataset.act;
       wxShown[key] = act === "next" ? shown + 1 : act === "all" ? ex.s.length : 0;
       renderWorked(topic);
@@ -4624,7 +4715,7 @@ function renderFrp(){
           ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-j="${j}" ${checks[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}</div>` : ""}
       </div>`;
     }).join("")}</div>
-    <div class="frp-total"><span>${t("frpYour")}</span><b>${frpTotal(p)} / 9</b><button class="btn-sm" type="button" id="frpReset">${t("frpReset")}</button></div>`;
+    <div class="frp-total"><span>${t("frpYour")}</span><b>${frpTotal(p)} / 9</b><button class="btn-sm" type="button" id="frpReset">${t("frpReset")}</button></div>${rpBtn("frp")}`;
   body.querySelector(".frp-title").textContent = L(p.t);
   body.querySelector(".frp-setup p").innerHTML = L(p.setup);
   body.querySelectorAll(".frp-part").forEach(el => {
@@ -4747,6 +4838,7 @@ function renderDaily(){
     <div class="daily-q">${L(q.q)}</div>
     <div class="daily-opts">${q.o.map((o, i) => `<button type="button" class="opt ${done !== null ? (i === q.a ? "right" : i === done ? "wrong" : "") : ""}" data-i="${i}" ${done !== null ? "disabled" : ""}>${L(o)}</button>`).join("")}</div>
     ${done !== null ? `<p class="feedback"><b>${done === q.a ? t("correct") : t("notQuite")}</b> ${fx(L(q.e))}</p><p class="daily-next">${t("dailyBack")}</p>` : ""}
+    ${rpBtn("daily")}
     ${done !== null && !TG.signedIn ? `<p class="daily-save">${t("dailySave")} <button type="button" id="dailySaveBtn">${t("dailySaveB")}</button></p>` : ""}
     <div class="sharebar" id="dailyShare"></div>`;
   shareBar(document.getElementById("dailyShare"), "daily-" + lv.toLowerCase(), t("shareDaily"));
