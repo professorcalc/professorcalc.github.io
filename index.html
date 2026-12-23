@@ -1195,10 +1195,24 @@ section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !
  .pt .txt{padding:6px 12px 13px}.pt h3{font-size:1.22rem}
  .kit{grid-template-columns:1fr 1fr;gap:16px 12px}
 }
+/* the 3D ger: the opening and its place on the home page (opening.js) */
+#opening{display:none;position:fixed;inset:0;z-index:40;place-content:center;justify-items:center;background:#16233A;transition:background-color .6s}
+.opening #opening,#opening.out{display:grid}#opening.out{background:transparent;pointer-events:none}.opening body{overflow:hidden}
+#opening canvas{width:min(94vw,66vh);height:min(94vw,66vh);display:block}
+#opening p{font:600 clamp(1.8rem,5vw,2.7rem)/1.2 var(--display);color:#EFE7D6;margin:0;min-height:1.2em}
+#opening button{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font:500 1rem var(--sans);color:#B9B09D;background:none;border:0;padding:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pt-side{display:flex;align-items:center}.pt-top{margin-bottom:16px}
+#ger3d{width:340px;height:340px;margin:-60px -34px -56px -50px}#ger3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#ger3d canvas:active{cursor:grabbing}
+@media (max-width:1180px){.pt-side{flex-direction:column}#ger3d{width:230px;height:230px;margin:-30px 0 -30px}}
+@media (max-width:860px){.pt-top{gap:4px}.pt-side{flex-direction:row;justify-content:space-between}#ger3d{width:min(46vw,210px);height:min(46vw,210px);margin:-14px -6px -10px -10px;flex:none}
+ .pt-side .sticky{display:block;padding:12px 14px !important}.pt-side .st-time,.pt-side .st-until{font-size:.8rem !important;white-space:nowrap}}
 </style>
 
 </head>
 <body>
+<script>/* play the 3D opening once per visit, only on the home page (opening.js) */
+try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.setItem("pc-opened","1");document.documentElement.classList.add("opening");setTimeout(function(){if(!window.pcOpened)document.documentElement.classList.remove("opening")},9000)}}catch(e){}</script>
+<div id="opening"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <!-- ================= INSTAGRAM STORY ================= -->
@@ -1370,7 +1384,7 @@ section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !
     <div class="wrap">
       <div class="pt-top">
         <div><h1 class="lead-h" data-i18n="picH">Free AP Calc lessons, mostly pictures.</h1><p class="lead-p" data-i18n="picP">AB and BC, in English and Mongolian. Tap a picture to start.</p></div>
-        <div class="sticky" id="countdown" role="timer"></div>
+        <div class="pt-side"><div id="ger3d"></div><div class="sticky" id="countdown" role="timer"></div></div>
       </div>
       <div class="pt" id="homeTopics"></div>
       <div class="panel lined book">
@@ -5103,7 +5117,8 @@ window.addEventListener("hashchange", route);
   let seen = false; try { seen = localStorage.getItem("pc-welcomed") === "1"; } catch (e) {}
   if (seen || location.hash === "#placement") return;
   const done = () => { w.hidden = true; document.body.classList.remove("gate-open"); try { localStorage.setItem("pc-welcomed", "1"); } catch (e) {} };
-  w.hidden = false;
+  if (document.documentElement.classList.contains("opening") || document.getElementById("opening")?.classList.contains("out")) addEventListener("pc-opened", () => setTimeout(() => { if (!document.body.classList.contains("gate-open")) w.hidden = false; }, 1100), { once: true }); // let the 3D opening finish first
+  else w.hidden = false;
   document.getElementById("wClose").onclick = done;
   document.getElementById("wStart").onclick = done;
   document.getElementById("wDiag").onclick = () => { done(); TG.startDiag(); };
@@ -5168,6 +5183,7 @@ route();
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
 <script src="moving.js"></script>
+<script src="opening.js"></script>
 
 <script type="module">
 /* =====================================================
