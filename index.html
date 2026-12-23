@@ -1195,12 +1195,42 @@ section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !
  .pt .txt{padding:6px 12px 13px}.pt h3{font-size:1.22rem}
  .kit{grid-template-columns:1fr 1fr;gap:16px 12px}
 }
-/* the 3D roller coaster: the opening and its place on the home page (opening.js) */
-#opening{display:none;position:fixed;inset:0;z-index:40;place-content:center;justify-items:center;background:#16233A;transition:background-color .6s}
-.opening #opening,#opening.out{display:grid}#opening.out{background:transparent;pointer-events:none}.opening body{overflow:hidden}
-#opening canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#opening p{position:absolute;left:0;right:0;top:calc(9vh + env(safe-area-inset-top,0px));width:max-content;font:600 clamp(2.1rem,5.4vw,3.6rem)/1.15 var(--display);color:#16233A;background:#F7F1E3;padding:8px 26px 10px;margin:0 auto;rotate:-1.5deg;box-shadow:0 3px 4px rgba(0,0,0,.4);transition:background-color .1s;font-variant-numeric:tabular-nums}#opening p.zero{background:#E2C58C;transform:scale(1.15)}
-#opening button{position:absolute;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font:500 1rem var(--sans);color:#EFE7D6;background:#16233A;border:0;border-radius:var(--drawn);padding:10px 20px;cursor:pointer}
+/* one flat blue for the first page, the sign-up page and the main page */
+:root{--night:#0E1D44;--paper:var(--night);--surface:color-mix(in srgb,var(--night),#fff 7%)}
+[data-design=b]{--night:#0A1633}[data-design=c]{--night:#142B63}[data-design=d]{--night:#070D24}
+body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.top{background:var(--night)}.topbar{box-shadow:none}
+.side,.tabbar{background:color-mix(in srgb,var(--night),#000 22%)}.exam.play{background:var(--night)}.fw.chalk{background:color-mix(in srgb,var(--night),#000 30%)}
+/* the first page (opening.js) */
+#front{display:none;position:fixed;inset:0;z-index:19;background:var(--night);color:#F3ECDD;overflow:hidden}.fronted #front,#front.out{display:block}.fronted body{overflow:hidden}
+#gate{z-index:21}.fronted #gate{background:color-mix(in srgb,var(--night) 78%,transparent)}
+#front canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#front canvas:focus-visible{outline-offset:-6px}
+#front.out{background:transparent;pointer-events:none;transition:background-color .5s}#front.out>:not(canvas){opacity:0;transition:opacity .2s}
+.fr-top{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:18px 28px;pointer-events:none}.fr-top .lang{pointer-events:auto}.fr-top .brand{font-size:1.45rem;margin:0}
+.fr-txt h1{font:700 1em/1 var(--display);margin:0;letter-spacing:-.01em}.fr-txt p{font:400 1.15rem/1.5 var(--sans);color:#C5CBDD;margin:0;max-width:36ch;text-wrap:balance}
+.fr-txt{pointer-events:none}.fr-do{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fr-do .btn{margin:0;min-width:148px;min-height:54px;font-size:1.4rem;background:#E2C58C;color:#0E1D44;border:2px solid #E2C58C}.fr-do .btn:hover{background:#F3DDB0}.fr-do .btn.ghost{background:var(--night);color:#F3ECDD;border-color:#F3ECDD}.fr-do .btn.ghost:hover{background:#F3ECDD;color:#0E1D44}
+#frLook{font:500 1rem var(--sans);color:#C5CBDD;background:none;border:0;padding:12px 6px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}#frLook:hover{color:#fff}
+.fr-slope{position:absolute;z-index:2;margin:0;width:max-content;font:600 1.5rem/1.15 var(--display);color:#0E1D44;background:#F7F1E3;padding:5px 16px 7px;font-variant-numeric:tabular-nums;pointer-events:none}.fr-slope.zero{background:#E2C58C}
+[data-design=a] .fr-slope,[data-design=d] .fr-slope,.fr-slope:empty,html:not([data-design]) .fr-slope{display:none}
+/* a: the name behind the coaster */
+[data-design=a] .fr-top .brand{visibility:hidden}
+[data-design=a] .fr-txt{position:absolute;left:0;right:0;top:11vh;text-align:center;font-size:min(13.2vw,25vh)}[data-design=a] .fr-txt p{display:none}
+[data-design=a] #front canvas{z-index:1}[data-design=a] .fr-do{left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom,0px));justify-content:center}
+/* b: the front seat, words on the left */
+[data-design=b] .fr-top .brand{visibility:hidden}
+[data-design=b] .fr-txt{position:absolute;z-index:2;left:max(28px,6vw);top:24vh;font-size:clamp(3.4rem,8vw,7.4rem)}[data-design=b] .fr-txt h1 span{display:block}[data-design=b] .fr-txt p{margin-top:22px}
+[data-design=b] .fr-do{left:max(28px,6vw);top:calc(24vh + 2*clamp(3.4rem,8vw,7.4rem) + 118px)}[data-design=b] .fr-slope{right:7vw;top:15vh;font-size:2.3rem;transform:rotate(2deg)}
+/* c: one long curve */
+[data-design=c] .fr-txt{position:absolute;z-index:2;left:0;right:0;top:15vh;text-align:center;font-size:clamp(3rem,7.4vw,6.6rem)}[data-design=c] .fr-txt p{margin:14px auto 0}[data-design=c] .fr-top .brand{visibility:hidden}
+[data-design=c] .fr-do{left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom,0px));justify-content:center}[data-design=c] .fr-slope{left:0;top:0}
+/* d: dots */
+[data-design=d] .fr-txt{position:absolute;z-index:2;left:max(28px,5vw);bottom:calc(5vh + 84px);font-size:clamp(3rem,6.6vw,6rem)}[data-design=d] .fr-txt h1 span{display:block}[data-design=d] .fr-txt p{margin-top:16px;max-width:30ch}[data-design=d] .fr-do{left:max(28px,5vw);bottom:5vh}[data-design=d] .fr-top .brand{visibility:hidden}
+@media (max-width:759px){.fr-top{padding:14px 18px}.fr-do .btn{flex:1 1 40%;min-width:0}.fr-do #frLook{flex:1 1 100%}
+ #front .fr-do{left:20px;right:20px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;gap:10px 12px}
+ #front .fr-txt{left:20px;right:20px;text-align:center}#front .fr-txt p{margin-left:auto;margin-right:auto;font-size:1.02rem}
+ [data-design=a] .fr-txt{top:12vh;font-size:22vw}[data-design=a] .fr-txt h1 span{display:block}
+ [data-design=b] .fr-txt,[data-design=c] .fr-txt{top:11vh;font-size:17vw}[data-design=b] .fr-txt p,[data-design=c] .fr-txt p{margin-top:12px}[data-design=b] .fr-slope{right:auto;left:50%;top:43vh;transform:translateX(-50%) rotate(-2deg);font-size:1.6rem}[data-design=c] .fr-txt h1 span{display:block}
+ [data-design=d] .fr-txt{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:15vw}}
 .pt-side{display:flex;align-items:center}.pt-top{margin-bottom:16px}
 #ride3d{width:430px;height:430px;margin:-130px -44px -124px -92px}.lead-p{text-wrap:balance}#ride3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#ride3d canvas:active{cursor:grabbing}
 @media (max-width:1180px){.pt-side{flex-direction:column}#ride3d{width:300px;height:300px;margin:-80px 0 -70px}}
@@ -1212,9 +1242,14 @@ section.block > .wrap > h2,#tvName{background:none !important;padding-bottom:0 !
 
 </head>
 <body>
-<script>/* play the 3D opening once per visit, only on the home page (opening.js) */
-try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sessionStorage.setItem("pc-opened","1");document.documentElement.classList.add("opening");setTimeout(function(){if(!window.pcOpened)document.documentElement.classList.remove("opening")},9000)}}catch(e){}</script>
-<div id="opening"></div>
+<script>/* the first page shows once per visit, only on the bare address and only without an account (opening.js) */
+try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&localStorage.getItem("pc-account")!=="1")document.documentElement.classList.add("fronted")}catch(e){}</script>
+<div id="front">
+  <div class="fr-top"><span class="brand"><span class="mk" aria-hidden="true">∂</span>Professor Calc</span><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div>
+  <p class="fr-slope" aria-hidden="true"></p>
+  <div class="fr-txt"><h1>Professor <span>Calc</span></h1><p data-i18n="frSub"></p></div>
+  <div class="fr-do"><button class="btn" id="frUp" type="button" data-i18n="signUp"></button><button class="btn ghost" id="frIn" type="button" data-i18n="frLogin"></button><button id="frLook" type="button" data-i18n="frLook"></button></div>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <!-- ================= INSTAGRAM STORY ================= -->
@@ -1226,23 +1261,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <div class="st-btns"><button class="btn" type="button" data-go></button><button class="btn ghost" type="button" data-copy></button></div>
   <p class="sb-ok" role="status"></p>
 </dialog>
-
-<!-- ================= WELCOME (first visit only) ================= -->
-<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
-  <div class="gate-card panel welcome-card">
-    <div class="gate-top">
-      <div class="brand" aria-hidden="true"><span class="mk">∂</span>Professor Calc</div>
-      <div class="gate-top-r"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div><button class="gate-x" id="wClose" type="button" aria-label="Close">×</button></div>
-    </div>
-    <h2 id="wTitle" data-i18n="wTitle">Hi, I’m Anar.</h2>
-    <p data-i18n="wSub">I’m a high school student. I struggled with AP Calc AB, studied for one week and still got a 4, so I made this site.</p>
-    <p data-i18n="wWhatD">It has lessons for AB and BC, 270+ practice questions, free-response problems and a graphing calculator. It’s free, and you don’t need an account to look around.</p>
-    <div class="navrow">
-      <button class="btn" id="wDiag" type="button" data-i18n="wDiag">Take the 15-question placement test</button>
-      <button class="btn ghost" id="wStart" type="button" data-i18n="wStart">Look around first</button>
-    </div>
-  </div>
-</div>
 
 <!-- ================= SIGN-UP GATE ================= -->
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
@@ -1766,6 +1784,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
+  frSub:"Free AP Calculus lessons for AB and BC, in English and Mongolian.", frLogin:"Log in", frLook:"Look around first",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
@@ -1905,6 +1924,7 @@ en: {
   footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
+  frSub:"AP Calculus AB, BC-ийн үнэгүй хичээл, англи, монгол хэлээр.", frLogin:"Нэвтрэх", frLook:"Эхлээд үзэж сонирхох",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
@@ -5114,19 +5134,6 @@ document.querySelector('#tabbar [data-v="topics"]').onclick = ev => {
 document.getElementById("tabMenu").onclick = () => document.getElementById("menuBtn").click();
 document.getElementById("fbSide").onclick = () => { document.getElementById("app").classList.remove("side-open"); document.getElementById("fbOpen").click(); };
 window.addEventListener("hashchange", route);
-(function welcome(){
-  const w = document.getElementById("welcome");
-  let seen = false; try { seen = localStorage.getItem("pc-welcomed") === "1"; } catch (e) {}
-  if (seen || location.hash === "#placement") return;
-  const done = () => { w.hidden = true; document.body.classList.remove("gate-open"); try { localStorage.setItem("pc-welcomed", "1"); } catch (e) {} };
-  if (document.documentElement.classList.contains("opening") || document.getElementById("opening")?.classList.contains("out")) addEventListener("pc-opened", () => setTimeout(() => { if (!document.body.classList.contains("gate-open")) w.hidden = false; }, 1100), { once: true }); // let the 3D opening finish first
-  else w.hidden = false;
-  document.getElementById("wClose").onclick = done;
-  document.getElementById("wStart").onclick = done;
-  document.getElementById("wDiag").onclick = () => { done(); TG.startDiag(); };
-  w.addEventListener("click", e => { if (e.target === w) done(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !w.hidden) done(); });
-})();
 TG.refreshAll = () => { renderHome(); renderProgress(); if (TOPICS.includes(currentView)) renderTopic(currentView); };
 
 const appEl = document.getElementById("app");
@@ -5185,7 +5192,7 @@ route();
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
 <script src="moving.js"></script>
-<script src="opening.js"></script>
+<script src="opening.js" onerror="document.documentElement.classList.remove('fronted')"></script>
 
 <script type="module">
 /* =====================================================
@@ -5216,7 +5223,7 @@ const { t } = window.TG;
 let gateThen = null, gateWhyKey = "";
 function openGate(why, then){
   gateThen = then || null; gateWhyKey = why || "whySave";
-  $("gateWhy").textContent = t(gateWhyKey); $("gateWhy").hidden = false;
+  $("gateWhy").hidden = why === "first"; if (why !== "first") $("gateWhy").textContent = t(gateWhyKey);
   document.body.classList.add("gate-open");
   setMode("signup"); showStep(1);
 }
@@ -5670,7 +5677,7 @@ $("sRefresh").onclick = loadStats;
 
 TG.onLang.push(() => {
   setMode(mode);
-  if (gateWhyKey) $("gateWhy").textContent = t(gateWhyKey);
+  if (gateWhyKey && gateWhyKey !== "first") $("gateWhy").textContent = t(gateWhyKey);
   $("gateClose").setAttribute("aria-label", t("gateClose"));
   const u = auth.currentUser;
   if (u) $("who").textContent = t("hi", { n: (u.displayName || "").split(" ")[0] || "👋" });
@@ -5681,12 +5688,12 @@ TG.onLang.push(() => {
 onAuthStateChanged(auth, async user => {
   TG.signedIn = !!user;
   if (!user) {
-    $("account").hidden = true; $("signInTop").hidden = false; adminFlag = false; TG.setAdmin(false); TG.setUser("");
+    try { localStorage.removeItem("pc-account"); } catch (e) {} $("account").hidden = true; $("signInTop").hidden = false; adminFlag = false; TG.setAdmin(false); TG.setUser("");
     if (TG.refreshAll) TG.refreshAll();
     return;
   }
   const after = gateThen;
-  document.body.classList.remove("gate-open"); gateThen = null;
+  document.body.classList.remove("gate-open"); gateThen = null; try { localStorage.setItem("pc-account", "1"); } catch (e) {} dispatchEvent(new Event("pc-signed-in"));
   $("account").hidden = false; $("signInTop").hidden = true;
   const firstName = (user.displayName || $("fName").value.trim() || "").split(" ")[0];
   $("who").textContent = t("hi", { n: firstName || "👋" });
