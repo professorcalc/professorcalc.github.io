@@ -201,6 +201,7 @@ body:not(.gate-open) #gate{display:none}
 .gate-card{width:100%;max-width:440px;margin:auto}
 .gate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .gate-top .brand{font-size:2rem;margin:0}
+@media (max-width:480px){.gate-top .brand{font-size:1.55rem}}
 .gate-card h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.15;margin:0 0 6px}
 .gate-card p{color:var(--graphite);margin:0 0 18px}
 .stepnum{font-size:.8rem !important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pen) !important;margin:0 0 6px !important}
@@ -219,10 +220,11 @@ body:not(.gate-open) #gate{display:none}
 .gate-card .gate-ok{margin:10px 0;padding:10px 14px;border-left:3px solid var(--ok);background:rgba(46,125,87,.1);color:var(--ink);font-size:.92rem;overflow-wrap:anywhere}
 .fine{font-size:.82rem;color:var(--graphite);margin-top:18px !important}
 .combo{position:relative}
-#schoolList{position:absolute;left:0;right:0;top:100%;z-index:3;list-style:none;margin:4px 0 0;padding:4px;background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;max-height:260px;overflow-y:auto;box-shadow:4px 4px 0 var(--ink)}
-#schoolList li{padding:9px 10px;border-radius:7px;cursor:pointer;font-size:.95rem}
-#schoolList li:hover,#schoolList li.active{background:var(--grid)}
-#schoolList li.custom{color:var(--graphite);font-style:italic}
+.combo-list{position:absolute;left:0;right:0;top:100%;z-index:3;list-style:none;margin:4px 0 0;padding:4px;background:var(--surface);border:1.5px solid var(--ink);border-radius:10px;max-height:260px;overflow-y:auto;box-shadow:4px 4px 0 var(--ink)}
+.combo-list li{padding:9px 10px;border-radius:7px;cursor:pointer;font-size:.95rem}
+.combo-list li:hover,.combo-list li.active{background:var(--grid)}
+.combo-list li small{display:block;font-size:.8rem;color:var(--graphite)}
+.combo-list li.custom{color:var(--graphite);font-style:italic}
 .pick .chip{padding:8px 16px}
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .score-opt{font:inherit;text-align:left;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px}
@@ -325,7 +327,7 @@ ul.rows{border-top:1px solid var(--gold)}
 .statgrid div,.tablewrap,.fblist li{background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .statgrid b{font-family:var(--display);color:var(--gold-hi)}
 .fab{background:var(--gold-grad);color:#16233A;border:1px solid #B38A44;border-radius:4px;box-shadow:0 10px 28px -8px rgba(0,0,0,.7)}
-#schoolList{border-radius:4px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);border-color:var(--gold)}
+.combo-list{border-radius:4px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);border-color:var(--gold)}
 footer .wrap{border-top-color:var(--line)}
 .badge{border-radius:3px} .minitags span{border-radius:3px}
 
@@ -1176,9 +1178,13 @@ section.block#topicView{padding-top:36px}
       <p class="stepnum" data-i18n="step1">Step 1 of 3</p>
       <h2 data-i18n="s1Title">Tell us about you</h2>
       <p data-i18n="s1Sub">This helps us see who’s studying with Professor Calc.</p>
+      <label class="field combo"><span data-i18n="from">Where are you from?</span>
+        <input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh">
+        <ul class="combo-list" id="fromList" role="listbox" hidden></ul>
+      </label>
       <label class="field combo"><span data-i18n="school">Your school</span>
         <input id="fSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="schoolList" autocomplete="off" maxlength="80" data-i18n-ph="schoolPh">
-        <ul id="schoolList" role="listbox" hidden></ul>
+        <ul class="combo-list" id="schoolList" role="listbox" hidden></ul>
       </label>
       <div class="field"><span id="gradeLbl" data-i18n="grade">Your grade</span>
         <div class="chips pick" id="gradePick" role="group" aria-labelledby="gradeLbl">
@@ -1602,7 +1608,7 @@ section.block#topicView{padding-top:36px}
       </div>
       <div class="tablewrap">
         <table class="visitors">
-          <thead><tr><th data-i18n="colName">Name</th><th data-i18n="colSchool">School</th><th data-i18n="colGrade">Grade</th><th data-i18n="colGoal">Goal</th><th data-i18n="colHeard">Heard from</th><th data-i18n="colVisits">Visits</th><th data-i18n="colFirst">First visit</th><th data-i18n="colLast">Last visit</th></tr></thead>
+          <thead><tr><th data-i18n="colName">Name</th><th data-i18n="colFrom">From</th><th data-i18n="colSchool">School</th><th data-i18n="colGrade">Grade</th><th data-i18n="colGoal">Goal</th><th data-i18n="colHeard">Heard from</th><th data-i18n="colVisits">Visits</th><th data-i18n="colFirst">First visit</th><th data-i18n="colLast">Last visit</th></tr></thead>
           <tbody id="sRows"></tbody>
         </table>
       </div>
@@ -1707,7 +1713,8 @@ en: {
   wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
   wDiag:"Find your level: 15 questions", wStart:"Just browsing",
   s1Title:"Tell us about you", s1Sub:"This helps us see who’s studying with Professor Calc.",
-  school:"Your school", schoolPh:"School name or number, e.g. 23", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
+  from:"Where are you from?", fromPh:"City or country", colFrom:"From",
+  school:"Your school", schoolPh:"School name or number, e.g. 23", schoolPhAny:"Type your school’s name", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
   continue:"Continue", haveAccount:"Already have an account?", signIn:"Sign in", back:"Back", backArrow:"← Back",
   s2Title:"What score are you aiming for?", s2Sub:"AP Calculus exams are scored from 1 to 5.",
@@ -1716,7 +1723,7 @@ en: {
   inTitle:"Welcome back", inSub:"Sign in to keep studying.",
   google:"Continue with Google", orEmail:"or use email", name:"Your name", email:"Email", password:"Password",
   signUp:"Sign up", newHere:"New here?", createAccount:"Create an account",
-  fine:"Professor Calc saves your name, school, grade, goal, quiz progress and when you visit, so the site’s creator can see who uses it. Nothing else is shared.",
+  fine:"Professor Calc saves your name, where you’re from, school, grade, goal, quiz progress and when you visit, so the site’s creator can see who uses it. Nothing else is shared.",
   errName:"Please enter your name.", errInUse:"That email already has an account. Try signing in instead.",
   errEmail:"That email doesn’t look right.", errWeak:"Pick a password with at least 6 characters.",
   errCred:"Wrong email or password.", errPopup:"The Google window was closed before finishing.",
@@ -1731,7 +1738,7 @@ en: {
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"This week’s to-do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
-  privDate:"Last updated: November 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
+  privDate:"Last updated: December 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
   privDone:"Your account has been deleted.", privRelogin:"For security, please sign out, sign in again, and then delete your account.", close:"Close", installApp:"Install app",
   dailyT:"Question of the day", streakN:"{n}-day streak", streak0:"Answer today to start a streak", dailyBack:"Come back tomorrow for a new question.",
   mmTitle:"Most-missed questions", mmSub:"Across all students, questions with at least 3 attempts, hardest first. Good candidates for clearer explanations.", mmQ:"Question", colTopic:"Topic", mmTries:"Attempts", mmWrong:"Missed", mmNone:"Not enough answers yet.",
@@ -1845,7 +1852,8 @@ mn: {
   wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
   wDiag:"Түвшнээ тогтоох: 15 асуулт", wStart:"Зүгээр л үзэх",
   s1Title:"Өөрийнхөө тухай хэлээрэй", s1Sub:"Энэ нь Professor Calc-аар хэн суралцаж байгааг харахад тусална.",
-  school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
+  from:"Та хаанаас вэ?", fromPh:"Хот эсвэл улс", colFrom:"Хаанаас",
+  school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", schoolPhAny:"Сургуулийнхаа нэрийг бичнэ үү", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
   continue:"Үргэлжлүүлэх", haveAccount:"Бүртгэлтэй юу?", signIn:"Нэвтрэх", back:"Буцах", backArrow:"← Буцах",
   s2Title:"Ямар оноо авахыг зорьж байна вэ?", s2Sub:"AP Calculus шалгалтыг 1-ээс 5 хүртэл оноогоор дүгнэдэг.",
@@ -1854,7 +1862,7 @@ mn: {
   inTitle:"Тавтай морил", inSub:"Үргэлжлүүлэн суралцахын тулд нэвтэрнэ үү.",
   google:"Google-ээр үргэлжлүүлэх", orEmail:"эсвэл имэйлээр", name:"Таны нэр", email:"Имэйл", password:"Нууц үг",
   signUp:"Бүртгүүлэх", newHere:"Шинэ хэрэглэгч үү?", createAccount:"Бүртгэл үүсгэх",
-  fine:"Professor Calc таны нэр, сургууль, анги, зорилго, дасгалын ахиц болон зочилсон цагийг хадгалдаг бөгөөд сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
+  fine:"Professor Calc таны нэр, хаанаас гэдэг, сургууль, анги, зорилго, дасгалын ахиц болон зочилсон цагийг хадгалдаг бөгөөд сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
   errName:"Нэрээ оруулна уу.", errInUse:"Энэ имэйл бүртгэлтэй байна. Нэвтэрч үзнэ үү.",
   errEmail:"Имэйл буруу бичигдсэн байна.", errWeak:"Дор хаяж 6 тэмдэгттэй нууц үг сонгоно уу.",
   errCred:"Имэйл эсвэл нууц үг буруу байна.", errPopup:"Google-ийн цонх дуусахаас өмнө хаагдлаа.",
@@ -1869,7 +1877,7 @@ mn: {
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Энэ долоо хоногийн хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
-  privDate:"Сүүлд шинэчилсэн: 2026 оны 11-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
+  privDate:"Сүүлд шинэчилсэн: 2026 оны 12-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
   privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Аюулгүй байдлын үүднээс гараад дахин нэвтэрч, дараа нь бүртгэлээ устгана уу.", close:"Хаах", installApp:"Апп болгон суулгах",
   dailyT:"Өдрийн асуулт", streakN:"{n} өдөр дараалан", streak0:"Өнөөдөр хариулж цуваагаа эхлүүл", dailyBack:"Маргааш шинэ асуулт ирнэ.",
   mmTitle:"Хамгийн их алддаг асуултууд", mmSub:"Бүх сурагчаас, дор хаяж 3 удаа хариулсан асуултууд, хамгийн хэцүүгээс нь. Тайлбарыг нь сайжруулах нэр дэвшигчид.", mmQ:"Асуулт", colTopic:"Сэдэв", mmTries:"Оролдлого", mmWrong:"Алдсан", mmNone:"Хангалттай хариулт алга.",
@@ -4523,13 +4531,13 @@ TG.openCalc = openCalc;
 const PRIV = [
   [N("What Professor Calc saves","Professor Calc юу хадгалдаг вэ"), [
     N("Your account: your name and email address, which come from signing in. Sign-in is handled by Google Firebase.","Таны бүртгэл: нэвтрэх үед авсан нэр, имэйл хаяг. Нэвтрэлтийг Google Firebase хариуцдаг."),
-    N("What you tell the site: your school, grade and goal score.","Сайтад өгсөн мэдээлэл: сургууль, анги, зорилгын оноо."),
+    N("What you tell the site: where you’re from, your school, grade and goal score, and how you heard about the site.","Сайтад өгсөн мэдээлэл: хаанаас гэдэг, сургууль, анги, зорилгын оноо, сайтын тухай хаанаас сонссон."),
     N("Your study data: quiz progress, your mistakes list, free-response scores, mock exam scores, which questions you answered, and the days you practiced.","Суралцах өгөгдөл: дасгалын ахиц, алдааны жагсаалт, нээлттэй асуултын оноо, туршилтын шалгалтын оноо, хариулсан асуултууд, давтсан өдрүүд."),
     N("Visits: how many times you’ve visited, and when.","Зочилсон байдал: хэдэн удаа, хэзээ зочилсон."),
     N("Feedback you choose to send.","Таны илгээсэн санал хүсэлт.")]],
   [N("Who can see it","Хэн харж чадах вэ"), [
     N("You can see your own study data.","Та өөрийн суралцах өгөгдлийг харна."),
-    N("The person who runs the site can see names, schools, grades, goals, visit counts, which questions are missed most, and feedback, so they can improve the site. Email addresses are never shown on the site or shared.","Сайтыг ажиллуулдаг хүн сайтаа сайжруулахын тулд нэр, сургууль, анги, зорилго, зочилсон тоо, хамгийн их алддаг асуултууд болон санал хүсэлтийг харж чадна. Имэйл хаягийг сайт дээр хэзээ ч харуулахгүй, хуваалцахгүй."),
+    N("The person who runs the site can see names, where students are from, schools, grades, goals, visit counts, which questions are missed most, and feedback, so they can improve the site. Email addresses are never shown on the site or shared.","Сайтыг ажиллуулдаг хүн сайтаа сайжруулахын тулд нэр, хаанаас гэдэг, сургууль, анги, зорилго, зочилсон тоо, хамгийн их алддаг асуултууд болон санал хүсэлтийг харж чадна. Имэйл хаягийг сайт дээр хэзээ ч харуулахгүй, хуваалцахгүй."),
     N("Nobody else. There are no ads, and your data is never sold.","Өөр хэн ч биш. Зар сурталчилгаа байхгүй, таны өгөгдлийг хэзээ ч зарахгүй.")]],
   [N("Where it’s stored","Хаана хадгалагддаг вэ"), [
     N("Account and study data are stored in Google Firebase (servers in Tokyo). A few settings, like your language and your calculator graphs, are saved only in your own browser.","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана. Хэл, тооны машины график зэрэг зарим тохиргоо зөвхөн таны хөтөчид хадгалагдана.")]],
@@ -5136,7 +5144,7 @@ function closeGate(){ document.body.classList.remove("gate-open"); gateThen = nu
 TG.openGate = openGate;
 $("gateClose").onclick = closeGate;
 $("gateClose").setAttribute("aria-label", t("gateClose"));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== sIn && document.body.classList.contains("gate-open")) closeGate(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== schoolBox.input && e.target !== fromBox.input && document.body.classList.contains("gate-open")) closeGate(); });
 $("signInTop").onclick = () => openGate("whySave");
 
 /* ---------- onboarding steps ---------- */
@@ -5145,53 +5153,219 @@ function showStep(n){
   const first = [null, "gateClose", null, null, null][n]; // not the school box: its list would open over the "Sign in" link
   if (first) setTimeout(() => $(first).focus(), 50);
 }
-let onboard = { school: "", grade: "", heard: "", goal: "" };
+let onboard = { from: "", school: "", grade: "", heard: "", goal: "" };
 try { onboard = Object.assign(onboard, JSON.parse(sessionStorage.getItem("tangent-onboard") || "{}")); } catch (e) {}
 const saveOnboard = () => { try { sessionStorage.setItem("tangent-onboard", JSON.stringify(onboard)); } catch (e) {} };
 
-// Well-known schools. Not a complete list: anyone can type their own school or a school number.
-const SCHOOLS = [
-  "Sant School", "American School of Ulaanbaatar", "British School of Ulaanbaatar", "Canadian School of Ulaanbaatar",
-  "Deutsche Schule Ulaanbaatar", "Elite International School", "Erdem School", "Gerege School", "Hobby School",
-  "International School of Ulaanbaatar", "Mongenii School", "New Era International School", "Orchlon School",
-  "Oyunlag School", "Shine Mongol School", "Shine Ue School", "The English School of Mongolia", "Tusgal School"
-].sort((p, q) => p.localeCompare(q));
+// Places in Mongolia: English name (this is what gets saved), Mongolian name, other spellings.
+const PLACES = [
+  ["Ulaanbaatar", "Улаанбаатар", "ub ulan bator"], ["Darkhan-Uul", "Дархан-Уул", ""], ["Erdenet (Orkhon)", "Эрдэнэт (Орхон)", ""],
+  ["Arkhangai", "Архангай", "tsetserleg цэцэрлэг"], ["Bayan-Ölgii", "Баян-Өлгий", "bayan-ulgii bayan ulgii olgii"],
+  ["Bayankhongor", "Баянхонгор", ""], ["Bulgan", "Булган", ""], ["Dornod", "Дорнод", "choibalsan чойбалсан"],
+  ["Dornogovi", "Дорноговь", "sainshand сайншанд"], ["Dundgovi", "Дундговь", "mandalgovi мандалговь"],
+  ["Govi-Altai", "Говь-Алтай", "gobi-altai altai алтай"], ["Govisümber", "Говьсүмбэр", "govisumber choir чойр"],
+  ["Khentii", "Хэнтий", "chinggis чингис öndörkhaan ondorkhaan undurkhaan өндөрхаан"], ["Khovd", "Ховд", ""],
+  ["Khövsgöl", "Хөвсгөл", "khovsgol khuvsgul mörön murun moron мөрөн"], ["Ömnögovi", "Өмнөговь", "omnogovi umnugovi dalanzadgad даланзадгад"],
+  ["Övörkhangai", "Өвөрхангай", "ovorkhangai uvurkhangai arvaikheer арвайхээр"], ["Selenge", "Сэлэнгэ", "sükhbaatar"],
+  ["Sükhbaatar", "Сүхбаатар", "sukhbaatar baruun-urt баруун-урт"], ["Töv", "Төв", "tov tuv zuunmod зуунмод"],
+  ["Uvs", "Увс", "ulaangom улаангом"], ["Zavkhan", "Завхан", "uliastai улиастай"]
+].map(([en, mn, also]) => ({ v: `${en}, Mongolia`, en: `${en}, Mongolia`, mn: `${mn}, Монгол`, also }));
 
-const sIn = $("fSchool"), sList = $("schoolList");
-let sItems = [], sActive = -1;
-function renderSchools(){
-  const raw = sIn.value.trim(), q = raw.toLowerCase();
-  let items = SCHOOLS.filter(s => s.toLowerCase().includes(q)).map(s => ({ v: s, label: s }));
-  const num = q.match(/^(?:school\s*)?(?:no\.?|№|#)?\s*(\d{1,3})(?:\s*-?\s*р)?(?:\s*сургууль)?$/);
-  if (num) { const nm = `School No. ${+num[1]}`; items.unshift({ v: nm, label: t("schoolNo", { n: +num[1] }) }); }
-  items = items.slice(0, 8);
-  if (raw && !items.some(i => i.v.toLowerCase() === q)) items.push({ v: raw, label: t("useTyped", { v: raw }), custom: true });
-  sItems = items; sActive = -1;
-  sList.textContent = "";
-  items.forEach((it, i) => {
-    const li = document.createElement("li");
-    li.textContent = it.label; li.setAttribute("role", "option"); li.id = "sOpt" + i;
-    if (it.custom) li.className = "custom";
-    li.addEventListener("mousedown", e => { e.preventDefault(); pickSchool(it.v); });
-    sList.appendChild(li);
+// Every other country: English name (saved), Mongolian name, other spellings.
+const COUNTRIES = `Afghanistan|Афганистан;Albania|Албани;Algeria|Алжир;Andorra|Андорра;Angola|Ангол;Antigua and Barbuda|Антигуа ба Барбуда;Argentina|Аргентин;
+Armenia|Армени;Australia|Австрали;Austria|Австри;Azerbaijan|Азербайжан;Bahamas|Багамын арлууд;Bahrain|Бахрейн;Bangladesh|Бангладеш;Barbados|Барбадос;
+Belarus|Беларусь;Belgium|Бельги;Belize|Белиз;Benin|Бенин;Bhutan|Бутан;Bolivia|Боливи;Bosnia and Herzegovina|Босни ба Герцеговин;Botswana|Ботсван;
+Brazil|Бразил;Brunei|Бруней;Bulgaria|Болгар;Burkina Faso|Буркина Фасо;Burundi|Бурунди;Cambodia|Камбож;Cameroon|Камерун;Canada|Канад;
+Cape Verde|Кабо-Верде;Central African Republic|Төв Африкийн Бүгд Найрамдах Улс;Chad|Чад;Chile|Чили;China|Хятад;Colombia|Колумб;Comoros|Коморын арлууд;
+Congo|Конго;DR Congo|БНАКУ (Конго);Costa Rica|Коста-Рика;Croatia|Хорват;Cuba|Куба;Cyprus|Кипр;Czechia|Чех|czech republic;Denmark|Дани;Djibouti|Джибути;
+Dominica|Доминика;Dominican Republic|Доминиканы Бүгд Найрамдах Улс;Ecuador|Эквадор;Egypt|Египет;El Salvador|Эль Сальвадор;
+Equatorial Guinea|Экваторын Гвиней;Eritrea|Эритрей;Estonia|Эстони;Eswatini|Эсватини;Ethiopia|Этиоп;Fiji|Фижи;Finland|Финланд;France|Франц;Gabon|Габон;
+Gambia|Гамби;Georgia|Гүрж;Germany|Герман;Ghana|Гана;Greece|Грек;Grenada|Гренада;Guatemala|Гватемал;Guinea|Гвиней;Guinea-Bissau|Гвиней-Бисау;
+Guyana|Гайана;Haiti|Гаити;Honduras|Гондурас;Hong Kong|Хонконг;Hungary|Унгар;Iceland|Исланд;India|Энэтхэг;Indonesia|Индонез;Iran|Иран;Iraq|Ирак;
+Ireland|Ирланд;Israel|Израиль;Italy|Итали;Ivory Coast|Кот-д’Ивуар|cote d'ivoire;Jamaica|Ямайка;Japan|Япон;Jordan|Йордан;Kazakhstan|Казахстан;
+Kenya|Кени;Kiribati|Кирибати;Kosovo|Косово;Kuwait|Кувейт;Kyrgyzstan|Киргизстан|кыргыз;Laos|Лаос;Latvia|Латви;Lebanon|Ливан;Lesotho|Лесото;
+Liberia|Либери;Libya|Ливи;Liechtenstein|Лихтенштейн;Lithuania|Литва;Luxembourg|Люксембург;Macau|Макао;Madagascar|Мадагаскар;Malawi|Малави;
+Malaysia|Малайз;Maldives|Мальдив;Mali|Мали;Malta|Мальта;Marshall Islands|Маршаллын арлууд;Mauritania|Мавритани;Mauritius|Маврики;Mexico|Мексик;
+Micronesia|Микронези;Moldova|Молдав;Monaco|Монако;Montenegro|Монтенегро;Morocco|Марокко;Mozambique|Мозамбик;Myanmar|Мьянмар|burma;Namibia|Намиби;
+Nauru|Науру;Nepal|Балба|непал;Netherlands|Нидерланд|holland голланд;New Zealand|Шинэ Зеланд;Nicaragua|Никарагуа;Niger|Нигер;Nigeria|Нигери;
+North Korea|Хойд Солонгос;North Macedonia|Хойд Македон;Norway|Норвег;Oman|Оман;Pakistan|Пакистан;Palau|Палау;Palestine|Палестин;Panama|Панам;
+Papua New Guinea|Папуа Шинэ Гвиней;Paraguay|Парагвай;Peru|Перу;Philippines|Филиппин;Poland|Польш;Portugal|Португал;Puerto Rico|Пуэрто-Рико;Qatar|Катар;
+Romania|Румын;Russia|Орос;Rwanda|Руанда;Saint Kitts and Nevis|Сент-Китс ба Невис;Saint Lucia|Сент-Люсиа;
+Saint Vincent and the Grenadines|Сент-Винсент ба Гренадин;Samoa|Самоа;San Marino|Сан-Марино;São Tomé and Príncipe|Сан-Томе ба Принсипи;
+Saudi Arabia|Саудын Араб;Senegal|Сенегал;Serbia|Серби;Seychelles|Сейшелийн арлууд;Sierra Leone|Сьерра-Леоне;Singapore|Сингапур;Slovakia|Словак;
+Slovenia|Словени;Solomon Islands|Соломоны арлууд;Somalia|Сомали;South Africa|Өмнөд Африк;South Korea|Өмнөд Солонгос;South Sudan|Өмнөд Судан;
+Spain|Испани;Sri Lanka|Шри-Ланка;Sudan|Судан;Suriname|Суринам;Sweden|Швед;Switzerland|Швейцар;Syria|Сири;Taiwan|Тайвань;Tajikistan|Тажикистан;
+Tanzania|Танзани;Thailand|Тайланд;Timor-Leste|Зүүн Тимор|east timor;Togo|Того;Tonga|Тонга;Trinidad and Tobago|Тринидад ба Тобаго;Tunisia|Тунис;
+Turkey|Турк|türkiye;Turkmenistan|Туркменистан;Tuvalu|Тувалу;Uganda|Уганда;Ukraine|Украин;United Arab Emirates|Арабын Нэгдсэн Эмират|uae dubai дубай;
+United Kingdom|Их Британи|uk england britain scotland wales англи;United States|АНУ (Америк)|usa america;Uruguay|Уругвай;Uzbekistan|Узбекистан;
+Vanuatu|Вануату;Vatican City|Ватикан;Venezuela|Венесуэл;Vietnam|Вьетнам;Yemen|Йемен;Zambia|Замби;Zimbabwe|Зимбабве`
+  .replace(/\n/g, "").split(";").map(row => { const [en, mn, also = ""] = row.split("|"); return { v: en, en, mn, also }; });
+const FROM = [...PLACES, ...COUNTRIES];
+
+// Schools with middle or high school grades. Not a complete list: anyone can type their own school or a school number.
+// English name (this is what gets saved, so don't reword the old ones), Mongolian name, place if outside Ulaanbaatar, other spellings.
+const SCHOOLS = [
+  ["American School of Ulaanbaatar", "Улаанбаатарын Америк сургууль", "", "asu"],
+  ["Arvis School", "Арвис сургууль"],
+  ["Atlanta School", "Атланта сургууль"],
+  ["Avarga School", "Аварга сургууль"],
+  ["Bilguun Nomch School", "Билгүүн номч сургууль"],
+  ["British School of Ulaanbaatar", "Улаанбаатарын Британи сургууль", "", "bsu"],
+  ["Canadian School of Ulaanbaatar", "Улаанбаатарын Канад сургууль", "", "csu"],
+  ["Deutsche Schule Ulaanbaatar", "Улаанбаатарын Герман сургууль", "", "german school"],
+  ["Ekhlel School", "Эхлэл сургууль"],
+  ["Elite International School", "Элит олон улсын сургууль", "", "ulaanbaatar elite улаанбаатар элит"],
+  ["Empathy School", "Эмпати сургууль"],
+  ["Erdem School", "Эрдэм сургууль"],
+  ["Erdem Tugs School", "Эрдэм төгс сургууль"],
+  ["Erkhet Erdem School", "Эрхэт эрдэм сургууль"],
+  ["Ertunts School", "Ертөнц сургууль"],
+  ["Gerege School", "Гэрэгэ сургууль"],
+  ["Gerelt Ireedui School", "Гэрэлт-Ирээдүй сургууль"],
+  ["Global International School", "Глобал олон улсын сургууль"],
+  ["Goethe School", "Гёте сургууль", "", "gete гете"],
+  ["Gurvan Tamir School", "Гурван тамир сургууль"],
+  ["Hobby School", "Хобби сургууль"],
+  ["Ikh Zasag Lyceum", "Их Засаг лицей"],
+  ["International School of Ulaanbaatar", "Улаанбаатарын Олон улсын сургууль", "", "isu"],
+  ["Itgel Lyceum (MIU)", "Итгэл лицей (MIU)"],
+  ["Jargalan School", "Жаргалан сургууль"],
+  ["Khishig School", "Хишиг сургууль"],
+  ["Leader School", "Лидер сургууль"],
+  ["Logarithm School", "Логарифм сургууль"],
+  ["MNUE School", "МУБИС-ийн харьяа сургууль", "", "mubis мубис лаборатори"],
+  ["Mongenii School", "Монгени сургууль"],
+  ["Mongol Aspiration School", "Монгол Тэмүүлэл сургууль", "", "mongol temuulel"],
+  ["Mongol Bilig Oyun School", "Монгол Билиг Оюун сургууль"],
+  ["Naran School", "Наран сургууль"],
+  ["New Era International School", "Шинэ Эрин сургууль", "", "shine erin"],
+  ["Nomt Naran School", "Номт Наран сургууль"],
+  ["Nomuun School", "Номуун сургууль", "", "nomun"],
+  ["Olonlog School", "Олонлог сургууль"],
+  ["Orchlon School", "Орчлон сургууль"],
+  ["Orkhon KhaSu International School", "Орхон ХаСү олон улсын сургууль"],
+  ["Oyunlag School", "Оюунлаг сургууль"],
+  ["Oyuny Nakhia School", "Оюуны нахиа сургууль"],
+  ["Oyuny Ons School", "Оюуны Оньс сургууль"],
+  ["Oyuny Tulga School", "Оюуны Тулга сургууль"],
+  ["Oyuny Tuv School", "Оюуны төв сургууль"],
+  ["Plekhanov Russian School", "Г.В.Плехановын нэрэмжит орос сургууль", "", "russian joint"],
+  ["Putonghua School", "Путонхуа сургууль"],
+  ["Raduga School", "Радуга сургууль"],
+  ["Romashka School", "Ромашка сургууль"],
+  ["Russian Gymnasium", "Русская гимназия", "", "орос гимнази"],
+  ["Sakura International School", "Сакура олон улсын сургууль"],
+  ["Sant School", "Сант сургууль"],
+  ["Setgemj School", "Сэтгэмж сургууль"],
+  ["Shildeg School", "Шилдэг сургууль"],
+  ["Shine Mongol Harumafuji School", "Шинэ Монгол Харумафүжи сургууль"],
+  ["Shine Mongol School", "Шинэ Монгол сургууль", "", "new mongol"],
+  ["Shine Ue School", "Шинэ үе сургууль"],
+  ["Shine Zuun Bileg School", "Шинэ Зуун Билэг сургууль"],
+  ["Singapore School of Mongolia", "Монголын Сингапур сургууль"],
+  ["The English School of Mongolia", "Монголын Англи сургууль", "", "esm erel эрэл"],
+  ["Tolt School", "Тольт сургууль", "", "tolit"],
+  ["Tugs Bilig School", "Төгсбилиг сургууль"],
+  ["Tugs Delgerekh School", "Төгс Дэлгэрэх сургууль"],
+  ["Tusgal School", "Тусгал сургууль"],
+  ["Ulaanbaatar School", "Улаанбаатар сургууль"],
+  ["Yes-Erdem School", "Ес-Эрдэм сургууль"],
+  ["Yu Cai School", "Үй Цай сургууль", "", "yucai"],
+  // outside the city centre and in the provinces
+  ["Bolovsrol School", "Боловсрол сургууль", "", "baganuur багануур"],
+  ["Gun Galuutai School", "Гүн Галуутай сургууль", "", "baganuur багануур"],
+  ["Tsast-Altai School", "Цаст-Алтай сургууль", "Khovd"],
+  ["Darna School", "Дарна сургууль", "Bayan-Ölgii"],
+  ["Delgermurun School", "Дэлгэрмөрөн сургууль", "Khövsgöl"],
+  ["Erdmiin Dalai School", "Эрдмийн далай сургууль", "Khövsgöl"],
+  ["Ireedui School", "Ирээдүй сургууль", "Khövsgöl"],
+  ["Erdmiin Ekhlel School", "Эрдмийн эхлэл сургууль", "Uvs"],
+  ["Uvs Erdem School", "Увс Эрдэм сургууль", "Uvs"],
+  ["Erdmiin San School", "Эрдмийн сан сургууль", "Erdenet (Orkhon)"],
+  ["Mergejd School", "Мэргэд сургууль", "Övörkhangai", "merged"],
+  ["Tugs Algorithm School", "Төгс Алгоритм сургууль", "Bayankhongor"]
+].map(([en, mn, place, also]) => ({ v: en, en, mn, also: also || "", place: place ? PLACES.find(p => p.en.startsWith(place + ",")) : null }));
+
+const nameOf = it => TG.lang() === "mn" ? it.mn : it.en;
+const labelIn = list => val => { const it = list.find(x => x.v === val); return it ? nameOf(it) : val; };
+const byName = list => [...list].sort((p, q) => nameOf(p).localeCompare(nameOf(q), TG.lang()));
+const placeLabel = labelIn(FROM);
+const schoolLabel = val => { const n = val.match(/^School No\. (\d+)$/); return n ? t("schoolNo", { n: n[1] }) : labelIn(SCHOOLS)(val); };
+// "Övörkhangai" is found by typing "ovorkhangai" too; й and ё stay as they are
+const plain = str => str.toLowerCase().replace(/[a-zà-öø-ÿ]/g, c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+const finds = (it, q) => plain(`${it.en} ${it.mn} ${it.also}`).includes(q);
+const starts = (it, q) => plain(it.en).startsWith(q) || plain(it.mn).startsWith(q);
+
+// A text box with a list under it. Picking from the list saves the English name; anything else is saved as typed.
+function combo(inputId, listId, key, { find, label, changed }){
+  const input = $(inputId), list = $(listId);
+  let items = [], active = -1;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+  const save = val => { onboard[key] = val; saveOnboard(); changed(); };
+  const pick = val => { input.value = label(val); save(val); close(); };
+  function render(all){
+    const raw = input.value.trim(), q = plain(raw);
+    items = find(all ? "" : q);
+    if (raw && !all && !items.some(i => plain(i.label) === q)) items.push({ v: raw, label: t("useTyped", { v: raw }), custom: true });
+    active = -1; input.removeAttribute("aria-activedescendant");
+    list.textContent = ""; list.scrollTop = 0;
+    items.forEach((it, i) => {
+      const li = document.createElement("li");
+      li.textContent = it.label; li.setAttribute("role", "option"); li.id = `${listId}-${i}`;
+      if (it.note) { const small = document.createElement("small"); small.textContent = it.note; li.appendChild(small); }
+      if (it.custom) li.className = "custom";
+      li.addEventListener("mousedown", e => { e.preventDefault(); pick(it.v); });
+      list.appendChild(li);
+    });
+    const open = items.length > 0 && document.activeElement === input;
+    list.hidden = !open; input.setAttribute("aria-expanded", open);
+  }
+  input.addEventListener("input", () => {
+    const raw = input.value.trim(), q = plain(raw);
+    const same = raw && find(q).find(i => plain(i.label) === q); // typed a listed name in full
+    save(same ? same.v : raw); render();
   });
-  const open = items.length > 0 && document.activeElement === sIn;
-  sList.hidden = !open; sIn.setAttribute("aria-expanded", open);
+  // coming back to a box that holds a listed answer shows the whole list, so it's easy to change
+  input.addEventListener("focus", () => render(find("").some(i => i.v === onboard[key])));
+  input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) close(); }, 100));
+  input.addEventListener("keydown", e => {
+    if (list.hidden || !items.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = active < 0 && e.key === "ArrowUp" ? items.length - 1 : (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+      [...list.children].forEach((li, i) => li.classList.toggle("active", i === active));
+      list.children[active].scrollIntoView({ block: "nearest" });
+      input.setAttribute("aria-activedescendant", `${listId}-${active}`);
+    } else if (e.key === "Enter") { e.preventDefault(); pick(items[Math.max(active, 0)].v); }
+    else if (e.key === "Escape") { e.stopPropagation(); close(); }
+  });
+  const relabel = () => { input.value = label(onboard[key]); if (!list.hidden) render(); };
+  relabel();
+  return { input, relabel };
 }
-function pickSchool(val){ sIn.value = val; onboard.school = val; saveOnboard(); sList.hidden = true; sIn.setAttribute("aria-expanded", "false"); checkStep1(); }
-sIn.addEventListener("input", () => { onboard.school = sIn.value.trim(); saveOnboard(); renderSchools(); checkStep1(); });
-sIn.addEventListener("focus", renderSchools);
-sIn.addEventListener("blur", () => setTimeout(() => { sList.hidden = true; sIn.setAttribute("aria-expanded", "false"); }, 100));
-sIn.addEventListener("keydown", e => {
-  if (sList.hidden || !sItems.length) return;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    sActive = (sActive + (e.key === "ArrowDown" ? 1 : -1) + sItems.length) % sItems.length;
-    [...sList.children].forEach((li, i) => li.classList.toggle("active", i === sActive));
-    sIn.setAttribute("aria-activedescendant", "sOpt" + sActive);
-  } else if (e.key === "Enter") { e.preventDefault(); pickSchool(sItems[Math.max(sActive, 0)].v); }
-  else if (e.key === "Escape") sList.hidden = true;
+
+const abroad = () => COUNTRIES.some(c => c.v === onboard.from);
+const fromBox = combo("fFrom", "fromList", "from", {
+  label: placeLabel,
+  changed: () => { schoolHint(); checkStep1(); },
+  find: q => [...PLACES, ...byName(COUNTRIES)].filter(p => finds(p, q)).sort((a, b) => q ? starts(b, q) - starts(a, q) : 0).map(p => ({ v: p.v, label: nameOf(p) }))
 });
+const schoolBox = combo("fSchool", "schoolList", "school", {
+  label: schoolLabel,
+  changed: () => checkStep1(),
+  find: q => {
+    // schools in the student's own province come first; the Mongolian list stays out of the way for students abroad until they type
+    const near = s => s.place && s.place.v === onboard.from ? 1 : 0;
+    const hits = !q && abroad() ? [] : byName(SCHOOLS).filter(s => finds(s, q)).sort((a, b) => near(b) - near(a) || (q ? starts(b, q) - starts(a, q) : 0));
+    const found = hits.map(s => ({ v: s.v, label: nameOf(s), note: s.place ? nameOf(s.place) : "" }));
+    const num = q.match(/^(?:school\s*)?(?:no\.?|№|#)?\s*(\d{1,3})(?:\s*-?\s*р)?(?:\s*сургууль)?$/);
+    if (num) found.unshift({ v: `School No. ${+num[1]}`, label: t("schoolNo", { n: +num[1] }) });
+    return found;
+  }
+});
+function schoolHint(){ $("fSchool").placeholder = t(abroad() ? "schoolPhAny" : "schoolPh"); }
+function relabelCombos(){ fromBox.relabel(); schoolBox.relabel(); schoolHint(); }
+schoolHint();
 function choose(groupId, key, after){
   const grp = $(groupId);
   grp.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === onboard[key]));
@@ -5202,13 +5376,13 @@ function choose(groupId, key, after){
     after();
   });
 }
-const checkStep1 = () => { $("next1").disabled = !(onboard.school && onboard.grade); };
+const checkStep1 = () => { $("next1").disabled = !(onboard.from && onboard.school && onboard.grade); };
 const checkStep2 = () => { $("next2").disabled = !onboard.goal; };
 const checkHeard = () => { $("nextH").disabled = !onboard.heard; };
 choose("gradePick", "grade", checkStep1);
 choose("scorePick", "goal", checkStep2);
 choose("heardPick", "heard", checkHeard);
-sIn.value = onboard.school; checkStep1(); checkStep2(); checkHeard();
+checkStep1(); checkStep2(); checkHeard();
 
 let mode = "signup";
 function setMode(m){
@@ -5233,7 +5407,7 @@ $("back2").onclick = () => showStep(2);
 $("next2").onclick = () => { setMode("signup"); showStep(4); };
 $("back3").onclick = () => showStep(mode === "signup" ? 3 : 1);
 $("toSignIn").onclick = () => { setMode("signin"); showStep(4); };
-$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.school && onboard.grade && onboard.heard && onboard.goal ? 4 : 1); } };
+$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.from && onboard.school && onboard.grade && onboard.heard && onboard.goal ? 4 : 1); } };
 
 /* ---------- Firebase ---------- */
 if (firebaseConfig.apiKey === "PASTE_HERE") {
@@ -5301,6 +5475,8 @@ async function logVisit(user){
   if (onboard.goal) data.goal = onboard.goal;
   if (onboard.heard) data.heard = onboard.heard;
   await setDoc(ref, data, { merge: true });
+  // Saved on its own: if the database rules don't know this newer field yet, the rest of the profile is still saved.
+  if (onboard.from) try { await setDoc(ref, { from: onboard.from.slice(0, 80) }, { merge: true }); } catch (e) { console.warn("Place not saved", e); }
 }
 async function loadProfile(user){
   let replaced = false;
@@ -5364,8 +5540,8 @@ const goalLabel = gv => gv === "Not sure" ? t("notSure") : gv || "–";
 const typeLabel = tv => tv === "Mistake" ? t("fbMistake") : tv === "Suggestion" ? t("fbSuggestion") : t("other");
 function renderStats(){
   const tbody = $("sRows"), list = $("fbList");
-  if (statsErr) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("stErr"); return; }
-  if (!usersCache) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("loading"); return; }
+  if (statsErr) { tbody.innerHTML = `<tr><td colspan="9"></td></tr>`; tbody.querySelector("td").textContent = t("stErr"); return; }
+  if (!usersCache) { tbody.innerHTML = `<tr><td colspan="9"></td></tr>`; tbody.querySelector("td").textContent = t("loading"); return; }
   const today = new Date().toDateString();
   let visits = 0, todayCount = 0;
   tbody.textContent = "";
@@ -5373,12 +5549,12 @@ function renderStats(){
     visits += u.visits || 0;
     if (u.lastVisit && u.lastVisit.toDate().toDateString() === today) todayCount++;
     const tr = document.createElement("tr");
-    [u.name || "Unnamed", u.school || "–", gradeLabel(u.grade), goalLabel(u.goal), heardLabel(u.heard), u.visits || 0, fmtDate(u.firstVisit), fmtDate(u.lastVisit)].forEach(val => {
+    [u.name || "Unnamed", u.from ? placeLabel(u.from) : "–", u.school ? schoolLabel(u.school) : "–", gradeLabel(u.grade), goalLabel(u.goal), heardLabel(u.heard), u.visits || 0, fmtDate(u.firstVisit), fmtDate(u.lastVisit)].forEach(val => {
       const td = document.createElement("td"); td.textContent = val; tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
-  if (!usersCache.length) { tbody.innerHTML = `<tr><td colspan="8"></td></tr>`; tbody.querySelector("td").textContent = t("stNobody"); }
+  if (!usersCache.length) { tbody.innerHTML = `<tr><td colspan="9"></td></tr>`; tbody.querySelector("td").textContent = t("stNobody"); }
   $("sPeople").textContent = usersCache.length; $("sVisits").textContent = visits; $("sToday").textContent = todayCount;
   const agg = {};
   usersCache.forEach(u => Object.entries(u.qstats || {}).forEach(([id, st]) => { const a = agg[id] = agg[id] || [0, 0]; a[0] += st[0] || 0; a[1] += st[1] || 0; }));
@@ -5418,7 +5594,7 @@ TG.onLang.push(() => {
   $("gateClose").setAttribute("aria-label", t("gateClose"));
   const u = auth.currentUser;
   if (u) $("who").textContent = t("hi", { n: (u.displayName || "").split(" ")[0] || "👋" });
-  if (sList && !sList.hidden) renderSchools();
+  relabelCombos();
   if (adminFlag) renderStats();
 });
 
