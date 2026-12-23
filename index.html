@@ -972,6 +972,94 @@ section.block#topicView{padding-top:36px}
 }
 .book .tcard:last-child{border-bottom:0 !important}
 #fbSide{background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+/* ================= PICTURE TOPICS AND SWIPE-CARD LESSONS (see moving.js) ================= */
+.daily-opts .opt{white-space:nowrap}
+@media (max-width:560px){.daily-opts{grid-template-columns:1fr !important}}
+.tools{display:flex;flex-wrap:wrap}.tools .tool{flex:1 1 calc(25% - 28px);min-width:200px}
+@media (max-width:860px){.tools .tool{flex:1 1 calc(50% - 18px);min-width:0}}
+.mini{display:block;width:100%;height:auto;overflow:hidden}.mini text,.gr text{font-family:var(--serif)}
+.lead-h{font:500 clamp(2.3rem,4.6vw,4rem)/1.02 var(--display) !important;color:#EFE7D6 !important;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lead-p{font-size:1.08rem;line-height:1.55;color:#C9C0AE;margin:16px 0 0;max-width:52ch}
+.bk-hi{color:#16233A !important;font-size:2rem !important;margin:0 0 14px !important}
+.book .daily{margin-top:0;padding-top:0 !important;border-top:0}
+.pg .todo{background:none !important;box-shadow:none !important;margin:24px 0 0 !important;padding:18px 0 0 !important;border-top:1px solid rgba(156,47,47,.3);max-width:none}
+.pg .todo::before,.pg .todo::after{display:none !important}
+.pg .todo h3{font:700 1.7rem var(--hand) !important;color:#9C2F2F !important}
+@media (max-width:1000px){.book .daily{margin-top:26px}.pg .todo{order:5}}
+.pt-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-bottom:28px}
+.pt-top .sticky{transform:rotate(1.8deg)}
+.pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:34px}
+.pt a{grid-column:span 2;display:flex;flex-direction:column;background:#F1E9D8;color:#16233A;text-decoration:none;border-radius:4px;overflow:hidden;box-shadow:0 14px 26px -14px rgba(0,0,0,.75);transition:background-color .2s}
+.pt a:nth-child(-n+2){grid-column:span 3}
+.pt a:hover,.pt a:focus-visible{background:#FBF5E6}
+.pt .pic{background-color:rgba(255,255,255,.45);background-image:linear-gradient(rgba(22,35,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,35,58,.07) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid rgba(22,35,58,.14)}
+.pt .pic svg{height:176px;width:100%}.pt a:nth-child(-n+2) .pic svg{height:214px}
+.pt .txt{padding:14px 20px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.pt h3{margin:0;font:600 1.55rem/1.15 var(--display);color:#16233A}
+.pt p{grid-column:1/-1;margin:0;font-size:.92rem;line-height:1.45;color:#5E574A}
+.pt small{font:600 1.25rem var(--hand);color:#9C2F2F}
+@media (max-width:860px){.pt-top{grid-template-columns:1fr;margin-bottom:20px}.pt{gap:12px}.pt a,.pt a:nth-child(-n+2){grid-column:span 3}.pt a:first-child{grid-column:span 6}.pt .pic svg,.pt a:nth-child(-n+2) .pic svg{height:112px}.pt a:first-child .pic svg{height:150px}.pt .txt{padding:10px 13px 13px;grid-template-columns:1fr}.pt h3{font-size:1.25rem}.pt p{display:none}}
+.fig{margin:4px 0 22px -44px;background:#FBF6EA;border:1px solid #D8CBAE;border-radius:4px;color:#1C2433;font-variant-numeric:lining-nums}
+.fig svg.gr{display:block;width:100%;height:auto}
+.fig .big{font:400 1.5rem/1.35 var(--serif);margin:0;color:#16233A}
+.fig .cap{margin:0;font-size:1.02rem;line-height:1.55;color:#1C2433}
+.fig .hot{color:#A8332B}.fig .fbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid #D8CBAE}
+.fig button{font:600 .95rem var(--sans);min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid #16233A;background:none;color:#16233A;cursor:pointer}
+.fig button.pri{background:#16233A;color:#E9D3A0}.fig button:disabled{opacity:.35;cursor:default}
+.fig button[aria-pressed=true]{background:#16233A;color:#E9D3A0}
+.fig label{font-size:.95rem;display:flex;align-items:center;gap:12px;flex:1 1 240px}.fig input[type=range]{flex:1;min-width:90px;accent-color:#9C2F2F;height:44px}
+.fr2{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.2;font-size:.92em;margin:0 .15em}.fr2 span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em 2px}.fr2 span:last-child{padding-top:2px}
+@media (max-width:640px){.fig{margin-left:-6px;margin-right:-6px}.fig .big{font-size:1.25rem}.fig .fbar{padding:10px 12px}}
+.scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 26px}
+.scr .stage{position:sticky;top:max(122px,calc(50vh - 200px));align-self:start;order:2;padding:12px 14px 8px 0}
+.scr .val{display:flex;gap:26px;align-items:baseline;justify-content:center;padding:6px 0 4px;font:400 1.45rem var(--serif)}
+.scr .val b{font-weight:600}
+.scr .st{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 0 0 26px;opacity:.28;transition:opacity .3s}.scr .st:last-child{min-height:70vh}
+.scr .st.on{opacity:1}.scr .st h5{font:600 1.7rem/1.15 var(--display);margin:0;color:#16233A}
+@media (max-width:760px){.scr{grid-template-columns:1fr}.scr .stage{order:0;top:106px;background:#FBF6EA;z-index:2;padding:6px 10px;border-bottom:1px solid #D8CBAE}.scr .stage svg{max-height:38vh}.scr .val{font-size:1.2rem}.scr .st{min-height:46vh;padding:0 18px}}
+.ply{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center;padding:16px 22px 10px 14px}
+.ply .say{min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ply h5{font:600 1.7rem/1.15 var(--display);margin:0;color:#16233A}
+.fig .pos{margin-left:auto;font-size:.95rem;color:#5E574A}
+@media (max-width:760px){.ply{grid-template-columns:1fr;gap:8px;padding:10px 14px}.ply .say{min-height:212px;justify-content:flex-start}.fig .fbar button{flex:1;padding:8px 6px}.fig .pos{flex-basis:100%;text-align:center;order:-1}}
+.ger{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;padding:10px 22px 6px 8px}
+.ger canvas{display:block;width:100%;aspect-ratio:7/5;cursor:grab;touch-action:pan-y}.ger canvas:active{cursor:grabbing}
+.ger .say{display:grid;gap:12px}.ger h5{font:600 1.7rem/1.15 var(--display);margin:0;color:#16233A}
+.ger .out{font:400 1.2rem/1.5 var(--serif);margin:0}.ger .out b{font-size:1.9rem;font-weight:600;color:#A8332B}
+@media (max-width:760px){.ger{grid-template-columns:1fr;gap:6px;padding:8px 14px 10px}}
+.hw{background:#FBF6EA repeating-linear-gradient(transparent 0 43px,rgba(60,90,150,.16) 43px 44px);padding:8px 14px}
+.hw svg{display:block;width:100%;height:auto}.hw svg text{font-family:var(--hand);font-weight:700}
+.fig .note{flex:1 1 260px;margin:0;font-size:1.02rem;line-height:1.5;min-height:3em;display:flex;align-items:center}
+@media (max-width:640px){.hw{padding:6px 4px}.fig .fbar button{flex:1}}
+.lp{--surface:#F7F1E3;--ink:#1C2433;--graphite:#5E574A;--line:#D8CBAE;color-scheme:light;color:#1C2433;font-variant-numeric:lining-nums}
+.lp *{font-variant-numeric:lining-nums}.lp>div{min-width:0}
+.lp .gp{display:block;background-color:#F9F4E9;background-image:linear-gradient(rgba(22,35,58,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,35,58,.07) 1px,transparent 1px);background-size:22px 22px}
+.lp h3,.lp h4{font:600 1.9rem/1.1 var(--display);color:#16233A;margin:0;letter-spacing:0;text-transform:none}
+.lp .hand{font:700 1.65rem/1.15 var(--hand);color:#9C2F2F;margin:0}
+.lp p{margin:0;line-height:1.65}
+.lp .m{font-family:var(--serif);font-size:1.4rem;line-height:1.9;overflow-x:auto}
+.lp ol{margin:0;padding-left:1.25em}.lp li{line-height:1.6;margin-bottom:8px}
+.lp button{font:600 1rem var(--sans);min-height:46px;padding:9px 18px;border-radius:4px;border:1px solid #16233A;background:none;color:#16233A;cursor:pointer}
+.lp button.pri{background:#16233A;color:#E9D3A0}.lp button:disabled{cursor:default}
+.lp .opts{display:flex;flex-wrap:wrap;gap:10px}.lp .opts button{font:400 1.3rem var(--serif);min-width:76px;background:#FFFBF1}
+.lp .opts .yes{background:#2E7D57;border-color:#2E7D57;color:#fff}.lp .opts .no{background:#fff;border-color:#9C2F2F;color:#9C2F2F;text-decoration:line-through}
+.lp .tell{min-height:1.6em}
+#topicView .lsrc{color:#B9B09D}
+.pk{display:grid;grid-template-columns:repeat(var(--n),minmax(104px,1fr));gap:10px;overflow-x:auto;scrollbar-width:none;padding:3px;margin-bottom:22px}
+.lp .pk button{padding:0;border:2px solid transparent;border-radius:4px;background:#F1E9D8;overflow:hidden;text-align:left;opacity:.62;display:flex;flex-direction:column}.lp .pk button[aria-current=true]{border-color:#E2C58C;opacity:1}.lp .pk button:hover{opacity:1}
+.pk .gp{width:100%}.pk b{display:block;padding:7px 9px 9px;font:600 .82rem/1.25 var(--sans)}
+.dk{max-width:760px;margin:auto;touch-action:pan-y}
+.dk .bars{display:flex;gap:6px;margin-bottom:12px}.dk .bars i{flex:1;height:5px;border-radius:3px;background:rgba(226,197,140,.25)}.dk .bars .on{background:#E2C58C}
+.dk .cd{background:#F1E9D8;border-radius:8px;box-shadow:0 22px 40px -18px rgba(0,0,0,.85);min-height:486px;display:flex;flex-direction:column;overflow:hidden}
+.dk .in{flex:1;padding:30px 38px;display:flex;flex-direction:column;justify-content:center;gap:16px;font-size:1.15rem}.dk .in h3{font-size:clamp(1.8rem,4vw,2.5rem)}.dk .in ol{font-size:1.2rem;display:grid;gap:8px}.dk .in .m{font-size:1.7rem}.dk .ex{display:grid;gap:14px;justify-items:start}
+.dk .cd.hook .in{flex:0;padding:22px 34px 28px}.dk .cd.hook .gp svg{max-height:300px}.dk .cd.trap{background:#E7CC92}
+.dk .ft{display:flex;gap:10px;align-items:center;margin-top:14px}.lp .dk .ft button{color:#EFE7D6;border-color:rgba(226,197,140,.6)}.lp .dk .ft .pri{background:#E2C58C;color:#16233A;margin-left:auto}.lp .dk .ft button:disabled{opacity:.3}.dk .ft span{color:#B9B09D;font-size:.95rem}
+@media (max-width:860px){.pk{margin:0 -20px 16px;padding:3px 20px;grid-template-columns:repeat(var(--n),100px)}.pk b{font-size:.74rem;padding:6px 7px 0;margin-bottom:7px;max-height:2.9em;overflow:hidden}.dk .cd{min-height:min(400px,50vh)}.dk .in{padding:22px 20px;font-size:1.05rem}.dk .cd.hook .in{padding:18px 20px 22px}}
+.lp .fig{margin:0;border:0;border-radius:0}.lp .fig h5{font:600 1.7rem/1.15 var(--display);margin:0;color:#16233A}
+.dk .cd .fig{flex:1;display:flex;flex-direction:column;justify-content:space-between}.dk .cd .hw{flex:1;display:grid;align-items:center}
+.dk .more{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.92rem}.dk .more a{color:#5E574A}
+#gLessons{overflow-x:clip}@media (max-width:860px){#gLessons{margin-inline:-20px;padding-inline:20px}}
+#tvMove{margin-top:26px}#tvMove .fig{border-radius:4px}
 </style>
 </head>
 <body>
@@ -1133,20 +1221,18 @@ section.block#topicView{padding-top:36px}
   <!-- ================= HOME ================= -->
   <section class="view hero" data-view="home" id="home">
     <div class="wrap">
+      <div class="pt-top">
+        <div><h1 class="lead-h" data-i18n="picH">See what every AP Calc topic is about.</h1><p class="lead-p" data-i18n="picP">Pick a picture to open its lessons. Free, for AB and BC, in English and Mongolian.</p></div>
+        <div class="sticky" id="countdown" role="timer"></div>
+      </div>
+      <div class="pt" id="homeTopics"></div>
       <div class="panel lined book">
         <div class="pg">
-          <h1 id="homeHi" class="scribble"></h1>
-          <h2 class="ch" id="homeTopics" data-i18n="topicsH">Topics</h2>
-          <div class="tcards" id="topicCards"></div>
-        </div>
-        <div class="pg">
+          <h2 id="homeHi" class="scribble bk-hi"></h2>
           <div id="startCard"></div>
-          <div class="daily" id="dailyCard"></div>
+          <div class="panel todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
         </div>
-      </div>
-      <div class="under">
-        <div class="sticky" id="countdown" role="timer"></div>
-        <div class="panel lined taped tilt-r todo"><h3 class="ptitle" data-i18n="todoT">This week’s to-do</h3><ul id="todo"></ul></div>
+        <div class="pg"><div class="daily" id="dailyCard"></div></div>
       </div>
       <h2 class="hh" data-i18n="toolsH">Study tools</h2>
       <div class="tools">
@@ -1179,6 +1265,7 @@ section.block#topicView{padding-top:36px}
       </div>
       <div class="grp" id="gSee" role="tabpanel" aria-labelledby="tab-gSee">
         <div id="tvExplorer"></div>
+        <div id="tvMove" class="lp"></div>
       </div>
       <div class="grp" id="gKey" role="tabpanel" aria-labelledby="tab-gKey">
         <div id="tvFormulas"></div>
@@ -1570,7 +1657,7 @@ en: {
   skPen:"Pen", skHl:"Highlighter", skLine:"Straight line", skEraser:"Eraser", skUndo:"Undo", skRedo:"Redo", skPng:"Download", skClear:"Clear page", skClearQ:"Clear this page?", skGrid:"Grid paper", skLined:"Lined paper", skBlank:"Blank",
   scTitle:"Scratch paper", scOpen:"Scratch paper", scSave:"Save to notebook", scSaved:"Saved to your notebook.", exScratchL:"Scratch",
   navHome:"Home", tabFormulas:"Formulas", tabMenu:"Menu", navTopics:"Topics", navTools:"Study tools", navCollapse:"Collapse",
-  homeHi:"Welcome back, {n}.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
+  homeHi:"Welcome back, {n}.", picH:"See what every AP Calc topic is about.", picP:"Pick a picture to open its lessons. Free, for AB and BC, in English and Mongolian.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
   startHere:"Start here", startWeak:"Your weakest topic so far: {p}% correct.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re strong across every topic. Try a past FRQ under exam timing next.",
   openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Study tools",
   toolFormulas:"Every formula, searchable.", toolExplore:"Five interactive graphs.", toolPractice:"270+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
@@ -1703,7 +1790,7 @@ mn: {
   skPen:"Үзэг", skHl:"Тодруулагч", skLine:"Шулуун шугам", skEraser:"Баллуур", skUndo:"Буцаах", skRedo:"Дахин хийх", skPng:"Татах", skClear:"Хуудас цэвэрлэх", skClearQ:"Энэ хуудсыг цэвэрлэх үү?", skGrid:"Тор цаас", skLined:"Шугамтай цаас", skBlank:"Хоосон",
   scTitle:"Ноорог цаас", scOpen:"Ноорог цаас", scSave:"Дэвтэрт хадгалах", scSaved:"Дэвтэрт хадгалагдлаа.", exScratchL:"Ноорог",
   navHome:"Нүүр", tabFormulas:"Томьёо", tabMenu:"Цэс", navTopics:"Сэдвүүд", navTools:"Суралцах хэрэгсэл", navCollapse:"Хураах",
-  homeHi:"Тавтай морил, {n}.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
+  homeHi:"Тавтай морил, {n}.", picH:"AP Calc-ийн сэдэв бүр юуны тухай болохыг хар.", picP:"Зураг дээр дарж хичээлийг нь нээ. AB ба BC, англи, монгол хэлээр, үнэгүй.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
   startHere:"Эндээс эхэл", startWeak:"Одоогоор хамгийн сул сэдэв: {p}% зөв.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Бүх сэдэв дээр сайн байна. Дараа нь өмнөх нээлттэй асуултыг шалгалтын цагтай бодоод үзээрэй.",
   openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Суралцах хэрэгсэл",
   toolFormulas:"Бүх томьёо, хайлттай.", toolExplore:"Таван интерактив график.", toolPractice:"270 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
@@ -4579,6 +4666,7 @@ function renderHome(){
   const h = document.getElementById("homeHi"); if (!h) return;
   renderTodo(); renderDaily();
   h.textContent = userName ? t("homeHi", { n: userName }) : t("homeHiAnon");
+  h.hidden = !userName; // the big heading already welcomes new visitors
   const sug = suggestTopic(), st = document.getElementById("startCard");
   const fresh = sections.every(sec => pct(sec.id) === null);
   if (needsDiag()) {
@@ -4606,15 +4694,15 @@ function renderHome(){
     shareBar(document.getElementById("homeShare"), "", t("shareSite"));
   }
   document.getElementById("guideLinks").innerHTML = sections.map(s => `<a href="${lang === "mn" ? "mn/" : ""}${s.id}.html">${L(s.short)}</a>`).join(" · ");
-  const grid = document.getElementById("topicCards"); grid.innerHTML = "";
-  sections.forEach(s => {
-    const v = pct(s.id), p = progress[s.id] || { c: 0, t: 0 }, a = document.createElement("a");
-    a.className = "tcard"; a.href = "#" + s.id;
-    a.innerHTML = `<span class="ico big">${GLYPH[s.id]}</span><h3></h3><p></p><div class="bar"><i style="width:${v ?? 0}%;background:${barColor(v)}"></i></div><small></small>`;
+  const grid = document.getElementById("homeTopics"); grid.innerHTML = "";
+  sections.forEach((s, i) => {
+    const p = progress[s.id] || { c: 0, t: 0 }, a = document.createElement("a"); a.href = "#" + s.id;
+    a.innerHTML = `<span class="pic"></span><span class="txt"><h3></h3><small></small><p></p></span>`;
     a.querySelector("h3").textContent = L(s.name);
     a.querySelector("p").textContent = L(s.note);
-    a.querySelector("small").textContent = p.t ? t("prOf", { c: p.c, t: p.t }) : t("prNone");
+    if (p.t) a.querySelector("small").textContent = t("prOf", { c: p.c, t: p.t });
     grid.appendChild(a);
+    if (window.topicPic) topicPic(a.querySelector(".pic"), a, s.id, i); // moving.js
   });
 }
 function renderTopic(id){
@@ -4800,6 +4888,11 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 applyLang();
 route();
 </script>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/DrawSVGPlugin.min.js"></script>
+<script src="moving.js"></script>
 
 <script type="module">
 /* =====================================================
