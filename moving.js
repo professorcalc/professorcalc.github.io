@@ -373,7 +373,7 @@ figureIn("derivatives", 3, f => {
   let t0; function hold(){ nx.disabled = false; }
   const next = () => { if (!tl) return; nx.disabled = true; tl.play(); };
   nx.onclick = next; f.querySelector(".ag").onclick = () => { if (CALM || !tl) return; tl.pause(0); next(); };
-  document.fonts.load('700 60px "Science Gothic"', "sin x³").then(() => { build(); if (!CALM) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); next(); } }, { threshold: .4 }); io.observe(svg); } });
+  document.fonts.load('500 60px "Science Gothic"', "sin x³").then(() => { build(); if (!CALM) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); next(); } }, { threshold: .4 }); io.observe(svg); } });
   return () => { dead = true; if (tl) tl.kill(); };
 });
 
@@ -618,11 +618,11 @@ async function certificate(after){
   after.after(box); box.querySelector("button").onclick = () => openStory("practice");
   const cv = box.querySelector("canvas"), g = cv.getContext("2d"), T = document.createElement("canvas"), c = T.getContext("2d"), W = T.width = 760, H = T.height = 500, title = exTitle().split(" · ").pop(), day = new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   cv.setAttribute("aria-label", `${t("ctT")}: ${title}, ${qScore} / ${n}`);
-  const D = '"Science Gothic", sans-serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `500 60px ${D}`].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
+  const D = '"Science Gothic", sans-serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`500 60px ${D}`, `500 60px ${D}`].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
   c.fillStyle = "#FBF6EA"; c.fillRect(0, 0, W, H); c.strokeStyle = "rgba(22,35,58,.06)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= W; i += 20) { c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); } c.stroke();
   c.strokeStyle = "#C9A25A"; c.lineWidth = 5; c.strokeRect(20, 20, W - 40, H - 40); c.lineWidth = 1.5; c.strokeRect(30, 30, W - 60, H - 60);
   const say = (txt, y, font, col) => { c.font = font; c.fillStyle = col; c.textAlign = "center"; c.fillText(txt, W / 2, y, W - 110); };
-  say("Professor Calc", 88, `600 38px ${D}`, "#16233A"); say(title, 158, `600 50px ${D}`, "#9C2F2F"); say(`${qScore} / ${n}`, 300, `600 130px ${D}`, "#16233A"); say(day, 366, `500 27px ${D}`, "#5E574A");
+  say("Professor Calc", 88, `500 38px ${D}`, "#16233A"); say(title, 158, `500 50px ${D}`, "#9C2F2F"); say(`${qScore} / ${n}`, 300, `500 130px ${D}`, "#16233A"); say(day, 366, `500 27px ${D}`, "#5E574A");
   c.beginPath(); c.arc(W / 2, 428, 28, 0, 7); c.fillStyle = "#16233A"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#C9A25A"; c.stroke(); say("∂", 441, `italic 600 40px ${D}`, "#E2C58C");
   const SH = document.createElement("canvas"), sh = SH.getContext("2d"); SH.width = 390; SH.height = 270; sh.shadowColor = "rgba(28,36,51,.5)"; sh.shadowBlur = 18; sh.shadowOffsetX = 500; sh.fillRect(-480, 20, 350, 230);
   const draw = (ph, amp, turn) => {

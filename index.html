@@ -2193,14 +2193,14 @@ function storyText(hash){
 async function drawStory(hash){
   const { art, head, sub } = storyText(hash), W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), all = head + sub + "Professor Calc.com";
-  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'Science Gothic'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
+  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["500 90px 'Science Gothic'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
   g.fillStyle = "#070D24"; g.fillRect(0, 0, W, H);
   const grid = (x, y, w, h, n, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = x; i <= x + w; i += n) { g.moveTo(i, y); g.lineTo(i, y + h); } for (let i = y; i <= y + h; i += n) { g.moveTo(x, i); g.lineTo(x + w, i); } g.stroke(); };
   grid(0, 0, W, H, 60, "rgba(201,162,90,.09)");
   // wrap the headline, smaller if it is long
   let size = 104, lines;
   for (; size > 60; size -= 6) {
-    g.font = `600 ${size}px "Science Gothic", sans-serif`; lines = [""];
+    g.font = `500 ${size}px "Science Gothic", sans-serif`; lines = [""];
     head.split(" ").forEach(w => { const s = (lines[lines.length - 1] + " " + w).trim(); if (g.measureText(s).width > 900 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = s; });
     if (lines.length <= 3) break;
   }
@@ -2214,7 +2214,7 @@ async function drawStory(hash){
   if (art) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(art.svg); try { await im.decode(); g.drawImage(im, -460, -276, 920, 552); } catch (e) {} }
   else { g.fillStyle = "#F4604E"; g.textAlign = "center"; g.font = 'italic 400 340px "STIX Two Text", serif'; g.fillText("∂", 0, 120); g.textAlign = "left"; }
   g.restore(); g.strokeStyle = "rgba(165,187,255,.25)"; g.lineWidth = 3; g.strokeRect(-460, -290, 920, 580); g.restore();
-  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "Science Gothic", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
+  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '500 74px "Science Gothic", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 async function openStory(hash){
