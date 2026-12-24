@@ -23,7 +23,7 @@ const sum = x => 1.4 * x - .98 / .95 * Math.cos(.95 * x + .5) - .36 / 2.1 * Math
 const RED = [.98, .36, .28], GOLD = [.95, .78, .42], CREAM = [.97, .94, .87], BLUE = [.26, .36, .74];
 const cloud = fill => { const v = []; fill((p, n, c) => v.push(...p, ...(n || [0, 0, 0]), ...c)); return v; };
 const row = (put, a, b, n, c) => { for (let i = 0; i <= n; i++) put(mix3(a, b, i / n), null, c); };
-const tube = (put, a, b, r, n, c, at = x => [x, 0]) => { for (let i = 0; i < n; i++) { const x = mix(a, b, Math.random()), t = Math.random() * TAU, [y, z] = at(x); put([x, y + r * Math.cos(t), z + r * Math.sin(t)], null, c); } };
+const tube = (put, a, b, r, n, c, at = () => [0, 0]) => { for (let i = 0; i < n; i++) { const x = mix(a, b, Math.random()), t = Math.random() * TAU, [y, z] = at(x); put([x, y + r * Math.cos(t), z + r * Math.sin(t)], null, c); } };
 const SHAPES = {
   floor: cloud(put => {
     for (let z = -2; z <= 2.01; z += .5) row(put, [-4.5, 0, z], [4.5, 0, z], z ? 72 : 180, z ? BLUE : [.62, .68, .9]);
