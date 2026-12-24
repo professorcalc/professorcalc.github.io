@@ -73,10 +73,10 @@ const PAGE = {
 const UI = {
   en: { toc: "On this page", start: "Study this topic interactively", formulas: "All formulas", check: "Check your answer", ans: "Answer:", other: "Other topics",
     more: "More practice", moreD: "The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. It’s free, and you don’t need an account to start.",
-    home: "Home", deeper: "One idea at a time", more1: "More on this:", spot: "Practice questions", steps: "How to do it", mist: "Common mistakes", wrong: "Wrong", right: "Right", exam: "On the AP exam", rel: "Related pages", part: "Part of" },
+    home: "Home", deeper: "One idea at a time", more1: "More on this:", steps: "How to do it", mist: "Common mistakes", wrong: "Wrong", right: "Right", exam: "On the AP exam", rel: "Related pages" },
   mn: { toc: "Энэ хуудсанд", start: "Энэ сэдвийг интерактивээр үзэх", formulas: "Бүх томьёо", check: "Хариугаа шалгах", ans: "Хариу:", other: "Бусад сэдэв",
     more: "Нэмэлт дасгал", moreD: "Үндсэн сайт дээр энэ сэдвийн илүү олон асуулт, чирж болдог график, үнэлгээний удирдамжтай нээлттэй асуултууд бий. Үнэгүй бөгөөд эхлэхэд бүртгэл хэрэггүй.",
-    home: "Нүүр", deeper: "Нэг санааг дэлгэрэнгүй", more1: "Дэлгэрэнгүй:", spot: "Дасгал асуултууд", steps: "Хэрхэн бодох вэ", mist: "Түгээмэл алдаа", wrong: "Буруу", right: "Зөв", exam: "AP шалгалт дээр", rel: "Холбоотой хуудсууд", part: "Сэдэв:" }
+    home: "Нүүр", deeper: "Нэг санааг дэлгэрэнгүй", more1: "Дэлгэрэнгүй:", steps: "Хэрхэн бодох вэ", mist: "Түгээмэл алдаа", wrong: "Буруу", right: "Зөв", exam: "AP шалгалт дээр", rel: "Холбоотой хуудсууд" }
 };
 
 /* ---------- figures ---------- */
@@ -105,7 +105,7 @@ function pickQuestions(id){
   const level = q => q.d || DIFF[q.id] || 2, all = Q.filter(q => q.tp === id && !q.calc);
   return [1, 2, 3].flatMap(d => all.filter(q => level(q) === d).slice(0, 2));
 }
-function shell({ id, lang, title, desc, ld, body, from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
+function shell({ id, lang, title, desc, ld, body, headEnd = "", from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
   const U = UI[lang], up = lang === "mn" ? "../" : "./", other = lang === "mn" ? "en" : "mn";
   const otherHref = lang === "mn" ? `../${id}.html` : `mn/${id}.html`;
   return `<!DOCTYPE html>
@@ -135,7 +135,7 @@ function shell({ id, lang, title, desc, ld, body, from = "Generated from index.h
 <link rel="stylesheet" href="${up}fonts/science.css">
 <link rel="stylesheet" href="${up}topics.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
-</head>
+${headEnd}</head>
 <body>
 <header class="bar">
   <a class="brand" href="${up}">∂ Professor Calc</a>
@@ -266,7 +266,7 @@ function rich(s){
 }
 const guideLink = (g, lang) => `<li><a href="${g.id}.html"><b>${esc(pick(g.name, lang))}${g.bc ? '<i class="tag">BC</i>' : ""}</b><span>${esc(pick(g.hook, lang))}</span></a></li>`;
 
-function guideFig(id, alt, lang){
+function guideFig(id){
   const INK = "#F3ECDD", PEN = "#F4604E", GREY = "#7083BD", NOTE = "#A9B3D0", GOLD = "#E2C58C", FILL = "rgba(226,197,140,.22)", DOTS = 'stroke-width="5" stroke-dasharray="0 8.5"', DASH = 'stroke-dasharray="6 6"';
   const n = v => +v.toFixed(1);
   // a set of axes: box in graph units, drawn inside the pixel rectangle px
@@ -331,7 +331,7 @@ function guideFig(id, alt, lang){
     s += p.txt(9, 3.35, "Σ 1/n", PEN, "end") + p.txt(12, 1.1, "Σ 1/n²", INK) + p.txt(20, -.36, "n = 20", NOTE, "end");
   }
   const box = id === "chain-rule" ? "0 90 560 195" : `0 0 ${W} ${H}`;
-  return `<figure class="card fig"><svg viewBox="${box}" role="img" aria-label="${esc(alt)}">${s}</svg><figcaption>${esc(alt)}</figcaption></figure>`;
+  return `<svg viewBox="${box}">${s}</svg>`;
 }
 
 function guide(g, lang){
@@ -344,42 +344,34 @@ function guide(g, lang){
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Professor Calc", item: SITE }, { "@type": "ListItem", position: 2, name: secName, item: url(g.parent, lang) }, { "@type": "ListItem", position: 3, name, item: url(g.id, lang) }] }] };
   const wide = o => rich(L(o));
-  const examples = g.examples.map((x, i) => `
-  <article class="card" id="example-${i + 1}">
-    <h3>${i + 1}. ${esc(L(x.t))}</h3>
-    <p>${wide(x.q)}</p>
-    <ol class="steps">${x.s.map(([m, why, mMn]) => `<li><div class="m">${rich(lang === "mn" && mMn || m)}</div><div class="n">${wide(why)}</div></li>`).join("")}</ol>
-  </article>`).join("");
+  const deckUI = lang === "mn"
+    ? { parts: ["Гол санаа", "Жишээ", "Анхаар", "Түргэн шалгалт"], back: "Буцах", next: "Дараах", step: "Дараагийн алхам", yes: "Зөв.", no: "Арай биш.", score: "{m} асуултаас {n}-д нь зөв хариуллаа." }
+    : { parts: ["The idea", "Examples", "Watch out", "Quick check"], back: "Back", next: "Next", step: "Show the next step", yes: "Yes.", no: "Not quite.", score: "You got {n} of {m} right." };
+  const unit = S.apUnit.replaceAll("{n}", g.unit) + (g.bc ? " · BC" : ""), hand = x => `<p class="hand">${x}</p>`;
+  const card = (part, inner, cls = "", attrs = "") => `\n    <article class="cd${cls}" data-part="${part}"${attrs}>${inner}</article>`;
   const table = `<div class="scroll"><table${g.table.phone ? ` class="${g.table.phone}"` : ""}><thead><tr>${g.table.head.map(h => `<th scope="col">${wide(h)}</th>`).join("")}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map((c, i) => `<td data-h="${esc(L(g.table.head[i]).replaceAll("$", ""))}">${wide(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const mistakes = g.mistakes.map(([bad, good, why]) => `
-    <div class="miss"><p><b class="no">${U.wrong}</b> ${wide(bad)}</p><p><b class="yes">${U.right}</b> ${wide(good)}</p><p class="n">${wide(why)}</p></div>`).join("");
-  const practice = g.practice.map(q => `
-    <div class="q"><div class="m">${wide(q.q)}</div><ol>${q.o.map(o => `<li>${wide(o)}</li>`).join("")}</ol>
-      <details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCD"[q.a]}.</span> ${wide(q.e)}</p></details></div>`).join("");
+  const cards = [
+    card(0, `<div class="gp" role="img" aria-label="${esc(L(g.fig))}">${guideFig(g.id)}</div><div class="in">${hand(unit)}<h2>${esc(L(g.line))}</h2></div>`, " hook now"),
+    card(0, `<div class="in">${hand(deckUI.parts[0])}<div class="m big">${rich(lang === "mn" && g.ruleMn || g.rule[0])}</div><p>${wide(g.rule[1])}</p></div>`),
+    card(0, `<div class="in"><h2>${U.steps}</h2><ol>${g.steps.map(x => `<li>${wide(x)}</li>`).join("")}</ol></div>`),
+    card(0, `<div class="in"><h2>${esc(L(g.table.h))}</h2>${table}</div>`),
+    ...g.examples.map((x, i) => card(1, `${g.pics ? `<div class="gp small" data-ex="${i}" aria-hidden="true"></div>` : ""}<div class="in">${hand(`${i + 1}. ${esc(L(x.t))}`)}<h2 class="ask">${wide(x.q)}</h2><ol class="work">${x.s.map(([m, why, mMn]) => `<li><div class="m">${rich(lang === "mn" && mMn || m)}</div><div class="n">${wide(why)}</div></li>`).join("")}</ol></div>`, "", ` id="example-${i + 1}"`)),
+    ...g.mistakes.map(([bad, good, why]) => card(2, `<div class="in">${hand(U.mist)}<p class="lbl">${U.wrong}</p><div class="m big bad">${wide(bad)}</div><p class="lbl">${U.right}</p><div class="m big">${wide(good)}</div><p>${wide(why)}</p></div>`, " trap")),
+    card(2, `<div class="in"><h2>${U.exam}</h2><ul>${g.exam.map(x => `<li>${wide(x)}</li>`).join("")}</ul></div>`),
+    ...g.practice.map((q, i) => card(3, `<div class="in">${hand(`${deckUI.parts[3]} ${i + 1}`)}<div class="m">${wide(q.q)}</div><ol class="abc">${q.o.map(o => `<li>${wide(o)}</li>`).join("")}</ol><details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCD"[q.a]}.</span> <span class="why">${wide(q.e)}</span></p></details></div>`, "", ` id="question-${i + 1}" data-a="${q.a}"`)),
+    card(3, `<div class="in"><h2 class="score">${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a>${g.related.slice(0, 1).map(r => GUIDES.find(x => x.id === r)).map(x => `<a class="btn ghost" href="${x.id}.html">${esc(L(x.name))}</a>`).join("")}</div></div>`)
+  ].join("");
   const body = `  <div class="head">
     <p class="crumbs"><a href="${up}">${U.home}</a> › <a href="${g.parent}.html">${esc(secName)}</a> › ${esc(name)}</p>
     <h1>${esc(name)}</h1>
     <p class="lede">${wide(g.lede)}</p>
-    <div class="btns"><a class="btn" href="#practice">${U.spot}</a><a class="btn ghost" href="#examples">${S.tWorked}</a></div>
   </div>
-  <div class="card rule"><p class="unit">${S.apUnit.replaceAll("{n}", g.unit)}${g.bc ? '<span class="tag">BC</span>' : ""}</p>
-    <div class="m">${rich(lang === "mn" && g.ruleMn || g.rule[0])}</div>
-    <p>${wide(g.rule[1])}</p></div>
-  ${guideFig(g.id, L(g.fig), lang)}
-  <div class="card"><h2>${U.steps}</h2><ol class="steps">${g.steps.map(x => `<li>${wide(x)}</li>`).join("")}</ol></div>
-  <div class="card"><h2>${esc(L(g.table.h))}</h2>${table}</div>
-  <h2 class="out" id="examples">${S.tWorked}</h2>${examples}
-  <h2 class="out" id="mistakes">${U.mist}</h2>
-  <div class="card">${mistakes}
-  </div>
-  <div class="card"><h2>${U.exam}</h2><ul class="exam">${g.exam.map(x => `<li>${wide(x)}</li>`).join("")}</ul></div>
-  <h2 class="out" id="practice">${U.spot}</h2>
-  <div class="card">${practice}
-  </div>
-  <div class="card"><h2>${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a><a class="btn ghost" href="${g.parent}.html">${esc(secName)}</a></div></div>
+  <section class="deck" data-id="${g.id}" data-ui="${esc(JSON.stringify(deckUI))}">${cards}
+  </section>
   <h2 class="out">${U.rel}</h2>
-  <ul class="others">${g.related.map(r => guideLink(GUIDES.find(x => x.id === r), lang)).join("")}</ul>`;
-  return shell({ id: g.id, lang, title: L(g.title), desc: L(g.desc), ld, body, from: "Generated from tools/guides.mjs by tools/build-topic-pages.mjs. Change the text there, then run that script." });
+  <ul class="others">${g.related.map(r => guideLink(GUIDES.find(x => x.id === r), lang)).join("")}</ul>
+  <script src="${up}guide-cards.js"></script>`;
+  return shell({ id: g.id, lang, title: L(g.title), desc: L(g.desc), ld, body, headEnd: '<script>document.documentElement.className = "js"</script>\n', from: "Generated from tools/guides.mjs by tools/build-topic-pages.mjs. Change the text there, then run that script." });
 }
 
 mkdirSync(root + "mn", { recursive: true });

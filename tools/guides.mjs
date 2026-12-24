@@ -4,6 +4,8 @@
 // Text is ["English", "Монгол"], or one string when both languages read the same.
 // Math goes between $ signs:  \f{top}{bottom} fraction, \r{x} root, ^{2} power, _{n} subscript, \L{x→0} limit,
 // \i integral, \I{a}{b} integral from a to b, \S{n=1}{∞} sum, \t{cm/s} upright text.
+// line = the sentence on the first card. hook = the description under links to the page.
+// pics = every worked example has its own moving picture in guide-cards.js.
 // table.phone = how the table folds on a phone: "stack" (one column) or "labels" (heading beside each value).
 // lesson = number of the matching lesson on the parent topic page, which links here.
 // also = another topic page that should link here.
@@ -12,6 +14,7 @@ export const GUIDES = [
 {
   id: "chain-rule", parent: "derivatives", lesson: 4, unit: 3,
   name: ["Chain rule", "Гинжин дүрэм"],
+  line: ["Every layer adds one more factor.", "Давхарга бүр нэг үржигдэхүүн нэмнэ."],
   hook: ["Derivatives of functions inside functions", "Функц доторх функцийн уламжлал"],
   title: ["Chain Rule Explained: Steps, Worked Examples, Practice", "Гинжин дүрэм: алхам, бодсон жишээ, дасгал | AP Calculus"],
   desc: ["How to use the chain rule in AP Calculus: how to spot the inside function, five worked examples from easy to exam level, common mistakes, and practice with answers.",
@@ -77,6 +80,7 @@ export const GUIDES = [
 {
   id: "implicit-differentiation", parent: "derivatives", lesson: 5, unit: 3,
   name: ["Implicit differentiation", "Далд уламжлал"],
+  line: ["You can find the slope without solving for y.", "y-г ялгалгүйгээр налалтыг олж болно."],
   hook: ["Slopes when x and y are mixed together", "x, y холилдсон үед налалт олох"],
   title: ["Implicit Differentiation: Steps, Worked Examples, Practice", "Далд уламжлал: алхам, бодсон жишээ, дасгал | AP Calculus"],
   desc: ["Implicit differentiation step by step for AP Calculus: finding dy/dx, tangent lines, horizontal and vertical tangents, and second derivatives, with practice and answers.",
@@ -141,6 +145,7 @@ export const GUIDES = [
 {
   id: "lhopitals-rule", parent: "derivatives", also: "limits", lesson: 7, unit: 4,
   name: ["L’Hôpital’s rule", "Лопиталийн дүрэм"],
+  line: ["When you get 0/0, compare the slopes.", "0/0 гарвал налалтуудыг харьцуул."],
   hook: ["Limits that give 0/0 or ∞/∞", "0/0 эсвэл ∞/∞ гардаг хязгаар"],
   title: ["L’Hôpital’s Rule: When You Can Use It, Examples, Practice", "Лопиталийн дүрэм: хэзээ хэрэглэх, жишээ, дасгал | AP Calculus"],
   desc: ["When L’Hôpital’s rule works, how to write it for full credit on the AP Calculus free response, four worked examples, and practice questions with answers.",
@@ -202,6 +207,8 @@ export const GUIDES = [
 {
   id: "related-rates", parent: "applications", lesson: 2, unit: 4,
   name: ["Related rates", "Холбоот хурд"],
+  line: ["Water pours in steadily, but the level rises slower and slower.", "Ус жигд орох ч түвшин нь улам удаан өснө."],
+  pics: true,
   hook: ["Cones, cars, shadows and rockets", "Конус, машин, сүүдэр, пуужин"],
   title: ["Related Rates: How to Set Up and Solve Problems (AP Calculus)", "Холбоот хурд: бодлого зохиох, бодох арга, дасгал | AP Calculus"],
   desc: ["How to solve related rates problems: a method that works every time, and full solutions for the cone, two cars, shadow and rising rocket problems, plus practice with answers.",
@@ -268,6 +275,8 @@ export const GUIDES = [
 {
   id: "optimization", parent: "applications", lesson: 6, unit: 5,
   name: ["Optimization", "Оновчлол"],
+  line: ["At the top of the curve, the slope is 0.", "Муруйн оройд налалт 0 байна."],
+  pics: true,
   hook: ["Biggest volume, least material, closest point", "Хамгийн их эзлэхүүн, хамгийн бага материал"],
   title: ["Optimization Problems in Calculus: Steps, Examples, Practice", "Оновчлолын бодлого: алхам, бодсон жишээ, дасгал | AP Calculus"],
   desc: ["How to solve optimization problems in AP Calculus: writing the function, finding the maximum or minimum, and justifying it. Box, can and closest point examples, with practice.",
@@ -332,6 +341,7 @@ export const GUIDES = [
 {
   id: "u-substitution", parent: "integrals", lesson: 4, unit: 6,
   name: ["u-substitution", "u-орлуулга"],
+  line: ["A different shape with exactly the same area.", "Дүрс нь өөр ч талбай нь яг адилхан."],
   hook: ["How to choose u and change the limits", "u-г сонгох, хязгаарыг солих"],
   title: ["U-Substitution: How to Choose u, Worked Examples, Practice", "u-орлуулга: u-г хэрхэн сонгох, жишээ, дасгал | AP Calculus"],
   desc: ["How to choose u, change the limits, and check your answer with u-substitution. Five worked examples for AP Calculus, common mistakes, and practice with answers.",
@@ -398,6 +408,8 @@ export const GUIDES = [
 {
   id: "disk-washer-method", parent: "applications", lesson: 8, unit: 8,
   name: ["Disk and washer method", "Диск ба цагирагийн арга"],
+  line: ["Spin a flat region and every slice is a ring.", "Хавтгай дүрсийг эргүүлбэл зүсмэл бүр нь цагираг болно."],
+  pics: true,
   hook: ["Volumes of regions spun around a line", "Эргүүлж үүсгэсэн биеийн эзлэхүүн"],
   title: ["Disk and Washer Method: Volumes of Revolution, Step by Step", "Эргэлтийн биеийн эзлэхүүн: диск, цагирагийн арга | AP Calculus"],
   desc: ["Find volumes of revolution with the disk and washer methods: around the x-axis, the y-axis or a line like y = −1. Worked AP Calculus examples and practice with answers.",
@@ -461,6 +473,7 @@ export const GUIDES = [
 {
   id: "convergence-tests", parent: "series", lesson: 2, unit: 10, bc: true,
   name: ["Convergence tests", "Нийлэлтийн шалгуурууд"],
+  line: ["Both sums keep growing, but only one has a limit.", "Хоёр нийлбэр хоёулаа өснө, гэхдээ зөвхөн нэг нь хязгаартай."],
   hook: ["Which test to use for which series", "Аль цуваанд аль шалгуурыг хэрэглэх"],
   title: ["Series Convergence Tests: Which One to Use (AP Calculus BC)", "Цувааны нийлэлтийн шалгуур: алийг нь сонгох вэ | AP Calculus BC"],
   desc: ["Which convergence test should you use? A quick chart for AP Calculus BC, worked examples for the main tests, common mistakes, and practice with answers.",
