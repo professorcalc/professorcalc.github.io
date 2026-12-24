@@ -129,7 +129,9 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <meta property="og:url" content="${url(id, lang)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}preview.jpg">
+<meta property="og:image" content="${SITE}link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070D24">
 <link rel="icon" href="${up}icon-192.png">
