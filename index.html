@@ -1475,7 +1475,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <p class="kit-more"><a href="#explore" data-i18n="navExplore"></a><a href="#frp" data-i18n="navFrp"></a><a href="#frq" data-i18n="navFrq"></a><a href="#progress" data-i18n="navProgress"></a></p>
       <div class="panel follow" id="followCard"></div>
       <p class="home-sig" data-i18n="sig">made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4</p>
-      <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits.html">Limits</a> · <a href="derivatives.html">Derivatives</a> · <a href="integrals.html">Integrals</a> · <a href="applications.html">Applications</a> · <a href="series.html">Series (BC)</a></span></p>
+      <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits">Limits</a> · <a href="derivatives">Derivatives</a> · <a href="integrals">Integrals</a> · <a href="applications">Applications</a> · <a href="series">Series (BC)</a></span></p>
     </div>
   </section>
 
@@ -5141,7 +5141,7 @@ function renderHome(){
     fc.querySelector(".btns span").textContent = t("followIg");
     shareBar(document.getElementById("homeShare"), "", t("shareSite"));
   }
-  document.getElementById("guideLinks").innerHTML = sections.map(s => `<a href="${lang === "mn" ? "mn/" : ""}${s.id}.html">${L(s.short)}</a>`).join(" · ");
+  document.getElementById("guideLinks").innerHTML = sections.map(s => `<a href="${lang === "mn" ? "mn/" : ""}${s.id}">${L(s.short)}</a>`).join(" · ");
   const grid = document.getElementById("homeTopics"); grid.innerHTML = "";
   sections.forEach((s, i) => {
     const p = progress[s.id] || { c: 0, t: 0 }, a = document.createElement("a"); a.href = "#" + s.id;

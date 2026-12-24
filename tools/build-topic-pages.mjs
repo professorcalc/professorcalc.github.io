@@ -103,14 +103,15 @@ function fig(id, alt){
 
 /* ---------- pages ---------- */
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const url = (id, lang) => SITE + (lang === "mn" ? "mn/" : "") + id + ".html";
+// Links leave out .html: GitHub Pages opens limits.html at /limits.
+const url = (id, lang) => SITE + (lang === "mn" ? "mn/" : "") + id;
 function pickQuestions(id){
   const level = q => q.d || DIFF[q.id] || 2, all = Q.filter(q => q.tp === id && !q.calc);
   return [1, 2, 3].flatMap(d => all.filter(q => level(q) === d).slice(0, 2));
 }
 function shell({ id, lang, langs = ["en", "mn"], title, desc, ld, body, headEnd = "", from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
   const U = UI[lang], up = lang === "mn" ? "../" : "./", other = lang === "mn" ? "en" : "mn";
-  const otherHref = lang === "mn" ? `../${id}.html` : `mn/${id}.html`;
+  const otherHref = lang === "mn" ? `../${id}` : `mn/${id}`;
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -149,6 +150,8 @@ ${body}
 </main>
 <footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p></footer>
 <script>
+// old links end in .html: show the short address
+if (location.hostname === "professorcalc.com" && /\\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
 // hide the placement test line once it has been taken
 try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getElementById("place").hidden = true; } catch (e) {}
 // open the main site in the language of this page
@@ -183,7 +186,7 @@ function page(id, lang){
     <div class="ex"><p class="lbl">${t("lExample")}</p><div class="m">${L(ls.ex.q)}</div><div class="m">→ ${fx(L(ls.ex.a))}</div></div>
     <p class="warn"><b>${t("lWatch")}</b> ${fx(L(ls.warn))}</p>
     <p class="n"><a href="https://openstax.org/details/books/calculus-volume-${vol}" rel="noopener">${t("lRead", { v: vol, s: ch })}</a></p>${guides.filter(g => g.parent === id && g.lesson === i + 1).map(g => `
-    <p class="n"><b>${U.more1}</b> <a href="${g.id}.html">${esc(pick(g.name, lang))}</a></p>`).join("")}
+    <p class="n"><b>${U.more1}</b> <a href="${g.id}">${esc(pick(g.name, lang))}</a></p>`).join("")}
   </article>`; }).join("");
 
   const worked = (WX[id] || []).map((ex, i) => `
@@ -223,7 +226,7 @@ function page(id, lang){
 ${guides.length ? `  <h2 class="out">${U.deeper}</h2>
   <ul class="others">${guides.filter(g => g.parent === id || g.also === id).map(g => guideLink(g, lang)).join("")}</ul>
 ` : ""}  <h2 class="out">${U.other}</h2>
-  <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}.html"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>` });
+  <ul class="others">${sections.filter(s => s.id !== id).map(s => `<li><a href="${s.id}"><b>${esc(L(s.short))}</b><span>${esc(L(s.note))}</span></a></li>`).join("")}</ul>` });
 }
 
 /* ---------- the narrower pages ---------- */
@@ -268,7 +271,7 @@ function rich(s){
   if (parts.length % 2 === 0) throw new Error(`Unpaired $ in: ${s}`);
   return parts.map((p, i) => i % 2 ? `<span class="im">${math(p)}</span>` : esc(p)).join("");
 }
-const guideLink = (g, lang) => `<li><a href="${g.id}.html"><b>${esc(pick(g.name, lang))}${g.bc ? '<i class="tag">BC</i>' : ""}</b><span>${esc(pick(g.hook, lang))}</span></a></li>`;
+const guideLink = (g, lang) => `<li><a href="${g.id}"><b>${esc(pick(g.name, lang))}${g.bc ? '<i class="tag">BC</i>' : ""}</b><span>${esc(pick(g.hook, lang))}</span></a></li>`;
 
 function guideFig(id){
   const INK = "#F3ECDD", PEN = "#F4604E", GREY = "#7083BD", NOTE = "#A9B3D0", GOLD = "#E2C58C", FILL = "rgba(226,197,140,.22)", DOTS = 'stroke-width="5" stroke-dasharray="0 8.5"', DASH = 'stroke-dasharray="6 6"';
@@ -363,10 +366,10 @@ function guide(g, lang){
     ...g.mistakes.map(([bad, good, why]) => card(2, `<div class="in">${hand(U.mist)}<p class="lbl">${U.wrong}</p><div class="m big bad">${wide(bad)}</div><p class="lbl">${U.right}</p><div class="m big">${wide(good)}</div><p>${wide(why)}</p></div>`, " trap")),
     card(2, `<div class="in"><h2>${U.exam}</h2><ul>${g.exam.map(x => `<li>${wide(x)}</li>`).join("")}</ul></div>`),
     ...g.practice.map((q, i) => card(3, `<div class="in">${hand(`${deckUI.parts[3]} ${i + 1}`)}<div class="m">${wide(q.q)}</div><ol class="abc">${q.o.map(o => `<li>${wide(o)}</li>`).join("")}</ol><details><summary>${U.check}</summary><p><span class="ans">${U.ans} ${"ABCD"[q.a]}.</span> <span class="why">${wide(q.e)}</span></p></details></div>`, "", ` id="question-${i + 1}" data-a="${q.a}"`)),
-    card(3, `<div class="in"><h2 class="score">${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a>${g.related.slice(0, 1).map(r => GUIDES.find(x => x.id === r)).map(x => `<a class="btn ghost" href="${x.id}.html">${esc(L(x.name))}</a>`).join("")}</div></div>`)
+    card(3, `<div class="in"><h2 class="score">${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="btn" href="${app}">${U.start}</a>${g.related.slice(0, 1).map(r => GUIDES.find(x => x.id === r)).map(x => `<a class="btn ghost" href="${x.id}">${esc(L(x.name))}</a>`).join("")}</div></div>`)
   ].join("");
   const body = `  <div class="head">
-    <p class="crumbs"><a href="${up}">${U.home}</a> › <a href="${g.parent}.html">${esc(secName)}</a> › ${esc(name)}</p>
+    <p class="crumbs"><a href="${up}">${U.home}</a> › <a href="${g.parent}">${esc(secName)}</a> › ${esc(name)}</p>
     <h1>${esc(name)}</h1>
     <p class="lede">${wide(g.lede)}</p>
   </div>
