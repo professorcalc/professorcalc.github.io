@@ -33,8 +33,8 @@
 <meta name="apple-mobile-web-app-title" content="Prof Calc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="fonts/science.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link href="fonts/site.css" rel="stylesheet">
 <style>
 :root{--night:#070D24;--paper:var(--night);--s1:#0D1637;--s2:#18244F;--surface:var(--s1);--ink:#F3ECDD;--graphite:#A9B3D0;--grid:rgba(165,187,255,.10);--line:rgba(165,187,255,.20);--pen:#FF8674;--mark:#E2C58C;--ok:#74D6A5;--fill:rgba(243,236,221,.10);--fill2:rgba(255,134,116,.14);--gold:#C9A25A;--gold-hi:#E2C58C;--gold-grad:#E2C58C;--chip-on:#E2C58C;--chip-on-fg:#070D24;
       
@@ -42,8 +42,8 @@
     
    
   --serif:"STIX Two Text","Cambria Math","Times New Roman",serif;
-  --display:"Science Gothic",system-ui,sans-serif;
-  --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"PC Display",system-ui,sans-serif;
+  --sans:"PC Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -559,7 +559,7 @@ footer p{margin:0 0 8px} .fsrc{font-size:.8rem;opacity:.8}
 .frsvg .fl{font:italic 15px var(--serif);fill:var(--ink)}
 
 /* ================= STUDY JOURNAL LOOK ================= */
-:root{--hand:"Science Gothic",system-ui,sans-serif}
+:root{--hand:"PC Display",system-ui,sans-serif}
 .panel,dialog{border:0 !important;border-radius:2px !important;box-shadow:0 2px 0 rgba(0,0,0,.04),0 20px 38px -16px rgba(0,0,0,.7) !important}
 .panel + .panel{margin-top:44px}
 .lined{background-image:none,repeating-linear-gradient(transparent 0 31px,rgba(150,128,86,.32) 31px 32px) !important;background-size:260px 260px,auto !important}
@@ -1200,38 +1200,18 @@ dialog{box-shadow:0 40px 90px rgba(0,0,0,.6) !important}dialog::backdrop{backgro
  .find{width:42px;padding:0;justify-content:center;margin-left:auto;margin-right:0;border:0;background:none;color:var(--ink)}.find span,.find kbd{display:none}.find svg{width:22px;height:22px}#findDlg{margin-top:10px}}
 /* one flat blue for the first page, the sign-up page and the main page */
 body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.top{background:var(--night)}.topbar{box-shadow:none}.exam.play{background:var(--night)}.fw.chalk{background:color-mix(in srgb,var(--night),#000 30%)}
-/* the first page (opening.js) */
+/* the first page (wall.js) */
 #front{display:none;position:fixed;inset:0;z-index:19;background:var(--night);color:#F3ECDD;overflow:hidden}.fronted #front,#front.out{display:block}.fronted body{overflow:hidden}
 #gate{z-index:21}.fronted #gate{background:color-mix(in srgb,var(--night) 78%,transparent)}
 #front canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#front canvas:focus-visible{outline-offset:-6px}
 #front.out{background:transparent;pointer-events:none;transition:background-color .5s}#front.out>:not(canvas){opacity:0;transition:opacity .2s}
 .fr-top{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:18px 28px;pointer-events:none}.fr-top .lang{pointer-events:auto}.fr-top .brand{font-size:1.45rem;margin:0}
-.fr-txt h1{font:500 1em/1 var(--display);margin:0;letter-spacing:-.01em}.fr-txt p{font:400 1.15rem/1.5 var(--sans);color:#C5CBDD;margin:0;max-width:36ch;text-wrap:balance}
-.fr-txt{pointer-events:none}.fr-do{position:absolute;z-index:3;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.fr-do .btn{margin:0;min-width:148px;min-height:54px;font-size:1.4rem;background:#E2C58C;color:#0E1D44;border:2px solid #E2C58C}.fr-do .btn:hover{background:#F3DDB0}.fr-do .btn.ghost{background:var(--night);color:#F3ECDD;border-color:#F3ECDD}.fr-do .btn.ghost:hover{background:#F3ECDD;color:#0E1D44}
 #frLook{font:500 1rem var(--sans);color:#C5CBDD;background:none;border:0;padding:12px 6px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}#frLook:hover{color:#fff}
-.fr-txt{position:absolute;z-index:2;left:max(28px,5vw);bottom:calc(5vh + 84px);font-size:clamp(2.7rem,5.7vw,5.3rem)}.fr-txt h1 span{display:block}.fr-txt p{margin-top:16px;max-width:30ch}.fr-do{left:max(28px,5vw);bottom:5vh}.fr-top .brand{visibility:hidden}
 .fr-r{display:flex;align-items:center;gap:20px;pointer-events:auto}#frIn2{font:600 1.05rem var(--display);color:#F3ECDD;background:none;border:0;padding:12px 4px;cursor:pointer}#frIn2:hover{color:#E2C58C}
 /* before the ride: only the train can be pressed; the buttons come after it */
-#frRide{position:absolute;z-index:4;left:-60px;top:-60px;width:120px;height:120px;padding:0;border:0;border-radius:50%;background:none;color:#0E1D44;cursor:pointer;visibility:hidden;opacity:0;transition:opacity .35s}#frRide.ready{visibility:visible;opacity:1}
-#frRide i{position:absolute;inset:0}
-#frRide i::before,#frRide i::after{content:"";position:absolute;inset:14px;border:2.5px solid #E2C58C;border-radius:50%}#frRide i::after{animation:frping 1.9s ease-out infinite}@keyframes frping{from{transform:scale(1);opacity:.9}to{transform:scale(1.75);opacity:0}}
-#frRide span{position:absolute;left:50%;bottom:126px;transform:translateX(-50%);white-space:nowrap;font:600 1.25rem/1 var(--display);background:#E2C58C;padding:12px 16px;border-radius:5px}#frRide:hover span{background:#F3DDB0}#frRide:hover i::before{border-color:#F3ECDD}
-#frRide:focus-visible{outline:3px solid #F3ECDD}
-#front:not(.aboard) .fr-do{visibility:hidden;opacity:0;transform:translateY(14px)}.fr-do{transition:opacity .45s,transform .45s}.fr-txt{transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .3s}#front:not(.aboard):not(.riding) .fr-txt{transform:translateY(74px)}
-#front.riding .fr-txt,#front.riding .fr-r{opacity:0;pointer-events:none}#front.riding #frRide,#front.aboard #frRide,#front.aboard #frIn2{display:none}
-@media (prefers-reduced-motion:reduce){#frRide i::after{animation:none}.fr-do,.fr-txt{transition:none}}
-@media (max-width:759px){.fr-top{padding:14px 18px;justify-content:flex-end}.fr-top .brand{display:none}.fr-do .btn{flex:1 1 40%;min-width:0}.fr-do #frLook{flex:1 1 100%}
- #front .fr-do{left:20px;right:20px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;gap:10px 12px}
- #front .fr-txt{left:20px;right:20px;text-align:center}#front .fr-txt p{margin-left:auto;margin-right:auto;font-size:1.02rem}
- .fr-txt{bottom:calc(150px + env(safe-area-inset-bottom,0px));font-size:15vw}}
 .dk h3,h1.ptitle,.lead-h{overflow-wrap:break-word}@media (max-width:759px){.dk .cd h3{font-size:1.22rem;hyphens:auto}}
 .lead-p{text-wrap:balance}#ride3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#ride3d canvas:active{cursor:grabbing}
-#ride3d canvas:focus-visible{outline-offset:-64px;border-radius:0}
 /* the slope and the area, above the graph */
-#ride3d{position:relative}.sim-n{position:absolute;left:0;top:0;z-index:1;display:none;pointer-events:none;grid-template-columns:auto auto;gap:0 26px;text-align:left;white-space:nowrap}.sim-n.on{display:grid}.sim-n p{margin:0;min-width:6.2em}.sim-n span{display:block;font:500 .95rem/1.2 var(--sans);color:#C5CBDD}.sim-n b{display:block;font:600 1.9rem/1.15 var(--display);font-variant-numeric:tabular-nums;color:#FF8674}.sim-n p+p b{color:#F2CE86}.sim-n small{grid-column:1/-1;font:500 .9rem/1.8 var(--sans);color:#C5CBDD;transition:opacity .3s}
-#front .sim-n b{font-size:clamp(1.9rem,3vw,2.8rem)}@media (max-width:860px){#ride3d .sim-n b{font-size:1.5rem}#ride3d .sim-n small{line-height:1.4}}
-@media (max-width:860px){#ride3d canvas:focus-visible{outline-offset:-26px}}
 /* ================= PHONES, BOTTOM BAR: Home, Topics, Practice, Formulas and a plus ================= */
 .brand-m{display:flex;align-items:center;font-size:1.3rem;margin:0 auto 0 0;flex:none}
 .dock,.sheet{display:none}
@@ -1271,16 +1251,15 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 }
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
+<link href="wall.css" rel="stylesheet">
 
 </head>
 <body>
-<script>/* the first page shows once per visit, only on the bare address and only without an account (opening.js) */
+<script>/* the first page shows once per visit, only on the bare address and only without an account (wall.js) */
 try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&localStorage.getItem("pc-account")!=="1")document.documentElement.classList.add("fronted")}catch(e){}</script>
 <div id="front">
-  <div class="fr-top"><span class="brand"><span class="mk" aria-hidden="true">∂</span>Professor Calc</span><div class="fr-r"><button id="frIn2" type="button" data-i18n="frLogin"></button><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div></div>
-  <button id="frRide" type="button"><i></i><span data-i18n="frRide"></span></button>
-  <div class="fr-txt"><h1>Professor <span>Calc</span></h1><p data-i18n="frSub"></p></div>
-  <div class="fr-do"><button class="btn" id="frUp" type="button" data-i18n="signUp"></button><button class="btn ghost" id="frIn" type="button" data-i18n="frLogin"></button><button id="frLook" type="button" data-i18n="frLook"></button></div>
+  <div class="fr-top"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div>
+  <div class="fr-low"><h1 id="frWord" aria-label="Professor Calc"></h1><div class="fr-row"><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="wl-white" type="button"></button><button id="frUp" type="button" data-i18n="signUp"></button><button id="frIn" type="button" data-i18n="frLogin"></button></div></div></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
@@ -1450,13 +1429,22 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 
 <main id="top">
   <!-- ================= HOME ================= -->
-  <section class="view hero" data-view="home" id="home">
-    <div class="wrap">
-      <div class="pt-top">
-        <div><h1 class="lead-h" data-i18n="picH">Free AP&nbsp;Calc lessons, mostly pictures.</h1><p class="lead-p" data-i18n="picP">AB and BC, in English and Mongolian. Tap a picture to start.</p><div class="until" id="countdown" role="timer"></div></div>
-        <div id="ride3d"></div>
+  <section class="view" data-view="home" id="home">
+    <h1 class="wl-h" data-i18n="picH">Free AP&nbsp;Calc lessons, mostly pictures.</h1>
+    <canvas id="wallCv" tabindex="0" role="img" data-i18n-aria="picP"></canvas>
+    <header class="wl-top">
+      <a class="wl-brand" href="#home">Professor Calc</a>
+      <p class="wl-note"><span id="wallNote"></span><b id="wallNum" aria-hidden="true"></b></p>
+      <div class="wl-r">
+        <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
+        <button id="wallLog" type="button"></button><button id="wallSign" class="wl-white" type="button"></button>
       </div>
-      <div class="pt" id="homeTopics"></div>
+    </header>
+    <nav class="wl-list" id="wallList" data-i18n-aria="navTopics"></nav>
+    <div class="wl-bot"><div class="wl-l"><button id="wallView" type="button"></button><button id="wallFind" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div><div class="wl-pills"><div id="wallPills" role="group" data-i18n-aria="navTopics"></div></div><button id="wallToday" type="button" aria-haspopup="dialog"></button></div>
+    <div id="today" role="dialog" aria-modal="true" aria-labelledby="todayX" hidden><div class="td-in">
+      <button id="todayX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="until" id="countdown" role="timer"></div>
       <div class="book">
         <div class="panel pg">
           <h2 id="homeHi" class="scribble bk-hi"></h2>
@@ -1465,18 +1453,11 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
         </div>
         <div class="panel pg"><div class="daily" id="dailyCard"></div></div>
       </div>
-      <h2 class="hh" data-i18n="toolsH">Other things in here</h2>
-      <div class="kit">
-        <a href="#formulas"><svg viewBox="0 0 160 104" aria-hidden="true"><text x="80" y="42" text-anchor="middle">∫ u dv =</text><text x="80" y="74" text-anchor="middle">uv − ∫ v du</text></svg><b data-i18n="navFormulas"></b></a>
-        <a href="#graph"><svg viewBox="0 0 160 104" aria-hidden="true"><path class="l2" d="M10 78H150M34 8V94"/><path d="M18 92C40 -30 66 110 92 52S128 20 146 12"/><text x="100" y="92" class="sm">y = f(x)</text></svg><b data-i18n="navGraph"></b></a>
-        <a href="#notes"><svg viewBox="0 0 160 104" aria-hidden="true"><path d="M30 78L118 78L118 22Z"/><path d="M108 78V68H118"/><text x="124" y="54" class="sm">3</text><text x="72" y="96" class="sm">4</text><text x="58" y="44" class="sm hot">5?</text></svg><b data-i18n="nbTitleH"></b></a>
-        <a href="#practice"><svg viewBox="0 0 160 104" aria-hidden="true"><text x="26" y="62">A</text><text x="58" y="62">B</text><text x="90" y="62">C</text><text x="122" y="62">D</text><path class="hot" d="M84 52C84 28 118 26 118 52S86 80 82 48"/></svg><b data-i18n="navPractice"></b></a>
-      </div>
-      <p class="kit-more"><a href="#explore" data-i18n="navExplore"></a><a href="#frp" data-i18n="navFrp"></a><a href="#frq" data-i18n="navFrq"></a><a href="#progress" data-i18n="navProgress"></a></p>
       <div class="panel follow" id="followCard"></div>
+      <div id="homeTopics" hidden></div>
       <p class="home-sig" data-i18n="sig">made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4</p>
       <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits">Limits</a> · <a href="derivatives">Derivatives</a> · <a href="integrals">Integrals</a> · <a href="applications">Applications</a> · <a href="series">Series (BC)</a></span></p>
-    </div>
+    </div></div>
   </section>
 
   <!-- ================= TOPIC PAGE (one template for all topics) ================= -->
@@ -2193,20 +2174,20 @@ function storyText(hash){
 async function drawStory(hash){
   const { art, head, sub } = storyText(hash), W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"), all = head + sub + "Professor Calc.com";
-  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'Science Gothic'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
+  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'PC Display'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
   g.fillStyle = "#070D24"; g.fillRect(0, 0, W, H);
   const grid = (x, y, w, h, n, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = x; i <= x + w; i += n) { g.moveTo(i, y); g.lineTo(i, y + h); } for (let i = y; i <= y + h; i += n) { g.moveTo(x, i); g.lineTo(x + w, i); } g.stroke(); };
   grid(0, 0, W, H, 60, "rgba(201,162,90,.09)");
   // wrap the headline, smaller if it is long
   let size = 104, lines;
   for (; size > 60; size -= 6) {
-    g.font = `600 ${size}px "Science Gothic", sans-serif`; lines = [""];
+    g.font = `600 ${size}px "PC Display", sans-serif`; lines = [""];
     head.split(" ").forEach(w => { const s = (lines[lines.length - 1] + " " + w).trim(); if (g.measureText(s).width > 900 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = s; });
     if (lines.length <= 3) break;
   }
   g.textAlign = "left"; g.fillStyle = "#EFE7D6"; let y = 300 + size;
   lines.forEach(s => { g.fillText(s, 90, y); y += size * 1.06; });
-  g.font = '500 62px "Science Gothic", sans-serif'; g.fillStyle = "#E2C58C"; g.fillText(sub, 90, y + 14);
+  g.font = '500 62px "PC Display", sans-serif'; g.fillStyle = "#E2C58C"; g.fillText(sub, 90, y + 14);
   // the picture in its frame
   const top = Math.max(y + 90, 830);
   g.save(); g.translate(W / 2, top + 290); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 50; g.shadowOffsetY = 24; g.fillStyle = "#0D1637"; g.fillRect(-460, -290, 920, 580); g.shadowColor = "transparent";
@@ -2214,7 +2195,7 @@ async function drawStory(hash){
   if (art) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(art.svg); try { await im.decode(); g.drawImage(im, -460, -276, 920, 552); } catch (e) {} }
   else { g.fillStyle = "#F4604E"; g.textAlign = "center"; g.font = 'italic 400 340px "STIX Two Text", serif'; g.fillText("∂", 0, 120); g.textAlign = "left"; }
   g.restore(); g.strokeStyle = "rgba(165,187,255,.25)"; g.lineWidth = 3; g.strokeRect(-460, -290, 920, 580); g.restore();
-  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "Science Gothic", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
+  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "PC Display", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 async function openStory(hash){
@@ -5377,7 +5358,8 @@ route();
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
 <script src="moving.js"></script>
-<script src="opening.js" onerror="document.documentElement.classList.remove('fronted')"></script>
+<script src="wall-art.js"></script>
+<script src="wall.js"></script>
 
 <script type="module">
 /* =====================================================
