@@ -1,11 +1,13 @@
-<!-- The picture for shared links (share.jpg, 1200 x 630). Copy to the main folder, serve it, take a screenshot. -->
+<!-- The picture for shared links (share.jpg, 1200 x 630), like the start page. Copy to the main folder, serve it, take a screenshot when window.done is 1. -->
 <!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="/fonts/site.css"><style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#04060D;overflow:hidden;position:relative;font-family:"PC Sans";color:#F3ECDD}
-#bg{position:absolute;inset:0;background:radial-gradient(ellipse 800px 520px at 76% 62%,#13245F,#0A1438 48%,transparent 78%)}canvas{position:absolute;inset:0;width:1200px;height:630px}
-.t{position:absolute;left:64px;top:56px}.t img{width:132px;display:block;margin-left:-4px}h1{font-weight:600;font-stretch:122%;font-size:118px;line-height:.92;letter-spacing:-.06em;margin:34px 0 0 -4px;background:linear-gradient(100deg,#6FF0D8,#7FA8FF 50%,#C08BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .12em 0}p{font-weight:500;font-size:40px;line-height:1.25;letter-spacing:-.015em;margin-top:22px}</style>
-<div id=bg></div><canvas width=2400 height=1260></canvas><div class=t><img src="/logo.svg"><h1>Professor<br>Calc</h1><p>AP Calculus AB and BC<br>English and Монгол</p></div>
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 520px at 50% 78%,#13245F,#0A1438 50%,transparent 80%)}canvas{position:absolute;inset:0;width:1200px;height:630px}
+h1{position:absolute;left:50px;top:36px;font:900 162px/.88 "PC Title"}h1 span{display:flex}h1 i{font-style:normal}
+img{position:absolute;left:50%;top:50%;width:600px;height:600px;transform:translate(-50%,-50%);opacity:.07}</style>
+<div id=bg></div><img src="/logo-clear.svg"><canvas width=2400 height=1260></canvas><h1></h1>
 <script src="/scenes.js"></script><script>
-const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),S=[[70,214,186],[78,128,240],[150,92,236]],hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),colors=[...Array(7)].map((_,i)=>{const t=i/6;return hex(t<.5?mix(S[0],S[1],t*2):mix(S[1],S[2],t*2-1))});
-document.fonts.load('600 100px "PC Sans"').then(()=>{S3.start();const c=document.querySelector('canvas'),g=c.getContext('2d');const t=document.createElement('canvas');t.width=2400;t.height=1260;const st={x:1.15,lit:colors.map(()=>1),tall:1.35,colors};
-S3.paint(S3.stage('more','open','#04060D'),t.getContext('2d'),2400,1260,{x:1010,y:130,w:1350,h:1050},st,{flat:true,wide:7.7,tall:3.3*1.35,cy:1.42*1.35,x:.12,y:-.05,now:0});
-g.globalCompositeOperation='source-over';g.drawImage(t,0,0);window.done=1})
+const X=+(new URLSearchParams(location.search).get('x')||.55),colors=['#2546E6','#F3ECDD','#26349A','#F2492F','#0E5C49','#A9C6FF','#F0B93A'],h=document.querySelector('h1');h.innerHTML='Professor Calc'.split(' ').map(w=>`<span>${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join('');
+/* the same rule as title() in home.js: letters above the ball get wide, the line keeps its length */
+const stretch=()=>[...h.children].forEach(w=>{const L=[...w.children],A=[50,100,200].map(k=>{L.forEach(e=>e.style.fontStretch=k+'%');return L.map(e=>e.getBoundingClientRect().width)}),all=A[1].reduce((a,b)=>a+b),wide=(i,k)=>k<100?A[0][i]+(A[1][i]-A[0][i])*(k-50)/50:A[1][i]+(A[2][i]-A[1][i])*(k-100)/100,at=(X+3.5)/7,g=L.map((e,i)=>.42+3.1*Math.exp(-((((i+.5)/L.length-at)/.17)**2))),k=s=>g.map(v=>Math.max(50,Math.min(200,50+s*v)));let a=0,z=400;for(let q=0;q<20;q++){const s=(a+z)/2;k(s).reduce((n,v,i)=>n+wide(i,v),0)>all?z=s:a=s}k(a).forEach((v,i)=>L[i].style.fontStretch=v+'%')});
+Promise.all([document.fonts.load('900 100px "PC Title"','Professor Calc'),document.fonts.load('500 40px "PC Sans"','AМ')]).then(()=>{stretch();S3.start();const g=document.querySelector('canvas').getContext('2d'),t=document.createElement('canvas');t.width=2400;t.height=1260;const on=colors.map((c,i)=>Math.max(0,Math.min(1,X+3.5-i))),T=1;
+S3.paint(S3.stage('more','open','#04060D'),t.getContext('2d'),2400,1260,{x:330,y:400,w:2000,h:850},{x:X,lit:on.map(v=>Math.min(1,v*1.6)),g:on,draw:1,drop:0,roll:1,tall:T,colors},{flat:true,wide:7.7,tall:3.3*T,cy:1.42*T,x:.12,y:-.05,now:0});g.drawImage(t,0,0);window.done=1})
 </script>

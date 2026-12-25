@@ -115,10 +115,10 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <meta property="og:url" content="${url(id, lang)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}share.jpg">
+<meta property="og:image" content="${SITE}share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Professor Calc, AP Calculus AB and BC. The logo next to a 3D curve with colored bars under it.">
+<meta property="og:image:alt" content="Professor Calc in big letters above a red ball rolling on a 3D curve with colored bars under it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070D24">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
