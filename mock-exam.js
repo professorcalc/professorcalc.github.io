@@ -459,11 +459,11 @@ function screen(){
 }
 function partsHtml(p, scoringOn){
   const sc = st.fr[p.id] || {};
-  return `<h3 class="ptitle frp-title">${t("fmQn", { n: p.n })}: ${L(p.t)}</h3><div class="frp-setup"><p>${L(p.setup)}</p>${p.fig ? p.fig() : ""}</div>
-    <div class="frp-parts">${p.parts.map((pt, i) => `<div class="frp-part"><div class="frp-q"><span class="frp-letter">(${"abcd"[i]})</span><div>${L(pt.q)}${scoringOn ? ` <span class="frp-pts">${t("frpPts", { n: pt.rub.length })}</span>` : ""}</div></div>
-      ${scoringOn ? `<div class="frp-sol"><p class="eyebrow">${t("frpSolution")}</p>${pt.sol.map(l => `<div class="m">${fx(L(l))}</div>`).join("")}
+  return `<h3 class="ptitle frp-title">${t("fmQn", { n: p.n })}: ${L(p.t)}</h3><div class="frp-setup"><p>${L(p.setup)}${scoringOn ? mnBtn([p.t, p.setup]) : ""}</p>${p.fig ? p.fig() : ""}</div>
+    <div class="frp-parts">${p.parts.map((pt, i) => `<div class="frp-part"><div class="frp-q"><span class="frp-letter">(${"abcd"[i]})</span><div>${L(pt.q)}${scoringOn ? ` <span class="frp-pts">${t("frpPts", { n: pt.rub.length })}</span>${mnBtn(pt.q)}` : ""}</div></div>
+      ${scoringOn ? `<div class="frp-sol"><p class="eyebrow">${t("frpSolution")}</p>${pt.sol.map(l => `<div class="m">${fx(L(l))}</div>`).join("")}${mnBtn(pt.sol, fx)}
         <p class="eyebrow" style="margin-top:12px">${t("frpScore")}</p>
-        ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-i="${i}" data-j="${j}" ${(sc[i] || [])[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+        ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-i="${i}" data-j="${j}" ${(sc[i] || [])[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}${mnBtn(pt.rub.map(r => r[1]), fx)}</div>` : ""}</div>`).join("")}</div>`;
 }
 function scoring(){
   const list = frFor(st.ex), p = list[scoreAt], last = scoreAt === list.length - 1;

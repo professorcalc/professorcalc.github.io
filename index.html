@@ -1254,7 +1254,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css" rel="stylesheet">
-<link href="quiet.css?v=17" rel="stylesheet">
+<link href="quiet.css?v=18" rel="stylesheet">
 
 </head>
 <body>
@@ -1264,7 +1264,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
   <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
   <dl id="frNum"></dl>
-  <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
@@ -1288,7 +1287,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <div class="gate-card panel">
     <div class="gate-top">
       <div class="brand" aria-hidden="true"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</div>
-      <div class="gate-top-r"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div><button class="gate-x" id="gateClose" type="button" aria-label="Close">×</button></div>
+      <div class="gate-top-r"><button class="gate-x" id="gateClose" type="button" aria-label="Close">×</button></div>
     </div>
     <p class="gate-why" id="gateWhy" hidden></p>
     <div id="gateLoading" hidden><p data-i18n="loading">Loading…</p></div>
@@ -1428,12 +1427,12 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <a class="brand brand-m" href="#home"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</a>
   <button class="find" id="findBtn" type="button" data-i18n-aria="findB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-i18n="findB">Search</span><kbd>/</kbd></button>
   <button class="fab" id="fbOpen" type="button" data-i18n="feedback">Feedback</button>
-  <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
   <button class="signin-btn" id="signInTop" type="button" hidden><span class="sl-long" data-i18n="saveProgress">Save my progress</span><span class="sl-short" data-i18n="signUpShort">Sign up</span></button>
   <div class="account" id="account" hidden><span class="who" id="who"></span><button id="signOutBtn" type="button" data-i18n="signOut">Sign out</button></div>
 </div>
 
 <main id="top">
+  <div class="mn-note" id="mnNote" lang="mn" role="status" hidden><p>Сайт одоо англи хэл дээр байна. Ойлгохгүй зүйл таарвал хажууд нь байгаа <b>МН</b> товчийг дарж тэр хэсгийг монголоор уншаарай.</p><button type="button">Ойлголоо</button></div>
   <!-- ================= HOME ================= -->
   <section class="view" data-view="home" id="home">
     <header class="hm-top">
@@ -1441,7 +1440,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <div class="hm-r">
         <button id="homeFind" class="q-btn dim" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
         <button id="homeToday" class="q-btn dim" type="button" aria-haspopup="dialog"></button>
-        <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
         <button id="homeLog" class="q-btn dim" type="button"></button><button id="homeSign" class="q-btn" type="button"></button>
       </div>
     </header>
@@ -1762,7 +1760,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <button type="button" class="ex-tool" id="exScratch"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span data-i18n="exScratchL">Scratch</span></button>
       <button type="button" class="ex-tool" id="exRef"><span class="xsq">x<sup>2</sup></span><span data-i18n="exRefL">Reference</span></button>
       <div class="ex-more"><button type="button" class="ex-tool" id="exMore"><span class="dots">⋮</span><span data-i18n="exMoreL">More</span></button>
-        <div class="ex-menu" id="exMenu" hidden><button type="button" id="exLang">EN / МН</button><button type="button" id="exReport" data-rp="ex" data-i18n="rpBtn">Report a mistake</button><button type="button" id="exExit" data-i18n="exExitL">Exit test</button></div></div>
+        <div class="ex-menu" id="exMenu" hidden><button type="button" id="exReport" data-rp="ex" data-i18n="rpBtn">Report a mistake</button><button type="button" id="exExit" data-i18n="exExitL">Exit test</button></div></div>
     </div>
   </header>
   <div class="ex-body" id="exBody"></div>
@@ -2126,12 +2124,24 @@ mn: {
   footer:"Би алдаа гаргаж болзошгүй тул багш болон College Board-ын хөтөлбөртэй тулгаж шалгаарай."
 }};
 
-let lang = (() => {
-  try { const s = localStorage.getItem("tangent-lang"); if (s === "en" || s === "mn") return s; } catch (e) {}
-  return (navigator.language || "").toLowerCase().startsWith("mn") ? "mn" : "en";
-})();
+const lang = "en"; // the page is in English; mnBtn() below gives the Mongolian of one piece at a time
 const t = (k, v = {}) => { let s = STR[lang][k] ?? STR.en[k] ?? k; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 const L = o => o == null ? "" : typeof o === "string" ? o : (o[lang] ?? o.en);
+/* The small МН button. mnBtn([a, b]) goes right after the English and opens the Mongolian of those texts under it.
+   Texts without Mongolian words (plain math) get no button. */
+const mnOpen = new Set(), mnText = o => o && typeof o === "object" && /[\u0400-\u04ff]/.test(o.mn) ? o.mn : "";
+const mnBtn = (list, format = x => x) => {
+  const lines = (Array.isArray(list) ? list : [list]).map(mnText).filter(Boolean); if (!lines.length) return "";
+  const key = lines.join("|").replace(/["&<>]/g, ""), on = mnOpen.has(key);
+  return ` <button type="button" class="mn-b" data-mn="${key}" aria-expanded="${on}" aria-label="In Mongolian" title="In Mongolian">МН</button><span class="mn-t" lang="mn"${on ? "" : " hidden"}>${lines.map(x => `<span>${format(x)}</span>`).join("")}</span>`;
+};
+// a question with its answers: the answers are listed too when they have words in them
+const mnQuestion = (q, opts) => mnBtn([q, ...opts.map((o, i) => mnText(o) && { mn: `<b>${"ABCD"[i]}</b> ${o.mn}` })]);
+document.addEventListener("click", ev => {
+  const b = ev.target.closest && ev.target.closest(".mn-b"); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation(); // the button often sits on a card or label that can be pressed itself
+  const on = b.nextElementSibling.hidden; b.nextElementSibling.hidden = !on; b.setAttribute("aria-expanded", on); mnOpen[on ? "add" : "delete"](b.dataset.mn);
+}, true);
 const rpBtn = (kind, key = "") => `<button type="button" class="rp" data-rp="${kind}" data-rp-key="${key}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.5 3 4.5H5"/></svg>${t("rpBtn")}</button>`;
 window.TG = { t, L, lang: () => lang, onLang: [], persist: null, sendFeedback: null };
 
@@ -2411,9 +2421,10 @@ function renderTabs(){
 function setLvl(x){ lvl = x; document.querySelectorAll("[data-lvl]").forEach(o => o.setAttribute("aria-pressed", o.dataset.lvl === x)); }
 const bcTag = r => r[1] === "BC" ? '<span class="tag">BC</span>' : "";
 const F_COLOR = ["blue", "cream", "red", "night", "gold", "sky", "pine"]; // seven colours in turn, so neighbours never match
+const mnFormula = r => mnBtn([r[2], r[3], r[4]], fx);
 function formulaCard(r){
   const i = F.indexOf(r), ls = F_LESSON[i];
-  return `<article class="fw ${F_BIG.has(i) ? "big" : ""}" data-f="${i}" data-c="${F_COLOR[i % 7]}" tabindex="0"><i class="q-lit"></i><h3>${L(r[2])}${bcTag(r)}</h3><div class="fw-pic"></div><div class="fw-in"><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
+  return `<article class="fw ${F_BIG.has(i) ? "big" : ""}" data-f="${i}" data-c="${F_COLOR[i % 7]}" tabindex="0"><i class="q-lit"></i><h3>${L(r[2])}${bcTag(r)}</h3><div class="fw-pic"></div><div class="fw-in"><div class="math">${twoLines(r)}</div><p>${fx(L(r[4]))}${mnFormula(r)}</p>${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
 }
 document.addEventListener("click", ev => { const a = ev.target.closest(".fw [data-l]"); if (!a || !window.openLesson) return; ev.preventDefault(); const ls = F_LESSON[+a.dataset.l]; openLesson(ls.tp, ls.i); });
 function renderSheet(){
@@ -2448,7 +2459,7 @@ window.addEventListener("resize", () => { if (currentView === "formulas") fillWa
 function dealRound(){ const list = F.filter(r => r[0] === fsTopic && inLevel(r)); fsCards = { left: shuffle(list), n: list.length, open: false }; }
 function renderCards(){
   const sheet = document.getElementById("sheet"), S = fsCards, r = S.left[0], under = '<i class="pr-under"></i>'.repeat(Math.min(3, Math.max(0, S.left.length - 1)));
-  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel" ${r ? `data-c="${F_COLOR[F.indexOf(r) % 7]}"` : ""}>${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="fw-pic"></div><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
+  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel" ${r ? `data-c="${F_COLOR[F.indexOf(r) % 7]}"` : ""}>${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="fw-pic"></div><div class="math">${twoLines(r)}</div><p>${fx(L(r[4]))}${mnFormula(r)}</p>` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}${mnBtn(r[2])}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
     <div class="fc-btns">${!r ? `<button class="btn" type="button" data-c="re">${t("fsRe")}</button>` : S.open ? `<button class="btn ghost" type="button" data-c="no">${t("fsNo")}</button><button class="btn" type="button" data-c="yes">${t("fsYes")}</button>` : `<button class="btn" type="button" data-c="flip">${t("fsFlip")}</button>`}</div>
     <p class="fc-left" role="status">${r ? t("fsLeft", { a: S.n - S.left.length, n: S.n }) : ""}</p></div>`;
   if (r && S.open && window.formulaDraw) formulaDraw(sheet.querySelector(".fw-pic"), F.indexOf(r));
@@ -3168,7 +3179,7 @@ function renderQ(){
   const right = isExam() ? (qMode === "mock" ? `<span class="mockclock">${t("timeLeft")}: <b id="mockClock">${fmtClock(Math.max(0, Math.round((mockEnd - Date.now()) / 1000)))}</b></span>` : `<span>${t("answeredOf", { a: answered, n: round.length })}</span>`) : `<span>${t("score", { s: qScore })}</span>`;
   quiz.innerHTML = `<p class="qmeta"><span>${t("qOf", { i: qi + 1, n: round.length })} <span class="dtag d${it.d}">${t(["", "dEasy", "dMed", "dHard"][it.d])}</span></span>${right}</p>
     <div class="progress"><i style="width:${(isExam() ? answered : qi) / round.length * 100}%"></i></div>
-    <p class="qtext">${L(it.q)}</p>
+    <div class="qtext">${L(it.q)}${isExam() ? "" : mnQuestion(it.q, it.o)}</div>
     <div class="opts">${it.o.map((o, i) => `<button class="opt ${isExam() && answers[qi] === i ? "sel" : ""}" data-i="${i}" ${isExam() ? `aria-pressed="${answers[qi] === i}"` : ""}>${L(o)}</button>`).join("")}</div>
     <div id="fb"></div>`;
   if (isExam()) {
@@ -3182,7 +3193,7 @@ function renderQ(){
   const showResult = () => {
     const ok = qPick === it.a;
     quiz.querySelectorAll(".opt").forEach((o, i) => { o.disabled = true; if (i === it.a) o.classList.add("right"); else if (i === qPick) o.classList.add("wrong"); });
-    document.getElementById("fb").innerHTML = `<p class="feedback"><b>${ok ? t("correct") : t("notQuite")}</b> ${fx(L(it.e))}</p>
+    document.getElementById("fb").innerHTML = `<p class="feedback"><b>${ok ? t("correct") : t("notQuite")}</b> ${fx(L(it.e))}${mnBtn(it.e, fx)}</p>
       <button class="btn" id="next">${qi === round.length - 1 ? t("results") : t("next")}</button>`;
     document.getElementById("next").onclick = () => { qi++; qPick = null; renderQ(); };
   };
@@ -3252,7 +3263,7 @@ function renderExam(){
         ${exReview ? `<span class="ex-revtag ${picked === it.a ? "ok" : "no"}">${picked === null ? t("noAns") : picked === it.a ? t("revRight") : t("revWrong")} · ${fmtDur(exTime[qi])}</span>` : ""}
         <button type="button" class="ex-abc ${exElimMode ? "on" : ""}" id="exAbc" ${exReview ? "hidden" : ""} aria-pressed="${exElimMode}" title="${t("exElim")}"><span>ABC</span></button>
       </div>
-      <div class="ex-q">${L(it.q)}</div>
+      <div class="ex-q">${L(it.q)}${isExam() && !exReview ? "" : mnQuestion(it.q, it.o)}</div>
       <div class="ex-opts">${it.o.map((o, i) => {
         let cls = "ex-opt";
         if (picked === i) cls += " sel";
@@ -3261,7 +3272,7 @@ function renderExam(){
         if (el.has(i)) cls += " crossed";
         return `<div class="ex-row"><button type="button" class="${cls}" data-i="${i}" ${locked ? "disabled" : ""}><span class="ex-letter">${"ABCD"[i]}</span><span class="ex-otext">${L(o)}</span></button>${exElimMode && !locked ? `<button type="button" class="ex-x ${el.has(i) ? "on" : ""}" data-x="${i}" aria-label="${t("exElim")} ${"ABCD"[i]}"><span>${"ABCD"[i]}</span></button>` : ""}</div>`;
       }).join("")}</div>
-      ${locked ? `<p class="feedback"><b>${picked === null ? t("noAns") + "." : picked === it.a ? t("correct") : t("notQuite")}</b> ${fx(L(it.e))}</p>` : ""}
+      ${locked ? `<p class="feedback"><b>${picked === null ? t("noAns") + "." : picked === it.a ? t("correct") : t("notQuite")}</b> ${fx(L(it.e))}${mnBtn(it.e, fx)}</p>` : ""}
       ${isExam() && !exReview ? "" : rpBtn("ex")}
     </div>`;
   if (!exReview) exEl("exMark").onclick = () => { exMarked.has(qi) ? exMarked.delete(qi) : exMarked.add(qi); renderExam(); };
@@ -3332,7 +3343,6 @@ function closeRef(){ refEl().hidden = true; document.body.classList.remove("ref-
     if (!confirm(t("exConfirmExit"))) return;
     clearInterval(mockTimer); mockTimer = null; exitExam(); qState = "setup"; renderQ();
   };
-  exEl("exLang").onclick = () => { exEl("exMenu").hidden = true; lang = lang === "en" ? "mn" : "en"; try { localStorage.setItem("tangent-lang", lang); } catch (err) {} applyLang(); };
   exEl("exCalc").onclick = () => { if (document.getElementById("calcDrawer").hidden) { closeRef(); closeScratch(); openCalc(); } else closeCalc(); };
   exEl("exRef").onclick = () => { if (refEl().hidden) { if (typeof closeCalc === "function") closeCalc(); closeScratch(); openRef(); } else closeRef(); };
   exEl("refClose").onclick = closeRef;
@@ -3675,9 +3685,9 @@ function renderWorked(topic){
   (WX[topic] || []).forEach((ex, idx) => {
     const key = topic + idx, shown = wxShown[key] || 0;
     const card = document.createElement("div"); card.className = "panel wx";
-    card.innerHTML = `<p class="eyebrow">${t("wxEx", { i: idx + 1 })}</p><div class="wx-q">${L(ex.q)}</div>
+    card.innerHTML = `<p class="eyebrow">${t("wxEx", { i: idx + 1 })}</p><div class="wx-q">${L(ex.q)}${mnBtn(ex.q)}</div>
       <p class="psub" ${shown ? "hidden" : ""}>${t("wxTry")}</p>
-      <ol class="wx-steps">${ex.s.map((st, i) => `<li ${i < shown ? "" : "hidden"}><div class="m">${L(st[0])}</div><div class="n">${fx(L(st[1]))}</div></li>`).join("")}</ol>
+      <ol class="wx-steps">${ex.s.map((st, i) => `<li ${i < shown ? "" : "hidden"}><div class="m">${L(st[0])}</div><div class="n">${fx(L(st[1]))}${mnBtn(st[1], fx)}</div></li>`).join("")}</ol>
       <div class="navrow" style="max-width:460px">${shown < ex.s.length
         ? `<button class="btn" type="button" data-act="next">${t("wxNext")} (${shown + 1}/${ex.s.length})</button><button class="btn ghost" type="button" data-act="all">${t("wxAll")}</button>`
         : `<button class="btn ghost" type="button" data-act="reset">${t("wxReset")}</button>`}</div>${rpBtn("wx", topic + ":" + idx)}`;
@@ -4707,17 +4717,17 @@ function renderFrp(){
       const key = p.id + i, open = frpOpen[key] || {};
       const checks = sc[i] || [];
       return `<div class="frp-part" data-i="${i}">
-        <div class="frp-q"><span class="frp-letter">(${"abcde"[i]})</span><div>${L(pt.q)} <span class="frp-pts">${t("frpPts", { n: pt.pts })}</span></div></div>
+        <div class="frp-q"><span class="frp-letter">(${"abcde"[i]})</span><div>${L(pt.q)} <span class="frp-pts">${t("frpPts", { n: pt.pts })}</span>${mnBtn(pt.q)}</div></div>
         <div class="frp-btns"><button class="btn-sm" type="button" data-act="hint">${open.hint ? t("frpHideHint") : t("frpHint")}</button><button class="btn-sm" type="button" data-act="sol">${open.sol ? t("frpHideSol") : t("frpSol")}</button></div>
-        ${open.hint ? `<p class="frp-hint">${fx(L(pt.hint))}</p>` : ""}
-        ${open.sol ? `<div class="frp-sol"><p class="eyebrow">${t("frpSolution")}</p>${pt.sol.map(l => `<div class="m">${fx(L(l))}</div>`).join("")}
+        ${open.hint ? `<p class="frp-hint">${fx(L(pt.hint))}${mnBtn(pt.hint, fx)}</p>` : ""}
+        ${open.sol ? `<div class="frp-sol"><p class="eyebrow">${t("frpSolution")}</p>${pt.sol.map(l => `<div class="m">${fx(L(l))}</div>`).join("")}${mnBtn(pt.sol, fx)}
           <p class="eyebrow" style="margin-top:12px">${t("frpScore")}</p>
-          ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-j="${j}" ${checks[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}</div>` : ""}
+          ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-j="${j}" ${checks[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}${mnBtn(pt.rub.map(r => r[1]), fx)}</div>` : ""}
       </div>`;
     }).join("")}</div>
     <div class="frp-total"><span>${t("frpYour")}</span><b>${frpTotal(p)} / 9</b><button class="btn-sm" type="button" id="frpReset">${t("frpReset")}</button></div>${rpBtn("frp")}`;
   body.querySelector(".frp-title").textContent = L(p.t);
-  body.querySelector(".frp-setup p").innerHTML = L(p.setup);
+  body.querySelector(".frp-setup p").innerHTML = L(p.setup) + mnBtn([p.t, p.setup]);
   body.querySelectorAll(".frp-part").forEach(el => {
     const i = +el.dataset.i, key = p.id + i;
     el.querySelectorAll("[data-act]").forEach(btn => btn.onclick = () => { frpOpen[key] = frpOpen[key] || {}; frpOpen[key][btn.dataset.act] = !frpOpen[key][btn.dataset.act]; renderFrp(); });
@@ -4908,9 +4918,9 @@ function renderDaily(){
   const done = daily && daily.date === k && daily.id === q.id ? daily.pick : null;
   const s = streak();
   box.innerHTML = `<div class="daily-head"><p class="eyebrow">${t("dailyT")}</p><div class="chips daily-exam" role="group" aria-label="${t("qsExam")}">${["AB", "BC"].map(x => `<button type="button" class="chip sans" data-exam="${x}" aria-pressed="${x === lv}">${x}</button>`).join("")}</div><span class="streak ${s ? "" : "zero"}">${s ? "🔥 " + t("streakN", { n: s }) : t("streak0")}</span></div>
-    <div class="daily-q">${L(q.q)}</div>
+    <div class="daily-q">${L(q.q)}${mnQuestion(q.q, q.o)}</div>
     <div class="daily-opts">${q.o.map((o, i) => `<button type="button" class="opt ${done !== null ? (i === q.a ? "right" : i === done ? "wrong" : "") : ""}" data-i="${i}" ${done !== null ? "disabled" : ""}>${L(o)}</button>`).join("")}</div>
-    ${done !== null ? `<p class="feedback"><b>${done === q.a ? t("correct") : t("notQuite")}</b> ${fx(L(q.e))}</p><p class="daily-next">${t("dailyBack")}</p>` : ""}
+    ${done !== null ? `<p class="feedback"><b>${done === q.a ? t("correct") : t("notQuite")}</b> ${fx(L(q.e))}${mnBtn(q.e, fx)}</p><p class="daily-next">${t("dailyBack")}</p>` : ""}
     ${rpBtn("daily")}
     ${done !== null && !TG.signedIn ? `<p class="daily-save">${t("dailySave")} <button type="button" id="dailySaveBtn">${t("dailySaveB")}</button></p>` : ""}
     <div class="sharebar" id="dailyShare"></div>`;
@@ -5425,7 +5435,6 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-  document.querySelectorAll(".langbtn").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.lang === lang));
   renderTabs(); renderSheet(); renderChipsAll(); renderCountdown(); renderQ(); renderFrq(); renderProgress(); renderNav(); renderHome();
   if (TOPICS.includes(currentView)) renderTopic(currentView);
   if (typeof gRenderList === "function") { gRenderList(); gRenderSliders(); }
@@ -5437,17 +5446,14 @@ function applyLang(){
   redraw();
   TG.onLang.forEach(fn => fn());
 }
-document.querySelectorAll(".langbtn").forEach(btn => btn.addEventListener("click", () => {
-  lang = btn.dataset.lang;
-  try { localStorage.setItem("tangent-lang", lang); } catch (err) {}
-  applyLang();
-}));
 let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(redraw, 80); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 applyLang();
 route();
+/* students who used the site in Mongolian, or came from a Mongolian topic page, are told once where the Mongolian is */
+try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.getElementById("mnNote"); n.hidden = false; n.querySelector("button").onclick = () => { n.remove(); localStorage.removeItem("tangent-lang"); }; } } catch (e) {}
 </script>
 
 <script src="lib/gsap.min.js"></script>
@@ -5456,8 +5462,8 @@ route();
 <script src="scenes.js"></script>
 <script src="alt.js"></script>
 <script src="pictures.js"></script>
-<script src="lesson.js?v=2"></script>
-<script src="moving.js?v=16"></script>
+<script src="lesson.js?v=3"></script>
+<script src="moving.js?v=17"></script>
 <script src="home.js?v=2"></script>
 
 <script type="module">

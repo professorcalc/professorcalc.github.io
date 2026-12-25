@@ -4,7 +4,7 @@
 (() => {
 if (!window.gsap || !window.ScrollTrigger || !window.DrawSVGPlugin) return;
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
-const tr = (en, mn) => L(N(en, mn));
+const tr = (en, mn) => L(N(en, mn)), trMn = (en, mn) => en + mnBtn(N(en, mn)); // trMn: with the МН button
 
 /* ================= DRAWING KIT ================= */
 const CALM = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -174,16 +174,16 @@ const ASKS = {
   ask(N("Zoom in far enough and a smooth curve looks straight.", "Хангалттай томруулбал гөлгөр муруй шулуун мэт харагдана."),
    N("The tangent to y = √x at x = 4 has slope 1/4. What does it give for √4.1?", "y = √x-ийн x = 4 дээрх шүргэгчийн налалт 1/4. Түүгээр √4.1-ийг ойролцоолбол хэд вэ?"), ["2.025", "2.1", "2.25"], 0,
    N("Start at 2 and add 0.1 · 1/4. The true value is about 2.0248.", "2 дээр 0.1 · 1/4-ийг нэмнэ. Жинхэнэ утга нь ойролцоогоор 2.0248.")),
-  ask(N("Your average speed always shows up on the speedometer.", "Дундаж хурд чинь хурд хэмжигч дээр заавал нэг удаа гардаг."),
-   N("You drive 100 km in 2 hours. Which speed must you have hit at some moment?", "Чи 2 цагт 100 км явсан. Аль хурдыг ямар нэг агшинд заавал хүрсэн байх вэ?"), [N("50 km/h", "50 км/ц"), N("100 km/h", "100 км/ц"), N("200 km/h", "200 км/ц")], 0,
-   N("The average was 50 km/h, and the Mean Value Theorem says you hit it at least once.", "Дундаж нь 50 км/ц байсан. Дундаж утгын теоремоор чи яг ийм хурдтай ядаж нэг удаа явсан.")),
+  ask(N("Your average speed always shows up on the speedometer.", "Дундаж хурд тань хурд хэмжигч дээр заавал нэг удаа гардаг."),
+   N("You drive 100 km in 2 hours. Which speed must you have hit at some moment?", "Та 2 цагт 100 км явсан. Аль хурдыг ямар нэг агшинд заавал хүрсэн байх вэ?"), [N("50 km/h", "50 км/ц"), N("100 km/h", "100 км/ц"), N("200 km/h", "200 км/ц")], 0,
+   N("The average was 50 km/h, and the Mean Value Theorem says you hit it at least once.", "Дундаж нь 50 км/ц байсан. Дундаж утгын теоремоор та яг ийм хурдтай ядаж нэг удаа явсан.")),
   ask(N("A curve can frown and then smile.", "Муруй эхлээд гуниглаж, дараа нь инээмсэглэж чадна."),
    N("f″ changes from negative to positive at a point on the graph. What is that point called?", "Графикийн нэг цэг дээр f″ сөргөөс эерэг болж байна. Энэ цэгийг юу гэдэг вэ?"), [N("A maximum", "Максимум"), N("An inflection point", "Гулзайлтын цэг"), N("A hole", "Нүх")], 1,
    N("The curve switches from concave down to concave up there.", "Тэнд муруй доошоо гүдгэрээс дээшээ гүдгэр болж солигдоно.")),
   ask(N("What is the biggest yard you can fence?", "Хамгийн том хашааг хэрхэн барих вэ?"),
-   N("You have 40 m of fence for a rectangular yard. Which width gives the most area?", "Чамд тэгш өнцөгт хашаа барих 40 м материал бий. Ямар өргөнтэй бол талбай хамгийн их вэ?"), [N("5 m", "5 м"), N("10 m", "10 м"), N("15 m", "15 м")], 1,
+   N("You have 40 m of fence for a rectangular yard. Which width gives the most area?", "Танд тэгш өнцөгт хашаа барих 40 м материал бий. Ямар өргөнтэй бол талбай хамгийн их вэ?"), [N("5 m", "5 м"), N("10 m", "10 м"), N("15 m", "15 м")], 1,
    N("The area is x(20 − x). Its derivative 20 − 2x is 0 at x = 10.", "Талбай нь x(20 − x). Уламжлал 20 − 2x нь x = 10 дээр 0 болно.")),
-  ask(N("A slope field shows the way. You follow it.", "Налалтын талбар замыг заана. Чи дагаад явна."),
+  ask(N("A slope field shows the way. You follow it.", "Налалтын талбар замыг заана. Та дагаад явна."),
    N("If y′ = y and y is positive, what happens as y gets bigger?", "y′ = y бөгөөд y эерэг бол y ихсэхэд юу болох вэ?"), [N("It grows faster", "Улам хурдан өснө"), N("It grows slower", "Удаан өснө"), N("It stops growing", "Өсөхөө болино")], 0,
    N("The slope equals y itself, so a bigger y means a steeper graph.", "Налалт нь y-тэй өөртэй нь тэнцүү тул y их байх тусам график эгц болно.")),
   ask(N("Spin an outline and you get a solid.", "Хүрээг эргүүлэхэд биет үүснэ."),
@@ -214,7 +214,7 @@ const ASKS = {
    N("Each piece fills half of what is left of the square.", "Хэсэг бүр квадратын үлдсэн хэсгийн талыг дүүргэнэ.")),
   ask(N("Getting smaller is not enough. The terms must shrink fast.", "Багасах нь хангалтгүй. Гишүүд нь хурдан багасах ёстой."),
    N("Does 1 + 1/2 + 1/3 + 1/4 + … add up to a finite number?", "1 + 1/2 + 1/3 + 1/4 + … нийлбэр төгсгөлөг тоо мөн үү?"), [N("Yes", "Тийм"), N("No", "Үгүй")], 1,
-   N("The terms shrink too slowly, so the sum passes any number you choose.", "Гишүүд хэт удаан багасах тул нийлбэр чиний сонгосон ямар ч тооноос давна.")),
+   N("The terms shrink too slowly, so the sum passes any number you choose.", "Гишүүд хэт удаан багасах тул нийлбэр таны сонгосон ямар ч тооноос давна.")),
   ask(N("A few simple powers can copy a sine wave.", "Хэдхэн энгийн зэрэг синус долгионыг дуурайж чадна."),
    N("Near 0, eˣ is close to 1 + x + x²/2. What does that give for x = 0.1?", "0-ийн ойролцоо eˣ нь 1 + x + x²/2-той ойролцоо. x = 0.1 үед энэ нь хэд вэ?"), ["1.01", "1.1", "1.105"], 2,
    N("1 + 0.1 + 0.005 = 1.105. The true value is about 1.10517.", "1 + 0.1 + 0.005 = 1.105. Жинхэнэ утга нь ойролцоогоор 1.10517.")),
@@ -263,10 +263,10 @@ function secantStage(svg){
 }
 figureIn("derivatives", 0, f => {
   f.innerHTML = `<div class="scr"><div class="stage"><svg class="gr" role="img" aria-label="${tr("The line through two points on y = x squared turns into the tangent line as the second point slides in", "y = x² муруйн хоёр цэгийг дайрсан шулуун, хоёр дахь цэг ойртоход шүргэгч болно")}"></svg><div class="val"><span>h = <b class="vh"></b></span><span>${tr("slope", "налалт")} = <b class="vs hot"></b></span></div></div><div class="sts">
-   <div class="st"><h5>${tr("Two points on a curve", "Муруй дээрх хоёр цэг")}</h5><p class="cap">${tr("Fix one point at x = 1. Put a second point a distance h to the right.", "Нэг цэгийг x = 1 дээр тогтоо. Хоёр дахь цэгийг баруун тийш h зайд тавь.")}</p></div>
-   <div class="st"><h5>${tr("A line through both", "Хоёуланг нь дайрах шулуун")}</h5><p class="cap">${tr("Its slope is rise over run.", "Налалт нь өсөлтийг гүйлтэд хуваасантай тэнцүү.")}</p><p class="big">${FR2("f(1 + h) − f(1)", "h")}</p></div>
-   <div class="st"><h5>${tr("Now shrink h", "Одоо h-г багасга")}</h5><p class="cap">${tr("Keep scrolling. The second point slides in and the slope settles down.", "Цааш гүйлгэ. Хоёр дахь цэг ойртож, налалт тогтоно.")}</p></div>
-   <div class="st"><h5>${tr("At h = 0 you get the derivative", "h = 0 үед уламжлал гарна")}</h5><p class="cap">${tr("The line only touches the curve. Its slope is the derivative at x = 1.", "Шулуун муруйг зөвхөн шүргэнэ. Налалт нь x = 1 дээрх уламжлал.")}</p><p class="big hot">f′(1) = 2</p></div></div></div>`;
+   <div class="st"><h5>${tr("Two points on a curve", "Муруй дээрх хоёр цэг")}</h5><p class="cap">${trMn("Fix one point at x = 1. Put a second point a distance h to the right.", "Нэг цэгийг x = 1 дээр тогтоо. Хоёр дахь цэгийг баруун тийш h зайд тавь.")}</p></div>
+   <div class="st"><h5>${tr("A line through both", "Хоёуланг нь дайрах шулуун")}</h5><p class="cap">${trMn("Its slope is rise over run.", "Налалт нь өсөлтийг гүйлтэд хуваасантай тэнцүү.")}</p><p class="big">${FR2("f(1 + h) − f(1)", "h")}</p></div>
+   <div class="st"><h5>${tr("Now shrink h", "Одоо h-г багасга")}</h5><p class="cap">${trMn("Keep scrolling. The second point slides in and the slope settles down.", "Цааш гүйлгэ. Хоёр дахь цэг ойртож, налалт тогтоно.")}</p></div>
+   <div class="st"><h5>${tr("At h = 0 you get the derivative", "h = 0 үед уламжлал гарна")}</h5><p class="cap">${trMn("The line only touches the curve. Its slope is the derivative at x = 1.", "Шулуун муруйг зөвхөн шүргэнэ. Налалт нь x = 1 дээрх уламжлал.")}</p><p class="big hot">f′(1) = 2</p></div></div></div>`;
   const set = secantStage(f.querySelector("svg")), s = { h: 2, line: 0, tri: 0 }, vh = f.querySelector(".vh"), vs = f.querySelector(".vs"), st = [...f.querySelectorAll(".st")];
   const show = () => { set(s); vh.textContent = num(s.h); vs.textContent = s.line > .5 ? num(2 + s.h) : "?"; }; show();
   const tl = gsap.timeline({ onUpdate: show, defaults: { ease: "none" }, scrollTrigger: { trigger: f.querySelector(".sts"), start: () => innerWidth > 760 ? "top 25%" : "top 62%", end: "bottom 88%", scrub: CALM ? true : .4 } });
@@ -279,12 +279,12 @@ figureIn("derivatives", 0, f => {
    <div class="fbar"><button type="button" class="bk">${tr("Back", "Буцах")}</button><button type="button" class="pri nx">${tr("Next", "Дараах")}</button><button type="button" class="pl">${tr("Play all", "Бүгдийг тоглуулах")}</button><span class="pos"></span></div>`;
   const F = (a, b, c) => `<p class="big">${FR2(a, b)} = <span class="hot">${c}</span></p>`;
   const STEPS = [
-    { h: 2, line: 0, tri: 0, t: tr("Pick two points", "Хоёр цэг сонго"), c: tr("One sits at x = 1. The other is h = 2 to the right, at x = 3.", "Нэг нь x = 1 дээр. Нөгөө нь баруун тийш h = 2 зайд, x = 3 дээр."), m: `<p class="big">f(1) = 1, &nbsp;f(3) = 9</p>` },
-    { h: 2, line: 1, tri: 1, t: tr("Find the slope between them", "Хоорондох налалтыг ол"), c: tr("The curve rises 8 while x runs 2.", "x 2-оор нэмэгдэхэд муруй 8-аар өснө."), m: F("9 − 1", "2", "4") },
-    { h: 1, line: 1, tri: 1, t: tr("Move closer: h = 1", "Ойртуул: h = 1"), c: tr("A shorter run gives a better match to the curve at x = 1.", "Зай богиносох тусам x = 1 дээрх муруйд илүү таарна."), m: F("4 − 1", "1", "3") },
-    { h: .25, line: 1, tri: 1, t: tr("Closer again: h = 0.25", "Дахин ойртуул: h = 0.25"), c: tr("For any h, the slope simplifies to 2 + h.", "Ямар ч h-д налалт 2 + h болж хялбарчлагдана."), m: F("(1 + h)² − 1", "h", "2 + h") },
-    { h: 0, line: 1, tri: 0, t: tr("Let h reach 0", "h-г 0 болго"), c: tr("Two points become one, and the line becomes the tangent.", "Хоёр цэг нэг болж, шулуун шүргэгч болно."), m: `<p class="big">f′(1) = lim (2 + h) = <span class="hot">2</span></p>` },
-    { h: 1.5, line: 1, tri: 1, own: 1, t: tr("Your turn", "Одоо чиний ээлж"), c: tr("Slide h and watch the slope follow it.", "h-г гулсуулж, налалт хэрхэн дагахыг хар."), m: `<p class="big">${tr("slope", "налалт")} = 2 + h = <span class="hot ov"></span></p><label>h <input type="range" id="hOwn" min="0" max="2" step="0.01" value="1.5"></label>` }
+    { h: 2, line: 0, tri: 0, t: tr("Pick two points", "Хоёр цэг сонго"), c: trMn("One sits at x = 1. The other is h = 2 to the right, at x = 3.", "Нэг нь x = 1 дээр. Нөгөө нь баруун тийш h = 2 зайд, x = 3 дээр."), m: `<p class="big">f(1) = 1, &nbsp;f(3) = 9</p>` },
+    { h: 2, line: 1, tri: 1, t: tr("Find the slope between them", "Хоорондох налалтыг ол"), c: trMn("The curve rises 8 while x runs 2.", "x 2-оор нэмэгдэхэд муруй 8-аар өснө."), m: F("9 − 1", "2", "4") },
+    { h: 1, line: 1, tri: 1, t: tr("Move closer: h = 1", "Ойртуул: h = 1"), c: trMn("A shorter run gives a better match to the curve at x = 1.", "Зай богиносох тусам x = 1 дээрх муруйд илүү таарна."), m: F("4 − 1", "1", "3") },
+    { h: .25, line: 1, tri: 1, t: tr("Closer again: h = 0.25", "Дахин ойртуул: h = 0.25"), c: trMn("For any h, the slope simplifies to 2 + h.", "Ямар ч h-д налалт 2 + h болж хялбарчлагдана."), m: F("(1 + h)² − 1", "h", "2 + h") },
+    { h: 0, line: 1, tri: 0, t: tr("Let h reach 0", "h-г 0 болго"), c: trMn("Two points become one, and the line becomes the tangent.", "Хоёр цэг нэг болж, шулуун шүргэгч болно."), m: `<p class="big">f′(1) = lim (2 + h) = <span class="hot">2</span></p>` },
+    { h: 1.5, line: 1, tri: 1, own: 1, t: tr("Your turn", "Одоо таны ээлж"), c: trMn("Slide h and watch the slope follow it.", "h-г гулсуулж, налалт хэрхэн дагахыг хар."), m: `<p class="big">${tr("slope", "налалт")} = 2 + h = <span class="hot ov"></span></p><label>h <input type="range" id="hOwn" min="0" max="2" step="0.01" value="1.5"></label>` }
   ];
   const set = secantStage(f.querySelector("svg")), s = { h: 2, line: 0, tri: 0 }, say = f.querySelector(".say"), [bk, nx, pl] = [".bk", ".nx", ".pl"].map(q => f.querySelector(q)); let i = 0, timer = null;
   const words = k => { const o = STEPS[k]; say.innerHTML = `<h5>${o.t}</h5><p class="cap">${o.c}</p>${o.m}`; const r = say.querySelector("input"); if (r) { const ov = say.querySelector(".ov"), go = () => { gsap.killTweensOf(s); s.h = +r.value; s.line = 1; s.tri = s.h < .004 ? 0 : 1; set(s); ov.textContent = num(2 + s.h); }; ov.textContent = "3.50"; r.oninput = go; } if (!CALM) gsap.from(say.children, { y: 10, opacity: 0, duration: .4, stagger: .08, ease: "power2.out" }); };
@@ -330,8 +330,8 @@ figureIn("applications", 7, f => {
     function side(r0, y0, r1, y1, a0, a1, c, n){ for (let i = 0; i < n; i++) { const p = a0 + (a1 - a0) * i / n, q = a0 + (a1 - a0) * (i + 1) / n, m = (p + q) / 2; if (Math.sin(m + s.yaw) < -.05) continue; poly([Q(r0, p, y0), Q(r0, q, y0), Q(r1, q, y1), Q(r1, p, y1)], tint(c, light(m, 0) * .94)); } }
   }
   const words = () => {
-    if (s.mode === "spin") { const g = Math.round(s.sweep / T * 360); say.querySelector(".g") ? say.querySelector(".g").textContent = g + "°" : say.innerHTML = `<h5>${tr("A ger is a solid of revolution", "Гэр бол эргэлтийн биет")}</h5><p class="cap">${tr("Take half of its outline, then spin it once around the centre pole.", "Хүрээнийх нь талыг аваад төв баганыг тойруулан нэг эргүүл.")}</p><p class="out">${tr("Turned", "Эргэсэн")} <b class="g">${g}°</b></p>`; }
-    else { const N = Math.round(s.n), dy = 2.6 / N; let v = 0; for (let k = 0; k < N; k++) v += Math.PI * rad((k + .5) * dy) ** 2 * dy; if (!say.querySelector(".v")) say.innerHTML = `<h5>${tr("Stack thin disks", "Нимгэн диск давхарла")}</h5><p class="cap">${tr("Each disk has volume πr² · Δy. Add them up, then let them get thinner.", "Диск бүрийн эзлэхүүн πr² · Δy. Бүгдийг нэмээд, улам нимгэлээрэй.")}</p><p class="out"><span class="n"></span> ${tr("disks", "диск")}: <b class="v"></b> m³</p><p class="out">V = π∫ r² dy = 17.4π ≈ 54.7 m³</p>`; say.querySelector(".n").textContent = N; say.querySelector(".v").textContent = v.toFixed(1); }
+    if (s.mode === "spin") { const g = Math.round(s.sweep / T * 360); say.querySelector(".g") ? say.querySelector(".g").textContent = g + "°" : say.innerHTML = `<h5>${tr("A ger is a solid of revolution", "Гэр бол эргэлтийн биет")}</h5><p class="cap">${trMn("Take half of its outline, then spin it once around the centre pole.", "Хүрээнийх нь талыг аваад төв баганыг тойруулан нэг эргүүл.")}</p><p class="out">${tr("Turned", "Эргэсэн")} <b class="g">${g}°</b></p>`; }
+    else { const N = Math.round(s.n), dy = 2.6 / N; let v = 0; for (let k = 0; k < N; k++) v += Math.PI * rad((k + .5) * dy) ** 2 * dy; if (!say.querySelector(".v")) say.innerHTML = `<h5>${tr("Stack thin disks", "Нимгэн диск давхарла")}</h5><p class="cap">${trMn("Each disk has volume πr² · Δy. Add them up, then let them get thinner.", "Диск бүрийн эзлэхүүн πr² · Δy. Бүгдийг нэмээд, улам нимгэлээрэй.")}</p><p class="out"><span class="n"></span> ${tr("disks", "диск")}: <b class="v"></b> m³</p><p class="out">V = π∫ r² dy = 17.4π ≈ 54.7 m³</p>`; say.querySelector(".n").textContent = N; say.querySelector(".v").textContent = v.toFixed(1); }
   };
   const show = () => { draw(); words(); };
   const mode = m => { s.mode = m; gsap.killTweensOf(s); say.innerHTML = ""; f.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
@@ -362,13 +362,13 @@ figureIn("derivatives", 3, f => {
     const l1 = lab(d.x + 54, y1 - 26, tr("inside: x³", "дотоод: x³"), H), l2 = lab(d.x + 54, y1 + 12, tr("outside: sin", "гаднах: sin"), N), l3 = lab(e2.x - 22, y2 + 62, tr("derivative of the inside", "дотоодын уламжлал"), H), l4 = lab(b2.x - 34, y2 + 62, tr("inside stays the same", "дотоод хэвээрээ"), N);
     const back = Math.min(0, 622 - (l3.x + l3.w)), low = l4.x + l4.w > l3.x + back - 14 ? 40 : 0; l3.g.setAttribute("transform", `translate(${back} ${low})`); // keep the last note on the paper, under the other one if they would touch
     const ex = Math.min(e2.x + e2.w / 2, 600), arrow = `M${mx + 34} ${y1 + 22} C ${mx + 90} ${y1 + 70},${ex} ${y1 + 50},${ex} ${y2 - 62}`, tip = `M${ex - 11} ${y2 - 76} L${ex} ${y2 - 60} L${ex + 11} ${y2 - 77}`;
-    const say = s => () => { note.textContent = s; };
+    const say = s => () => { note.innerHTML = `<span>${s}</span>`; };
     tl = gsap.timeline({ paused: true, onComplete: () => { nx.disabled = true; } });
-    tl.call(say(tr("Start with a function inside another function.", "Функц дотор функц байгаа жишээнээс эхэлье.")), null, .01).add(write(a, .35)).add(write(b, .45)).add(write(c, .3)).add(write(d, .15)).addPause("+=.05", hold)
-      .call(say(tr("Ask first: is there anything inside? Here it is x³.", "Эхлээд асуу: дотор нь юм байна уу? Энд x³ байна."))).add(draw(circ, H, .7)).add(write(l1, .5)).add(write(l2, .5)).addPause("+=.05", hold)
-      .call(say(tr("Differentiate the outside. Copy the inside without changing it.", "Гаднахыг дифференциалч. Дотоодыг өөрчлөхгүй хуул."))).add(write(a2, .4)).add(write(b2, .45)).from(c2.g, { x: c.x - c2.x, y: y1 - y2, duration: .9, ease: "power2.inOut" }).from(c2.g, { opacity: 0, duration: .01 }, "<").add(write(l4, .6), "-=.1").addPause("+=.05", hold)
-      .call(say(tr("Now multiply by the derivative of the inside. This is the part people forget.", "Одоо дотоодын уламжлалаар үржүүл. Үүнийг хүмүүс мартдаг."))).add(gsap.from(d2.g, { opacity: 0, duration: .3 })).add(draw(arrow, H, .7, 2.5)).add(draw(tip, H, .2, 2.5)).add(write(e2, .5)).add(write(l3, .7)).call(say(tr("So the derivative of sin(x³) is cos(x³) · 3x².", "Тэгэхээр sin(x³)-ийн уламжлал cos(x³) · 3x².")));
-    if (CALM) { nx.disabled = true; tl.progress(1); note.textContent = tr("So the derivative of sin(x³) is cos(x³) · 3x².", "Тэгэхээр sin(x³)-ийн уламжлал cos(x³) · 3x²."); }
+    tl.call(say(trMn("Start with a function inside another function.", "Функц дотор функц байгаа жишээнээс эхэлье.")), null, .01).add(write(a, .35)).add(write(b, .45)).add(write(c, .3)).add(write(d, .15)).addPause("+=.05", hold)
+      .call(say(trMn("Ask first: is there anything inside? Here it is x³.", "Эхлээд асуу: дотор нь юм байна уу? Энд x³ байна."))).add(draw(circ, H, .7)).add(write(l1, .5)).add(write(l2, .5)).addPause("+=.05", hold)
+      .call(say(trMn("Differentiate the outside. Copy the inside without changing it.", "Гаднахыг дифференциалч. Дотоодыг өөрчлөхгүй хуул."))).add(write(a2, .4)).add(write(b2, .45)).from(c2.g, { x: c.x - c2.x, y: y1 - y2, duration: .9, ease: "power2.inOut" }).from(c2.g, { opacity: 0, duration: .01 }, "<").add(write(l4, .6), "-=.1").addPause("+=.05", hold)
+      .call(say(trMn("Now multiply by the derivative of the inside. This is the part people forget.", "Одоо дотоодын уламжлалаар үржүүл. Үүнийг хүмүүс мартдаг."))).add(gsap.from(d2.g, { opacity: 0, duration: .3 })).add(draw(arrow, H, .7, 2.5)).add(draw(tip, H, .2, 2.5)).add(write(e2, .5)).add(write(l3, .7)).call(say(trMn("So the derivative of sin(x³) is cos(x³) · 3x².", "Тэгэхээр sin(x³)-ийн уламжлал cos(x³) · 3x².")));
+    if (CALM) { nx.disabled = true; tl.progress(1); note.innerHTML = `<span>${trMn("So the derivative of sin(x³) is cos(x³) · 3x².", "Тэгэхээр sin(x³)-ийн уламжлал cos(x³) · 3x².")}</span>`; }
   }
   let t0; function hold(){ nx.disabled = false; }
   const next = () => { if (!tl) return; nx.disabled = true; tl.play(); };
