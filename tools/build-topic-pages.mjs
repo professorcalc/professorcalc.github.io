@@ -115,7 +115,7 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <meta property="og:url" content="${url(id, lang)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}share.jpg?v=2">
+<meta property="og:image" content="${SITE}share.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Professor Calc in big letters above a red ball rolling on a 3D curve with colored bars under it.">
