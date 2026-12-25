@@ -3444,6 +3444,8 @@ TG.setProgress = p => { progress = p ? Object.assign(blankProgress(), p) : blank
    EXAM COUNTDOWN
    ========================================================= */
 const EXAM = new Date(2027, 4, 10, 8, 0, 0); // Mon, May 10, 2027, 8:00 AM (morning session), viewer's local time
+// calendar days, so the number changes at midnight: 1 the day before the exam, 0 on the day
+const daysLeft = (now = new Date()) => (Date.UTC(EXAM.getFullYear(), EXAM.getMonth(), EXAM.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5;
 let goal = "", cdTimer = null;
 TG.setGoal = gv => { goal = gv || ""; renderCountdown(); };
 function renderCountdown(){
@@ -5396,7 +5398,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="pictures.js"></script>
 <script src="lesson.js?v=3"></script>
 <script src="moving.js?v=18"></script>
-<script src="home.js?v=5"></script>
+<script src="home.js?v=6"></script>
 
 <script type="module">
 /* =====================================================
