@@ -1,0 +1,11 @@
+<!-- The picture for shared links (share.jpg, 1200 x 630). Copy to the main folder, serve it, take a screenshot. -->
+<!DOCTYPE html><meta charset=utf-8><link rel=stylesheet href="/fonts/site.css"><style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#04060D;overflow:hidden;position:relative;font-family:"PC Sans";color:#F3ECDD}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 800px 520px at 76% 62%,#13245F,#0A1438 48%,transparent 78%)}canvas{position:absolute;inset:0;width:1200px;height:630px}
+.t{position:absolute;left:64px;top:56px}.t img{width:132px;display:block;margin-left:-4px}h1{font-weight:600;font-stretch:122%;font-size:118px;line-height:.92;letter-spacing:-.06em;margin:34px 0 0 -4px;background:linear-gradient(100deg,#6FF0D8,#7FA8FF 50%,#C08BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .12em 0}p{font-weight:500;font-size:40px;line-height:1.25;letter-spacing:-.015em;margin-top:22px}</style>
+<div id=bg></div><canvas width=2400 height=1260></canvas><div class=t><img src="/logo.svg"><h1>Professor<br>Calc</h1><p>AP Calculus AB and BC<br>English and Монгол</p></div>
+<script src="/scenes.js"></script><script>
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),S=[[70,214,186],[78,128,240],[150,92,236]],hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),colors=[...Array(7)].map((_,i)=>{const t=i/6;return hex(t<.5?mix(S[0],S[1],t*2):mix(S[1],S[2],t*2-1))});
+document.fonts.load('600 100px "PC Sans"').then(()=>{S3.start();const c=document.querySelector('canvas'),g=c.getContext('2d');const t=document.createElement('canvas');t.width=2400;t.height=1260;const st={x:1.15,lit:colors.map(()=>1),tall:1.35,colors};
+S3.paint(S3.stage('more','open','#04060D'),t.getContext('2d'),2400,1260,{x:1010,y:130,w:1350,h:1050},st,{flat:true,wide:7.7,tall:3.3*1.35,cy:1.42*1.35,x:.12,y:-.05,now:0});
+g.globalCompositeOperation='source-over';g.drawImage(t,0,0);window.done=1})
+</script>
