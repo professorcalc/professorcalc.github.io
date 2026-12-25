@@ -15,6 +15,7 @@ function words(){
   $("homeMore").innerHTML = [["placement", say("Placement test", "Түвшин тогтоох тест")], ["daily", say("Question of the day", "Өдрийн асуулт")], ["graph", t("navGraph")], ["frp", t("navFrp")], ["frq", t("navFrq")], ["notes", t("nbTitleH")], ["explore", t("navExplore")], ["progress", t("navProgress")], ["privacy", t("privTitle")], ["delete-data", t("delTitle")]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join("");
   $("homeMore").querySelector('[href="#daily"]').onclick = e => { e.preventDefault(); today(true); };
   $("homeToday").textContent = say("Today", "Өнөөдөр"); $("homeSign").textContent = t("signUpShort"); $("homeLog").textContent = t("frLogin"); $("todayX").setAttribute("aria-label", say("Close", "Хаах"));
+  if ($("frSub")) $("frSub").textContent = t("frSub", { n });
   if ($("frEnter")) $("frEnter").textContent = say("Start", "Эхлэх"); signed(); if (!home.hidden && !root.classList.contains("fronted")) lit();
 }
 const lit = () => { const l = left(), s = !l && suggestTopic(); light(cards[GO.indexOf(l ? l.tp : s ? s.s.id : "limits")]); };
@@ -37,6 +38,26 @@ function visit(){ // called when the page changes
 let opened = !root.classList.contains("fronted");
 function enter(){ // the page goes away, whatever it was doing
   if (opened) return; opened = true; try { sessionStorage.setItem("pc-opened", "1"); } catch (e) {} root.classList.remove("fronted"); front.remove(); $("app").inert = false; window.pcOpened = true; dispatchEvent(new Event("pc-opened")); if (!home.hidden) lit();
+}
+/* the title: letters of a font that can change width. The ones above the ball get wide and the others give way, so each line keeps its length.
+   where() is the ball's place on the screen (0 to 1), or null before it has landed */
+function title(where){
+  const el = $("frWord"), text = el.textContent, mix = (a, b, p) => a + (b - a) * p, clamp = (u, a = 0, b = 1) => Math.max(a, Math.min(b, u)), soft = u => u * u * (3 - 2 * u), WIDE = [50, 100, 200]; let lines = [], t = 0, then = 0, gone = 0, at = .5;
+  el.setAttribute("aria-label", text); el.innerHTML = text.split(" ").map(w => `<span aria-hidden="true">${[...w].map(c => `<i>${c}</i>`).join("")}</span>`).join(" ");
+  const fit = () => { lines = [...el.children].map(w => { const L = [...w.children], A = WIDE.map(k => { L.forEach(e => e.style.fontStretch = k + "%"); return L.map(e => e.getBoundingClientRect().width); }); L.forEach(e => e.style.fontStretch = ""); return { L, A, all: A[1].reduce((a, b) => a + b, 0) }; }); };
+  const width = (o, i, k) => k < 100 ? mix(o.A[0][i], o.A[1][i], (k - 50) / 50) : mix(o.A[1][i], o.A[2][i], (k - 100) / 100);
+  const step = now => {
+    if (opened) return; const dt = then ? Math.min(.05, (now - then) / 1000) : 0; then = now; if (!document.hidden && !document.body.classList.contains("gate-open")) {
+      t += dt; if (gone) gone = Math.min(1, gone + dt / .7); const b = where(), swell = 3.1 * soft(clamp((t - .5) / 1.2)) * (1 - gone); at = mix(at, b === null ? .5 - .5 * Math.cos(t * 1.4) : b, 1 - Math.exp(-9 * dt));
+      for (const o of lines) {
+        const n = o.L.length, g = o.L.map((e, i) => .42 + swell * Math.exp(-((((i + .5) / n - at) / .17) ** 2))), k = s => g.map(v => clamp(50 + s * v, 50, 200)); let a = 0, z = 400;
+        for (let q = 0; q < 14; q++) { const s = (a + z) / 2; k(s).reduce((sum, v, i) => sum + width(o, i, v), 0) > o.all ? z = s : a = s; }
+        k(a).forEach((v, i) => { const e = o.L[i].style, c = soft(clamp((t - i * .06) / .5)); e.fontStretch = v.toFixed(1) + "%"; e.transform = `translateY(${(1 - c) * .4 - gone * gone * .6}em)`; e.opacity = c * (1 - gone); });
+      }
+    }
+    if (gone < 1) requestAnimationFrame(step); };
+  if (CALM) return () => {}; const hide = o => el.style.opacity = o; hide(0); document.fonts.load('900 40px "PC Title"', text).catch(() => {}).then(() => { if (opened) return; fit(); hide(""); requestAnimationFrame(step); addEventListener("resize", () => { if (!opened) fit(); }); });
+  return () => { gone = gone || .001; };
 }
 function opening(){
   /* the ball rolls to one end of the curve and back for as long as the page is open: slow over the top, fast through the dip. PATH[n] is where it is after n steps of 1/60 s */
@@ -68,7 +89,8 @@ function opening(){
     Promise.all(boxes.map(([e, x, y, w, h], i) => { const c = cs[i].getBoundingClientRect(); return e.animate([{ left: x + "px", top: y + "px", width: w + "px", height: h + "px", borderRadius: "5px" }, { left: c.left + "px", top: c.top + "px", width: c.width + "px", height: c.height + "px", borderRadius: getComputedStyle(cs[i]).borderRadius }], { duration: 620, delay: i * 45, easing: "cubic-bezier(.6,0,.15,1)", fill: "both" }).finished; }))
       .then(() => { grid.style.opacity = ""; return Promise.all(boxes.map(([e], i) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: i * 50, fill: "both" }).finished)); }).then(done, done);
   };
-  $("frEnter").onclick = () => { if (start) return; if (CALM || !P3.ok()) return enter(); front.classList.add("off"); from = st.x; start = performance.now(); };
+  $("frEnter").onclick = () => { if (start) return; if (CALM || !P3.ok()) return enter(); front.classList.add("off"); leave(); from = st.x; start = performance.now(); };
+  const leave = title(() => st.drop && !go ? null : clamp((st.x + 3.5) / 7));
   if (CALM) Object.assign(st, { x: 1, draw: 1, drop: 0, g: colors.map((c, i) => clamp(4.5 - i)), lit: colors.map((c, i) => clamp(4.5 - i)) }); requestAnimationFrame(step); if (CALM) addEventListener("resize", () => { if (!opened) { place(); show(); } });
 }
 addEventListener("pc-signed-in", enter); addEventListener("hashchange", () => { if (!opened && location.hash && location.hash !== "#home") enter(); });

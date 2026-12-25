@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link href="fonts/site.css?v=3" rel="stylesheet">
+<link href="fonts/site.css?v=4" rel="stylesheet">
 <style>
 :root{--night:#070D24;--paper:var(--night);--s1:#0D1637;--s2:#18244F;--surface:var(--s1);--ink:#F3ECDD;--graphite:#A9B3D0;--grid:rgba(165,187,255,.10);--line:rgba(165,187,255,.20);--pen:#FF8674;--mark:#E2C58C;--ok:#74D6A5;--fill:rgba(243,236,221,.10);--fill2:rgba(255,134,116,.14);--gold:#C9A25A;--gold-hi:#E2C58C;--gold-grad:#E2C58C;--chip-on:#E2C58C;--chip-on-fg:#070D24;
       
@@ -1253,7 +1253,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css?v=2" rel="stylesheet">
-<link href="quiet.css?v=24" rel="stylesheet">
+<link href="quiet.css?v=25" rel="stylesheet">
 
 </head>
 <body>
@@ -1262,7 +1262,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <div id="front">
   <img class="fr-logo" src="logo-clear.svg" alt="">
   <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
-  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-row"><div class="cal" id="frDays" hidden></div><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div></div>
+  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p id="frSub"></p><div class="fr-row"><div class="cal" id="frDays" hidden></div><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div></div>
   <dl id="frNum"></dl>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -1823,7 +1823,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
-  frSub:"Calculus you can pick up and move.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
+  frSub:"Stuck on AP Calc? Learn it by moving it, then test yourself on {n}+ questions.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
   frLook:"Look around first", frRide:"Press the point",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
@@ -1969,7 +1969,7 @@ en: {
   footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
-  frSub:"Гараараа хөдөлгөж үздэг Calculus.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
+  frSub:"AP Calc дээр гацсан уу? Хөдөлгөж үзэж ойлгоод, {n}+ бодлогоор өөрийгөө шалгаарай.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
   frLook:"Эхлээд үзэж сонирхох", frRide:"Цэг дээр дараарай",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
@@ -5569,7 +5569,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="pictures.js"></script>
 <script src="lesson.js?v=3"></script>
 <script src="moving.js?v=19"></script>
-<script src="home.js?v=7"></script>
+<script src="home.js?v=8"></script>
 
 <script type="module">
 /* =====================================================
