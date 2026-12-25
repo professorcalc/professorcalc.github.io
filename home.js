@@ -39,14 +39,15 @@ function enter(){ // the page goes away, whatever it was doing
   if (opened) return; opened = true; try { sessionStorage.setItem("pc-opened", "1"); } catch (e) {} root.classList.remove("fronted"); front.remove(); $("app").inert = false; window.pcOpened = true; dispatchEvent(new Event("pc-opened")); if (!home.hidden) lit();
 }
 function opening(){
-  const at = front.querySelector(".q-pc"), dl = $("frNum"), colors = GO.map(id => art(id)[0]), st = { x: -2.6, lit: colors.map(() => 0), tall: 1, colors }, p = P3.pic(front, at, ["#04060D", "", ["more", "open"]], { p: st, wide: 7.7, tall: 3.4, cy: 1.45, flat: true });
-  let goal = null, start = 0, from = 0, t = 0, then = performance.now(); const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+  /* the point rolls to one end of the curve and back, for as long as the page is open */
+  const at = front.querySelector(".q-pc"), dl = $("frNum"), colors = GO.map(id => art(id)[0]), roll = t => 2.17 * Math.asin(.97 * Math.sin(t * .55 - 1.1)), st = { x: roll(0), lit: colors.map(() => 0), tall: 1, colors }, p = P3.pic(front, at, ["#04060D", "", ["more", "open"]], { p: st, wide: 7.7, tall: 3.4, cy: 1.45, flat: true });
+  let start = 0, from = 0, t = 0, then = performance.now(); const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
   const place = () => { const a = at.clientWidth / Math.max(1, at.clientHeight); st.tall = Math.max(1, Math.min(2.1, 7.7 / a / 3.3)); p.tall = 3.3 * st.tall; p.cy = 1.42 * st.tall; };
   const show = () => { P3.draw(p); const R = P3.say(p.read || []); if (dl.children.length !== R.length) dl.innerHTML = R.map(() => "<div><dt></dt><dd></dd></div>").join(""); [...dl.children].forEach((e, i) => { if (e.firstChild.textContent !== R[i][0]) e.firstChild.textContent = R[i][0]; e.lastChild.textContent = R[i][1]; }); };
   const clamp = u => Math.max(0, Math.min(1, u)), step = now => {
     if (opened) return; const dt = Math.max(0, Math.min(.05, (now - then) / 1000)); then = now; place();
     if (start) { const u = clamp((now - start) / 1700), e = ease(u); st.x = from + (3.5 - from) * e; st.lit = st.lit.map((l, i) => Math.max(l, Math.min(1, (st.x + 3.5 - i) * 1.4))); const k = ease(Math.max(0, (u - .3) / .7)); p.turn = 1 - k; p.x *= 1 - k; p.y += (-.2 - p.y) * k; if (u === 1) { show(); return become(); } }
-    else { t += dt; const g = goal === null ? 2.9 * Math.sin(t * .55 - 1.1) : goal, q = 1 - Math.exp(-dt * 7); st.x += (g - st.x) * q; p.x += ((p.tx || 0) * .5 - p.x) * q; p.y += ((p.ty || 0) * .4 - p.y) * q; }
+    else { t += dt; st.x = roll(t); p.x = .16 * Math.sin(t * .31); p.y = .05 * Math.sin(t * .23); }
     if (!document.hidden && !document.body.classList.contains("gate-open")) show(); if (!CALM) requestAnimationFrame(step); };
   /* each bar is swapped for a flat box in the same place, and the box flies to its card */
   const become = () => {
@@ -56,8 +57,6 @@ function opening(){
     Promise.all(boxes.map(([e, x, y, w, h], i) => { const c = cs[i].getBoundingClientRect(); return e.animate([{ left: x + "px", top: y + "px", width: w + "px", height: h + "px", borderRadius: "5px" }, { left: c.left + "px", top: c.top + "px", width: c.width + "px", height: c.height + "px", borderRadius: getComputedStyle(cs[i]).borderRadius }], { duration: 620, delay: i * 45, easing: "cubic-bezier(.6,0,.15,1)", fill: "both" }).finished; }))
       .then(() => { grid.style.opacity = ""; return Promise.all(boxes.map(([e], i) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: i * 50, fill: "both" }).finished)); }).then(done, done);
   };
-  const follow = e => { const r = at.getBoundingClientRect(); goal = Math.max(-3.4, Math.min(3.4, ((e.clientX - r.left) / r.width - .5) * 7.7)); if (CALM) { st.x = goal; place(); show(); } };
-  front.addEventListener("pointermove", follow); front.addEventListener("pointerdown", follow); front.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") goal = null; }); P3.lean(front, () => p);
   $("frEnter").onclick = () => { if (start) return; if (CALM || !P3.ok()) return enter(); front.classList.add("off"); from = st.x; start = performance.now(); };
   if (CALM) st.x = 1; requestAnimationFrame(step); if (CALM) addEventListener("resize", () => { if (!opened) { place(); show(); } });
 }
