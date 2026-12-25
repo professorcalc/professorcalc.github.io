@@ -784,12 +784,6 @@ body.exam-mode .cdw-note{display:none}
 .priv-list{margin:0;padding-left:1.2em;line-height:1.75}
 .priv-list li{margin-bottom:6px}
 .lede-s{font-size:1.05rem;margin:0 0 6px}
-.priv-go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-.priv-panel .btn.ghost{border:1.5px solid var(--line)}
-.priv-panel .field{display:block;margin:14px 0}
-.priv-panel textarea{width:100%;min-height:96px}
-.priv-panel .del-part+.del-part{border-top:1px solid var(--line);margin-top:30px}
-.del-part p{max-width:none}
 .priv-date{font-size:.82rem;color:var(--graphite);margin-top:22px}
 .btn.danger{border-color:var(--pen) !important;color:var(--pen) !important;margin-top:18px}
 .priv-dialog{max-width:640px;max-height:80vh;overflow-y:auto}
@@ -1260,7 +1254,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css" rel="stylesheet">
-<link href="quiet.css?v=16" rel="stylesheet">
+<link href="quiet.css?v=17" rel="stylesheet">
 
 </head>
 <body>
@@ -1426,7 +1420,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <button class="install-btn" type="button" hidden data-i18n="installApp">Install app</button>
     <a href="#stats" data-view="stats" class="stats-link" hidden data-i18n="navStats">Stats</a>
     <a href="#privacy" data-view="privacy" data-i18n="privTitle">Privacy</a>
-    <a href="#cookies" data-view="cookies" data-i18n="ckTitle">Cookie policy</a>
     <a href="#delete-data" data-view="delete-data" data-i18n="delTitle">Delete my data</a>
   </div>
 </div>
@@ -1726,31 +1719,9 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     </div>
   </section>
 
-  <!-- ================= PRIVACY ================= -->
-  <section class="block view" id="privacy" data-view="privacy" hidden>
-    <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="privTitle">Privacy</h2>
-      <div class="panel priv-panel"><div id="privBody"></div>
-        <p class="priv-go"><a class="btn ghost" href="#cookies" data-i18n="ckTitle">Cookie policy</a> <a class="btn ghost" href="#delete-data" data-i18n="delTitle">Delete my data</a></p></div>
-    </div>
-  </section>
-
-  <!-- ================= COOKIE POLICY ================= -->
-  <section class="block view" id="cookies" data-view="cookies" hidden>
-    <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="ckTitle">Cookie policy</h2>
-      <div class="panel priv-panel"><div id="ckBody"></div>
-        <p class="priv-go"><a class="btn ghost" href="#privacy" data-i18n="privTitle">Privacy</a> <a class="btn ghost" href="#delete-data" data-i18n="delTitle">Delete my data</a></p></div>
-    </div>
-  </section>
-
-  <!-- ================= DELETE MY DATA ================= -->
-  <section class="block view" id="delete-data" data-view="delete-data" hidden>
-    <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="delTitle">Delete my data</h2>
-      <div class="panel priv-panel" id="delBody"></div>
-    </div>
-  </section>
+  <!-- ================= PRIVACY and DELETE MY DATA (filled in by renderPrivacy and renderDelete) ================= -->
+  <section class="block view" id="privacy" data-view="privacy" hidden><div class="wrap ls dt" id="privBody"></div></section>
+  <section class="block view" id="delete-data" data-view="delete-data" hidden><div class="wrap ls dt" id="delBody"></div></section>
 
   <!-- ================= STATS (admin only) ================= -->
   <section class="block view" id="stats" data-view="stats" hidden>
@@ -1915,7 +1886,7 @@ en: {
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   altFront:"A 3D curve with seven colored bars under it, one for each part of the site. A ball rolls along the curve, and a stick on the ball shows the slope.",
-  ckTitle:"Cookie policy", ckIntro:"Professor Calc doesn’t use advertising cookies or tracking cookies, and it has no visitor analytics. It does save some things in your browser so the site works. This page lists them.", delTitle:"Delete my data",
+  delTitle:"Delete my data",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
   privDate:"Last updated: December 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
   privDone:"Your account has been deleted.", privRelogin:"That didn’t confirm it’s you, so nothing was deleted. Please try again.", close:"Close", installApp:"Install app",
@@ -2061,7 +2032,7 @@ mn: {
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   altFront:"3D муруй, доор нь сайтын хэсэг бүрийг илэрхийлсэн долоон өнгийн багана. Бөмбөг муруйгаар өнхөрч, дээрх саваа нь налалтыг харуулна.",
-  ckTitle:"Күүки бодлого", ckIntro:"Professor Calc зар сурталчилгааны болон мөрдөх күүки ашигладаггүй, зочдын статистик цуглуулдаг хэрэгсэлгүй. Харин сайт ажиллахын тулд зарим зүйлийг таны хөтөчид хадгалдаг. Тэдгээрийг энд жагсаав.", delTitle:"Өгөгдлөө устгах",
+  delTitle:"Өгөгдлөө устгах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
   privDate:"Сүүлд шинэчилсэн: 2026 оны 12-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
   privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Таныг мөн эсэхийг баталгаажуулж чадсангүй тул юу ч устаагүй. Дахин оролдоно уу.", close:"Хаах", installApp:"Апп болгон суулгах",
@@ -4801,35 +4772,36 @@ const PRIV = [
     N("The person who runs the site can see names, where students are from, schools, grades, goals, visit counts, which questions are missed most, and feedback, so they can improve the site. Email addresses are never shown on the site or shared.","Сайтыг ажиллуулдаг хүн сайтаа сайжруулахын тулд нэр, хаанаас гэдэг, сургууль, анги, зорилго, зочилсон тоо, хамгийн их алддаг асуултууд болон санал хүсэлтийг харж чадна. Имэйл хаягийг сайт дээр хэзээ ч харуулахгүй, хуваалцахгүй."),
     N("Nobody else. There are no ads, and your data is never sold.","Өөр хэн ч биш. Зар сурталчилгаа байхгүй, таны өгөгдлийг хэзээ ч зарахгүй.")]],
   [N("Where it’s stored","Хаана хадгалагддаг вэ"), [
-    N("Account and study data are stored in Google Firebase (servers in Tokyo). Some things, like your language, notebook pages and calculator graphs, are saved only in your own browser. The cookie policy lists them.","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана. Хэл, дэвтрийн хуудас, тооны машины график зэрэг зарим зүйл зөвхөн таны хөтөчид хадгалагдана. Тэдгээрийг күүки бодлогод жагсаасан.")]],
+    N("Account and study data are stored in Google Firebase (servers in Tokyo).","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана.")]],
+  [N("Cookies and browser storage","Күүки ба хөтчийн санах ой"), [
+    N("Professor Calc has no advertising cookies, tracking cookies or visitor analytics.","Professor Calc зар сурталчилгааны болон мөрдөх күүки, зочдын статистикийн хэрэгсэл ашигладаггүй."),
+    N("It keeps what it needs in your browser: your language, study progress, an unfinished mock exam, your login and an offline copy of the site. Your notebook, scratch paper and calculator graphs are saved only there, not in your account.","Хэрэгтэй зүйлээ таны хөтөчид хадгалдаг: хэл, суралцах ахиц, дуусаагүй туршилтын шалгалт, нэвтрэлт, сайтын офлайн хуулбар. Дэвтэр, ноорог, тооны машины график зөвхөн тэнд хадгалагдаж, бүртгэлд тань хадгалагдахгүй."),
+    N("The site is hosted on GitHub Pages, fonts and login come from Google, and the calculator’s math library comes from Cloudflare. They receive your IP address when your browser loads these files, and Google may use its own cookies in its login window.","Сайт GitHub Pages дээр байрладаг, фонт ба нэвтрэлт Google-ээс, тооны машины математикийн сан Cloudflare-ээс ирдэг. Хөтөч тань эдгээр файлыг ачаалахад тэд таны IP хаягийг хүлээн авах ба Google нэвтрэх цонхондоо өөрийн күүки ашиглаж болно.")]],
   [N("Age","Нас"), [
     N("Professor Calc is made for high school students. If you’re under 13, please don’t create an account.","Professor Calc нь ахлах ангийн сурагчдад зориулагдсан. 13-аас доош настай бол бүртгэл үүсгэхгүй байна уу.")]],
   [N("Deleting your account","Бүртгэлээ устгах"), [
     N("You can delete your account at any time on the “Delete my data” page. This permanently erases your profile and study data. Feedback and mistake reports you already sent aren’t deleted automatically; you can ask for that on the same page before you delete your account.","“Өгөгдлөө устгах” хуудсаар бүртгэлээ хүссэн үедээ устгаж болно. Энэ нь таны профайл ба суралцах өгөгдлийг бүрмөсөн устгана. Илгээсэн санал хүсэлт, алдааны мэдэгдэл автоматаар устахгүй; бүртгэлээ устгахаасаа өмнө тэр хуудаснаас хүсэлт илгээж болно.")]]
 ];
-const COOKIES = [
-  [N("What is saved in your browser","Таны хөтөчид юу хадгалагддаг вэ"), [
-    N("These aren’t cookies in the strict sense. They stay in your browser’s own storage, and other websites can’t read them.","Эдгээр нь яг утгаараа күүки биш. Таны хөтчийн санд хадгалагдах бөгөөд өөр сайт унших боломжгүй."),
-    N("<b>Language:</b> whether you read the site in English or Mongolian.","<b>Хэл:</b> сайтыг англиар эсвэл монголоор уншдаг эсэх."),
-    N("<b>Studying:</b> your progress, mistakes list, scores, placement result, daily question, practice days and the last lesson you opened.","<b>Суралцах явц:</b> ахиц, алдааны жагсаалт, оноо, түвшин тогтоох тестийн дүн, өдрийн асуулт, давтсан өдрүүд, хамгийн сүүлд нээсэн хичээл."),
-    N("<b>Notebook, scratch paper and calculator:</b> what you wrote and graphed. This is saved only here, not in your account.","<b>Дэвтэр, ноорог, тооны машин:</b> таны бичсэн, зурсан зүйл. Зөвхөн энд хадгалагдана, бүртгэлд тань хадгалагдахгүй."),
-    N("<b>A mock exam you haven’t finished,</b> so a refresh doesn’t lose it.","<b>Дуусаагүй туршилтын шалгалт,</b> хуудас дахин ачаалахад алдагдахгүйн тулд."),
-    N("<b>Login:</b> if you have an account, Google Firebase keeps you logged in until you sign out.","<b>Нэвтрэлт:</b> бүртгэлтэй бол Google Firebase таныг гарах хүртэл нэвтэрсэн хэвээр байлгана."),
-    N("<b>For this visit only:</b> that you’ve passed the first page, that this visit was counted, and sign-up answers you haven’t sent yet. These go away when you close the tab.","<b>Зөвхөн энэ удаагийн зочлолтод:</b> эхний хуудсыг өнгөрсөн, зочлолтыг тоолсон, бүртгүүлэх үеийн илгээгээгүй хариултууд. Цонхоо хаахад арилна."),
-    N("<b>An offline copy of the site,</b> so it opens without internet.","<b>Сайтын офлайн хуулбар,</b> интернэтгүй үед нээгдэхийн тулд.")]],
-  [N("Other companies","Бусад компани"), [
-    N("The site is hosted on GitHub Pages. Fonts and login come from Google, and the calculator’s math library comes from Cloudflare. Like any website you open, they receive your IP address when your browser loads these files.","Сайт GitHub Pages дээр байрладаг. Фонт ба нэвтрэлт Google-ээс, тооны машины математикийн сан Cloudflare-ээс ирдэг. Аливаа сайтын нэгэн адил хөтөч тань эдгээр файлыг ачаалахад тэд таны IP хаягийг хүлээн авна."),
-    N("If you log in with Google, Google may use its own cookies in its login window. Google’s privacy policy covers those.","Google-ээр нэвтэрвэл Google нэвтрэх цонхондоо өөрийн күүки ашиглаж болно. Үүнийг Google-ийн нууцлалын бодлого зохицуулна."),
-    N("Links to Instagram, College Board and OpenStax open their own sites, which have their own cookie rules.","Instagram, College Board, OpenStax руу очих холбоос тэдний өөрсдийн сайтыг нээх бөгөөд тэнд өөрийн күүки дүрэм үйлчилнэ.")]],
-  [N("Your choices","Таны сонголт"), [
-    N("You can clear what’s saved here at any time on the “Delete my data” page, or in your browser’s settings.","Энд хадгалсан зүйлийг “Өгөгдлөө устгах” хуудсаар эсвэл хөтчийнхөө тохиргоогоор хэзээ ч цэвэрлэж болно."),
-    N("If your browser blocks storage, the lessons still open, but the site won’t remember your progress.","Хөтөч тань хадгалахыг хориглосон бол хичээлүүд нээгдэх боловч сайт ахицыг тань санахгүй."),
-    N("The site doesn’t show a cookie pop-up because it has no ad or tracking cookies to ask about. If that ever changes, this page will change first and the site will ask you.","Асуух шаардлагатай зар, мөрдөх күүки байхгүй тул сайт күүкийн цонх гаргадаггүй. Хэрэв энэ өөрчлөгдвөл эхлээд энэ хуудсыг шинэчилж, танаас зөвшөөрөл асууна.")]]
-];
-const policyHTML = (intro, list) => `<p class="lede-s">${t(intro)}</p>` + list.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("") + `<p class="priv-date">${t("privDate")}</p>`;
-const privacyHTML = () => policyHTML("privIntro", PRIV);
-function renderPrivacy(){ document.getElementById("privBody").innerHTML = privacyHTML(); }
-function renderCookies(){ document.getElementById("ckBody").innerHTML = policyHTML("ckIntro", COOKIES); }
+/* The two pages about data are built from the same coloured blocks as a lesson (.ls in quiet.css), with a 3D picture on top. */
+const policyList = list => list.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("");
+const privacyHTML = () => `<p class="lede-s">${t("privIntro")}</p>${policyList(PRIV)}<p class="priv-date">${t("privDate")}</p>`; // plain, for the sign-up window
+const policyTop = (title, lead, scene) => `<header class="dt-top" data-scene="${scene}"><div><h1>${title}</h1><p>${lead}</p></div><i class="q-pc"></i></header>`;
+// draws the 3D picture; home.js calls it once more when the first page opened is one of these, because the 3D code loads later
+function policyPic(){
+  const top = document.querySelector(".view:not([hidden]) .dt-top"); if (!top || !window.P3 || top.querySelector("canvas")) return;
+  const [tp, i, from, to] = top.dataset.scene.split(" "), P = P3.pic(top, top.querySelector(".q-pc"), ["#2546E6", "", [tp, +i]], { p: +to });
+  P3.lean(top, () => P);
+  let last = 0, t0 = 0;
+  P.wake = () => { if (!last) last = requestAnimationFrame(step); };
+  const step = now => { last = 0; if (!P.cv.isConnected) return; t0 = t0 || now; const u = P3.CALM || top.dataset.seen ? 1 : Math.min(1, (now - t0) / 2600), e = u * u * (3 - 2 * u); P.p = +from + (to - from) * e; P.x += ((P.tx || 0) - P.x) * .12; P.y += ((P.ty || 0) - P.y) * .12; P3.draw(P); if (u < 1 || Math.abs((P.tx || 0) - P.x) + Math.abs((P.ty || 0) - P.y) > .002) P.wake(); };
+  P.wake();
+}
+function renderPrivacy(){
+  document.getElementById("privBody").innerHTML = policyTop(t("privTitle"), t("privIntro"), "integrals 1 0 .8")
+    + PRIV.map(([h, items]) => `<section><h2>${L(h)}</h2><ul>${items.map(i => `<li>${L(i)}</li>`).join("")}</ul></section>`).join("")
+    + `<a class="dt-go" href="#delete-data"><b>${t("delTitle")}</b></a><p class="dt-date">${t("privDate")}</p>`;
+  policyPic();
+}
 
 /* ---------- delete my data: the whole account at once, a request to the person who runs the site, or this browser ---------- */
 // everything the site saved in this browser, except the language; a signed-in student stays signed in
@@ -4842,21 +4814,31 @@ const DEL_WHAT = [["Feedback and reports", N("Feedback and reports I sent","Ил
 let delWhat = 0;
 function renderDelete(){
   const box = document.getElementById("delBody"), say = (en, mn) => L(N(en, mn)), on = TG.signedIn, old = document.getElementById("delNote"), note = old ? old.value : "";
-  const login = `<button class="btn" type="button" data-login>${say("Log in", "Нэвтрэх")}</button>`;
-  box.innerHTML = `<div class="del-part"><h3 class="sh">${say("Delete my account now", "Бүртгэлээ одоо устгах")}</h3>
-      <p>${say("This erases your name, email, school, grade, goal and all your study data right away. It can’t be undone.", "Нэр, имэйл, сургууль, анги, зорилго болон бүх суралцах өгөгдлийг тань шууд устгана. Буцаах боломжгүй.")}</p>
-      ${!on ? `<p>${say("Log in first, so nobody else can delete your account.", "Өөр хүн бүртгэлийг тань устгахаас сэргийлж эхлээд нэвтэрнэ үү.")}</p>${login}` : `${TG.hasPassword() ? `<label class="field"><span>${say("Type your password to confirm", "Баталгаажуулахын тулд нууц үгээ бичнэ үү")}</span><input id="delPass" type="password" autocomplete="current-password"></label>` : `<p>${say("Google will ask you to confirm it’s you.", "Google таныг мөн эсэхийг баталгаажуулахыг хүснэ.")}</p>`}<button class="btn ghost danger" type="button" id="delNow">${t("privDeleteBtn")}</button>`}
-      <p class="hint" id="delNowMsg" role="status"></p></div>
-    <div class="del-part"><h3 class="sh">${say("Send a deletion request", "Устгах хүсэлт илгээх")}</h3>
-      <p>${say("For anything the button above doesn’t cover, like feedback you sent. The person who runs the site will delete it within 30 days.", "Дээрх товчинд хамаарахгүй зүйлд, жишээ нь илгээсэн санал хүсэлтэд. Сайтыг ажиллуулдаг хүн 30 хоногийн дотор устгана.")}</p>
-      ${!on ? login : `<div class="field"><span id="delWhatL">${say("What should be deleted?", "Юуг устгах вэ?")}</span><div class="chips" role="group" aria-labelledby="delWhatL">${DEL_WHAT.map(([, w], i) => `<button type="button" class="chip sans" data-what="${i}" aria-pressed="${i === delWhat}">${L(w)}</button>`).join("")}</div></div>
-      <label class="field"><span>${say("Anything to add? (optional)", "Нэмж хэлэх зүйл? (заавал биш)")}</span><textarea id="delNote" maxlength="500"></textarea></label>
-      <button class="btn" type="button" id="delSend">${say("Send request", "Хүсэлт илгээх")}</button>`}
-      <p class="hint" id="delSendMsg" role="status"></p>
-      <p>${say("Can’t log in? Use “Forgot password?” in the login window, or message", "Нэвтэрч чадахгүй байна уу? Нэвтрэх цонхны “Нууц үгээ мартсан уу?”-г ашиглах эсвэл Instagram дээр")} <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a>${say(" on Instagram. You’ll be asked something to check the account is yours. Never send your password. A parent or guardian can write too.", " руу бичээрэй. Бүртгэл таных мөн эсэхийг шалгах зүйл асууна. Нууц үгээ хэзээ ч бүү илгээгээрэй. Эцэг эх, асран хамгаалагч ч бичиж болно.")}</p></div>
-    <div class="del-part"><h3 class="sh">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</h3>
-      <p>${say("Removes what the site saved on this device, including your notebook, scratch paper and calculator graphs.", "Сайтын энэ төхөөрөмжид хадгалсан зүйлийг, дэвтэр, ноорог, тооны машины графикийг оролцуулан арилгана.")} ${on ? say("Progress saved in your account stays there.", "Бүртгэлд хадгалсан ахиц хэвээр үлдэнэ.") : say("If you study without an account, this is all there is to delete.", "Бүртгэлгүй суралцдаг бол устгах зүйл зөвхөн энэ.")}</p>
-      <button class="btn ghost danger" type="button" id="delHere">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</button></div>`;
+  const login = `<button class="ls-btn" type="button" data-login>${say("Log in", "Нэвтрэх")}</button>`, li = a => a.map(x => `<li>${say(...x)}</li>`).join(""), time = (k, b, x) => `<li style="--k:${k}"><b>${b}</b><p>${x}</p></li>`;
+  const seen = !!box.firstChild;
+  box.innerHTML = policyTop(t("delTitle"), say("Your data belongs to you, so you can erase it. This page says what goes, what stays and how long it takes.", "Таны өгөгдөл таных, тиймээс устгаж болно. Юу устах, юу үлдэх, хэр удахыг энд бичлээ."), "series 3 .84 .3") + `
+    <section class="dt-now"><h2>${say("Delete my account", "Бүртгэлээ устгах")}</h2>
+      <p>${say("It happens right away and can’t be undone.", "Шууд устах бөгөөд буцаах боломжгүй.")} ${!on ? say("Log in first, so nobody else can do it for you.", "Өөр хүн устгахаас сэргийлж эхлээд нэвтэрнэ үү.") : TG.hasPassword() ? "" : say("Google will ask you to confirm it’s you.", "Google таныг мөн эсэхийг баталгаажуулахыг хүснэ.")}</p>
+      ${!on ? login : `${TG.hasPassword() ? `<label>${say("Type your password to confirm", "Баталгаажуулахын тулд нууц үгээ бичнэ үү")}<input id="delPass" type="password" autocomplete="current-password"></label>` : ""}<button class="ls-btn" type="button" id="delNow">${t("privDeleteBtn")}</button>`}
+      <p class="dt-msg" id="delNowMsg" role="status"></p></section>
+    <section class="dt-what"><h2>${say("What gets erased", "Юу устах вэ")}</h2>
+      <ul>${li([["Your name, email and login", "Нэр, имэйл, нэвтрэх эрх"], ["Where you’re from, your school, grade and goal score", "Хаанаас гэдэг, сургууль, анги, зорилгын оноо"], ["Your progress, mistakes, scores, practice days and visits", "Ахиц, алдаа, оноо, давтсан өдрүүд, зочилсон тоо"], ["What the site saved in this browser, notebook included", "Сайтын энэ хөтчид хадгалсан зүйл, дэвтэр ч мөн адил"]])}</ul>
+      <p><strong>${say("What stays until you ask:", "Хүсэлт гаргах хүртэл үлдэх зүйл:")}</strong> ${say("feedback and mistake reports you sent. Ask for those before you delete your account.", "илгээсэн санал хүсэлт, алдааны мэдэгдэл. Эдгээрийг бүртгэлээ устгахаасаа өмнө хүсээрэй.")}</p></section>
+    <section class="ls-how"><h2>${say("How long it takes", "Хэр удах вэ")}</h2><ol style="--n:3">${time(0, say("Now", "Одоо"), say("Your account and study data leave the site.", "Бүртгэл, суралцах өгөгдөл сайтаас устна."))}${time(1, say("30 days", "30 хоног"), say("The longest you wait for something you asked for in a request.", "Хүсэлтээр устгуулах зүйлийг хамгийн удаан хүлээх хугацаа."))}${time(2, say("180 days", "180 хоног"), say("The longest Google, which stores the accounts, takes to clear logins from its backups.", "Бүртгэлийг хадгалдаг Google нөөц хуулбараасаа нэвтрэлтийн мэдээллийг арилгах хамгийн урт хугацаа."))}</ol></section>
+    <section class="dt-ask"><h2>${say("Ask me to delete something", "Надаас устгахыг хүсэх")}</h2>
+      <p>${say("For anything the red block doesn’t cover. I read every request myself.", "Улаан хэсэгт хамаарахгүй зүйлд. Хүсэлт бүрийг би өөрөө уншина.")}</p>
+      ${!on ? login : `<div class="dt-chips" role="group" aria-label="${say("What should be deleted?", "Юуг устгах вэ?")}">${DEL_WHAT.map(([, w], i) => `<button type="button" data-what="${i}" aria-pressed="${i === delWhat}">${L(w)}</button>`).join("")}</div>
+      <label>${say("Anything to add? (optional)", "Нэмж хэлэх зүйл? (заавал биш)")}<textarea id="delNote" maxlength="500" rows="3"></textarea></label>
+      <button class="ls-btn" type="button" id="delSend">${say("Send request", "Хүсэлт илгээх")}</button>`}
+      <p class="dt-msg" id="delSendMsg" role="status"></p></section>
+    <section class="dt-here"><h2>${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</h2>
+      <p>${on ? say("Erases your notebook, scratch paper and graphs on this device. Progress in your account stays.", "Энэ төхөөрөмж дээрх дэвтэр, ноорог, графикийг арилгана. Бүртгэл дэх ахиц үлдэнэ.") : say("No account? Then everything the site knows is in this browser, and this erases it.", "Бүртгэлгүй юу? Тэгвэл сайтын мэдэх бүх зүйл энэ хөтчид байгаа, энэ товч түүнийг арилгана.")}</p>
+      <button class="ls-btn" type="button" id="delHere">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</button></section>
+    <section class="dt-help"><h2>${say("Can’t log in?", "Нэвтэрч чадахгүй байна уу?")}</h2>
+      <p>${say("Use “Forgot password?” in the login window, or message", "Нэвтрэх цонхны “Нууц үгээ мартсан уу?”-г ашиглах эсвэл Instagram дээр")} <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a>${say(" on Instagram. I’ll ask something to check the account is yours. Never send your password. A parent or guardian can write too.", " руу бичээрэй. Бүртгэл таных мөн эсэхийг шалгах зүйл асууна. Нууц үгээ хэзээ ч бүү илгээгээрэй. Эцэг эх, асран хамгаалагч ч бичиж болно.")}</p></section>
+    <p class="dt-date"><a href="#privacy">${t("privTitle")}</a> · ${t("privDate")}</p>`;
+  if (seen) box.querySelector(".dt-top").dataset.seen = 1; // the picture plays once
+  policyPic();
   const $ = i => document.getElementById(i);
   box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); $("toSignIn").click(); } });
   $("delHere").onclick = async () => { if (!confirm(say("Clear everything the site saved in this browser? Notebook pages can’t be brought back.", "Сайтын энэ хөтчид хадгалсан бүхнийг арилгах уу? Дэвтрийн хуудсыг сэргээх боломжгүй."))) return; await TG.clearBrowser(); location.hash = "home"; location.reload(); };
@@ -5149,7 +5131,7 @@ const EXPLORE_ORDER = ["tangentPanel", "limit", "riemann", "taylor", "slopefield
 const TOPIC_TAGS = { limits: ["limits", "limInf", "ivt"], derivatives: ["roc", "tangent", "chain", "implicit", "related", "mvt", "inflect", "extrema"],
   integrals: ["riemann", "accum", "ftc", "improper"], applications: ["area", "volume", "motion", "diffeq", "slopefield", "euler", "avg", "arclen", "interp"],
   series: ["series", "taylor", "lagrange", "polar"] };
-const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "cookies", "delete-data", "stats"];
+const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "delete-data", "stats"];
 let currentView = "home", adminOn = false, userName = "";
 TG.setAdmin = on => { adminOn = !!on; document.querySelectorAll(".stats-link").forEach(a => { a.hidden = !adminOn; }); if (!adminOn && currentView === "stats") location.hash = "home"; };
 TG.setUser = n => { userName = n || ""; renderHome(); };
@@ -5287,7 +5269,7 @@ function placeExplorers(view){
 }
 function viewTitle(v){
   if (TOPICS.includes(v)) return L(sections.find(s => s.id === v).name);
-  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", cookies: "ckTitle", "delete-data": "delTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
+  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", "delete-data": "delTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
 }
 function refreshViews(){
   renderNav();
@@ -5319,7 +5301,6 @@ function route(){
   if (v === "frq") renderFrq();
   if (v === "frp") renderFrp();
   if (v === "privacy") renderPrivacy();
-  if (v === "cookies") renderCookies();
   if (v === "delete-data") renderDelete();
   if (v === "notes") renderNotebook();
   if (!["practice", "frp", "frq"].includes(v) && typeof closeScratch === "function") closeScratch();
@@ -5450,7 +5431,6 @@ function applyLang(){
   if (typeof gRenderList === "function") { gRenderList(); gRenderSliders(); }
   if (currentView === "frp") renderFrp();
   if (currentView === "privacy") renderPrivacy();
-  if (currentView === "cookies") renderCookies();
   if (currentView === "delete-data") renderDelete();
   if (currentView === "notes") renderNotebook();
   if (scratchPad) scratchPad.labels();

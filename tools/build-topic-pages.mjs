@@ -153,7 +153,7 @@ ${headEnd}</head>
 <main>
 ${body}
 </main>
-<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#cookies">${STR[lang].ckTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a></p></footer>
+<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a></p></footer>
 <script>
 // old links end in .html: show the short address
 if (location.hostname === "professorcalc.com" && /\\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
