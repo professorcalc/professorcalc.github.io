@@ -2,9 +2,9 @@
 // Pages and files from this site: network first, cached copy when offline.
 // Fonts, the math library and the Firebase SDK: cached after the first visit.
 // Sign-in and database traffic is never cached.
-const CACHE = "professor-calc-v21";
+const CACHE = "professor-calc-v22";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./logo.svg", "./logo-clear.svg", "./favicon.svg",
-  "./moving.js?v=17", "./scenes.js", "./alt.js", "./pictures.js", "./lesson.js?v=3", "./home.js?v=3", "./pages.css", "./quiet.css?v=20", "./lib/gsap.min.js", "./lib/ScrollTrigger.min.js", "./lib/DrawSVGPlugin.min.js",
+  "./moving.js?v=17", "./scenes.js?v=2", "./alt.js", "./pictures.js", "./lesson.js?v=3", "./home.js?v=4", "./pages.css", "./quiet.css?v=21", "./lib/gsap.min.js", "./lib/ScrollTrigger.min.js", "./lib/DrawSVGPlugin.min.js",
   "./fonts/site.css", "./fonts/pc-latin.woff2", "./fonts/pc-cyrillic.woff2", "./fonts/pc-cyrillic-ext.woff2"];
 
 self.addEventListener("install", event => {

@@ -39,15 +39,26 @@ function enter(){ // the page goes away, whatever it was doing
   if (opened) return; opened = true; try { sessionStorage.setItem("pc-opened", "1"); } catch (e) {} root.classList.remove("fronted"); front.remove(); $("app").inert = false; window.pcOpened = true; dispatchEvent(new Event("pc-opened")); if (!home.hidden) lit();
 }
 function opening(){
-  /* the point rolls to one end of the curve and back, for as long as the page is open */
-  const at = front.querySelector(".q-pc"), dl = $("frNum"), colors = GO.map(id => art(id)[0]), roll = t => 2.17 * Math.asin(.97 * Math.sin(t * .55 - 1.1)), st = { x: roll(0), lit: colors.map(() => 0), tall: 1, colors }, p = P3.pic(front, at, ["#04060D", "", ["more", "open"]], { p: st, wide: 7.7, tall: 3.4, cy: 1.45, flat: true });
-  let start = 0, from = 0, t = 0, then = performance.now(); const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+  /* the ball rolls to one end of the curve and back for as long as the page is open: slow over the top, fast through the dip. PATH[n] is where it is after n steps of 1/60 s */
+  const hill = x => 1.75 + .8 * Math.sin(x * .95 + .55) + .09 * x, lean = x => .76 * Math.cos(x * .95 + .55) + .09, END = 3.2, PATH = [-END + .002];
+  while (PATH.length < 2000) { const x = PATH[PATH.length - 1], v = 2.05 * Math.sqrt(2.95 - hill(x)) * Math.sqrt(Math.min(1, (END - Math.abs(x)) / .7)) / Math.hypot(1, lean(x)), n = x + Math.max(.003, v / 60); if (n >= END) break; PATH.push(n); }
+  const roll = t => { const L = PATH.length - 1, u = (t * 60) % (2 * L), k = u > L ? 2 * L - u : u, i = Math.floor(k); return PATH[i] + ((PATH[i + 1] || PATH[i]) - PATH[i]) * (k - i); }, DIP = PATH.findIndex(x => x > -2.15) / 60;
+  const at = front.querySelector(".q-pc"), dl = $("frNum"), colors = GO.map(id => art(id)[0]), st = { x: roll(DIP), lit: colors.map(() => 0), g: colors.map(() => 0), tall: 1, colors, draw: 0, drop: 3, roll: 0 }, speed = colors.map(() => 0), p = P3.pic(front, at, ["#04060D", "", ["more", "open"]], { p: st, wide: 7.7, tall: 3.4, cy: 1.45, flat: true });
+  let start = 0, from = 0, t = 0, fall = 0, ride = DIP, go = 0, then = performance.now(); const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
   const place = () => { const a = at.clientWidth / Math.max(1, at.clientHeight); st.tall = Math.max(1, Math.min(2.1, 7.7 / a / 3.3)); p.tall = 3.3 * st.tall; p.cy = 1.42 * st.tall; };
   const show = () => { P3.draw(p); const R = P3.say(p.read || []); if (dl.children.length !== R.length) dl.innerHTML = R.map(() => "<div><dt></dt><dd></dd></div>").join(""); [...dl.children].forEach((e, i) => { if (e.firstChild.textContent !== R[i][0]) e.firstChild.textContent = R[i][0]; e.lastChild.textContent = R[i][1]; }); };
+  /* first the curve draws itself, then the ball drops on it, bounces and starts to roll */
+  const arrive = dt => {
+    st.draw = ease(Math.min(1, t / 1)); if (t < .8) return;
+    if (st.drop || fall) { fall -= 15 * dt; st.drop += fall * dt; if (st.drop <= 0) { st.drop = 0; fall = fall < -1.6 ? -fall * .36 : 0; if (!fall) go = t; } }
+    if (go) { const x = st.x; ride += dt * Math.min(1, (t - go) / .8); st.x = roll(ride); st.roll += (st.x - x) * Math.hypot(1, lean(x) * st.tall) / .24; }
+  };
+  /* a bar springs up when the ball is over it and takes its color */
+  const bars = dt => st.g = st.g.map((g, i) => { const on = st.drop && !go ? 0 : Math.max(0, Math.min(1, st.x + 3.5 - i)); speed[i] += (70 * (on - g) - 9.5 * speed[i]) * dt; g = Math.max(0, g + speed[i] * dt); st.lit[i] = Math.max(0, Math.min(1, g * 1.3 - .15)); return g; });
   const clamp = u => Math.max(0, Math.min(1, u)), step = now => {
-    if (opened) return; const dt = Math.max(0, Math.min(.05, (now - then) / 1000)); then = now; place();
-    if (start) { const u = clamp((now - start) / 1700), e = ease(u); st.x = from + (3.5 - from) * e; st.lit = st.lit.map((l, i) => Math.max(l, Math.min(1, (st.x + 3.5 - i) * 1.4))); const k = ease(Math.max(0, (u - .3) / .7)); p.turn = 1 - k; p.x *= 1 - k; p.y += (-.2 - p.y) * k; if (u === 1) { show(); return become(); } }
-    else { t += dt; st.x = roll(t); p.x = .16 * Math.sin(t * .31); p.y = .05 * Math.sin(t * .23); }
+    if (opened) return; const dt = Math.max(0, Math.min(.05, (now - then) / 1000)); then = now; place(); if (!CALM) bars(dt);
+    if (start) { const u = clamp((now - start) / 1700), e = ease(u); st.x = from + (3.5 - from) * e; st.lit = st.lit.map((l, i) => Math.max(l, Math.min(1, (st.x + 3.5 - i) * 1.4))); const k = ease(Math.max(0, (u - .3) / .7)); p.turn = 1 - k; p.x *= 1 - k; p.y += (-.2 - p.y) * k; st.draw = 1; st.drop = 0; st.g = st.g.map((g, i) => Math.max(g, clamp(st.x + 3.5 - i))); if (u === 1) { st.g = st.g.map(() => 1); show(); return become(); } }
+    else if (!CALM) { t += dt; arrive(dt); p.x = .16 * Math.sin(t * .31); p.y = .05 * Math.sin(t * .23); }
     if (!document.hidden && !document.body.classList.contains("gate-open")) show(); if (!CALM) requestAnimationFrame(step); };
   /* each bar is swapped for a flat box in the same place, and the box flies to its card */
   const become = () => {
@@ -58,7 +69,7 @@ function opening(){
       .then(() => { grid.style.opacity = ""; return Promise.all(boxes.map(([e], i) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: i * 50, fill: "both" }).finished)); }).then(done, done);
   };
   $("frEnter").onclick = () => { if (start) return; if (CALM || !P3.ok()) return enter(); front.classList.add("off"); from = st.x; start = performance.now(); };
-  if (CALM) st.x = 1; requestAnimationFrame(step); if (CALM) addEventListener("resize", () => { if (!opened) { place(); show(); } });
+  if (CALM) Object.assign(st, { x: 1, draw: 1, drop: 0, g: colors.map((c, i) => clamp(4.5 - i)), lit: colors.map((c, i) => clamp(4.5 - i)) }); requestAnimationFrame(step); if (CALM) addEventListener("resize", () => { if (!opened) { place(); show(); } });
 }
 addEventListener("pc-signed-in", enter); addEventListener("hashchange", () => { if (!opened && location.hash && location.hash !== "#home") enter(); });
 

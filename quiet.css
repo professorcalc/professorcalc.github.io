@@ -40,6 +40,9 @@ body.on-home :is(.rail,.topbar,.dock,.rail-tip){display:none !important}body.on-
 
 /* ---------- first page ---------- */
 #front{touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--sans)}
+/* the name, the line and the buttons come in one after another; the numbers follow once the ball has landed */
+#front :is(.fr-hi>*,dl){animation:fr-in .8s .15s cubic-bezier(.2,.7,.2,1) both}#front .fr-hi>:nth-child(2){animation-delay:.3s}#front .fr-hi>:nth-child(3){animation-delay:.42s}#front dl{animation-delay:1.7s}#front.off dl{animation:none}@keyframes fr-in{from{opacity:0;translate:0 14px}}
+@media (prefers-reduced-motion:reduce){#front :is(.fr-hi>*,dl){animation:none}}
 #front .fr-logo{position:absolute;z-index:-1;pointer-events:none;width:min(94svh,112vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;opacity:.07;transition:opacity .4s}#front.off .fr-logo{opacity:0}
 #front .q-pc{position:absolute;left:3%;right:3%;top:44%;bottom:5%;margin:0}.fronted #home{visibility:visible}
 .fr-hi{position:absolute;left:clamp(20px,3.4vw,56px);right:20px;top:clamp(24px,4.6svh,48px);transition:opacity .35s,transform .5s}
