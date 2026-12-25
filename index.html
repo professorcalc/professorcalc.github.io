@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link href="fonts/site.css?v=2" rel="stylesheet">
+<link href="fonts/site.css?v=3" rel="stylesheet">
 <style>
 :root{--night:#070D24;--paper:var(--night);--s1:#0D1637;--s2:#18244F;--surface:var(--s1);--ink:#F3ECDD;--graphite:#A9B3D0;--grid:rgba(165,187,255,.10);--line:rgba(165,187,255,.20);--pen:#FF8674;--mark:#E2C58C;--ok:#74D6A5;--fill:rgba(243,236,221,.10);--fill2:rgba(255,134,116,.14);--gold:#C9A25A;--gold-hi:#E2C58C;--gold-grad:#E2C58C;--chip-on:#E2C58C;--chip-on-fg:#070D24;
       
@@ -44,8 +44,8 @@
     
    
   --serif:"STIX Two Text","Cambria Math","Times New Roman",serif;
-  --display:"PC Display",Georgia,"Times New Roman",serif;
-  --sans:"PC Sans",Georgia,"Times New Roman",serif;
+  --display:"PC Display",system-ui,sans-serif;
+  --sans:"PC Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -561,7 +561,7 @@ footer p{margin:0 0 8px} .fsrc{font-size:.8rem;opacity:.8}
 .frsvg .fl{font:italic 15px var(--serif);fill:var(--ink)}
 
 /* ================= STUDY JOURNAL LOOK ================= */
-:root{--hand:"PC Display",Georgia,"Times New Roman",serif}
+:root{--hand:"PC Display",system-ui,sans-serif}
 .panel,dialog{border:0 !important;border-radius:2px !important;box-shadow:0 2px 0 rgba(0,0,0,.04),0 20px 38px -16px rgba(0,0,0,.7) !important}
 .panel + .panel{margin-top:44px}
 .lined{background-image:none,repeating-linear-gradient(transparent 0 31px,rgba(150,128,86,.32) 31px 32px) !important;background-size:260px 260px,auto !important}
@@ -1248,7 +1248,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css?v=2" rel="stylesheet">
-<link href="quiet.css?v=23" rel="stylesheet">
+<link href="quiet.css?v=24" rel="stylesheet">
 
 </head>
 <body>
@@ -5397,7 +5397,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="alt.js"></script>
 <script src="pictures.js"></script>
 <script src="lesson.js?v=3"></script>
-<script src="moving.js?v=18"></script>
+<script src="moving.js?v=19"></script>
 <script src="home.js?v=7"></script>
 
 <script type="module">

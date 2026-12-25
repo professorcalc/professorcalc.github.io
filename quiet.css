@@ -28,9 +28,8 @@ body.on-home :is(.rail,.topbar,.dock,.rail-tip){display:none !important}body.on-
 #home{max-width:1640px;margin:auto;padding:0 clamp(16px,2.6vw,40px) 28px;min-height:100svh;display:flex;flex-direction:column}#home[hidden]{display:none}
 .hm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:82px}.hm-r{display:flex;align-items:center;gap:8px}
 .hm-brand{font:600 1.35rem/48px var(--display);color:#F3ECDD;text-decoration:none;white-space:nowrap}
-/* the font has one weight, so a bold word in a sentence gets a thin outline of its own color */
-main p>:is(b,strong){-webkit-text-stroke:.025em currentColor}
-.res-top .score{margin-bottom:.16em}
+/* titles are set a little tighter */
+:is(h1,h2,h3,.hm-brand,.brand-m,.q-card b,.leaf b,.cal-w b,.score){letter-spacing:-.02em}main p>:is(b,strong){font-weight:600}
 /* the search bar: long, on every page */
 .find.find{flex:0 1 700px;min-width:0;width:auto;min-height:50px;margin:0 auto;padding:0 10px 0 20px;gap:12px;border:0;border-radius:26px;background:#141C42;color:#C9D3F5;font:400 1.08rem/1.2 var(--sans);transition:background-color .2s,color .2s}.find.find:hover{background:#26349A;color:#F3ECDD}.find.find svg{width:21px;height:21px;color:#A9C6FF}.find.find span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.find .f-s{display:none}.find.find kbd{font:400 1rem/30px var(--sans);min-width:30px;padding:0;text-align:center;color:#C9D3F5}.topbar .find.find{min-height:46px}
 #findQ::placeholder{color:#A9B6E6;opacity:1}
