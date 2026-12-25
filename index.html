@@ -1252,6 +1252,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="wall.css" rel="stylesheet">
+<link href="pages.css" rel="stylesheet">
 
 </head>
 <body>
@@ -1655,7 +1656,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <h2 role="heading" aria-level="1" data-i18n="pTitle">Quick practice</h2>
       <p class="sub" data-i18n="pSub"></p>
       <div class="panel quiz" id="quiz"></div>
-      <a class="frp-promo" href="#frp"><span class="ico big">FR</span><span><b data-i18n="frpPromoT"></b><span data-i18n="frpPromoD"></span></span><span class="arr">→</span></a>
+      <a class="frp-promo" href="#frp"><span><b data-i18n="frpPromoT"></b><span data-i18n="frpPromoD"></span></span></a>
     </div>
   </section>
 
@@ -2393,6 +2394,7 @@ function sheetRows(){
     return [r[2].en, r[2].mn, r[4].en, r[4].mn, sec.name.en, sec.name.mn, strip(m)].join(" ").toLowerCase().includes(q);
   });
 }
+const showPressed = row => { const b = row.querySelector("[aria-pressed=true]"); if (b) row.scrollLeft = b.offsetLeft - row.offsetLeft - 40; }; // on a phone the row of topics scrolls
 function renderTabs(){
   const tabs = document.getElementById("tabs"), all = !!query.trim();
   tabs.innerHTML = sections.map(s => `<button type="button" data-tp="${s.id}" aria-pressed="${!all && s.id === fsTopic}">${L(s.short)}</button>`).join("");
@@ -2400,26 +2402,28 @@ function renderTabs(){
     fsTopic = b.dataset.tp; query = document.getElementById("q").value = ""; if (fsTopic === "series") setLvl("BC");
     if (fsCards) dealRound(); renderTabs(); renderSheet(); tabs.querySelector(`[data-tp="${fsTopic}"]`).focus();
   });
+  showPressed(tabs);
   document.querySelectorAll("[data-fsmode]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.fsmode === "cards") === !!fsCards));
 }
 function setLvl(x){ lvl = x; document.querySelectorAll("[data-lvl]").forEach(o => o.setAttribute("aria-pressed", o.dataset.lvl === x)); }
 const bcTag = r => r[1] === "BC" ? '<span class="tag">BC</span>' : "";
+const F_COLOR = ["blue", "cream", "red", "night", "gold", "sky", "pine"]; // seven colours in turn, so neighbours never match
+function formulaCard(r){
+  const i = F.indexOf(r), ls = F_LESSON[i];
+  return `<article class="fw ${F_BIG.has(i) ? "big" : ""}" data-f="${i}" data-c="${F_COLOR[i % 7]}"><h3>${L(r[2])}${bcTag(r)}</h3><div class="fw-pic"></div><div class="fw-in"><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
+}
+document.addEventListener("click", ev => { const a = ev.target.closest(".fw [data-l]"); if (!a || !window.openLesson) return; ev.preventDefault(); const ls = F_LESSON[+a.dataset.l]; openLesson(ls.tp, ls.i); });
 function renderSheet(){
   if (fsCards) { renderCards(); return; }
   const sheet = document.getElementById("sheet"), rows = sheetRows(), key = query.trim() ? "find" : fsTopic;
   if (!rows.length) { sheet.innerHTML = '<p class="empty"></p>'; sheet.firstChild.textContent = t("noMatch", { q: query.trim() }); return; }
   let last = "", h = "";
-  const cards = rows.map(r => {
-    const i = F.indexOf(r), ls = F_LESSON[i], look = F_LOOK[i] || "";
-    h = key === "find" && r[0] !== last ? `<h3 class="fw-top">${L(sections.find(s => s.id === r[0]).name)}</h3>` : ""; last = r[0];
-    return `${h}<article class="fw ${look}" data-f="${i}"><div class="fw-pic"></div><div class="fw-in"><h3>${L(r[2])}${bcTag(r)}</h3><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
-  });
+  const cards = rows.map(r => { h = key === "find" && r[0] !== last ? `<h3 class="fw-top">${L(sections.find(s => s.id === r[0]).name)}</h3>` : ""; last = r[0]; return h + formulaCard(r); });
   sheet.innerHTML = `${key === "find" ? "" : `<p class="fw-note">${L(sections.find(s => s.id === fsTopic).note)}</p>`}<div class="fw-wall">${cards.join("")}</div>`;
-  sheet.querySelectorAll("[data-l]").forEach(a => a.onclick = ev => { if (!window.openLesson) return; ev.preventDefault(); const ls = F_LESSON[+a.dataset.l]; openLesson(ls.tp, ls.i); });
   fillWall(sheet); if (window.formulaWall) formulaWall(sheet);
 }
-// how a card looks: "big" is two columns wide, "chalk" is navy, "kraft" is gold paper. The rest are graph paper
-const F_LOOK = { 0: "kraft", 2: "chalk", 3: "big chalk", 5: "big", 7: "kraft", 8: "big chalk", 10: "big", 13: "chalk", 15: "kraft", 18: "big chalk", 20: "kraft", 23: "chalk", 26: "kraft", 27: "big", 28: "big chalk", 30: "kraft", 31: "big", 34: "big chalk", 36: "kraft", 38: "big", 40: "big chalk", 41: "kraft", 43: "chalk", 44: "big chalk", 46: "kraft", 49: "big", 51: "kraft", 52: "big chalk", 55: "kraft", 57: "big chalk" };
+// the formulas whose card is two columns wide
+const F_BIG = new Set([3, 5, 8, 10, 18, 27, 28, 31, 34, 38, 40, 44, 49, 52, 57]);
 // lay the cards out row by row, stretching the last card of a row when the next one does not fit, so no row has a hole
 function fillWall(sheet){
   const wall = sheet.querySelector(".fw-wall"); if (!wall) return;
@@ -2441,7 +2445,7 @@ window.addEventListener("resize", () => { if (currentView === "formulas") fillWa
 function dealRound(){ const list = F.filter(r => r[0] === fsTopic && inLevel(r)); fsCards = { left: shuffle(list), n: list.length, open: false }; }
 function renderCards(){
   const sheet = document.getElementById("sheet"), S = fsCards, r = S.left[0], under = '<i class="pr-under"></i>'.repeat(Math.min(3, Math.max(0, S.left.length - 1)));
-  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel">${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="fw-pic"></div><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
+  sheet.innerHTML = `<div class="fc"><div class="pr-deck">${under}<article class="pr-card panel" ${r ? `data-c="${F_COLOR[F.indexOf(r) % 7]}"` : ""}>${r ? `<div class="fc-face" data-side="${S.open ? "back" : "front"}">${S.open ? `<div class="fw-pic"></div><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}` : `<h3>${L(r[2])}${bcTag(r)}</h3><p>${t("fsSay")}</p>`}</div>` : `<div class="fc-face"><h3>${t("fsDone", { n: S.n })}</h3></div>`}</article></div>
     <div class="fc-btns">${!r ? `<button class="btn" type="button" data-c="re">${t("fsRe")}</button>` : S.open ? `<button class="btn ghost" type="button" data-c="no">${t("fsNo")}</button><button class="btn" type="button" data-c="yes">${t("fsYes")}</button>` : `<button class="btn" type="button" data-c="flip">${t("fsFlip")}</button>`}</div>
     <p class="fc-left" role="status">${r ? t("fsLeft", { a: S.n - S.left.length, n: S.n }) : ""}</p></div>`;
   if (r && S.open && window.formulaDraw) formulaDraw(sheet.querySelector(".fw-pic"), F.indexOf(r));
@@ -3047,20 +3051,20 @@ function renderSetup(){
     : qMode === "mistakes" ? (wrong.length ? t("dMistakes") : t("noMistakes")) : t({ calc: "dCalc", diag: "dDiag", mock: "dMock" }[qMode]);
   quiz.classList.remove("panel"); quiz.classList.add("pr-menu");
   quiz.innerHTML = `<div class="pr-topics" role="group" aria-label="${t("qsTopic")}">${[["all", t("qsAll")], ...sections.map(s => [s.id, L(s.short)])].map(([id, l]) => tab("t-" + id, free && qTopic === id, l)).join("")}</div>
-    <div class="pr-deck ${qMode === "full" ? "flat" : ""}"><i class="pr-under"></i><i class="pr-under"></i><i class="pr-under"></i>
-      <article class="pr-card panel">${qMode === "full" ? `<div class="pr-in"><h3>${title}</h3><p>${t("dFull")}</p><div id="fullBox"></div></div>` : `<div class="pr-pic" data-pic="${free ? qTopic : qMode}"></div>
-        <div class="pr-in"><h3>${title}</h3><p>${line}</p>
+    <div class="pr-deck ${qMode === "full" ? "flat" : ""}"><article class="pr-card panel"><div class="pr-pic" data-pic="${free ? qTopic : qMode}"><h3>${title}</h3></div>
+        <div class="pr-in">${qMode === "full" ? `<p>${t("dFull")}</p><div id="fullBox"></div>` : `<p>${line}</p>
           <div class="pr-set">${free ? `<div class="chips" id="qsDiff" role="group" aria-label="${t("qsDiff")}"></div>` : ""}${qMode !== "mistakes" ? `<div class="chips" id="qsExam" role="group" aria-label="${t("qsExam")}"></div>` : ""}</div>
-          <button class="btn" type="button" id="qsStart" ${n ? "" : "disabled"}>${n ? t("qsStart", { n }) : t("pcNone")}</button></div>`}</article></div>
+          <button class="btn" type="button" id="qsStart" ${n ? "" : "disabled"}>${n ? t("qsStart", { n }) : t("pcNone")}</button>`}</div></article></div>
     <div class="pr-tests"><h3>${t("pcTests")}</h3>${tests.map(([id, m, d]) => tab("m-" + id, qMode === id, `<b>${t(m, { n: wrong.length })}</b><span>${t(d)}</span>`)).join("")}</div>`;
   const pick = fn => { const old = quiz.querySelector(".pr-card"); fn(); renderSetup(); if (window.dealCard) dealCard(old); };
   quiz.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
     const [k, id] = b.dataset.k.split("-"); if (b.getAttribute("aria-pressed") === "true") return;
     pick(() => { if (k === "t") { qMode = "practice"; qTopic = id; if (id === "series") qExam = "BC"; } else qMode = id; });
-    if (matchMedia("(max-width:860px)").matches && k === "m") quiz.querySelector(".pr-deck").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (k === "m") quiz.querySelector(".pr-deck").scrollIntoView({ behavior: "smooth", block: innerWidth < 861 ? "start" : "center" });
   });
+  showPressed(quiz.querySelector(".pr-topics"));
   if (held) { const h = quiz.querySelector(`[data-k="${held}"]`); if (h) h.focus(); }
-  if (window.deckPic) quiz.querySelectorAll(".pr-pic").forEach(p => deckPic(p));
+  if (window.artTile) { const pic = quiz.querySelector(".pr-pic"); artTile(pic, ART.A.tests[pic.dataset.pic] || ART.A.topic[pic.dataset.pic], "on", !/limits|derivatives|integrals/.test(pic.dataset.pic)); quiz.querySelectorAll(".pr-tests button").forEach(b => artTile(b, ART.A.tests[b.dataset.k.slice(2)], "hover", true)); }
   if (qMode === "full") { openFullMock(document.getElementById("fullBox")); return; }
   const row = (id, items, cur, set) => { const el = document.getElementById(id); if (el) chips(el, items, items.findIndex(o => o.id === cur), i => { set(items[i].id); renderSetup(); document.querySelectorAll(`#${id} button`)[i].focus(); }, "chip sans"); };
   row("qsDiff", [{ id: 0, label: t("dAll") }, { id: 1, label: t("dEasy") }, { id: 2, label: t("dMed") }, { id: 3, label: t("dHard") }], qDiff, x => { qDiff = x; });
@@ -3230,7 +3234,7 @@ function renderExam(){
   } else cw.innerHTML = "";
   const el = exElim[qi] || new Set(), paper = qMode === "full" && TG.fullMock.isPaper();
   if (paper) TG.fullMock.paperCard(); else {
-  exEl("exBody").innerHTML = `<div class="ex-card">${isExam() || exReview ? "" : `<div class="ex-track" aria-hidden="true">${round.map((q, i) => `<i class="${answers[i] === null ? "" : answers[i] === q.a ? "ok" : "no"} ${i === qi ? "cur" : ""}"></i>`).join("")}</div>`}
+  exEl("exBody").innerHTML = `<div class="ex-card">${isExam() || exReview ? "" : `<div class="ex-track" aria-hidden="true">${round.map((q, i) => `<i class="${answers[i] === null ? "" : answers[i] === q.a ? "ok" : "no"} ${i === qi ? "cur" : ""}" style="--h:${(.6 + .28 * Math.sin(i * 5.2 / n) + .12 * Math.sin(i * 10.4 / n + 1)).toFixed(2)}"></i>`).join("")}</div>`}
       <div class="ex-head"><span class="ex-num">${qi + 1}</span>
         <button type="button" class="ex-mark ${exMarked.has(qi) ? "on" : ""}" id="exMark" aria-pressed="${exMarked.has(qi)}" ${exReview ? "disabled" : ""}><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 3h12v18l-6-5-6 5z" fill="${exMarked.has(qi) ? "#9C2F2F" : "none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t("exMark")}</button>
         ${isExam() ? "" : `<span class="dtag d${it.d}">${t(["", "dEasy", "dMed", "dHard"][it.d])}</span>`}
@@ -5138,13 +5142,13 @@ function renderTopic(id){
   const s = sections.find(x => x.id === id), p = progress[id] || { c: 0, t: 0 }, v = pct(id);
   document.getElementById("tvPlace").hidden = !needsDiag();
   document.getElementById("tvGlyph").textContent = GLYPH[id];
-  document.getElementById("tvName").textContent = L(s.name);
+  document.getElementById("tvName").textContent = L(s.name); document.getElementById("tvName").style.setProperty("--len", L(s.name).length);
   document.getElementById("tvNote").textContent = L(s.note);
   shareBar(document.getElementById("tvShare"), id, t("shareTopic", { t: L(s.name) }));
   const prog = document.getElementById("tvProg"); prog.hidden = !p.t;
   prog.innerHTML = `<div class="bar"><i style="width:${v ?? 0}%;background:${barColor(v)}"></i></div><small></small>`;
   prog.querySelector("small").textContent = p.t ? t("prOf", { c: p.c, t: p.t }) : t("prNone");
-  document.getElementById("tvFormulas").innerHTML = rowsHtml(F.filter(r => r[0] === id));
+  document.getElementById("tvFormulas").innerHTML = `<div class="fw-wall">${F.filter(r => r[0] === id).map(formulaCard).join("")}</div>`; if (window.formulaWall) formulaWall(document.getElementById("tvFormulas"));
   renderWorked(id);
   renderLessons(id);
   document.getElementById("tvPracticeSub").textContent = t("tPracticeSub", { n: Q.filter(q => !q.calc && q.tp === id).length });
@@ -5229,6 +5233,7 @@ function showTopicTab(g){
     if (on) b.parentElement.scrollTo({ left: b.offsetLeft - 40 });
     document.getElementById(b.dataset.g).hidden = !on;
   });
+  if (g === "gKey") fillWall(document.getElementById("tvFormulas"));
   requestAnimationFrame(redraw);
 }
 document.getElementById("tvTabs").addEventListener("click", ev => {
@@ -5357,8 +5362,9 @@ route();
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
-<script src="moving.js"></script>
 <script src="wall-art.js"></script>
+<script src="tiles.js"></script>
+<script src="moving.js"></script>
 <script src="wall.js"></script>
 
 <script type="module">

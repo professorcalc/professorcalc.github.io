@@ -390,30 +390,39 @@ let deckL = 0, deckC = 0;
 function swipeCards(box, fresh){
   if (fresh) deckL = deckC = 0;
   if (want !== null) { deckL = want; deckC = 0; want = null; }
-  box.innerHTML = `<div><div class="pk" style="--n:${NL()}">${LESSONS[TP].map((a, i) => `<button type="button" data-i="${i}"><span class="gp"></span><b></b></button>`).join("")}</div><div class="dk" tabindex="0" aria-label="${tr("Lesson cards. Use the arrow keys.", "Хичээлийн картууд. Сумтай товч ашиглана уу.")}"><div class="bars"></div><div class="cd" aria-live="polite"></div><div class="ft"><button type="button" class="bk">${tr("Back", "Буцах")}</button><span></span><button type="button" class="pri nx"></button></div></div></div>`;
-  const pk = [...box.querySelectorAll(".pk button")], dk = box.querySelector(".dk"), cd = box.querySelector(".cd"), bk = box.querySelector(".bk"), nx = box.querySelector(".nx"); let tw;
-  pk.forEach((b, i) => { b.querySelector("b").textContent = L(LS(i).t); PC(i)(sv("svg", { class: "mini", "aria-hidden": "true" }, b.querySelector(".gp")))(.6); b.onclick = () => { deckL = i; deckC = 0; go(1); }; });
+  box.innerHTML = `<div class="dk" tabindex="0" aria-label="${tr("Lesson cards. Use the arrow keys.", "Хичээлийн картууд. Сумтай товч ашиглана уу.")}"><div class="st-art"></div><div class="st-say"><div class="bars"></div><div class="cd" aria-live="polite"></div><div class="ft"><button type="button" class="bk">${tr("Back", "Буцах")}</button><span></span><button type="button" class="pri nx"></button></div></div></div><div class="pk" style="--n:${NL()}">${LESSONS[TP].map((a, i) => `<button type="button" data-i="${i}"><b></b></button>`).join("")}</div>`;
+  const pk = [...box.querySelectorAll(".pk button")], dk = box.querySelector(".dk"), cd = box.querySelector(".cd"), bk = box.querySelector(".bk"), nx = box.querySelector(".nx"), pic = box.querySelector(".st-art"), sayBox = box.querySelector(".st-say"); let onPic = -1;
+  pk.forEach((b, i) => { b.querySelector("b").textContent = L(LS(i).t); artTile(b, ART.A[TP][i]); b.onclick = () => { const d = i < deckL ? -1 : 1; deckL = i; deckC = 0; go(d); if (dk.getBoundingClientRect().top < 120) dk.scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "start" }); }; });
+  /* the lesson's own card from the wall stands on the left; a new one wipes over the old one */
+  const showPic = dir => {
+    if (onPic === deckL) return; onPic = deckL; const old = pic.firstElementChild, n = document.createElement("div"); n.innerHTML = "<h3></h3>"; n.firstChild.textContent = L(LS(deckL).t); pic.append(n); artTile(n, ART.A[TP][deckL], "on");
+    if (!old) return; if (CALM) return old.remove();
+    gsap.fromTo(n, { clipPath: dir < 0 ? "inset(0 100% 0 0 round 28px)" : "inset(0 0 0 100% round 28px)" }, { clipPath: "inset(0 0 0 0% round 28px)", duration: .6, ease: "power3.inOut", clearProps: "clipPath", onComplete: () => { while (pic.firstElementChild !== n) pic.firstElementChild.remove(); } });
+  };
+  /* each kind of card has its colour, unless the picture next to it has the same one */
+  const TONE = { hook: ["night", "blue"], idea: ["cream", "sky"], figc: ["night", "night"], how: ["night", "blue"], ex: ["sky", "cream"], trap: ["gold", "red"], check: ["cream", "sky"] };
   const CARDS = [
-    i => ["hook", `<div class="gp"></div><div class="in"><p class="hand">${t("apUnit", { n: LS(i).u })}${LS(i).bc || TP === "series" ? " · BC" : ""}</p><h3>${L(QS(i).h)}</h3></div>`],
-    i => ["", `<div class="in"><p class="hand">${tr("The idea", "Гол санаа")}</p><p style="font-size:1.25rem">${fx(L(LS(i).idea))}</p></div>`],
-    i => ["", `<div class="in"><p class="hand">${t("lHow")}</p><ol>${LS(i).steps.map(x => `<li>${fx(L(x))}</li>`).join("")}</ol></div>`],
-    i => ["", `<div class="in">${exHtml(i)}<div class="more">${LS(i).g ? `<button type="button" data-graph="${LS(i).g}">${t("lGraph")}</button>` : ""}<a href="https://openstax.org/details/books/calculus-volume-${LS(i).r.split("·")[0]}" target="_blank" rel="noopener">${t("lRead", { v: LS(i).r.split("·")[0], s: LS(i).r.split("·")[1] })}</a></div></div>`],
-    i => ["trap", `<div class="in"><p class="hand">${t("lWatch")}</p><h3 style="font-size:1.75rem;line-height:1.3">${fx(L(LS(i).warn))}</h3></div>`],
-    i => ["", `<div class="in"><p class="hand">${tr("Quick check", "Түргэн шалгалт")}</p><p style="font-size:1.25rem">${L(QS(i).q)}</p>${optsHtml(i)}<p class="tell" role="status"></p>${rpBtn("qc", TP + ":" + i)}</div>`]
+    i => ["hook", `<div class="in"><p class="hand">${t("apUnit", { n: LS(i).u })}${LS(i).bc || TP === "series" ? " · BC" : ""}</p><h3>${L(QS(i).h)}</h3></div>`],
+    i => ["idea", `<div class="in"><p class="hand">${tr("The idea", "Гол санаа")}</p><p class="big">${fx(L(LS(i).idea))}</p></div>`],
+    i => ["how", `<div class="in"><p class="hand">${t("lHow")}</p><ol>${LS(i).steps.map(x => `<li>${fx(L(x))}</li>`).join("")}</ol></div>`],
+    i => ["ex-c", `<div class="in">${exHtml(i)}<div class="more">${LS(i).g ? `<button type="button" data-graph="${LS(i).g}">${t("lGraph")}</button>` : ""}<a href="https://openstax.org/details/books/calculus-volume-${LS(i).r.split("·")[0]}" target="_blank" rel="noopener">${t("lRead", { v: LS(i).r.split("·")[0], s: LS(i).r.split("·")[1] })}</a></div></div>`],
+    i => ["trap", `<div class="in"><p class="hand">${t("lWatch")}</p><p class="big">${fx(L(LS(i).warn))}</p></div>`],
+    i => ["check", `<div class="in"><p class="hand">${tr("Quick check", "Түргэн шалгалт")}</p><p class="big">${L(QS(i).q)}</p>${optsHtml(i)}<p class="tell" role="status"></p>${rpBtn("qc", TP + ":" + i)}</div>`]
   ];
   const FIG = i => FIGS[TP + i] ? FIGS[TP + i].length - 1 : -1; // the button version when a lesson has two
   const deck = i => FIG(i) < 0 ? CARDS : [...CARDS.slice(0, 2), () => ["figc", ""], ...CARDS.slice(2)];
   const go = dir => {
-    const CS = deck(deckL), last = CS.length - 1; clearFigs();
-    const [c, h] = CS[deckC](deckL); if (tw) tw.kill(); cd.className = "cd " + c; cd.innerHTML = h;
+    const CS = deck(deckL), last = CS.length - 1, from = getComputedStyle(sayBox).backgroundColor; clearFigs();
+    const [c, h] = CS[deckC](deckL); cd.className = "cd " + c; cd.innerHTML = h;
+    const [tone, alt] = TONE[c === "ex-c" ? "ex" : c]; dk.dataset.card = c; sayBox.dataset.c = ART.C[tone] === ART.A[TP][deckL][0] ? alt : tone; showPic(dir);
     box.querySelector(".bars").innerHTML = CS.map((_, k) => `<i class="${k <= deckC ? "on" : ""}"></i>`).join(""); pk.forEach((b, i) => b.setAttribute("aria-current", i === deckL)); const cur = pk[deckL]; cur.parentElement.scrollTo({ left: cur.offsetLeft - 60, behavior: "smooth" });
-    if (!deckC) tw = runPic(PC(deckL)(sv("svg", { class: "mini", "aria-hidden": "true" }, cd.querySelector(".gp"))), 3.4, .25); if (c === "figc") addFigs(cd, deckL, FIG(deckL)); if (deckC === last) wireAsk(cd, deckL, ok => cd.querySelector(".tell").innerHTML = `<b>${ok ? tr("Yes.", "Зөв.") : tr("Not quite.", "Арай биш.")}</b> ${L(QS(deckL).e)}`);
+    if (c === "figc") addFigs(cd, deckL, FIG(deckL)); if (deckC === last) wireAsk(cd, deckL, ok => cd.querySelector(".tell").innerHTML = `<b>${ok ? tr("Yes.", "Зөв.") : tr("Not quite.", "Арай биш.")}</b> ${L(QS(deckL).e)}`);
     bk.disabled = !deckC && !deckL; nx.textContent = deckC < last ? tr("Next", "Дараах") : deckL < NL() - 1 ? tr("Next lesson", "Дараагийн хичээл") : t("practice10"); box.querySelector(".ft span").textContent = `${deckC + 1} / ${CS.length}`;
-    if (dir && !CALM) gsap.fromTo(cd, { x: dir * 46, rotation: dir * 1.2, opacity: 0 }, { x: 0, rotation: 0, opacity: 1, duration: .38, ease: "power3.out" });
+    if (dir && !CALM) { gsap.fromTo(cd, { x: dir * 70, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: "power3.out", clearProps: "transform" }); gsap.fromTo(sayBox, { backgroundColor: from }, { backgroundColor: getComputedStyle(sayBox).backgroundColor, duration: .4, clearProps: "backgroundColor" }); }
   };
   const next = () => { if (deckC < deck(deckL).length - 1) deckC++; else if (deckL < NL() - 1) { deckC = 0; deckL++; } else return TG.practiceTopic(TP); go(1); }, prev = () => { if (deckC) deckC--; else if (deckL) { deckL--; deckC = deck(deckL).length - 1; } else return; go(-1); };
   nx.onclick = next; bk.onclick = prev; dk.onkeydown = e => { if (/INPUT|CANVAS/.test(e.target.tagName)) return; if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); };
-  let x0 = null, y0; cd.addEventListener("pointerdown", e => { if (e.target.closest("canvas,input")) return; x0 = e.clientX; y0 = e.clientY; }); cd.addEventListener("pointercancel", () => { x0 = null; }); cd.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0, v = e.clientY - y0; x0 = null; if (Math.abs(d) > 55 && Math.abs(d) > 2 * Math.abs(v)) d < 0 ? next() : prev(); });
+  let x0 = null, y0; dk.addEventListener("pointerdown", e => { if (e.target.closest(".fig canvas,.hw canvas,input,.m")) return; x0 = e.clientX; y0 = e.clientY; }); dk.addEventListener("pointercancel", () => { x0 = null; }); dk.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0, v = e.clientY - y0; x0 = null; if (Math.abs(d) > 55 && Math.abs(d) > 2 * Math.abs(v)) d < 0 ? next() : prev(); });
   cd.addEventListener("click", e => { const b = e.target.closest("[data-graph]"); if (b) TG.graph(b.dataset.graph); });
   go(0);
 }
@@ -426,50 +435,12 @@ window.storyArt = topic => {
 };
 
 /* ================= PRACTICE ================= */
-/* pictures for the test cards, drawn in the same 200 x 120 box as the topics */
-const TESTPIC = {
-  calc(s, c){ // a graphing calculator tracing a curve
-    s.setAttribute("viewBox", "0 0 200 120"); sv("rect", { x: 62, y: 8, width: 76, height: 128, rx: 8, fill: c.ink }, s); sv("rect", { x: 69, y: 16, width: 62, height: 46, rx: 2, fill: "#E9F0E2" }, s);
-    let d = ""; for (let i = 0; i <= 62; i++) d += (i ? "L" : "M") + (69 + i) + " " + (39 - 15 * Math.sin(i / 9)).toFixed(1); const l = sv("path", { d, fill: "none", stroke: c.hot, "stroke-width": 2.4 }, s), keys = [];
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) keys.push(sv("rect", { x: 70 + k * 16, y: 71 + r * 13, width: 12, height: 8, rx: 2, fill: "#E2C58C" }, s));
-    return p => { gsap.set(l, { drawSVG: `0% ${p * 100}%` }); keys.forEach((k, i) => k.setAttribute("fill", p < 1 && Math.floor(p * 9) === i * 7 % 16 ? "#B23A32" : "#E2C58C")); };
-  },
-  diag(s, c){ // five topics, five levels
-    s.setAttribute("viewBox", "0 0 200 120"); sv("line", { x1: 26, x2: 174, y1: 104, y2: 104, stroke: c.ink, "stroke-width": 2.4 }, s);
-    const b = [62, 78, 40, 26, 52].map((h, i) => [h, sv("rect", { x: 34 + i * 28, width: 18, fill: i === 3 ? c.hot : c.ink }, s)]);
-    return p => b.forEach(([h, e], i) => { const v = Math.max(.5, h * clamp01(p * 1.8 - i * .2)); e.setAttribute("y", 103 - v); e.setAttribute("height", v); });
-  },
-  mock(s, c){ // a clock running 40 minutes
-    s.setAttribute("viewBox", "0 0 200 120"); const w = sv("path", { fill: c.fill }, s); sv("circle", { cx: 100, cy: 60, r: 48, fill: "none", stroke: c.ink, "stroke-width": 3 }, s);
-    for (let i = 0; i < 12; i++) sv("line", { x1: 100, x2: 100, y1: 17, y2: i % 3 ? 21 : 25, stroke: c.ink, "stroke-width": 2, transform: `rotate(${i * 30} 100 60)` }, s);
-    const h = sv("line", { x1: 100, y1: 60, x2: 100, y2: 25, stroke: c.hot, "stroke-width": 3.4, "stroke-linecap": "round" }, s); sv("circle", { cx: 100, cy: 60, r: 4, fill: c.hot }, s);
-    return p => { const a = p * 240, r = a * Math.PI / 180; h.setAttribute("transform", `rotate(${a} 100 60)`); w.setAttribute("d", `M100 60L100 14A46 46 0 ${a > 180 ? 1 : 0} 1 ${100 + 46 * Math.sin(r)} ${60 - 46 * Math.cos(r)}Z`); };
-  },
-  mistakes(s, c){ // a crossed-out line, then the tick
-    s.setAttribute("viewBox", "0 0 200 120"); [28, 60, 92].forEach((y, i) => sv("line", { x1: 48, x2: [150, 132, 144][i], y1: y, y2: y, stroke: c.ink, "stroke-width": 3, "stroke-linecap": "round" }, s));
-    const x = sv("path", { d: "M44 68 Q92 48 140 56", fill: "none", stroke: c.hot, "stroke-width": 3.4, "stroke-linecap": "round" }, s), k = sv("path", { d: "M152 60l9 11 20-27", fill: "none", stroke: "#74D6A5", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
-    return p => { gsap.set(x, { drawSVG: `0% ${clamp01(p * 2) * 100}%` }); gsap.set(k, { drawSVG: `0% ${clamp01(p * 2 - 1) * 100}%`, opacity: p > .5 ? 1 : 0 }); };
-  }
-};
-/* "All topics" is the five topic pictures side by side */
-function allPic(host){
-  const s = sv("svg", { viewBox: "0 0 460 200", "aria-hidden": "true" }, host);
-  const sets = TOPICS.map((id, i) => { const top = i < 3, g = sv("svg", { x: top ? 12 + i * 150 : 87 + (i - 3) * 150, y: top ? 10 : 106, width: 136, height: 82 }, s); return MINI[id](g, NIGHT); });
-  return p => sets.forEach(f => f(p));
-}
-let picTween = null;
-window.deckPic = host => {
-  const id = host.dataset.pic, fresh = deckPic.last !== id; deckPic.last = id; if (picTween) picTween.kill();
-  const set = id === "all" ? allPic(host) : (MINI[id] || TESTPIC[id])(sv("svg", { "aria-hidden": "true" }, host), NIGHT), s = { p: 1 };
-  if (CALM || !fresh) return set(1);
-  set(0); picTween = gsap.fromTo(s, { p: 0 }, { p: 1, duration: 2.4, delay: .25, ease: "power2.inOut", onUpdate: () => set(s.p) });
-};
 /* the top card leans toward the mouse */
 document.addEventListener("pointermove", e => {
   const deck = !CALM && e.pointerType === "mouse" && [...document.querySelectorAll(".pr-deck:not(.flat)")].find(d => d.offsetParent); if (!deck) return;
   const r = deck.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5, on = Math.abs(x) < .5 && Math.abs(y) < .5;
   if (!on && !deck.dataset.lean) return; deck.dataset.lean = on ? 1 : "";
-  const top = deck.querySelector(".pr-card:last-of-type"); top.style.cssText += `;--lit:${on ? 1 : 0};--mx:${(x + .5) * 100}%;--my:${(y + .5) * 100}%;--turn:${x * 40}deg`;
+  const top = deck.querySelector(".pr-card:last-of-type"); top.style.cssText += `;--lit:${on ? 1 : 0};--mx:${(x + .5) * 100}%;--my:${(y + .5) * 100}%;`;
   gsap.to(top, { rotationY: on ? x * 9 : 0, rotationX: on ? -y * 7 : 0, duration: .6, ease: "power3.out", overwrite: "auto" });
 });
 /* the old top card goes to the bottom of the deck and the new one comes up */
@@ -509,7 +480,7 @@ const FP = (() => {
   // bars of a sequence growing one after another
   const bars = (v, n, line) => (s, c) => { s.setAttribute("viewBox", `0 0 ${FW} ${FH}`); const w = 224 / n, list = Array.from({ length: n }, (_, i) => sv("rect", { x: 18 + i * w, width: w * .68, fill: i % 2 ? c.ink : c.hot }, s)); ln(s, { x1: 10, x2: 250, y1: 134, y2: 134, stroke: c.ink, "stroke-width": 2 }); if (line) ln(s, { x1: 10, x2: 250, y1: 134 - line * 116, y2: 134 - line * 116, stroke: c.hot, "stroke-width": 1.8, "stroke-dasharray": "5 5" }); return p => list.forEach((e, i) => { const h = 116 * v(i + 1) * clamp01(p * 2.4 - i / n * 1.4); e.setAttribute("y", 134 - h); e.setAttribute("height", max(0, h)); }); };
   const hill = x => 1.1 + .75 * sin(1.35 * x) + .17 * x;
-  const lesson = (tp, i) => s => PICS[tp][i](s);
+  const lesson = (tp, i) => (s, c) => tinted(c, () => PICS[tp][i](s));
 
   return [
     /* limits */
@@ -562,16 +533,34 @@ const FP = (() => {
     (s, c) => { const g = plot(s, FW, FH, -2.2, 3.35, -1.6, 1.6), R = t => 1.12 * (1 + cos(t)), k = 47, X = t => 100 + k * R(t) * cos(t), Y = t => 75 - k * R(t) * sin(t), P = (a, b) => { let d = ""; for (let i = 0; i <= 80; i++) { const t = lerp(a, b, i / 80); d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(t).toFixed(1); } return d; }; void g; ln(s, { x1: 20, x2: 240, y1: 75, y2: 75, stroke: c.soft, "stroke-width": 1.2 }); const f = sv("path", { fill: c.fill }, s); sv("path", { d: P(0, 2 * PI), fill: "none", stroke: c.ink, "stroke-width": 2.8 }, s); const l = ln(s, { stroke: c.hot, "stroke-width": 3 }), o = dot(s, c.hot); return p => { const t = max(.01, p * 4.3); f.setAttribute("d", P(0, t) + "L100 75Z"); seg(l, 100, 75, X(t), Y(t)); at(o, X(t), Y(t)); }; }
   ];
 })();
-const CHALK = { ...NIGHT, hot: "#E2C58C", fill: "rgba(226,197,140,.22)" }, KRAFT = { ink: "#16233A", hot: "#8F2B26", soft: "#9C8355", fill: "rgba(143,43,38,.2)", bg: "#E2C58C" };
+/* the colours of a formula drawing on each colour of card */
+const TINT = (() => {
+  const { cream, night, gold, red, blue } = ART.C, on = (bg, ink, hot, soft, fill) => ({ bg, ink, hot, soft, fill });
+  return { blue: on(blue, cream, gold, "#93A8FF", "rgba(240,185,58,.45)"), cream: on(cream, night, red, "#A79E8B", "rgba(242,73,47,.3)"), red: on(red, cream, night, "#FFB3A2", "rgba(11,18,54,.38)"), night: on(night, cream, red, "#6B7DC0", "rgba(242,73,47,.4)"), gold: on(gold, night, "#D6301A", "#97721A", "rgba(214,48,26,.35)"), sky: on(ART.C.sky, night, "#D6301A", "#6F8FD0", "rgba(37,70,230,.35)"), pine: on(ART.C.pine, cream, gold, "#6FA796", "rgba(240,185,58,.4)") };
+})();
+/* the lesson pictures take their colours from NIGHT, so lend them the card's colours while they are drawn */
+function tinted(c, build){
+  const was = [NIGHT, HOT, INK, SOFT, FILL].map(o => ({ ...o })), put = (o, v) => Object.assign(o, v);
+  put(NIGHT, c); HOT.stroke = c.hot; INK.stroke = c.ink; SOFT.stroke = c.soft; FILL.fill = c.fill;
+  try { return build(); } finally { [NIGHT, HOT, INK, SOFT, FILL].forEach((o, i) => put(o, was[i])); }
+}
 /* the drawing on the back of a flash card */
-window.formulaDraw = (host, i) => { const set = FP[i](sv("svg", { "aria-hidden": "true" }, host), NIGHT), s = { p: 1 }; set(1); if (!CALM) gsap.fromTo(s, { p: 0 }, { p: 1, duration: 1.8, delay: .3, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
+window.formulaDraw = (host, i) => { const set = FP[i](sv("svg", { "aria-hidden": "true" }, host), TINT[host.closest("[data-c]").dataset.c]), s = { p: 1 }; set(1); if (!CALM) gsap.fromTo(s, { p: 0 }, { p: 1, duration: 1.8, delay: .3, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
 let fwatch = null;
+/* the wall of formulas curves away at the top and bottom of the screen, like the wall on the home page */
+if (!CALM) {
+  let due = 0; const bend = () => { due = 0; const wall = [...document.querySelectorAll(".fw-wall")].find(w => w.offsetParent); if (!wall) return;
+    const h = innerHeight, box = wall.getBoundingClientRect(); wall.style.perspectiveOrigin = `50% ${h / 2 - box.top}px`;
+    [...wall.children].map(c => [c, box.top + c.offsetTop + c.offsetHeight / 2]).forEach(([c, y]) => { const d = clamp01((Math.abs(y - h / 2) - h * .3) / (h * .45)), s = y < h / 2 ? 1 : -1; c.style.transform = d ? `translateZ(${(-190 * d * d).toFixed(1)}px) rotateX(${(s * 26 * d * d).toFixed(2)}deg)` : ""; }); };
+  const ask = () => { if (!due) due = requestAnimationFrame(bend); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); window.bendWall = ask;
+}
 /* the wall of formula cards: a drawing plays when its card comes into view, and again on hover, focus or tap */
 window.formulaWall = wall => {
   if (fwatch) fwatch.disconnect(); const plays = new Map();
   fwatch = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, k) => { fwatch.unobserve(e.target); plays.get(e.target)(k * .12); }), { threshold: .35 });
+  if (window.bendWall) bendWall();
   wall.querySelectorAll(".fw").forEach(card => {
-    const i = +card.dataset.f, set = FP[i](sv("svg", { "aria-hidden": "true" }, card.querySelector(".fw-pic")), card.classList.contains("chalk") ? CHALK : card.classList.contains("kraft") ? KRAFT : NIGHT), s = { p: 1 }; set(1); if (CALM) return;
+    const i = +card.dataset.f, set = FP[i](sv("svg", { "aria-hidden": "true" }, card.querySelector(".fw-pic")), TINT[card.dataset.c]), s = { p: 1 }; set(1); if (CALM) return;
     let tw = null; const play = d => { if (tw && tw.isActive()) return; tw = gsap.fromTo(s, { p: 0 }, { p: 1, duration: 2.2, delay: d, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
     set(0); plays.set(card, play); fwatch.observe(card); card.addEventListener("pointerenter", () => play(0)); card.addEventListener("click", () => play(0)); card.addEventListener("focusin", () => play(0));
   });
@@ -644,5 +633,6 @@ after("renderResults", () => {
   if (CALM || ringFor === round) return; ringFor = round; // once per round, not on every filter tap
   gsap.from(p, { drawSVG: 0, duration: .9, delay: .25, ease: "power2.inOut" }); gsap.from(quiz.querySelectorAll(".topics .bar i"), { width: 0, duration: .7, delay: .4, stagger: .08, ease: "power2.out" });
 });
+{ const pr = document.querySelector(".frp-promo"); artTile(pr, ART.A.more[5], "hover", true); }
 if (currentView === "formulas") renderSheet(); else if (currentView === "practice" && qState === "setup") renderSetup(); else if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
 })();
