@@ -1248,7 +1248,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css?v=2" rel="stylesheet">
-<link href="quiet.css?v=22" rel="stylesheet">
+<link href="quiet.css?v=23" rel="stylesheet">
 
 </head>
 <body>
@@ -1257,7 +1257,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <div id="front">
   <img class="fr-logo" src="logo-clear.svg" alt="">
   <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
-  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><p id="frDays" hidden></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
+  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-row"><div class="cal" id="frDays" hidden></div><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div></div>
   <dl id="frNum"></dl>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -1429,12 +1429,12 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
         <button id="homeLog" class="q-btn dim" type="button"></button><button id="homeSign" class="q-btn" type="button"></button>
       </div>
     </header>
-    <h1 id="homeAsk"></h1>
+    <div class="hm-ask"><h1 id="homeAsk"></h1><div class="cal" id="homeDays" hidden></div></div>
     <nav class="q-grid n7" id="homeGrid" data-i18n-aria="navTopics"></nav>
     <nav id="homeMore" data-i18n-aria="tabMore"></nav>
     <div id="today" role="dialog" aria-modal="true" aria-labelledby="todayX" hidden><div class="td-in">
       <button id="todayX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      <div class="until" id="countdown" role="timer"></div>
+      <div class="cal" id="countdown"></div>
       <div class="book">
         <div class="panel pg">
           <h2 id="homeHi" class="scribble bk-hi"></h2>
@@ -1867,7 +1867,7 @@ en: {
   hi:"Hi, {n}", signOut:"Sign out",
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
   sig:"Made by Anar Anand",
-  cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
+  cdExam:"AP Calculus exam", cdDaysLeft:"days left", cdDayLeft:"day left", cdNow:"Today", cdLuck:"Good luck!", cdWhen:"Monday, May 10", cdAt:"8:00 AM", 
   todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   altFront:"A 3D curve with seven colored bars under it, one for each part of the site. A ball rolls along the curve, and a stick on the ball shows the slope.",
   delTitle:"Delete my data",
@@ -2013,7 +2013,7 @@ mn: {
   hi:"Сайн уу, {n}", signOut:"Гарах",
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
   sig:"Anar Anand бүтээв",
-  cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
+  cdExam:"AP Calculus шалгалт", cdDaysLeft:"хоног үлдлээ", cdDayLeft:"хоног үлдлээ", cdNow:"Өнөөдөр", cdLuck:"Амжилт хүсье!", cdWhen:"5-р сарын 10, Даваа", cdAt:"08:00", 
   todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   altFront:"3D муруй, доор нь сайтын хэсэг бүрийг илэрхийлсэн долоон өнгийн багана. Бөмбөг муруйгаар өнхөрч, дээрх саваа нь налалтыг харуулна.",
   delTitle:"Өгөгдлөө устгах",
@@ -3446,22 +3446,22 @@ TG.setProgress = p => { progress = p ? Object.assign(blankProgress(), p) : blank
 const EXAM = new Date(2027, 4, 10, 8, 0, 0); // Mon, May 10, 2027, 8:00 AM (morning session), viewer's local time
 // calendar days, so the number changes at midnight: 1 the day before the exam, 0 on the day
 const daysLeft = (now = new Date()) => (Date.UTC(EXAM.getFullYear(), EXAM.getMonth(), EXAM.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5;
-let goal = "", cdTimer = null;
+let goal = "", cdShown = null, tearing = !matchMedia("(prefers-reduced-motion:reduce)").matches;
 TG.setGoal = gv => { goal = gv || ""; renderCountdown(); };
+/* a calendar page with the days left: on the first page, on the home page and under Today */
 function renderCountdown(){
-  const el = document.getElementById("countdown");
-  el.innerHTML = `<div class="st-only">${t("cdOnly")}</div><div class="st-days"><b id="cdDays"></b> ${t("cdDaysLeft")}</div><div class="st-time" id="cdTime"></div><div class="st-until">${t("cdUntil")}</div>${goal ? `<div class="st-goal">${goal === "Not sure" ? t("goalNS") : t("goal", { g: goal })}</div>` : ""}`;
-  tickCountdown();
-  if (!cdTimer) cdTimer = setInterval(tickCountdown, 1000);
+  const n = daysLeft(), over = n < 0; cdShown = n;
+  const page = n => `<span class="leaf-top">${t("cdExam")}</span>` + (n ? `<b>${n}</b><span>${t(n === 1 ? "cdDayLeft" : "cdDaysLeft")}</span>` : `<b class="leaf-word">${t("cdNow")}</b><span>${t("cdLuck")}</span>`);
+  // yesterday's page tears off once per visit, on the page the student sees first
+  const calendar = tear => `<div class="cal-pg"><div class="leaf">${page(n)}</div>${tear && n ? `<div class="leaf leaf-old" aria-hidden="true">${page(n + 1)}</div>` : ""}</div>`;
+  const words = `<div class="cal-w"><b>${t("cdWhen")}</b><span>${t("cdAt")}</span>${goal ? `<span class="cal-goal">${goal === "Not sure" ? t("goalNS") : t("goal", { g: goal })}</span>` : ""}</div>`;
+  const first = document.getElementById("frDays"), home = document.getElementById("homeDays"), today = document.getElementById("countdown");
+  if (first) { first.hidden = over; first.innerHTML = calendar(tearing); }
+  home.hidden = over; home.innerHTML = calendar(tearing && !first) + words;
+  today.innerHTML = over ? `<p>${t("cdPast")}</p>` : calendar(false) + words;
 }
-function tickCountdown(){
-  const dEl = document.getElementById("cdDays"), tEl = document.getElementById("cdTime"); if (!dEl) return;
-  const ms = EXAM - new Date();
-  if (ms <= 0) { document.getElementById("countdown").innerHTML = `<div class="st-days">${ms > -10 * 3600000 ? t("cdToday") : t("cdPast")}</div>`; clearInterval(cdTimer); cdTimer = null; return; }
-  const sec = Math.floor(ms / 1000), d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), ss = sec % 60;
-  dEl.textContent = d;
-  tEl.textContent = t("cdClock", { h: String(h).padStart(2, "0"), m: String(m).padStart(2, "0"), s: String(ss).padStart(2, "0") });
-}
+setTimeout(() => { tearing = false; }, 4000);
+setInterval(() => { if (daysLeft() !== cdShown) renderCountdown(); }, 30000); // a page left open over midnight
 
 /* =========================================================
    FEEDBACK DIALOG
@@ -5398,7 +5398,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="pictures.js"></script>
 <script src="lesson.js?v=3"></script>
 <script src="moving.js?v=18"></script>
-<script src="home.js?v=6"></script>
+<script src="home.js?v=7"></script>
 
 <script type="module">
 /* =====================================================
