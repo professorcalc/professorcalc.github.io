@@ -132,6 +132,7 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <meta property="og:image" content="${SITE}share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Professor Calc, AP Calculus AB and BC. The logo next to a 3D curve with colored bars under it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070D24">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -152,7 +153,7 @@ ${headEnd}</head>
 <main>
 ${body}
 </main>
-<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p></footer>
+<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#cookies">${STR[lang].ckTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a></p></footer>
 <script>
 // old links end in .html: show the short address
 if (location.hostname === "professorcalc.com" && /\\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);

@@ -262,7 +262,7 @@ function secantStage(svg){
   };
 }
 figureIn("derivatives", 0, f => {
-  f.innerHTML = `<div class="scr"><div class="stage"><svg class="gr" role="img" aria-label="The line through two points on y = x squared turns into the tangent line as the second point slides in"></svg><div class="val"><span>h = <b class="vh"></b></span><span>${tr("slope", "налалт")} = <b class="vs hot"></b></span></div></div><div class="sts">
+  f.innerHTML = `<div class="scr"><div class="stage"><svg class="gr" role="img" aria-label="${tr("The line through two points on y = x squared turns into the tangent line as the second point slides in", "y = x² муруйн хоёр цэгийг дайрсан шулуун, хоёр дахь цэг ойртоход шүргэгч болно")}"></svg><div class="val"><span>h = <b class="vh"></b></span><span>${tr("slope", "налалт")} = <b class="vs hot"></b></span></div></div><div class="sts">
    <div class="st"><h5>${tr("Two points on a curve", "Муруй дээрх хоёр цэг")}</h5><p class="cap">${tr("Fix one point at x = 1. Put a second point a distance h to the right.", "Нэг цэгийг x = 1 дээр тогтоо. Хоёр дахь цэгийг баруун тийш h зайд тавь.")}</p></div>
    <div class="st"><h5>${tr("A line through both", "Хоёуланг нь дайрах шулуун")}</h5><p class="cap">${tr("Its slope is rise over run.", "Налалт нь өсөлтийг гүйлтэд хуваасантай тэнцүү.")}</p><p class="big">${FR2("f(1 + h) − f(1)", "h")}</p></div>
    <div class="st"><h5>${tr("Now shrink h", "Одоо h-г багасга")}</h5><p class="cap">${tr("Keep scrolling. The second point slides in and the slope settles down.", "Цааш гүйлгэ. Хоёр дахь цэг ойртож, налалт тогтоно.")}</p></div>
@@ -275,7 +275,7 @@ figureIn("derivatives", 0, f => {
   return () => { tl.scrollTrigger.kill(); tl.kill(); marks.forEach(x => x.kill()); };
 });
 figureIn("derivatives", 0, f => {
-  f.innerHTML = `<div class="ply"><svg class="gr" role="img" aria-label="Graph of y = x squared with two points and the line through them"></svg><div class="say" aria-live="polite"></div></div>
+  f.innerHTML = `<div class="ply"><svg class="gr" role="img" aria-label="${tr("Graph of y = x squared with two points and the line through them", "y = x² муруйн график, хоёр цэг ба тэднийг дайрсан шулуун")}"></svg><div class="say" aria-live="polite"></div></div>
    <div class="fbar"><button type="button" class="bk">${tr("Back", "Буцах")}</button><button type="button" class="pri nx">${tr("Next", "Дараах")}</button><button type="button" class="pl">${tr("Play all", "Бүгдийг тоглуулах")}</button><span class="pos"></span></div>`;
   const F = (a, b, c) => `<p class="big">${FR2(a, b)} = <span class="hot">${c}</span></p>`;
   const STEPS = [
@@ -295,7 +295,7 @@ figureIn("derivatives", 0, f => {
   set(s); go(0); return stop;
 });
 figureIn("applications", 7, f => {
-  f.innerHTML = `<div class="ger"><canvas tabindex="0" role="img" aria-label="A ger drawn as a solid of revolution. Drag or use the arrow keys to turn it."></canvas><div class="say"></div></div>
+  f.innerHTML = `<div class="ger"><canvas tabindex="0" role="img" aria-label="${tr("A ger drawn as a solid of revolution. Drag or use the arrow keys to turn it.", "Эргэлтийн биет болгож зурсан гэр. Чирж эсвэл сумтай товчоор эргүүлнэ.")}"></canvas><div class="say"></div></div>
    <div class="fbar"><button type="button" data-m="spin" aria-pressed="true">${tr("Spin the outline", "Хүрээг эргүүл")}</button><button type="button" data-m="cut" aria-pressed="false">${tr("Cut into disks", "Диск болгож зүс")}</button><label><span></span><input type="range" id="gerR"></label></div>`;
   const cv = f.querySelector("canvas"), cx = cv.getContext("2d"), say = f.querySelector(".say"), R = f.querySelector("input"), lab = f.querySelector("label span"), T = Math.PI * 2;
   const rad = y => y <= 1.6 ? 3 : Math.max(0, 3 * (2.6 - y)), EX = 17.4 * Math.PI;
@@ -345,7 +345,7 @@ figureIn("applications", 7, f => {
   const ro = new ResizeObserver(draw); ro.observe(cv); mode("spin"); return () => { ro.disconnect(); gsap.killTweensOf(s); };
 });
 figureIn("derivatives", 3, f => {
-  f.innerHTML = `<div class="hw"><svg viewBox="0 0 640 372" role="img" aria-label="Chain rule worked by hand: the derivative of sin of x cubed is cos of x cubed times 3 x squared"></svg></div><div class="fbar"><p class="note" aria-live="polite"></p><button type="button" class="ag">${tr("Write it again", "Дахин бичих")}</button><button type="button" class="pri nx">${tr("Next line", "Дараагийн мөр")}</button></div>`;
+  f.innerHTML = `<div class="hw"><svg viewBox="0 0 640 372" role="img" aria-label="${tr("Chain rule worked by hand: the derivative of sin of x cubed is cos of x cubed times 3 x squared", "Гараар бодсон гинжин дүрэм: sin(x³)-ийн уламжлал нь cos(x³) · 3x²")}"></svg></div><div class="fbar"><p class="note" aria-live="polite"></p><button type="button" class="ag">${tr("Write it again", "Дахин бичих")}</button><button type="button" class="pri nx">${tr("Next line", "Дараагийн мөр")}</button></div>`;
   const svg = f.querySelector("svg"), note = f.querySelector(".note"), nx = f.querySelector(".nx"), N = NIGHT.ink, H = NIGHT.hot; let tl, dead = false;
   const pow = (b, e) => [b, e];
   function build(){

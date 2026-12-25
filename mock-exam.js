@@ -20,7 +20,7 @@ const cap = (en, mn) => L(N(en, mn));
 /* ---------- figures ---------- */
 const lineThrough = pts => q => { for (let i = 1; i < pts.length; i++) if (q <= pts[i][0]) { const [a0, b0] = pts[i - 1], [a1, b1] = pts[i]; return b0 + (b1 - b0) * (q - a0) / (a1 - a0); } return pts[pts.length - 1][1]; };
 const PTS_MC = [[0, -2], [2, 2], [4, 0], [5, 1], [6, -1]], PTS_FR = [[-2, -2], [0, 2], [4, -2], [6, 0]];
-const zig = (pts, xr, yr, caption) => plotFig({ xr, yr, w: 480, h: 280, curves: pts.slice(1).map((p, i) => ({ f: lineThrough(pts), a: pts[i][0], b: p[0] })), dots: pts, caption });
+const zig = (pts, xr, yr, caption) => plotFig({ xr, yr, w: 480, h: 280, curves: pts.slice(1).map((p, i) => ({ f: lineThrough(pts), a: pts[i][0], b: p[0] })), dots: pts, caption, alt: `${caption}: ${cap("straight segments through the points", "дараах цэгүүдийг холбосон хэрчмүүд:")} ${pts.map(([a, b]) => `(${a}, ${b})`.replace(/-/g, "−")).join(", ")}` });
 function slopeFig(){
   const S = 44, X = q => 24 + (q + 3) * S, Y = q => 24 + (3 - q) * S; let g = "";
   for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
@@ -29,7 +29,7 @@ function slopeFig(){
   }
   g = `<line x1="${X(-3) - 14}" y1="${Y(0)}" x2="${X(3) + 14}" y2="${Y(0)}" class="fa"/><line x1="${X(0)}" y1="${Y(3) - 14}" x2="${X(0)}" y2="${Y(-3) + 14}" class="fa"/>` + g;
   [-3, -2, -1, 1, 2, 3].forEach(i => g += `<text x="${X(i)}" y="${Y(0) + 17}" class="ft">${i}</text><text x="${X(0) - 9}" y="${Y(i) + 4}" class="ft" text-anchor="end">${i}</text>`);
-  return `<figure class="frfig"><svg class="frsvg fm-slope" viewBox="0 0 ${X(3) + 24} ${Y(-3) + 24}" role="img" aria-label="${cap("Slope field", "Налалтын талбар")}">${g}</svg></figure>`;
+  return `<figure class="frfig"><svg class="frsvg fm-slope" viewBox="0 0 ${X(3) + 24} ${Y(-3) + 24}" role="img" aria-label="${cap("Slope field for x and y from −3 to 3. The segments are flat along the line y = x. They rise more steeply the farther they are below that line, and fall more steeply the farther they are above it.", "Налалтын талбар, x ба y нь −3-аас 3 хүртэл. y = x шулууны дагуу хэрчмүүд хэвтээ. Шулуунаас доош холдох тусам улам эгц өгсөж, дээш холдох тусам улам эгц уруудна.")}">${g}</svg></figure>`;
 }
 
 /* ---------- multiple choice ----------
@@ -193,7 +193,7 @@ const FR = [
       rub:[PT("Sets D(t) = P(t) (or D − P = 0)","D(t) = P(t) (эсвэл D − P = 0) гэж тавьсан"), PT("Answer t = 5.932","t = 5.932 хариу"), PT("Compares the amount at the critical point with both endpoints","Критик цэг дээрх хэмжээг хоёр төгсгөлтэй харьцуулсан")] } ] },
  { id:"R2", ex:["AB"], n:2, part:"A", t:N("Area and volume","Талбай ба эзлэхүүн"),
    setup:N(`Let ${v("R")} be the region in the first quadrant enclosed by the graphs of ${f}(${x}) = 4 ln(${x} + 1) and ${g}(${x}) = ${fr(x2,"2")}, as shown.`,`${v("R")} нь нэгдүгээр мөчид ${f}(${x}) = 4 ln(${x} + 1) ба ${g}(${x}) = ${fr(x2,"2")} графикуудаар хүрээлэгдсэн муж (зурагт үзүүлэв).`),
-   fig:() => plotFig({ xr: [-0.5, 4.5], yr: [-0.8, 7.6], h: 330, fill: { a: 0, b: 3.4579683, top: q => 4 * Math.log(q + 1), bot: q => q * q / 2 }, curves: [{ f: q => 4 * Math.log(q + 1), a: 0, b: 4.4 }, { f: q => q * q / 2, a: 0, b: 3.75, cls: "fc fc2" }], labels: [[1.7, 2.6, "R", "middle"], [1.35, 4.3, "f", "end"], [2.75, 2.7, "g", "start"]], caption: cap("The region R","R муж") }),
+   fig:() => plotFig({ xr: [-0.5, 4.5], yr: [-0.8, 7.6], h: 330, fill: { a: 0, b: 3.4579683, top: q => 4 * Math.log(q + 1), bot: q => q * q / 2 }, curves: [{ f: q => 4 * Math.log(q + 1), a: 0, b: 4.4 }, { f: q => q * q / 2, a: 0, b: 3.75, cls: "fc fc2" }], labels: [[1.7, 2.6, "R", "middle"], [1.35, 4.3, "f", "end"], [2.75, 2.7, "g", "start"]], caption: cap("The region R","R муж"), alt: cap("The region R between two rising curves that start together at the origin. f is on top and g is below, until they cross between x = 3 and x = 4.", "Координатын эхээс хамт эхлэх хоёр өсөх муруйн хоорондох R муж. f дээр нь, g доор нь байх ба x = 3 ба x = 4-ийн хооронд огтлолцоно.") }),
    parts:[
     { q:N(`Find the area of ${v("R")}.`,`${v("R")} мужийн талбайг ол.`),
       sol:[N("f(x) = g(x) at x = 0 and x = B ≈ 3.457968. Store B in the calculator.","f(x) = g(x) нь x = 0 ба x = B ≈ 3.457968 дээр. B-г тооны машинд хадгал."), `${I("0",v("B"))} (${f}(${x}) − ${g}(${x})) ${dx()} ≈ 5.930`],

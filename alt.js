@@ -1,0 +1,46 @@
+/* What each 3D lesson picture shows, for screen readers. Same order as the scenes in tools/scenes/scenes.src.js.
+   Used by lesson.js; change the words here when a scene changes. The Mongolian is a draft. */
+window.SCENE_ALT = {
+ limits: [
+  N("A rising curve with a small ring marking a hole in its middle, held up by a post. Two red balls move along the curve toward the hole, one from the left and one from the right.", "Дундаа нүхтэй өгсөх муруй, нүхийг жижиг цагираг тэмдэглэнэ. Хоёр улаан бөмбөг муруйгаар нүх рүү ойртоно: нэг нь зүүнээс, нөгөө нь баруунаас."),
+  N("A fraction made of blocks: x + 3 and x − 3 on top, x − 3 below. The two x − 3 blocks fly away together and only x + 3 is left.", "Блокоор хийсэн бутархай: дээр нь x + 3 ба x − 3, доор нь x − 3. Хоёр x − 3 блок хамт нисэн алга болж, зөвхөн x + 3 үлдэнэ."),
+  N("A curve that climbs quickly and then levels off under a flat ceiling. A ball rolls along it and gets closer to the ceiling without reaching it.", "Эхлээд огцом өсөөд хэвтээ таазны доор тэгширдэг муруй. Бөмбөг түүгээр өнхөрч, таазанд ойртох боловч хүрэхгүй."),
+  N("Two blocks side by side: a sloped one on the left and a flat one on the right, with a step between them. The sloped one rises until the step closes and the top is one unbroken path.", "Зэрэгцсэн хоёр блок: зүүнийх нь налуу, баруунынх нь тэгш, дунд нь шаттай. Налуу блок өссөөр шат алга болж, дээд тал нь тасралтгүй зам болно."),
+  N("Two curves, one opening up and one opening down, that touch in the middle. A wavy curve is trapped between them, and a ball on it is squeezed to the point where they touch.", "Дундаа шүргэлцэх хоёр муруй: нэг нь дээшээ, нөгөө нь доошоо нээгдэнэ. Долгионт муруй тэдний завсарт хавчигдаж, түүн дээрх бөмбөг шүргэлцэх цэг рүү шахагдана.")
+ ],
+ derivatives: [
+  N("A solid block with the curve y = x² as its top edge. A straight stick passes through two balls on the curve. One ball slides toward the other and the stick turns into the tangent line.", "Дээд ирмэг нь y = x² муруй болох блок. Шулуун саваа муруй дээрх хоёр бөмбөгийг дайрна. Нэг бөмбөг нөгөө рүүгээ гулсахад саваа шүргэгч шулуун болно."),
+  N("The U-shaped curve y = x² with a ball rolling along it. A stick on the ball shows the slope: it points down on the left, lies flat at the bottom and points up on the right.", "U хэлбэрийн y = x² муруй дээр бөмбөг өнхөрнө. Бөмбөг дээрх саваа налалтыг харуулна: зүүн талд доошоо, ёроолд хэвтээ, баруун талд дээшээ."),
+  N("A flat rectangle that grows a little on two sides. It gains one strip on the right, one strip on top and a tiny square in the corner. The corner shrinks fastest.", "Хоёр талаараа бага зэрэг томрох тэгш өнцөгт. Баруун талд нэг зурвас, дээр нь нэг зурвас, буланд нь жижиг квадрат нэмэгдэнэ. Булан хамгийн хурдан багасна."),
+  N("A big gear turning a small gear with a third as many teeth. The small one turns three times for every turn of the big one.", "Том араа, гурав дахин цөөн шүдтэй жижиг арааг эргүүлнэ. Том нь нэг эргэхэд жижиг нь гурав эргэнэ."),
+  N("A ring standing upright with a ball moving over its top half. A rod joins the center to the ball, and a stick at the ball touches the ring as the tangent line.", "Босоо цагираг, түүний дээд хагасаар бөмбөг хөдөлнө. Саваа төвийг бөмбөгтэй холбож, бөмбөг дээрх өөр саваа цагиргийг шүргэнэ."),
+  N("Two curves that are mirror images across a diagonal line, with a ball on each. Short sticks show the slopes: as one curve gets steeper, the other gets flatter.", "Диагональ шулууны хувьд толин тусгал болох хоёр муруй, тус бүр дээрээ бөмбөгтэй. Богино саваанууд налалтыг харуулна: нэг муруй эгцрэхэд нөгөө нь налуурна."),
+  N("The graphs of sin(3x) and x crossing at one point. The view zooms in on the crossing until both curves look like straight lines, one three times as steep as the other.", "sin(3x) ба x-ийн график нэг цэгт огтлолцоно. Огтлолцол руу ойртоход хоёр муруй шулуун мэт харагдах ба нэг нь нөгөөгөөсөө гурав дахин эгц.")
+ ],
+ integrals: [
+  N("Upright bars standing side by side under a wavy curve. The bars get thinner and more numerous, and their tops follow the curve more closely.", "Долгионт муруйн доор зэрэгцэн зогсох багананууд. Багананууд нарийсаж, олширсоор орой нь муруйтай улам сайн таарна."),
+  N("A solid region growing from left to right under a wavy curve, like a drawer sliding open. A thin wall at its edge shows the height of the curve there.", "Долгионт муруйн доор зүүнээс баруун тийш томрох дүрс. Захын нимгэн хана тэр цэг дэх муруйн өндрийг харуулна."),
+  N("A stack of five identical U-shaped curves and one more that slides up and down in front of them. The stick on it keeps the same slope at every height.", "Давхарласан таван ижил U хэлбэрийн муруй, урд нь дээш доош гулсах өөр нэг муруй. Түүн дээрх савааны налалт ямар ч өндөрт ижил."),
+  N("A row of bars in two colors. As x is swapped for u, each bar changes its width and height but keeps the same area.", "Хоёр өнгийн багананууд. x-ийг u-гаар солиход багана бүрийн өргөн, өндөр өөрчлөгдөх боловч талбай нь хэвээр үлдэнэ."),
+  N("A box cut along a curve into two pieces that slide apart. The area of one piece is the whole box minus the other piece.", "Муруйн дагуу хоёр хэсэг болгон зүсэж, салгасан хайрцаг. Нэг хэсгийн талбай нь бүтэн хайрцгаас нөгөө хэсгийг хассантай тэнцүү."),
+  N("A solid region under a curve that starts tall and gets thinner and thinner. It stretches farther to the right, but each new piece adds less area.", "Эхэндээ өндөр, цаашлах тусам нимгэрэх муруйн доорх дүрс. Баруун тийш сунах боловч нэмэгдэх талбай нь улам бага болно.")
+ ],
+ applications: [
+  N("A half-circle speedometer. Its needle swings from left to right as the speed goes up.", "Хагас тойрог хурд хэмжигч. Хурд нэмэгдэхэд зүү нь зүүнээс баруун тийш хөдөлнө."),
+  N("A ladder leaning against a wall. Its foot slides away from the wall and its top slides down, faster and faster.", "Хана налуулсан шат. Доод үзүүр нь ханаас холдоход дээд үзүүр нь улам хурдан доошилно."),
+  N("The curve y = √x as the top of a solid block, with its tangent line at x = 4 just above it. A ball on the line and a ball on the curve get closer together as x gets near 4.", "Дээд ирмэг нь y = √x муруй болох блок, түүний яг дээр x = 4 цэг дэх шүргэгч шулуун. x нь 4-т ойртоход шулуун дээрх ба муруй дээрх бөмбөг хоорондоо ойртоно."),
+  N("A curved ramp with a straight rod from its start to its end. A ball climbs the ramp, and the stick on it turns until it is parallel to the rod.", "Муруй налуу зам, эхлэл төгсгөлийг нь шулуун саваа холбоно. Бөмбөг өгсөхөд түүн дээрх саваа нөгөө саваатай параллель болтлоо эргэнэ."),
+  N("A ribbon-like track that bends down like a frown and then up like a smile, in two colors. A ball rolls along it and passes the place where the bend switches.", "Эхлээд доошоо гүдгэр, дараа нь дээшээ хотгор муруйсан хоёр өнгийн зам. Бөмбөг түүгээр өнхөрч, муруйлт солигдох цэгийг өнгөрнө."),
+  N("A rectangular field with a fence around it, always using the same length of fence. It changes from long and thin to a square and back, and the square holds the most area.", "Хашаагаар хүрээлсэн тэгш өнцөгт талбай, хашааны урт үргэлж ижил. Нарийн уртаас квадрат болж, буцаад нарийсна. Квадрат үед талбай хамгийн их."),
+  N("A field of short sticks that show the slope at each point. A curve grows through them from left to right, always going the way the sticks point.", "Цэг бүр дэх налалтыг харуулсан богино саваануудын талбар. Муруй тэдгээрийн зааж буй чиглэлээр зүүнээс баруун тийш ургана."),
+  N("A curve turning around a straight rod, like clay on a wheel. As it goes around, it sweeps out a smooth, solid vase shape lying on its side.", "Муруй шулуун савааг тойрон эргэнэ. Бүтэн эргэхэд хажуугаараа хэвтсэн, ваар шиг гөлгөр биет үүснэ.")
+ ],
+ series: [
+  N("A square filled with pieces, each one half the size of the piece before it. The empty corner keeps shrinking.", "Хэсгүүдээр дүүрч буй квадрат, хэсэг бүр өмнөхөөсөө хоёр дахин жижиг. Хоосон булан улам багасна."),
+  N("Two towers of blocks. The left one, with blocks 1/n tall, keeps growing. The right one, with blocks 1/n² tall, never gets past a lid.", "Блокоор өрсөн хоёр цамхаг. 1/n өндөртэй блокуудаас тогтсон зүүн цамхаг өссөөр байна. 1/n² өндөртэй блокуудаас тогтсон баруун цамхаг тагнаас хэтрэхгүй."),
+  N("The wave of sin x with a second curve in front of it. Each time the second curve gets one more power of x, it follows the wave a little farther from the center.", "sin x-ийн долгион, урд нь хоёр дахь муруй. x-ийн зэрэг нэмэгдэх бүрд хоёр дахь муруй төвөөс улам хол зайд долгионтой давхцана."),
+  N("A row of twelve bars that show the powers of x. When x is less than 1 the bars get shorter, at 1 they are all the same, and above 1 they grow.", "x-ийн зэргүүдийг харуулсан арван хоёр багана. x нь 1-ээс бага үед багана намсаж, 1 үед бүгд ижил, 1-ээс их үед өндөрсөнө."),
+  N("A closed path shaped like a figure eight on its side. A ball travels along it, and a rod on the ball shows its direction and speed.", "Хажуугаараа хэвтсэн найман тоо шиг битүү зам. Бөмбөг түүгээр явж, бөмбөг дээрх саваа чиглэл ба хурдыг харуулна."),
+  N("A flower with four petals drawn by a turning arm. A ball at the end of the arm traces the edge of each petal.", "Эргэх гарын зурсан дөрвөн дэлбээт цэцэг. Гарын үзүүрийн бөмбөг дэлбээ бүрийн ирмэгийг зурна.")
+ ]
+};

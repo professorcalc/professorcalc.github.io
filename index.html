@@ -29,6 +29,7 @@
 ]}
 </script>
 <meta name="twitter:image" content="https://professorcalc.com/share.jpg">
+<meta name="twitter:image:alt" content="Professor Calc, AP Calculus AB and BC. The logo next to a 3D curve with colored bars under it.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prof Calc">
@@ -783,6 +784,12 @@ body.exam-mode .cdw-note{display:none}
 .priv-list{margin:0;padding-left:1.2em;line-height:1.75}
 .priv-list li{margin-bottom:6px}
 .lede-s{font-size:1.05rem;margin:0 0 6px}
+.priv-go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.priv-panel .btn.ghost{border:1.5px solid var(--line)}
+.priv-panel .field{display:block;margin:14px 0}
+.priv-panel textarea{width:100%;min-height:96px}
+.priv-panel .del-part+.del-part{border-top:1px solid var(--line);margin-top:30px}
+.del-part p{max-width:none}
 .priv-date{font-size:.82rem;color:var(--graphite);margin-top:22px}
 .btn.danger{border-color:var(--pen) !important;color:var(--pen) !important;margin-top:18px}
 .priv-dialog{max-width:640px;max-height:80vh;overflow-y:auto}
@@ -1260,7 +1267,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 <script>/* the first page shows once per visit, only on the bare address and only without an account (home.js) */
 try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&localStorage.getItem("pc-account")!=="1")document.documentElement.classList.add("fronted")}catch(e){}</script>
 <div id="front">
-  <i class="q-pc"></i>
+  <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
   <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
   <dl id="frNum"></dl>
   <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
@@ -1419,6 +1426,8 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <button class="install-btn" type="button" hidden data-i18n="installApp">Install app</button>
     <a href="#stats" data-view="stats" class="stats-link" hidden data-i18n="navStats">Stats</a>
     <a href="#privacy" data-view="privacy" data-i18n="privTitle">Privacy</a>
+    <a href="#cookies" data-view="cookies" data-i18n="ckTitle">Cookie policy</a>
+    <a href="#delete-data" data-view="delete-data" data-i18n="delTitle">Delete my data</a>
   </div>
 </div>
 <div class="mainwrap">
@@ -1722,8 +1731,24 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <div class="wrap">
       <h2 role="heading" aria-level="1" data-i18n="privTitle">Privacy</h2>
       <div class="panel priv-panel"><div id="privBody"></div>
-        <button class="btn ghost danger" type="button" id="privDelete" hidden data-i18n="privDeleteBtn">Delete my account</button>
-        <p class="hint" id="privMsg" role="status"></p></div>
+        <p class="priv-go"><a class="btn ghost" href="#cookies" data-i18n="ckTitle">Cookie policy</a> <a class="btn ghost" href="#delete-data" data-i18n="delTitle">Delete my data</a></p></div>
+    </div>
+  </section>
+
+  <!-- ================= COOKIE POLICY ================= -->
+  <section class="block view" id="cookies" data-view="cookies" hidden>
+    <div class="wrap">
+      <h2 role="heading" aria-level="1" data-i18n="ckTitle">Cookie policy</h2>
+      <div class="panel priv-panel"><div id="ckBody"></div>
+        <p class="priv-go"><a class="btn ghost" href="#privacy" data-i18n="privTitle">Privacy</a> <a class="btn ghost" href="#delete-data" data-i18n="delTitle">Delete my data</a></p></div>
+    </div>
+  </section>
+
+  <!-- ================= DELETE MY DATA ================= -->
+  <section class="block view" id="delete-data" data-view="delete-data" hidden>
+    <div class="wrap">
+      <h2 role="heading" aria-level="1" data-i18n="delTitle">Delete my data</h2>
+      <div class="panel priv-panel" id="delBody"></div>
     </div>
   </section>
 
@@ -1889,9 +1914,11 @@ en: {
   sig:"made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4",
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
+  altFront:"A 3D curve with seven colored bars under it, one for each part of the site. A ball rolls along the curve, and a stick on the ball shows the slope.",
+  ckTitle:"Cookie policy", ckIntro:"Professor Calc doesn’t use advertising cookies or tracking cookies, and it has no visitor analytics. It does save some things in your browser so the site works. This page lists them.", delTitle:"Delete my data",
   privTitle:"Privacy", privLink:"Read the privacy page.", privIntro:"Professor Calc is a free study site made by a student. Here’s exactly what it saves, who can see it, and how to delete it.",
   privDate:"Last updated: December 2026", privDeleteBtn:"Delete my account", privConfirm:"Permanently delete your account and all your study data? This can’t be undone.",
-  privDone:"Your account has been deleted.", privRelogin:"For security, please sign out, sign in again, and then delete your account.", close:"Close", installApp:"Install app",
+  privDone:"Your account has been deleted.", privRelogin:"That didn’t confirm it’s you, so nothing was deleted. Please try again.", close:"Close", installApp:"Install app",
   dailyT:"Question of the day", streakN:"{n}-day streak", streak0:"Answer today to start a streak", dailyBack:"Come back tomorrow for a new question.",
   mmTitle:"Most-missed questions", mmSub:"Across all students, questions with at least 3 attempts, hardest first. Good candidates for clearer explanations.", mmQ:"Question", colTopic:"Topic", mmTries:"Attempts", mmWrong:"Missed", mmNone:"Not enough answers yet.",
   nbTitleH:"Notebook", nbSub:"Draw with a mouse, finger or stylus. It saves by itself.", nbNew:"+ New note",
@@ -2033,9 +2060,11 @@ mn: {
   sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч Anar Anand ♡-тэйгээр бүтээв",
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
+  altFront:"3D муруй, доор нь сайтын хэсэг бүрийг илэрхийлсэн долоон өнгийн багана. Бөмбөг муруйгаар өнхөрч, дээрх саваа нь налалтыг харуулна.",
+  ckTitle:"Күүки бодлого", ckIntro:"Professor Calc зар сурталчилгааны болон мөрдөх күүки ашигладаггүй, зочдын статистик цуглуулдаг хэрэгсэлгүй. Харин сайт ажиллахын тулд зарим зүйлийг таны хөтөчид хадгалдаг. Тэдгээрийг энд жагсаав.", delTitle:"Өгөгдлөө устгах",
   privTitle:"Нууцлал", privLink:"Нууцлалын хуудсыг унших.", privIntro:"Professor Calc бол сурагчийн бүтээсэн үнэгүй суралцах сайт. Юуг хадгалдаг, хэн харж чаддаг, хэрхэн устгах талаар энд яг тодорхой бичлээ.",
   privDate:"Сүүлд шинэчилсэн: 2026 оны 12-р сар", privDeleteBtn:"Бүртгэлээ устгах", privConfirm:"Бүртгэл болон бүх суралцах өгөгдлөө бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
-  privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Аюулгүй байдлын үүднээс гараад дахин нэвтэрч, дараа нь бүртгэлээ устгана уу.", close:"Хаах", installApp:"Апп болгон суулгах",
+  privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Таныг мөн эсэхийг баталгаажуулж чадсангүй тул юу ч устаагүй. Дахин оролдоно уу.", close:"Хаах", installApp:"Апп болгон суулгах",
   dailyT:"Өдрийн асуулт", streakN:"{n} өдөр дараалан", streak0:"Өнөөдөр хариулж цуваагаа эхлүүл", dailyBack:"Маргааш шинэ асуулт ирнэ.",
   mmTitle:"Хамгийн их алддаг асуултууд", mmSub:"Бүх сурагчаас, дор хаяж 3 удаа хариулсан асуултууд, хамгийн хэцүүгээс нь. Тайлбарыг нь сайжруулах нэр дэвшигчид.", mmQ:"Асуулт", colTopic:"Сэдэв", mmTries:"Оролдлого", mmWrong:"Алдсан", mmNone:"Хангалттай хариулт алга.",
   nbTitleH:"Дэвтэр", nbSub:"Хулгана, хуруу эсвэл үзгээр зур. Өөрөө хадгалагдана.", nbNew:"+ Шинэ тэмдэглэл",
@@ -2475,6 +2504,8 @@ document.querySelectorAll("[data-lvl]").forEach(btn => btn.addEventListener("cli
    CANVAS HELPERS
    ========================================================= */
 let cssEl = document.documentElement;
+// describes a canvas for screen readers
+const setAlt = (c, en, mn) => { c.setAttribute("role", "img"); c.setAttribute("aria-label", lang === "mn" ? mn : en); };
 const css = n => getComputedStyle(cssEl).getPropertyValue(n).trim();
 function fit(c){
   cssEl = c;
@@ -2554,6 +2585,7 @@ function drawT(){
   document.getElementById("rX").textContent = fmt(tX);
   document.getElementById("rY").textContent = fmt(y0);
   document.getElementById("rM").textContent = fmt(m);
+  setAlt(tC, `Graph of ${TF[tFi].label} with its tangent line at x = ${fmt(tX)}. The slope there is ${fmt(m)}.`, `${TF[tFi].label} функцийн график ба x = ${fmt(tX)} цэг дэх шүргэгч шулуун. Налалт нь ${fmt(m)}.`);
   document.getElementById("rMean").textContent = m > 0.02 ? t("inc") : m < -0.02 ? t("dec") : t("flat");
 }
 function setTX(cx){ const r = tC.getBoundingClientRect(); tX = Math.max(-4, Math.min(4, -4.5 + (cx - r.left) / r.width * 9)); tS.value = tX; drawT(); }
@@ -2587,6 +2619,7 @@ function drawL(){
   ctx.fillStyle = css("--pen"); ctx.font = "italic 14px " + css("--serif"); ctx.textAlign = "left";
   ctx.fillText("L = " + fn.L, X(fn.a) + 12, Y(fn.L) - 10);
   document.getElementById("lZv").textContent = (zoom < 10 ? zoom.toFixed(1) : Math.round(zoom)) + "×";
+  setAlt(lC, `Graph of ${fn.label}. There is a hole at x = ${fn.a}, and from both sides the curve heads to the height ${fn.L}.`, `${fn.label} функцийн график. x = ${fn.a} дээр нүхтэй, муруй хоёр талаасаа ${fn.L} өндөр рүү тэмүүлнэ.`);
   const steps = [0.1, 0.01, 0.001, 0.0001];
   const table = (side, sign) => `<table><caption>${t(side)}</caption><tr><th>x</th><th>f(x)</th></tr>` +
     steps.map(s => { const xv = fn.a + sign * s; return `<tr><td>${xv.toFixed(4)}</td><td>${fn.f(xv).toFixed(6)}</td></tr>`; }).join("") + `</table>`;
@@ -2626,6 +2659,7 @@ function drawR(){
   }
   curve(ctx, w, q => q < 0 ? NaN : fn.f(q), Y, fn.x, css("--pen"), 2.6);
   const err = sum - fn.exact;
+  setAlt(rC, `Graph of ${L(fn.label)} with ${rNn} ${method === "trap" ? "trapezoids" : "rectangles"} under it (${t(method)}). Their total area is ${sum.toFixed(4)}.`, `${L(fn.label)} функцийн график, доор нь ${rNn} ${method === "trap" ? "трапец" : "тэгш өнцөгт"} (${t(method)}). Нийт талбай нь ${sum.toFixed(4)}.`);
   document.getElementById("rEst").textContent = sum.toFixed(4);
   document.getElementById("rExact").textContent = fn.exact.toFixed(4);
   document.getElementById("rErr").textContent = sgn(err);
@@ -2665,6 +2699,7 @@ function drawTy(){
   const P = q => { let s = 0, p = 1; for (let k = 0; k <= tyN; k++) { s += fn.c(k) * p; p *= q; } return s; };
   curve(ctx, w, fn.f, Y, fn.x, css("--ink"), 2.6);
   curve(ctx, w, P, Y, fn.x, css("--pen"), 2.2, [7, 4]);
+  setAlt(tyC, `Graph of ${fn.label} and, dashed, its Taylor polynomial of degree ${tyN} centered at 0.`, `${fn.label} функцийн график ба 0 цэг дээрх ${tyN} зэргийн Тейлорын олон гишүүнт (тасархай зураас).`);
   document.getElementById("tyPoly").textContent = polyText(fn, tyN);
   const p1 = P(1), f1 = fn.f(1);
   document.getElementById("tyP").textContent = p1.toFixed(5);
@@ -2699,6 +2734,8 @@ function drawSF(){
     if (!isFinite(m)) { ux = 0; uy = 1; } else { ux = kx; uy = -m * ky; const n = Math.hypot(ux, uy); ux /= n; uy /= n; }
     ctx.beginPath(); ctx.moveTo(X(px) - ux * seg, Y(py) - uy * seg); ctx.lineTo(X(px) + ux * seg, Y(py) + uy * seg); ctx.stroke();
   }
+  const sfThrough = sfPts.map(p => `(${p.map(q => fmt(q)).join(", ")})`).join(", ");
+  setAlt(sfC, `Slope field of ${fn.label}.` + (sfThrough ? ` Solution curves are drawn through ${sfThrough}.` : ""), `${fn.label} тэгшитгэлийн налалтын талбар.` + (sfThrough ? ` ${sfThrough} цэгийг дайрсан шийдийн муруй зурсан.` : ""));
   ctx.strokeStyle = css("--pen"); ctx.lineWidth = 2.4;
   for (const [x0, y0] of sfPts) {
     for (const dir of [1, -1]) {
@@ -4165,7 +4202,8 @@ function gCompile(){
 function gDraw(){
   const c = document.getElementById("gCanvas"); if (!c || c.offsetParent === null) return;
   const { ctx, w, h } = fit(c);
-  const { cx, cy, scale } = gView;
+  const { cx, cy, scale } = gView, shown = gExprs.map(e => e.s).filter(s => s && s.trim()).join(", ");
+  setAlt(c, shown ? "Graph of " + shown : "Empty graph", shown ? "График: " + shown : "Хоосон график");
   const X = xv => w / 2 + (xv - cx) * scale, Y = yv => h / 2 - (yv - cy) * scale;
   const wx = px => cx + (px - w / 2) / scale;
   ctx.clearRect(0, 0, w, h);
@@ -4318,7 +4356,7 @@ TG.mathReady = () => { if (document.getElementById("gList")) gUpdate(false); };
    FREE-RESPONSE PRACTICE (original problems, 9 points each)
    part: { q, pts, hint, sol:[lines], rub:[[points, text]] }
    ========================================================= */
-const frGraphSVG = (() => {
+const frGraphSVG = () => {
   const S = 40, X = v => 30 + (v + 4) * S, Y = v => 20 + (3 - v) * S;
   let g = "";
   for (let i = -4; i <= 6; i++) g += `<line x1="${X(i)}" y1="${Y(3)}" x2="${X(i)}" y2="${Y(-3)}" class="fg"/>`;
@@ -4328,13 +4366,13 @@ const frGraphSVG = (() => {
   for (let j = -2; j <= 2; j++) if (j) g += `<text x="${X(0) - 8}" y="${Y(j) + 4}" class="ft" text-anchor="end">${j}</text>`;
   g += `<path d="M${X(-4)} ${Y(0)} A ${2 * S} ${2 * S} 0 0 1 ${X(0)} ${Y(0)} L ${X(2)} ${Y(-2)} L ${X(6)} ${Y(2)}" class="fc"/>`;
   [[-4, 0], [0, 0], [2, -2], [6, 2]].forEach(([a, b]) => g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="fp"/>`);
-  return `<svg class="frsvg" viewBox="0 0 ${X(6) + 30} ${Y(-3) + 20}" role="img" aria-label="Graph of f">${g}</svg>`;
-})();
+  return `<svg class="frsvg" viewBox="0 0 ${X(6) + 30} ${Y(-3) + 20}" role="img" aria-label="${L(N("Graph of f from x = −4 to x = 6: a half circle above the x-axis from (−4, 0) to (0, 0), then a straight segment down to (2, −2), then a straight segment up to (6, 2).","f-ийн график, x = −4-өөс x = 6 хүртэл: x тэнхлэгийн дээр (−4, 0)-ээс (0, 0) хүртэл хагас тойрог, дараа нь (2, −2) хүртэл доошоо хэрчим, дараа нь (6, 2) хүртэл дээшээ хэрчим."))}">${g}</svg>`;
+};
 const tbl = (head, rows) => `<div class="frtable"><table>${rows.map((r, i) => `<tr><th>${head[i]}</th>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const R_ = v("R"), W_ = `${v("R")}(${tt})`;
 
 /* figures for free-response problems (vector drawings) */
-function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params = [], fill = null, dots = [], labels = [], caption = "" }){
+function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params = [], fill = null, dots = [], labels = [], caption = "", alt = caption }){
   const pad = 32, X = v => pad + (v - xr[0]) / (xr[1] - xr[0]) * (w - 2 * pad), Y = v => h - pad - (v - yr[0]) / (yr[1] - yr[0]) * (h - 2 * pad);
   let g = "";
   for (let i = Math.ceil(xr[0] / xs); i * xs <= xr[1]; i++) g += `<line x1="${X(i * xs)}" y1="${Y(yr[1])}" x2="${X(i * xs)}" y2="${Y(yr[0])}" class="fg"/>`;
@@ -4352,17 +4390,20 @@ function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params
   params.forEach(c => { const pts = []; for (let k = 0; k <= 200; k++) { const tv = c.a + (c.b - c.a) * k / 200; pts.push([c.x(tv), c.y(tv)]); } g += `<path d="${path(pts)}" class="${c.cls || "fc"}"/>`; });
   dots.forEach(([a, b]) => g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="fp"/>`);
   labels.forEach(([a, b, txt, anc]) => g += `<text x="${X(a)}" y="${Y(b)}" class="fl" text-anchor="${anc || "start"}">${txt}</text>`);
-  return `<figure class="frfig"><svg class="frsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${caption}">${g}</svg>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+  return `<figure class="frfig"><svg class="frsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}">${g}</svg>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
 }
 const FIG = {
   p3: () => plotFig({ xr: [-0.5, 6.5], yr: [-5, 6], ys: 1, curves: [{ f: q => q * q - 6 * q + 5, a: 0, b: 6 }], dots: [[0, 5], [6, 5]],
-        labels: [[4.6, 3.2, "v(t)", "end"]], caption: L(N("Graph of the velocity v(t) for 0 ≤ t ≤ 6","0 ≤ t ≤ 6 үеийн v(t) хурдны график")) }),
+        labels: [[4.6, 3.2, "v(t)", "end"]], caption: L(N("Graph of the velocity v(t) for 0 ≤ t ≤ 6","0 ≤ t ≤ 6 үеийн v(t) хурдны график")),
+        alt: L(N("Graph of the velocity v(t) for 0 ≤ t ≤ 6: a U-shaped curve from (0, 5) down through (1, 0) to its lowest point (3, −4), then up through (5, 0) to (6, 5).","0 ≤ t ≤ 6 үеийн v(t) хурдны график: (0, 5)-аас (1, 0)-ийг дайран хамгийн доод (3, −4) цэг хүртэл бууж, (5, 0)-ийг дайран (6, 5) хүртэл өгсөх U хэлбэрийн муруй.")) }),
   p4: () => plotFig({ xr: [-0.5, 5], yr: [-0.5, 5], fill: { a: 0, b: 4, top: q => 2 * Math.sqrt(q), bot: q => q },
         curves: [{ f: q => 2 * Math.sqrt(Math.max(q, 0)), a: 0, b: 5 }, { f: q => q, a: -0.5, b: 5, cls: "fc fc2" }], dots: [[0, 0], [4, 4]],
-        labels: [[1.6, 2.05, "R", "middle"], [1.75, 3.15, "y = 2√x", "end"], [3.25, 2.55, "y = x", "start"], [4.15, 3.75, "(4, 4)", "start"]], caption: L(N("The region R","R муж")) }),
+        labels: [[1.6, 2.05, "R", "middle"], [1.75, 3.15, "y = 2√x", "end"], [3.25, 2.55, "y = x", "start"], [4.15, 3.75, "(4, 4)", "start"]], caption: L(N("The region R","R муж")),
+        alt: L(N("The region R between the curve y = 2√x on top and the line y = x below, from (0, 0) to (4, 4).","Дээрээ y = 2√x муруй, доороо y = x шулуунаар хүрээлэгдсэн R муж, (0, 0)-ээс (4, 4) хүртэл.")) }),
   p8: () => plotFig({ xr: [-5, 1], yr: [-1.5, 6.5], params: [{ x: q => q * q - 4 * q, y: q => q * q * q / 3 - q, a: 0, b: 3 }],
         dots: [[0, 0], [-3, 6], [-4, 2 / 3]], labels: [[0.15, -0.55, "t = 0", "start"], [-2.85, 6.05, "t = 3", "start"], [-4.15, 1.05, "t = 2", "end"]],
-        caption: L(N("The path of the particle for 0 ≤ t ≤ 3","0 ≤ t ≤ 3 үеийн бөөмийн зам")) })
+        caption: L(N("The path of the particle for 0 ≤ t ≤ 3","0 ≤ t ≤ 3 үеийн бөөмийн зам")),
+        alt: L(N("The path of the particle for 0 ≤ t ≤ 3. It starts at the origin, dips slightly below the x-axis while moving left, turns up near x = −4 at t = 2, and ends at (−3, 6) at t = 3.","0 ≤ t ≤ 3 үеийн бөөмийн зам. Координатын эхээс эхэлж, зүүн тийш явахдаа x тэнхлэгээс бага зэрэг доош орж, t = 2 үед x = −4 орчимд дээш эргэж, t = 3 үед (−3, 6) цэгт төгсөнө.")) })
 };
 
 const FRP = [
@@ -4389,7 +4430,7 @@ const FRP = [
    ]},
  { id:"P2", lvl:"AB", calc:false, tp:"integrals", t:N("An accumulation function from a graph","Графикаас хуримтлалын функц"),
    setup:N(`The graph of the continuous function ${f} on [−4, 6] consists of a semicircle and two line segments. Let ${g}(${x}) = ${I("0",x)} ${f}(${tt}) ${dx("t")}.`,`[−4, 6] дээрх тасралтгүй ${f} функцийн график нь хагас тойрог ба хоёр хэрчмээс тогтоно. ${g}(${x}) = ${I("0",x)} ${f}(${tt}) ${dx("t")} гэе.`),
-   extra:() => frGraphSVG,
+   extra:() => frGraphSVG(),
    parts:[
     { pts:2, q:N(`Find ${g}(2) and ${g}(−4).`,`${g}(2) ба ${g}(−4)-ийг ол.`),
       hint:N("Use geometry. When the upper limit is less than 0, flip the limits and change the sign.","Геометр ашигла. Дээд хязгаар 0-ээс бага бол хязгааруудыг сольж, тэмдгийг өөрчил."),
@@ -4760,27 +4801,89 @@ const PRIV = [
     N("The person who runs the site can see names, where students are from, schools, grades, goals, visit counts, which questions are missed most, and feedback, so they can improve the site. Email addresses are never shown on the site or shared.","Сайтыг ажиллуулдаг хүн сайтаа сайжруулахын тулд нэр, хаанаас гэдэг, сургууль, анги, зорилго, зочилсон тоо, хамгийн их алддаг асуултууд болон санал хүсэлтийг харж чадна. Имэйл хаягийг сайт дээр хэзээ ч харуулахгүй, хуваалцахгүй."),
     N("Nobody else. There are no ads, and your data is never sold.","Өөр хэн ч биш. Зар сурталчилгаа байхгүй, таны өгөгдлийг хэзээ ч зарахгүй.")]],
   [N("Where it’s stored","Хаана хадгалагддаг вэ"), [
-    N("Account and study data are stored in Google Firebase (servers in Tokyo). A few settings, like your language and your calculator graphs, are saved only in your own browser.","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана. Хэл, тооны машины график зэрэг зарим тохиргоо зөвхөн таны хөтөчид хадгалагдана.")]],
+    N("Account and study data are stored in Google Firebase (servers in Tokyo). Some things, like your language, notebook pages and calculator graphs, are saved only in your own browser. The cookie policy lists them.","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана. Хэл, дэвтрийн хуудас, тооны машины график зэрэг зарим зүйл зөвхөн таны хөтөчид хадгалагдана. Тэдгээрийг күүки бодлогод жагсаасан.")]],
   [N("Age","Нас"), [
     N("Professor Calc is made for high school students. If you’re under 13, please don’t create an account.","Professor Calc нь ахлах ангийн сурагчдад зориулагдсан. 13-аас доош настай бол бүртгэл үүсгэхгүй байна уу.")]],
   [N("Deleting your account","Бүртгэлээ устгах"), [
-    N("You can delete your account at any time with the button below. This permanently erases your profile and study data. Feedback you already sent isn’t deleted automatically; if you want it removed too, ask through the feedback button before deleting your account.","Доорх товчоор бүртгэлээ хүссэн үедээ устгаж болно. Энэ нь таны профайл ба суралцах өгөгдлийг бүрмөсөн устгана. Илгээсэн санал хүсэлт автоматаар устахгүй; түүнийг мөн устгуулахыг хүсвэл бүртгэлээ устгахаас өмнө санал хүсэлтийн товчоор хүсэлт илгээнэ үү.")]]
+    N("You can delete your account at any time on the “Delete my data” page. This permanently erases your profile and study data. Feedback and mistake reports you already sent aren’t deleted automatically; you can ask for that on the same page before you delete your account.","“Өгөгдлөө устгах” хуудсаар бүртгэлээ хүссэн үедээ устгаж болно. Энэ нь таны профайл ба суралцах өгөгдлийг бүрмөсөн устгана. Илгээсэн санал хүсэлт, алдааны мэдэгдэл автоматаар устахгүй; бүртгэлээ устгахаасаа өмнө тэр хуудаснаас хүсэлт илгээж болно.")]]
 ];
-function privacyHTML(){
-  return `<p class="lede-s">${t("privIntro")}</p>` + PRIV.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("") + `<p class="priv-date">${t("privDate")}</p>`;
-}
-function renderPrivacy(){
-  document.getElementById("privBody").innerHTML = privacyHTML();
-  const del = document.getElementById("privDelete");
-  del.hidden = !TG.deleteAccount || !userName && !TG.signedIn;
-}
-(function privInit(){
-  document.getElementById("privDelete").onclick = async () => {
-    if (!TG.deleteAccount || !confirm(t("privConfirm"))) return;
-    const msg = document.getElementById("privMsg");
-    try { await TG.deleteAccount(); msg.textContent = t("privDone"); }
-    catch (err) { msg.textContent = err && err.code === "auth/requires-recent-login" ? t("privRelogin") : t("errGeneric"); }
+const COOKIES = [
+  [N("What is saved in your browser","Таны хөтөчид юу хадгалагддаг вэ"), [
+    N("These aren’t cookies in the strict sense. They stay in your browser’s own storage, and other websites can’t read them.","Эдгээр нь яг утгаараа күүки биш. Таны хөтчийн санд хадгалагдах бөгөөд өөр сайт унших боломжгүй."),
+    N("<b>Language:</b> whether you read the site in English or Mongolian.","<b>Хэл:</b> сайтыг англиар эсвэл монголоор уншдаг эсэх."),
+    N("<b>Studying:</b> your progress, mistakes list, scores, placement result, daily question, practice days and the last lesson you opened.","<b>Суралцах явц:</b> ахиц, алдааны жагсаалт, оноо, түвшин тогтоох тестийн дүн, өдрийн асуулт, давтсан өдрүүд, хамгийн сүүлд нээсэн хичээл."),
+    N("<b>Notebook, scratch paper and calculator:</b> what you wrote and graphed. This is saved only here, not in your account.","<b>Дэвтэр, ноорог, тооны машин:</b> таны бичсэн, зурсан зүйл. Зөвхөн энд хадгалагдана, бүртгэлд тань хадгалагдахгүй."),
+    N("<b>A mock exam you haven’t finished,</b> so a refresh doesn’t lose it.","<b>Дуусаагүй туршилтын шалгалт,</b> хуудас дахин ачаалахад алдагдахгүйн тулд."),
+    N("<b>Login:</b> if you have an account, Google Firebase keeps you logged in until you sign out.","<b>Нэвтрэлт:</b> бүртгэлтэй бол Google Firebase таныг гарах хүртэл нэвтэрсэн хэвээр байлгана."),
+    N("<b>For this visit only:</b> that you’ve passed the first page, that this visit was counted, and sign-up answers you haven’t sent yet. These go away when you close the tab.","<b>Зөвхөн энэ удаагийн зочлолтод:</b> эхний хуудсыг өнгөрсөн, зочлолтыг тоолсон, бүртгүүлэх үеийн илгээгээгүй хариултууд. Цонхоо хаахад арилна."),
+    N("<b>An offline copy of the site,</b> so it opens without internet.","<b>Сайтын офлайн хуулбар,</b> интернэтгүй үед нээгдэхийн тулд.")]],
+  [N("Other companies","Бусад компани"), [
+    N("The site is hosted on GitHub Pages. Fonts and login come from Google, and the calculator’s math library comes from Cloudflare. Like any website you open, they receive your IP address when your browser loads these files.","Сайт GitHub Pages дээр байрладаг. Фонт ба нэвтрэлт Google-ээс, тооны машины математикийн сан Cloudflare-ээс ирдэг. Аливаа сайтын нэгэн адил хөтөч тань эдгээр файлыг ачаалахад тэд таны IP хаягийг хүлээн авна."),
+    N("If you log in with Google, Google may use its own cookies in its login window. Google’s privacy policy covers those.","Google-ээр нэвтэрвэл Google нэвтрэх цонхондоо өөрийн күүки ашиглаж болно. Үүнийг Google-ийн нууцлалын бодлого зохицуулна."),
+    N("Links to Instagram, College Board and OpenStax open their own sites, which have their own cookie rules.","Instagram, College Board, OpenStax руу очих холбоос тэдний өөрсдийн сайтыг нээх бөгөөд тэнд өөрийн күүки дүрэм үйлчилнэ.")]],
+  [N("Your choices","Таны сонголт"), [
+    N("You can clear what’s saved here at any time on the “Delete my data” page, or in your browser’s settings.","Энд хадгалсан зүйлийг “Өгөгдлөө устгах” хуудсаар эсвэл хөтчийнхөө тохиргоогоор хэзээ ч цэвэрлэж болно."),
+    N("If your browser blocks storage, the lessons still open, but the site won’t remember your progress.","Хөтөч тань хадгалахыг хориглосон бол хичээлүүд нээгдэх боловч сайт ахицыг тань санахгүй."),
+    N("The site doesn’t show a cookie pop-up because it has no ad or tracking cookies to ask about. If that ever changes, this page will change first and the site will ask you.","Асуух шаардлагатай зар, мөрдөх күүки байхгүй тул сайт күүкийн цонх гаргадаггүй. Хэрэв энэ өөрчлөгдвөл эхлээд энэ хуудсыг шинэчилж, танаас зөвшөөрөл асууна.")]]
+];
+const policyHTML = (intro, list) => `<p class="lede-s">${t(intro)}</p>` + list.map(([h, items]) => `<h3 class="sh">${L(h)}</h3><ul class="priv-list">${items.map(i => `<li>${L(i)}</li>`).join("")}</ul>`).join("") + `<p class="priv-date">${t("privDate")}</p>`;
+const privacyHTML = () => policyHTML("privIntro", PRIV);
+function renderPrivacy(){ document.getElementById("privBody").innerHTML = privacyHTML(); }
+function renderCookies(){ document.getElementById("ckBody").innerHTML = policyHTML("ckIntro", COOKIES); }
+
+/* ---------- delete my data: the whole account at once, a request to the person who runs the site, or this browser ---------- */
+// everything the site saved in this browser, except the language; a signed-in student stays signed in
+TG.clearBrowser = async () => {
+  if (TG.fullMock) TG.fullMock.forget(); // or it saves a running exam again when the page closes
+  try { [localStorage, sessionStorage].forEach(s => Object.keys(s).filter(k => /^(pc|tangent)-/.test(k) && !/^(tangent-lang|pc-opened)$/.test(k) && !(TG.signedIn && /^(pc-account|tangent-visit)/.test(k))).forEach(k => s.removeItem(k))); } catch (e) {}
+  try { for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+};
+const DEL_WHAT = [["Feedback and reports", N("Feedback and reports I sent","Илгээсэн санал хүсэлт, мэдэгдлээ")], ["Whole account", N("My whole account","Бүртгэлээ бүхэлд нь")], ["Something else", N("Something else","Өөр зүйл")]];
+let delWhat = 0;
+function renderDelete(){
+  const box = document.getElementById("delBody"), say = (en, mn) => L(N(en, mn)), on = TG.signedIn, old = document.getElementById("delNote"), note = old ? old.value : "";
+  const login = `<button class="btn" type="button" data-login>${say("Log in", "Нэвтрэх")}</button>`;
+  box.innerHTML = `<div class="del-part"><h3 class="sh">${say("Delete my account now", "Бүртгэлээ одоо устгах")}</h3>
+      <p>${say("This erases your name, email, school, grade, goal and all your study data right away. It can’t be undone.", "Нэр, имэйл, сургууль, анги, зорилго болон бүх суралцах өгөгдлийг тань шууд устгана. Буцаах боломжгүй.")}</p>
+      ${!on ? `<p>${say("Log in first, so nobody else can delete your account.", "Өөр хүн бүртгэлийг тань устгахаас сэргийлж эхлээд нэвтэрнэ үү.")}</p>${login}` : `${TG.hasPassword() ? `<label class="field"><span>${say("Type your password to confirm", "Баталгаажуулахын тулд нууц үгээ бичнэ үү")}</span><input id="delPass" type="password" autocomplete="current-password"></label>` : `<p>${say("Google will ask you to confirm it’s you.", "Google таныг мөн эсэхийг баталгаажуулахыг хүснэ.")}</p>`}<button class="btn ghost danger" type="button" id="delNow">${t("privDeleteBtn")}</button>`}
+      <p class="hint" id="delNowMsg" role="status"></p></div>
+    <div class="del-part"><h3 class="sh">${say("Send a deletion request", "Устгах хүсэлт илгээх")}</h3>
+      <p>${say("For anything the button above doesn’t cover, like feedback you sent. The person who runs the site will delete it within 30 days.", "Дээрх товчинд хамаарахгүй зүйлд, жишээ нь илгээсэн санал хүсэлтэд. Сайтыг ажиллуулдаг хүн 30 хоногийн дотор устгана.")}</p>
+      ${!on ? login : `<div class="field"><span id="delWhatL">${say("What should be deleted?", "Юуг устгах вэ?")}</span><div class="chips" role="group" aria-labelledby="delWhatL">${DEL_WHAT.map(([, w], i) => `<button type="button" class="chip sans" data-what="${i}" aria-pressed="${i === delWhat}">${L(w)}</button>`).join("")}</div></div>
+      <label class="field"><span>${say("Anything to add? (optional)", "Нэмж хэлэх зүйл? (заавал биш)")}</span><textarea id="delNote" maxlength="500"></textarea></label>
+      <button class="btn" type="button" id="delSend">${say("Send request", "Хүсэлт илгээх")}</button>`}
+      <p class="hint" id="delSendMsg" role="status"></p>
+      <p>${say("Can’t log in? Use “Forgot password?” in the login window, or message", "Нэвтэрч чадахгүй байна уу? Нэвтрэх цонхны “Нууц үгээ мартсан уу?”-г ашиглах эсвэл Instagram дээр")} <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a>${say(" on Instagram. You’ll be asked something to check the account is yours. Never send your password. A parent or guardian can write too.", " руу бичээрэй. Бүртгэл таных мөн эсэхийг шалгах зүйл асууна. Нууц үгээ хэзээ ч бүү илгээгээрэй. Эцэг эх, асран хамгаалагч ч бичиж болно.")}</p></div>
+    <div class="del-part"><h3 class="sh">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</h3>
+      <p>${say("Removes what the site saved on this device, including your notebook, scratch paper and calculator graphs.", "Сайтын энэ төхөөрөмжид хадгалсан зүйлийг, дэвтэр, ноорог, тооны машины графикийг оролцуулан арилгана.")} ${on ? say("Progress saved in your account stays there.", "Бүртгэлд хадгалсан ахиц хэвээр үлдэнэ.") : say("If you study without an account, this is all there is to delete.", "Бүртгэлгүй суралцдаг бол устгах зүйл зөвхөн энэ.")}</p>
+      <button class="btn ghost danger" type="button" id="delHere">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</button></div>`;
+  const $ = i => document.getElementById(i);
+  box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); $("toSignIn").click(); } });
+  $("delHere").onclick = async () => { if (!confirm(say("Clear everything the site saved in this browser? Notebook pages can’t be brought back.", "Сайтын энэ хөтчид хадгалсан бүхнийг арилгах уу? Дэвтрийн хуудсыг сэргээх боломжгүй."))) return; await TG.clearBrowser(); location.hash = "home"; location.reload(); };
+  try { if (!on && sessionStorage.getItem("pc-deleted")) $("delNowMsg").textContent = t("privDone"); } catch (e) {}
+  if (!on) return;
+  $("delNote").value = note;
+  box.querySelectorAll("[data-what]").forEach(b => b.onclick = () => { delWhat = +b.dataset.what; box.querySelectorAll("[data-what]").forEach(o => o.setAttribute("aria-pressed", o === b)); });
+  $("delNow").onclick = async () => {
+    const pass = $("delPass"), msg = $("delNowMsg"), btn = $("delNow"); msg.textContent = "";
+    if (pass && !pass.value) { msg.textContent = say("Type your password first.", "Эхлээд нууц үгээ бичнэ үү."); pass.focus(); return; }
+    if (!confirm(t("privConfirm"))) return;
+    btn.disabled = true;
+    try { await TG.deleteAccount(pass ? pass.value : ""); }
+    catch (err) { console.warn("Account not deleted", err); btn.disabled = false; msg.textContent = /wrong-password|invalid-credential|popup|cancelled|user-mismatch|requires-recent/.test(err && err.code || "") ? t("privRelogin") : t("errGeneric"); }
   };
+  $("delSend").onclick = async () => {
+    const msg = $("delSendMsg"), btn = $("delSend"); btn.disabled = true; msg.textContent = t("rpSending");
+    try {
+      if (!navigator.onLine) throw new Error("offline");
+      await Promise.race([TG.askDeletion(DEL_WHAT[delWhat][0], $("delNote").value.trim()), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000))]); // as in sendReport
+      $("delNote").value = ""; msg.textContent = say("Your request was sent. It will be done within 30 days.", "Хүсэлт илгээгдлээ. 30 хоногийн дотор биелүүлнэ.");
+    } catch (err) { console.warn("Request not sent", err); msg.textContent = t("rpErr"); }
+    btn.disabled = false;
+  };
+}
+TG.accountChanged = () => { if (currentView === "delete-data") renderDelete(); };
+(function privInit(){
   const pd = document.getElementById("privDialog");
   document.querySelectorAll("[data-open-privacy]").forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById("privDialogBody").innerHTML = privacyHTML(); pd.showModal(); });
   document.getElementById("privDialogClose").onclick = () => pd.close();
@@ -4870,7 +4973,7 @@ class Sketchpad {
           <select class="sk-bg" aria-label="Paper"><option value="grid"></option><option value="lined"></option><option value="blank"></option></select>
           <button type="button" class="sk-btn" data-act="png" title="Download">⤓</button><button type="button" class="sk-btn" data-act="clear" title="Clear">🗑</button></div>
       </div>
-      <div class="sk-scroll" tabindex="0"><div class="sk-page"><canvas class="sk-bgc"></canvas><canvas class="sk-ink"></canvas></div></div>`;
+      <div class="sk-scroll" tabindex="0"><div class="sk-page"><canvas class="sk-bgc" aria-hidden="true"></canvas><canvas class="sk-ink"></canvas></div></div>`;
     this.bgc = root.querySelector(".sk-bgc"); this.ink = root.querySelector(".sk-ink"); this.page = root.querySelector(".sk-page");
     root.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { this.tool = b.dataset.tool; this.sync(); });
     root.querySelectorAll("[data-color]").forEach(b => b.onclick = () => { this.color = b.dataset.color; if (this.tool === "eraser") this.tool = "pen"; this.sync(); });
@@ -4887,6 +4990,7 @@ class Sketchpad {
   labels(){
     const sel = this.root.querySelector(".sk-bg");
     sel.options[0].text = t("skGrid"); sel.options[1].text = t("skLined"); sel.options[2].text = t("skBlank");
+    setAlt(this.ink, "Your handwriting on this page", "Энэ хуудсан дээрх таны бичвэр");
     const names = { pen: t("skPen"), hl: t("skHl"), line: t("skLine"), eraser: t("skEraser") };
     this.root.querySelectorAll("[data-tool]").forEach(b => { b.title = names[b.dataset.tool]; b.setAttribute("aria-label", names[b.dataset.tool]); });
     this.root.querySelector('[data-act="undo"]').title = t("skUndo"); this.root.querySelector('[data-act="redo"]').title = t("skRedo");
@@ -5045,7 +5149,7 @@ const EXPLORE_ORDER = ["tangentPanel", "limit", "riemann", "taylor", "slopefield
 const TOPIC_TAGS = { limits: ["limits", "limInf", "ivt"], derivatives: ["roc", "tangent", "chain", "implicit", "related", "mvt", "inflect", "extrema"],
   integrals: ["riemann", "accum", "ftc", "improper"], applications: ["area", "volume", "motion", "diffeq", "slopefield", "euler", "avg", "arclen", "interp"],
   series: ["series", "taylor", "lagrange", "polar"] };
-const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "stats"];
+const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "cookies", "delete-data", "stats"];
 let currentView = "home", adminOn = false, userName = "";
 TG.setAdmin = on => { adminOn = !!on; document.querySelectorAll(".stats-link").forEach(a => { a.hidden = !adminOn; }); if (!adminOn && currentView === "stats") location.hash = "home"; };
 TG.setUser = n => { userName = n || ""; renderHome(); };
@@ -5183,7 +5287,7 @@ function placeExplorers(view){
 }
 function viewTitle(v){
   if (TOPICS.includes(v)) return L(sections.find(s => s.id === v).name);
-  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
+  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", cookies: "ckTitle", "delete-data": "delTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
 }
 function refreshViews(){
   renderNav();
@@ -5215,6 +5319,8 @@ function route(){
   if (v === "frq") renderFrq();
   if (v === "frp") renderFrp();
   if (v === "privacy") renderPrivacy();
+  if (v === "cookies") renderCookies();
+  if (v === "delete-data") renderDelete();
   if (v === "notes") renderNotebook();
   if (!["practice", "frp", "frq"].includes(v) && typeof closeScratch === "function") closeScratch();
   if (v === "formulas") renderSheet(); // drawn on arrival: the wall needs its real width, and moving.js loads after the first render
@@ -5344,6 +5450,8 @@ function applyLang(){
   if (typeof gRenderList === "function") { gRenderList(); gRenderSliders(); }
   if (currentView === "frp") renderFrp();
   if (currentView === "privacy") renderPrivacy();
+  if (currentView === "cookies") renderCookies();
+  if (currentView === "delete-data") renderDelete();
   if (currentView === "notes") renderNotebook();
   if (scratchPad) scratchPad.labels();
   redraw();
@@ -5366,10 +5474,11 @@ route();
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
 <script src="scenes.js"></script>
+<script src="alt.js"></script>
 <script src="pictures.js"></script>
-<script src="lesson.js"></script>
-<script src="moving.js?v=15"></script>
-<script src="home.js"></script>
+<script src="lesson.js?v=2"></script>
+<script src="moving.js?v=16"></script>
+<script src="home.js?v=2"></script>
 
 <script type="module">
 /* =====================================================
@@ -5389,7 +5498,8 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword,
-         signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+         signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, deleteUser,
+         reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, serverTimestamp, increment, collection, getDocs,
          query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -5765,12 +5875,19 @@ TG.persist = async p => {
   if (!auth.currentUser) return;
   try { await setDoc(doc(db, "users", auth.currentUser.uid), { progress: p }, { merge: true }); } catch (e) { console.warn("Progress not saved", e); }
 };
-TG.deleteAccount = async () => {
+TG.hasPassword = () => !!auth.currentUser && auth.currentUser.providerData.some(p => p.providerId === "password");
+// a deletion request goes to the feedback inbox on the Stats page; the account id tells apart students with the same name
+TG.askDeletion = (what, note) => TG.sendFeedback("Other", `DATA DELETION REQUEST\nDelete: ${what}\nAccount id: ${auth.currentUser.uid}${note ? "\nNote: " + note : ""}`);
+TG.deleteAccount = async password => {
   const u = auth.currentUser; if (!u) throw new Error("signed out");
+  // Firebase only deletes a login that was confirmed a moment ago, so that comes first: if it fails, nothing has been deleted yet
+  if (TG.hasPassword()) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password));
+  else await reauthenticateWithPopup(u, new GoogleAuthProvider());
   await deleteDoc(doc(db, "users", u.uid));
   await deleteUser(u);
-  ["tangent-progress", "tangent-wrong", "pc-frp", "tangent-frq", "pc-days", "pc-qstats", "pc-daily", "pc-daily-bc", "pc-daily-exam", "pc-notes", "pc-scratch", "pc-diag", "pc-fullmock", "pc-fullmock-past"].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-  location.hash = "home"; location.reload();
+  TG.signedIn = false; await TG.clearBrowser();
+  try { sessionStorage.setItem("pc-deleted", "1"); } catch (e) {}
+  location.hash = "delete-data"; location.reload();
 };
 TG.persistDiag = async d => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { diag: d }, { merge: true }); } catch (e) {} };
 TG.persistFullMock = async m => { if (!auth.currentUser) return; try { await setDoc(doc(db, "users", auth.currentUser.uid), { fullmock: m }, { merge: true }); } catch (e) { console.warn("Mock exam not saved", e); } };
@@ -5864,6 +5981,7 @@ TG.onLang.push(() => {
 
 onAuthStateChanged(auth, async user => {
   TG.signedIn = !!user;
+  TG.accountChanged();
   if (!user) {
     try { localStorage.removeItem("pc-account"); } catch (e) {} $("account").hidden = true; $("signInTop").hidden = false; adminFlag = false; TG.setAdmin(false); TG.setUser("");
     if (TG.refreshAll) TG.refreshAll();
