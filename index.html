@@ -1252,7 +1252,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css" rel="stylesheet">
-<link href="quiet.css" rel="stylesheet">
+<link href="quiet.css?v=16" rel="stylesheet">
 
 </head>
 <body>
@@ -1285,7 +1285,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-card panel">
     <div class="gate-top">
-      <div class="brand" aria-hidden="true"><span class="mk">∂</span>Professor Calc</div>
+      <div class="brand" aria-hidden="true"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</div>
       <div class="gate-top-r"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div><button class="gate-x" id="gateClose" type="button" aria-label="Close">×</button></div>
     </div>
     <p class="gate-why" id="gateWhy" hidden></p>
@@ -1376,7 +1376,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <!-- ================= HEADER ================= -->
 <div class="app" id="app">
 <nav class="rail" id="rail" aria-label="Main menu">
-  <a class="mk0" href="#home" tabindex="-1" aria-hidden="true">∂</a>
+  <a class="mk0" href="#home" tabindex="-1" aria-hidden="true"><img src="logo.svg" alt="" width="42" height="42"></a>
   <a href="#home" data-view="home" data-i18n-aria="navHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10"/></svg></a>
   <span id="railTopics" style="display:contents"></span>
   <hr>
@@ -1422,7 +1422,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 </div>
 <div class="mainwrap">
 <div class="topbar">
-  <a class="brand brand-m" href="#home"><span class="mk" aria-hidden="true">∂</span>Professor Calc</a>
+  <a class="brand brand-m" href="#home"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</a>
   <button class="find" id="findBtn" type="button" data-i18n-aria="findB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-i18n="findB">Search</span><kbd>/</kbd></button>
   <button class="fab" id="fbOpen" type="button" data-i18n="feedback">Feedback</button>
   <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
@@ -1434,7 +1434,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= HOME ================= -->
   <section class="view" data-view="home" id="home">
     <header class="hm-top">
-      <a class="hm-brand" href="#home">Professor Calc</a>
+      <a class="hm-brand" href="#home"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</a>
       <div class="hm-r">
         <button id="homeFind" class="q-btn dim" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
         <button id="homeToday" class="q-btn dim" type="button" aria-haspopup="dialog"></button>
