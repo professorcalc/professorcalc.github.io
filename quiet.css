@@ -40,7 +40,7 @@ body.on-home :is(.rail,.topbar,.dock,.rail-tip){display:none !important}body.on-
 
 /* ---------- first page ---------- */
 #front{touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--sans)}
-#front .fr-logo{position:absolute;z-index:-1;pointer-events:none;width:min(94svh,112vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;opacity:var(--logo,.24);transition:opacity .4s}#front.off .fr-logo{opacity:0}
+#front .fr-logo{position:absolute;z-index:-1;pointer-events:none;width:min(94svh,112vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;opacity:.07;transition:opacity .4s}#front.off .fr-logo{opacity:0}
 #front .q-pc{position:absolute;left:3%;right:3%;top:44%;bottom:5%;margin:0}.fronted #home{visibility:visible}
 .fr-hi{position:absolute;left:clamp(20px,3.4vw,56px);right:20px;top:clamp(24px,4.6svh,48px);transition:opacity .35s,transform .5s}
 #front h1{font:600 clamp(3.1rem,min(11.2vw,19svh),13rem)/.9 var(--display);font-stretch:122%;letter-spacing:-.065em;color:#F3ECDD;margin:0}#front .fr-hi p{font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.4;margin:clamp(12px,2svh,22px) 0;max-width:34em;color:#F3ECDD}
