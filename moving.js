@@ -1,4 +1,4 @@
-/* Moving pictures for the home page and the swipe-card lessons.
+/* Moving pictures for the home page and the lessons.
    Loaded after the main script in index.html and uses its data (LESSONS, sections) and helpers (L, N, t, fx, TG).
    If GSAP cannot load, the plain lesson list in index.html stays. */
 (() => {
@@ -377,61 +377,15 @@ figureIn("derivatives", 3, f => {
   return () => { dead = true; if (tl) tl.kill(); };
 });
 
-/* ================= SWIPE CARDS ================= */
+/* ================= LESSONS (lesson.js draws them) ================= */
 TG.rpSource.qc = key => { const [tp, i] = key.split(":"), q = ASKS[tp][i]; return { id: `${tp} lesson ${+i + 1} quick check`, where: L(LESSONS[tp][i].t), q: L(q.q), a: L(q.o[q.a]) }; };
-let TP = ""; const LS = i => LESSONS[TP][i], QS = i => ASKS[TP][i], PC = i => PICS[TP][i], NL = () => LESSONS[TP].length;
-function runPic(set, sec, delay = 0){ const s = { p: 0 }; if (CALM) return set(1); set(0); return gsap.to(s, { p: 1, duration: sec, delay, ease: "power2.inOut", onUpdate: () => set(s.p) }); }
-const optsHtml = i => `<div class="opts">${QS(i).o.map((o, k) => `<button type="button" data-k="${k}">${L(o)}</button>`).join("")}</div>`;
-/* wire up the answer buttons: right or wrong, show the answer and call done(ok) */
-function wireAsk(root, i, done){ const bs = [...root.querySelectorAll(".opts button")]; bs.forEach(b => b.onclick = () => { const ok = +b.dataset.k === QS(i).a; bs.forEach((x, k) => { x.disabled = true; if (k === QS(i).a) x.className = "yes"; }); if (!ok) b.className = "no"; done(ok); }); }
-const exHtml = i => `<div class="ex"><p class="hand">${t("lExample")}</p><div class="m">${L(LS(i).ex.q)}</div><button type="button" data-ans>${tr("Show the answer", "Хариуг харах")}</button><div class="m ans" hidden>→ ${fx(L(LS(i).ex.a))}</div></div>`;
-document.addEventListener("click", e => { const b = e.target.closest("[data-ans]"); if (!b) return; const a = b.nextElementSibling; a.hidden = false; b.remove(); if (!CALM) gsap.from(a, { opacity: 0, x: -14, duration: .45, ease: "power2.out" }); });
-let deckL = 0, deckC = 0;
-function swipeCards(box, fresh){
-  if (fresh) deckL = deckC = 0;
-  if (want !== null) { deckL = want; deckC = 0; want = null; }
-  box.innerHTML = `<div class="dk" tabindex="0" aria-label="${tr("Lesson cards. Use the arrow keys.", "Хичээлийн картууд. Сумтай товч ашиглана уу.")}"><div class="st-art"></div><div class="st-say"><div class="bars"></div><div class="cd" aria-live="polite"></div><div class="ft"><button type="button" class="bk">${tr("Back", "Буцах")}</button><span></span><button type="button" class="pri nx"></button></div></div></div><div class="pk" style="--n:${NL()}">${LESSONS[TP].map((a, i) => `<button type="button" data-i="${i}"><b></b></button>`).join("")}</div>`;
-  const pk = [...box.querySelectorAll(".pk button")], dk = box.querySelector(".dk"), cd = box.querySelector(".cd"), bk = box.querySelector(".bk"), nx = box.querySelector(".nx"), pic = box.querySelector(".st-art"), sayBox = box.querySelector(".st-say"); let onPic = -1;
-  pk.forEach((b, i) => { b.querySelector("b").textContent = L(LS(i).t); artTile(b, ART.A[TP][i]); b.onclick = () => { const d = i < deckL ? -1 : 1; deckL = i; deckC = 0; go(d); if (dk.getBoundingClientRect().top < 120) dk.scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "start" }); }; });
-  /* the lesson's own card from the wall stands on the left; a new one wipes over the old one */
-  const showPic = dir => {
-    if (onPic === deckL) return; onPic = deckL; const old = pic.firstElementChild, n = document.createElement("div"); n.innerHTML = "<h3></h3>"; n.firstChild.textContent = L(LS(deckL).t); pic.append(n); artTile(n, ART.A[TP][deckL], "on");
-    if (!old) return; if (CALM) return old.remove();
-    gsap.fromTo(n, { clipPath: dir < 0 ? "inset(0 100% 0 0 round 28px)" : "inset(0 0 0 100% round 28px)" }, { clipPath: "inset(0 0 0 0% round 28px)", duration: .6, ease: "power3.inOut", clearProps: "clipPath", onComplete: () => { while (pic.firstElementChild !== n) pic.firstElementChild.remove(); } });
-  };
-  /* each kind of card has its colour, unless the picture next to it has the same one */
-  const TONE = { hook: ["night", "blue"], idea: ["cream", "sky"], figc: ["night", "night"], how: ["night", "blue"], ex: ["sky", "cream"], trap: ["gold", "red"], check: ["cream", "sky"] };
-  const CARDS = [
-    i => ["hook", `<div class="in"><p class="hand">${t("apUnit", { n: LS(i).u })}${LS(i).bc || TP === "series" ? " · BC" : ""}</p><h3>${L(QS(i).h)}</h3></div>`],
-    i => ["idea", `<div class="in"><p class="hand">${tr("The idea", "Гол санаа")}</p><p class="big">${fx(L(LS(i).idea))}</p></div>`],
-    i => ["how", `<div class="in"><p class="hand">${t("lHow")}</p><ol>${LS(i).steps.map(x => `<li>${fx(L(x))}</li>`).join("")}</ol></div>`],
-    i => ["ex-c", `<div class="in">${exHtml(i)}<div class="more">${LS(i).g ? `<button type="button" data-graph="${LS(i).g}">${t("lGraph")}</button>` : ""}<a href="https://openstax.org/details/books/calculus-volume-${LS(i).r.split("·")[0]}" target="_blank" rel="noopener">${t("lRead", { v: LS(i).r.split("·")[0], s: LS(i).r.split("·")[1] })}</a></div></div>`],
-    i => ["trap", `<div class="in"><p class="hand">${t("lWatch")}</p><p class="big">${fx(L(LS(i).warn))}</p></div>`],
-    i => ["check", `<div class="in"><p class="hand">${tr("Quick check", "Түргэн шалгалт")}</p><p class="big">${L(QS(i).q)}</p>${optsHtml(i)}<p class="tell" role="status"></p>${rpBtn("qc", TP + ":" + i)}</div>`]
-  ];
-  const FIG = i => FIGS[TP + i] ? FIGS[TP + i].length - 1 : -1; // the button version when a lesson has two
-  const deck = i => FIG(i) < 0 ? CARDS : [...CARDS.slice(0, 2), () => ["figc", ""], ...CARDS.slice(2)];
-  const go = dir => {
-    const CS = deck(deckL), last = CS.length - 1, from = getComputedStyle(sayBox).backgroundColor; clearFigs();
-    const [c, h] = CS[deckC](deckL); cd.className = "cd " + c; cd.innerHTML = h;
-    const [tone, alt] = TONE[c === "ex-c" ? "ex" : c]; dk.dataset.card = c; sayBox.dataset.c = ART.C[tone] === ART.A[TP][deckL][0] ? alt : tone; showPic(dir);
-    box.querySelector(".bars").innerHTML = CS.map((_, k) => `<i class="${k <= deckC ? "on" : ""}"></i>`).join(""); pk.forEach((b, i) => b.setAttribute("aria-current", i === deckL)); const cur = pk[deckL]; cur.parentElement.scrollTo({ left: cur.offsetLeft - 60, behavior: "smooth" });
-    if (c === "figc") addFigs(cd, deckL, FIG(deckL)); if (deckC === last) wireAsk(cd, deckL, ok => cd.querySelector(".tell").innerHTML = `<b>${ok ? tr("Yes.", "Зөв.") : tr("Not quite.", "Арай биш.")}</b> ${L(QS(deckL).e)}`);
-    bk.disabled = !deckC && !deckL; nx.textContent = deckC < last ? tr("Next", "Дараах") : deckL < NL() - 1 ? tr("Next lesson", "Дараагийн хичээл") : t("practice10"); box.querySelector(".ft span").textContent = `${deckC + 1} / ${CS.length}`;
-    if (dir && !CALM) { gsap.fromTo(cd, { x: dir * 70, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: "power3.out", clearProps: "transform" }); gsap.fromTo(sayBox, { backgroundColor: from }, { backgroundColor: getComputedStyle(sayBox).backgroundColor, duration: .4, clearProps: "backgroundColor" }); }
-  };
-  const next = () => { if (deckC < deck(deckL).length - 1) deckC++; else if (deckL < NL() - 1) { deckC = 0; deckL++; } else return TG.practiceTopic(TP); go(1); }, prev = () => { if (deckC) deckC--; else if (deckL) { deckL--; deckC = deck(deckL).length - 1; } else return; go(-1); };
-  nx.onclick = next; bk.onclick = prev; dk.onkeydown = e => { if (/INPUT|CANVAS/.test(e.target.tagName)) return; if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); };
-  let x0 = null, y0; dk.addEventListener("pointerdown", e => { if (e.target.closest(".fig canvas,.hw canvas,input,.m")) return; x0 = e.clientX; y0 = e.clientY; }); dk.addEventListener("pointercancel", () => { x0 = null; }); dk.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0, v = e.clientY - y0; x0 = null; if (Math.abs(d) > 55 && Math.abs(d) > 2 * Math.abs(v)) d < 0 ? next() : prev(); });
-  cd.addEventListener("click", e => { const b = e.target.closest("[data-graph]"); if (b) TG.graph(b.dataset.graph); });
-  go(0);
-}
+let TP = "";
 
 /* the picture for an Instagram story: the open lesson of a topic, or the derivative picture for the whole site */
 window.storyArt = topic => {
-  const s = sv("svg", { xmlns: NS, width: 920, height: 552 }), open = topic && topic === TP;
-  if (open) PC(deckL)(s)(TP === "applications" && deckL === 2 ? .15 : 1); else MINI[topic || "derivatives"](s, NIGHT)(1);
-  return { svg: new XMLSerializer().serializeToString(s), head: open ? L(QS(deckL).h) : "" };
+  const s = sv("svg", { xmlns: NS, width: 920, height: 552 }), i = topic === TP ? location.hash.split("/")[1] - 1 : NaN, open = topic && LESSONS[topic][i];
+  if (open) PICS[topic][i](s)(topic === "applications" && i === 2 ? .15 : 1); else MINI[topic || "derivatives"](s, NIGHT)(1);
+  return { svg: new XMLSerializer().serializeToString(s), head: open ? L(ASKS[topic][i].h) : "" };
 };
 
 /* ================= PRACTICE ================= */
@@ -534,10 +488,7 @@ const FP = (() => {
   ];
 })();
 /* the colours of a formula drawing on each colour of card */
-const TINT = (() => {
-  const { cream, night, gold, red, blue } = ART.C, on = (bg, ink, hot, soft, fill) => ({ bg, ink, hot, soft, fill });
-  return { blue: on(blue, cream, gold, "#93A8FF", "rgba(240,185,58,.45)"), cream: on(cream, night, red, "#A79E8B", "rgba(242,73,47,.3)"), red: on(red, cream, night, "#FFB3A2", "rgba(11,18,54,.38)"), night: on(night, cream, red, "#6B7DC0", "rgba(242,73,47,.4)"), gold: on(gold, night, "#D6301A", "#97721A", "rgba(214,48,26,.35)"), sky: on(ART.C.sky, night, "#D6301A", "#6F8FD0", "rgba(37,70,230,.35)"), pine: on(ART.C.pine, cream, gold, "#6FA796", "rgba(240,185,58,.4)") };
-})();
+const TINT = { bg: "var(--bg)", ink: "var(--fg)", hot: "var(--hot)", soft: "var(--soft)", fill: "var(--fill)" };
 /* the lesson pictures take their colours from NIGHT, so lend them the card's colours while they are drawn */
 function tinted(c, build){
   const was = [NIGHT, HOT, INK, SOFT, FILL].map(o => ({ ...o })), put = (o, v) => Object.assign(o, v);
@@ -545,22 +496,15 @@ function tinted(c, build){
   try { return build(); } finally { [NIGHT, HOT, INK, SOFT, FILL].forEach((o, i) => put(o, was[i])); }
 }
 /* the drawing on the back of a flash card */
-window.formulaDraw = (host, i) => { const set = FP[i](sv("svg", { "aria-hidden": "true" }, host), TINT[host.closest("[data-c]").dataset.c]), s = { p: 1 }; set(1); if (!CALM) gsap.fromTo(s, { p: 0 }, { p: 1, duration: 1.8, delay: .3, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
+window.formulaDraw = (host, i) => { const set = FP[i](sv("svg", { "aria-hidden": "true" }, host), TINT), s = { p: 1 }; set(1); if (!CALM) gsap.fromTo(s, { p: 0 }, { p: 1, duration: 1.8, delay: .3, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
 let fwatch = null;
-/* the wall of formulas curves away at the top and bottom of the screen, like the wall on the home page */
-if (!CALM) {
-  let due = 0; const bend = () => { due = 0; const wall = [...document.querySelectorAll(".fw-wall")].find(w => w.offsetParent); if (!wall) return;
-    const h = innerHeight, box = wall.getBoundingClientRect(); wall.style.perspectiveOrigin = `50% ${h / 2 - box.top}px`;
-    [...wall.children].map(c => [c, box.top + c.offsetTop + c.offsetHeight / 2]).forEach(([c, y]) => { const d = clamp01((Math.abs(y - h / 2) - h * .3) / (h * .45)), s = y < h / 2 ? 1 : -1; c.style.transform = d ? `translateZ(${(-190 * d * d).toFixed(1)}px) rotateX(${(s * 26 * d * d).toFixed(2)}deg)` : ""; }); };
-  const ask = () => { if (!due) due = requestAnimationFrame(bend); }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); window.bendWall = ask;
-}
 /* the wall of formula cards: a drawing plays when its card comes into view, and again on hover, focus or tap */
 window.formulaWall = wall => {
   if (fwatch) fwatch.disconnect(); const plays = new Map();
   fwatch = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, k) => { fwatch.unobserve(e.target); plays.get(e.target)(k * .12); }), { threshold: .35 });
-  if (window.bendWall) bendWall();
+  P3.lights([...wall.querySelectorAll(".fw")]);
   wall.querySelectorAll(".fw").forEach(card => {
-    const i = +card.dataset.f, set = FP[i](sv("svg", { "aria-hidden": "true" }, card.querySelector(".fw-pic")), TINT[card.dataset.c]), s = { p: 1 }; set(1); if (CALM) return;
+    const i = +card.dataset.f, set = FP[i](sv("svg", { "aria-hidden": "true" }, card.querySelector(".fw-pic")), TINT), s = { p: 1 }; set(1); if (CALM) return;
     let tw = null; const play = d => { if (tw && tw.isActive()) return; tw = gsap.fromTo(s, { p: 0 }, { p: 1, duration: 2.2, delay: d, ease: "power2.inOut", onUpdate: () => set(s.p) }); };
     set(0); plays.set(card, play); fwatch.observe(card); card.addEventListener("pointerenter", () => play(0)); card.addEventListener("click", () => play(0)); card.addEventListener("focusin", () => play(0));
   });
@@ -572,12 +516,10 @@ window.flipCard = (card, front) => {
   if (CALM) return; const deck = card.parentElement; front.inert = true; gsap.killTweensOf(front); gsap.set(front, { position: "absolute", inset: 0, zIndex: 3, rotationX: 0 }); deck.append(front);
   gsap.timeline({ onComplete: () => front.remove() }).to(front, { rotationY: 90, duration: .2, ease: "power2.in" }).set(front, { opacity: 0 }).fromTo(card, { rotationY: -90 }, { rotationY: 0, duration: .32, ease: "power2.out" });
 };
-let want = null;
-window.openLesson = (tp, i) => { want = i; if (location.hash === "#" + tp) renderTopic(tp); else location.hash = tp; showTopicTab("gLessons"); };
 
 /* ================= HOOK INTO THE PAGE ================= */
 const after = (name, fn) => { const old = window[name]; window[name] = function(...a){ const r = old.apply(this, a); fn(...a); return r; }; };
-after("renderLessons", id => { const box = $id("tvLessons"), fresh = TP !== id; box.classList.add("lp"); TP = id; clearFigs(); swipeCards(box, fresh); placeMove(); });
+after("renderLessons", id => { TP = id; lessonPage($id("tvLessons"), id, { ASKS, FIGS, addFigs, clearFigs, draw: (svg, tp, i) => tinted(TINT, () => PICS[tp][i](svg)) }); placeMove(); });
 /* the scroll version of "the derivative as a limit" sits under the graph in See it in action */
 let moveClean = null;
 function placeMove(){
@@ -591,6 +533,7 @@ let shown = "";
 after("renderExam", () => {
   const box = $id("exam"); if (!box.classList.contains("play")) { shown = ""; return; }
   const card = box.querySelector(".ex-card"), a = answers[qi], ok = a === round[qi].a, key = round[qi].id + ":" + (a === null ? "" : "done"), was = shown; shown = key; if (!card) return;
+  const track = card.querySelector(".ex-track"); if (track) riseBars(track, answers.map((x, i) => x === null ? null : x === round[i].a), qi, a !== null && was === round[qi].id + ":" ? qi : -1);
   if (a !== null) { // the note stays; only its animation is one-time
     const right = card.querySelector(".ex-opt.right"); right.insertAdjacentHTML("beforeend", `<span class="ex-say">${t(ok ? "pcYes" : "pcNo")}</span>`);
     const ring = sv("svg", { class: "ex-ring", viewBox: "0 0 64 64", "aria-hidden": "true" }, right), path = sv("path", { d: "M46 13C30 3 9 12 8 32c-1 19 20 28 36 21 17-8 17-33 1-42-6-3-13-4-19-2", fill: "none", stroke: ok ? "#74D6A5" : "#FF8674", "stroke-width": 3, "stroke-linecap": "round" }, ring);
@@ -633,6 +576,6 @@ after("renderResults", () => {
   if (CALM || ringFor === round) return; ringFor = round; // once per round, not on every filter tap
   gsap.from(p, { drawSVG: 0, duration: .9, delay: .25, ease: "power2.inOut" }); gsap.from(quiz.querySelectorAll(".topics .bar i"), { width: 0, duration: .7, delay: .4, stagger: .08, ease: "power2.out" });
 });
-{ const pr = document.querySelector(".frp-promo"); artTile(pr, ART.A.more[5], "hover", true); }
+{ const pr = document.querySelector(".frp-promo"); artTile(pr, ART.A.frp, "hover"); }
 if (currentView === "formulas") renderSheet(); else if (currentView === "practice" && qState === "setup") renderSetup(); else if (currentView === "home") renderHome(); else if (TOPICS.includes(currentView)) renderTopic(currentView);
 })();

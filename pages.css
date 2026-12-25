@@ -1,4 +1,4 @@
-/* The lesson, formula and practice pages in the look of the home page wall: flat full-colour cards, large type, round glass buttons. Loaded after wall.css. */
+/* The lesson, formula and practice pages in the look of the home page wall: flat full-colour cards, large type, round glass buttons. Loaded before quiet.css. */
 :root{--gold-hi:#F0B93A;--gold:#F0B93A;--mark:#F0B93A;--chip-on:#F3ECDD;--chip-on-fg:#04060D;--pen:#FF6A4D;--glass:rgba(38,44,68,.72);--glass-hi:rgba(66,76,116,.85);--card:28px}
 [data-c=blue]{--bg:#2546E6;--fg:#F3ECDD}[data-c=cream]{--bg:#F3ECDD;--fg:#0B1236}[data-c=red]{--bg:#F2492F;--fg:#F3ECDD}[data-c=night]{--bg:#0B1236;--fg:#F3ECDD}[data-c=gold]{--bg:#F0B93A;--fg:#0B1236}[data-c=sky]{--bg:#A9C6FF;--fg:#0B1236}[data-c=pine]{--bg:#0E5C49;--fg:#F3ECDD}
 /* everything inside a coloured card is drawn in that card's two colours */

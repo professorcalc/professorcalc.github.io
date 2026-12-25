@@ -1200,7 +1200,7 @@ dialog{box-shadow:0 40px 90px rgba(0,0,0,.6) !important}dialog::backdrop{backgro
  .find{width:42px;padding:0;justify-content:center;margin-left:auto;margin-right:0;border:0;background:none;color:var(--ink)}.find span,.find kbd{display:none}.find svg{width:22px;height:22px}#findDlg{margin-top:10px}}
 /* one flat blue for the first page, the sign-up page and the main page */
 body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.top{background:var(--night)}.topbar{box-shadow:none}.exam.play{background:var(--night)}.fw.chalk{background:color-mix(in srgb,var(--night),#000 30%)}
-/* the first page (wall.js) */
+/* the first page (home.js) */
 #front{display:none;position:fixed;inset:0;z-index:19;background:var(--night);color:#F3ECDD;overflow:hidden}.fronted #front,#front.out{display:block}.fronted body{overflow:hidden}
 #gate{z-index:21}.fronted #gate{background:color-mix(in srgb,var(--night) 78%,transparent)}
 #front canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#front canvas:focus-visible{outline-offset:-6px}
@@ -1251,16 +1251,18 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 }
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
-<link href="wall.css" rel="stylesheet">
 <link href="pages.css" rel="stylesheet">
+<link href="quiet.css" rel="stylesheet">
 
 </head>
 <body>
-<script>/* the first page shows once per visit, only on the bare address and only without an account (wall.js) */
+<script>/* the first page shows once per visit, only on the bare address and only without an account (home.js) */
 try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-opened")&&localStorage.getItem("pc-account")!=="1")document.documentElement.classList.add("fronted")}catch(e){}</script>
 <div id="front">
-  <div class="fr-top"><div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div></div>
-  <div class="fr-low"><h1 id="frWord" aria-label="Professor Calc"></h1><div class="fr-row"><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="wl-white" type="button"></button><button id="frUp" type="button" data-i18n="signUp"></button><button id="frIn" type="button" data-i18n="frLogin"></button></div></div></div>
+  <i class="q-pc"></i>
+  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
+  <dl id="frNum"></dl>
+  <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
@@ -1431,18 +1433,18 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <main id="top">
   <!-- ================= HOME ================= -->
   <section class="view" data-view="home" id="home">
-    <h1 class="wl-h" data-i18n="picH">Free AP&nbsp;Calc lessons, mostly pictures.</h1>
-    <canvas id="wallCv" tabindex="0" role="img" data-i18n-aria="picP"></canvas>
-    <header class="wl-top">
-      <a class="wl-brand" href="#home">Professor Calc</a>
-      <p class="wl-note"><span id="wallNote"></span><b id="wallNum" aria-hidden="true"></b></p>
-      <div class="wl-r">
+    <header class="hm-top">
+      <a class="hm-brand" href="#home">Professor Calc</a>
+      <div class="hm-r">
+        <button id="homeFind" class="q-btn dim" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+        <button id="homeToday" class="q-btn dim" type="button" aria-haspopup="dialog"></button>
         <div class="lang" role="group" aria-label="Language"><button class="langbtn" data-lang="en" aria-pressed="true">EN</button><button class="langbtn" data-lang="mn" aria-pressed="false">МН</button></div>
-        <button id="wallLog" type="button"></button><button id="wallSign" class="wl-white" type="button"></button>
+        <button id="homeLog" class="q-btn dim" type="button"></button><button id="homeSign" class="q-btn" type="button"></button>
       </div>
     </header>
-    <nav class="wl-list" id="wallList" data-i18n-aria="navTopics"></nav>
-    <div class="wl-bot"><div class="wl-l"><button id="wallView" type="button"></button><button id="wallFind" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div><div class="wl-pills"><div id="wallPills" role="group" data-i18n-aria="navTopics"></div></div><button id="wallToday" type="button" aria-haspopup="dialog"></button></div>
+    <h1 id="homeAsk"></h1>
+    <nav class="q-grid n7" id="homeGrid" data-i18n-aria="navTopics"></nav>
+    <nav id="homeMore" data-i18n-aria="tabMore"></nav>
     <div id="today" role="dialog" aria-modal="true" aria-labelledby="todayX" hidden><div class="td-in">
       <button id="todayX" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="until" id="countdown" role="timer"></div>
@@ -1835,7 +1837,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
-  frSub:"Free AP Calculus lessons for AB and BC, in English and Mongolian.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search lessons, formulas and problems", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
+  frSub:"Calculus you can pick up and move.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search lessons, formulas and problems", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
   frLook:"Look around first", frRide:"Press the point",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
@@ -1979,7 +1981,7 @@ en: {
   footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
-  frSub:"AP Calculus AB, BC-ийн үнэгүй хичээл, англи, монгол хэлээр.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
+  frSub:"Гараараа хөдөлгөж үздэг Calculus.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
   frLook:"Эхлээд үзэж сонирхох", frRide:"Цэг дээр дараарай",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
@@ -2410,7 +2412,7 @@ const bcTag = r => r[1] === "BC" ? '<span class="tag">BC</span>' : "";
 const F_COLOR = ["blue", "cream", "red", "night", "gold", "sky", "pine"]; // seven colours in turn, so neighbours never match
 function formulaCard(r){
   const i = F.indexOf(r), ls = F_LESSON[i];
-  return `<article class="fw ${F_BIG.has(i) ? "big" : ""}" data-f="${i}" data-c="${F_COLOR[i % 7]}"><h3>${L(r[2])}${bcTag(r)}</h3><div class="fw-pic"></div><div class="fw-in"><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
+  return `<article class="fw ${F_BIG.has(i) ? "big" : ""}" data-f="${i}" data-c="${F_COLOR[i % 7]}" tabindex="0"><i class="q-lit"></i><h3>${L(r[2])}${bcTag(r)}</h3><div class="fw-pic"></div><div class="fw-in"><div class="math">${twoLines(r)}</div>${L(r[4]) ? `<p>${fx(L(r[4]))}</p>` : ""}${ls ? `<a href="#${ls.tp}" data-l="${i}">${t("fsLesson")}</a>` : ""}</div></article>`;
 }
 document.addEventListener("click", ev => { const a = ev.target.closest(".fw [data-l]"); if (!a || !window.openLesson) return; ev.preventDefault(); const ls = F_LESSON[+a.dataset.l]; openLesson(ls.tp, ls.i); });
 function renderSheet(){
@@ -3064,7 +3066,7 @@ function renderSetup(){
   });
   showPressed(quiz.querySelector(".pr-topics"));
   if (held) { const h = quiz.querySelector(`[data-k="${held}"]`); if (h) h.focus(); }
-  if (window.artTile) { const pic = quiz.querySelector(".pr-pic"); artTile(pic, ART.A.tests[pic.dataset.pic] || ART.A.topic[pic.dataset.pic], "on", !/limits|derivatives|integrals/.test(pic.dataset.pic)); quiz.querySelectorAll(".pr-tests button").forEach(b => artTile(b, ART.A.tests[b.dataset.k.slice(2)], "hover", true)); }
+  if (window.artTile) { const pic = quiz.querySelector(".pr-pic"); artTile(pic, ART.A.tests[pic.dataset.pic] || ART.A.home[pic.dataset.pic], "on"); quiz.querySelectorAll(".pr-tests button").forEach(b => artTile(b, ART.A.tests[b.dataset.k.slice(2)], "hover")); }
   if (qMode === "full") { openFullMock(document.getElementById("fullBox")); return; }
   const row = (id, items, cur, set) => { const el = document.getElementById(id); if (el) chips(el, items, items.findIndex(o => o.id === cur), i => { set(items[i].id); renderSetup(); document.querySelectorAll(`#${id} button`)[i].focus(); }, "chip sans"); };
   row("qsDiff", [{ id: 0, label: t("dAll") }, { id: 1, label: t("dEasy") }, { id: 2, label: t("dMed") }, { id: 3, label: t("dHard") }], qDiff, x => { qDiff = x; });
@@ -5189,7 +5191,7 @@ function refreshViews(){
 }
 const HOME_TITLE = document.title;
 function route(){
-  let v = location.hash.replace("#", "") || "home";
+  let [v, part] = location.hash.replace("#", "").split("/"); v = v || "home"; // #derivatives/4 is the fourth lesson of derivatives
   const toDaily = /^daily(-ab|-bc)?$/.test(v);
   if (toDaily && v !== "daily") dailyLvl = v.slice(6).toUpperCase(); // a shared link opens that exam's question
   if (toDaily) v = "home";
@@ -5198,8 +5200,8 @@ function route(){
     if (qState !== "round") { qMode = "diag"; qState = "setup"; }
   }
   if (!VIEWS.includes(v) || (v === "stats" && !adminOn)) v = "home";
-  const changed = v !== currentView;
-  currentView = v;
+  const changed = v !== currentView || part !== route.part;
+  currentView = v; route.part = part;
   document.querySelectorAll(".view").forEach(sec => {
     const dv = sec.dataset.view;
     sec.hidden = !(dv === v || (dv === "topic" && TOPICS.includes(v)));
@@ -5218,10 +5220,10 @@ function route(){
   if (v === "practice") renderQ(); else if (typeof exitExam === "function") exitExam();
   if (v === "progress") renderProgress();
   markNav();
-  document.title = v === "home" ? HOME_TITLE : viewTitle(v) + " · Professor Calc";
+  document.title = v === "home" ? HOME_TITLE : (part && window.lessonTitle && lessonTitle(v) || viewTitle(v)) + " · Professor Calc";
   if (window.closeSheets) closeSheets();
   if (toDaily) setTimeout(() => { const d = document.getElementById("dailyCard"); if (d) d.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
-  else if (changed) window.scrollTo(0, 0);
+  else if (changed) window.scrollTo({ top: 0, behavior: "instant" });
   requestAnimationFrame(redraw);
 }
 /* topic page tabs */
@@ -5275,7 +5277,7 @@ document.getElementById("fbPlus").onclick = () => document.getElementById("fbOpe
 /* moving between pages: the old one fades while the new one comes up, the menu stays put */
 const calmPage = matchMedia("(prefers-reduced-motion:reduce)");
 window.addEventListener("hashchange", () => {
-  if (!document.startViewTransition || calmPage.matches || document.hidden || document.body.classList.contains("exam-mode") || document.documentElement.classList.contains("fronted")) return route();
+  if (!document.startViewTransition || calmPage.matches || document.hidden || document.body.classList.contains("exam-mode") || document.documentElement.classList.contains("fronted") || window.flooding) return route();
   document.startViewTransition(route).ready.catch(() => {});
 });
 /* search: lessons, formulas, free-response problems and pages, in both languages */
@@ -5362,10 +5364,11 @@ route();
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
-<script src="wall-art.js"></script>
-<script src="tiles.js"></script>
-<script src="moving.js"></script>
-<script src="wall.js"></script>
+<script src="scenes.js"></script>
+<script src="pictures.js"></script>
+<script src="lesson.js"></script>
+<script src="moving.js?v=15"></script>
+<script src="home.js"></script>
 
 <script type="module">
 /* =====================================================
