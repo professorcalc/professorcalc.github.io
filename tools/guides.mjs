@@ -4,8 +4,8 @@
 // Text is ["English", "Монгол"], or one string when both languages read the same.
 // Math goes between $ signs:  \f{top}{bottom} fraction, \r{x} root, ^{2} power, _{n} subscript, \L{x→0} limit,
 // \i integral, \I{a}{b} integral from a to b, \S{n=1}{∞} sum, \t{cm/s} upright text.
-// line = the sentence on the first card. hook = the description under links to the page.
-// pics = every worked example has its own moving picture in guide-cards.js.
+// line = the heading of the rule. hook = the description under links to the page.
+// pics = every worked example has its own moving picture in topic-pages.js.
 // table.phone = how the table folds on a phone: "stack" (one column) or "labels" (heading beside each value).
 // lesson = number of the matching lesson on the parent topic page, which links here.
 // also = another topic page that should link here.
@@ -22,8 +22,6 @@ export const GUIDES = [
   lede: ["Use the chain rule when one function sits inside another, like $(3x^2 + 1)^5$. Take the derivative of the outside, leave the inside alone, then multiply by the derivative of the inside.",
     "Нэг функц нөгөөгийнхөө дотор байвал, жишээ нь $(3x^2 + 1)^5$, гинжин дүрэм хэрэглэнэ. Гадна функцээс уламжлал авч, дотрыг нь хэвээр үлдээгээд, дотоод функцийн уламжлалаар үржүүлнэ."],
   rule: ["$\\f{d}{dx} f(g(x)) = f′(g(x)) · g′(x)$", ["In Leibniz notation, with $u = g(x)$: $\\f{dy}{dx} = \\f{dy}{du} · \\f{du}{dx}$", "Лейбницийн тэмдэглэгээгээр, $u = g(x)$ гэвэл: $\\f{dy}{dx} = \\f{dy}{du} · \\f{du}{dx}$"]],
-  fig: ["Rates multiply along the chain. If u changes 6x times as fast as x, and y changes 5u⁴ times as fast as u, then y changes 5u⁴ · 6x times as fast as x.",
-    "Хурдууд гинжний дагуу үржигдэнэ. u нь x-ээс 6x дахин, y нь u-аас 5u⁴ дахин хурдан өөрчлөгдвөл y нь x-ээс 5u⁴ · 6x дахин хурдан өөрчлөгдөнө."],
   steps: [
     ["Name the inside. Ask what you would calculate first if you plugged in a number for $x$. That is the inside function $u$.", "Дотоод функцийг ол. $x$-ийн оронд тоо тавибал хамгийн түрүүнд юуг бодох вэ? Тэр нь дотоод функц $u$."],
     ["Take the derivative of the outside and copy the inside unchanged.", "Гадна функцээс уламжлал аваад дотрыг нь өөрчлөхгүй хуулж бич."],
@@ -88,7 +86,6 @@ export const GUIDES = [
   lede: ["Some curves, like $x^3 + y^3 = 9$, mix $x$ and $y$ together. You can find $\\f{dy}{dx}$ without solving for $y$: differentiate both sides, and attach $\\f{dy}{dx}$ every time you differentiate a $y$.",
     "$x^3 + y^3 = 9$ зэрэг муруйд $x$, $y$ хоёр холилдсон байдаг. $y$-г ялгалгүйгээр $\\f{dy}{dx}$-ийг олж болно: хоёр талаас уламжлал авч, $y$-ээс уламжлал авах бүрдээ $\\f{dy}{dx}$-ээр үржүүлнэ."],
   rule: ["$\\f{d}{dx} [y^n] = n y^{n − 1} · \\f{dy}{dx}$", ["This is the chain rule. $y$ is a function of $x$, so it counts as an inside function.", "Энэ бол гинжин дүрэм. $y$ нь $x$-ээс хамаарсан функц тул дотоод функц болно."]],
-  fig: ["The curve x² − xy + y² = 3. Its tangent is horizontal at (1, 2) and (−1, −2), which example 3 finds.", "x² − xy + y² = 3 муруй. (1, 2) ба (−1, −2) цэгт шүргэгч нь хэвтээ. Үүнийг 3-р жишээнд олно."],
   steps: [
     ["Differentiate both sides with respect to $x$. Constants become $0$.", "Хоёр талаас $x$-ээр уламжлал ав. Тогтмол тоо $0$ болно."],
     ["Multiply by $\\f{dy}{dx}$ each time you differentiate a $y$. Use the product rule on terms like $xy$.", "$y$-ээс уламжлал авах бүрдээ $\\f{dy}{dx}$-ээр үржүүл. $xy$ зэрэг гишүүнд үржвэрийн дүрэм хэрэглэ."],
@@ -153,7 +150,6 @@ export const GUIDES = [
   lede: ["If plugging in gives $\\f{0}{0}$ or $\\f{∞}{∞}$, L’Hôpital’s rule lets you take the derivative of the top and the bottom separately, then try the limit again. If you get anything else, you can’t use it.",
     "Утгыг орлуулахад $\\f{0}{0}$ эсвэл $\\f{∞}{∞}$ гарвал Лопиталийн дүрмээр хүртвэр, хуваариас тус тусад нь уламжлал аваад хязгаарыг дахин бодно. Өөр юм гарвал энэ дүрмийг хэрэглэж болохгүй."],
   rule: ["$\\L{x→a} \\f{f(x)}{g(x)} = \\L{x→a} \\f{f′(x)}{g′(x)}$", ["Only when $f$ and $g$ both go to $0$, or both go to $±∞$, and the limit on the right exists or is $±∞$.", "Зөвхөн $f$, $g$ хоёул $0$ рүү, эсвэл хоёул $±∞$ рүү тэмүүлж, баруун талын хязгаар оршин байх буюу $±∞$ байхад л хүчинтэй."]],
-  fig: ["Near x = 1, ln x and x − 1 are both close to 0 and have the same slope, 1. That is why their ratio approaches 1.", "x = 1-ийн орчимд ln x ба x − 1 хоёул 0-д ойрхон, налалт нь адилхан 1. Тиймээс харьцаа нь 1 рүү ойртоно."],
   steps: [
     ["Find the limit of the top and the limit of the bottom, separately.", "Хүртвэр, хуваарийн хязгаарыг тус тусад нь ол."],
     ["Check that they are both $0$ or both infinite. If not, stop. The rule doesn’t apply.", "Хоёул $0$ эсвэл хоёул хязгааргүй эсэхийг шалга. Үгүй бол зогс, дүрэм хүчингүй."],
@@ -207,7 +203,7 @@ export const GUIDES = [
 {
   id: "related-rates", parent: "applications", lesson: 2, unit: 4,
   name: ["Related rates", "Холбоот хурд"],
-  line: ["Water pours in steadily, but the level rises slower and slower.", "Ус жигд орох ч түвшин нь улам удаан өснө."],
+  line: ["When two things are linked, their rates are linked too.", "Хоёр хэмжигдэхүүн холбоотой бол хурдууд нь ч холбоотой."],
   pics: true,
   hook: ["Cones, cars, shadows and rockets", "Конус, машин, сүүдэр, пуужин"],
   title: ["Related Rates: How to Set Up and Solve Problems (AP Calculus)", "Холбоот хурд: бодлого зохиох, бодох арга, дасгал | AP Calculus"],
@@ -216,7 +212,6 @@ export const GUIDES = [
   lede: ["In a related rates problem, two quantities change together, you know how fast one is changing, and you want the other. Write one equation that connects the quantities, differentiate it with respect to time, and only then put the numbers in.",
     "Холбоот хурдны бодлогод хоёр хэмжигдэхүүн хамт өөрчлөгдөнө. Нэгнийх нь хурд мэдэгдэж байгаа, нөгөөгийнхийг олно. Хэмжигдэхүүнүүдийг холбосон нэг тэгшитгэл бичиж, хугацаагаар уламжлал аваад, зөвхөн дараа нь тоогоо орлуулна."],
   rule: ["$\\f{dA}{dt} = \\f{dA}{dr} · \\f{dr}{dt}$", ["Every quantity depends on time $t$, so the chain rule puts a rate on each one.", "Хэмжигдэхүүн бүр $t$ хугацаанаас хамаардаг тул гинжин дүрмээр тус бүрд нь хурд гарч ирнэ."]],
-  fig: ["Water in a cone. The water’s radius and height keep the same ratio as the tank’s, here r = h/2.", "Конус дахь ус. Усны радиус, өндрийн харьцаа савныхтай ижил хэвээр байна, энд r = h/2."],
   steps: [
     ["Draw it. Label everything that changes with a letter, and use a number only for what never changes.", "Зураг зур. Өөрчлөгдөж байгаа бүхнийг үсгээр тэмдэглэ. Огт өөрчлөгдөхгүй зүйлд л тоо бич."],
     ["Write the rate you know and the rate you want, such as $\\f{dV}{dt} = 8$, $\\f{dh}{dt} = ?$", "Мэдэгдэж буй ба олох хурдаа бич, жишээ нь $\\f{dV}{dt} = 8$, $\\f{dh}{dt} = ?$"],
@@ -285,7 +280,6 @@ export const GUIDES = [
     "Оновчлол гэдэг нь ямар нэг зүйлийн хамгийн их эсвэл хамгийн бага утгыг олох: хамгийн их эзлэхүүн, хамгийн бага материал, хамгийн богино зай. Тэр хэмжигдэхүүнээ нэг хувьсагчийн функц болгож бичээд, уламжлал нь $0$ болох цэгийг олж, максимум эсвэл минимум гэдгээ батална."],
   rule: ["$f′(x) = 0  \\t{ → }  \\t{compare } f \\t{ at the critical points and endpoints}$", ["On a closed interval, the absolute maximum and minimum are always at a critical point or an endpoint. This is called the candidates test.", "Битүү завсарт функцийн хамгийн их, хамгийн бага утга үргэлж критик цэг эсвэл төгсгөлийн цэгт байна."]],
   ruleMn: "$f′(x) = 0  \\t{ → }  \\t{критик цэг ба төгсгөлүүд дээрх } f \\t{-ийг харьцуул}$",
-  fig: ["The volume of the box in example 1. It is 0 at both ends of the domain and reaches its maximum, 128, at x = 2.", "1-р жишээний хайрцгийн эзлэхүүн. Мужийн хоёр төгсгөлд 0, x = 2 үед хамгийн их утга 128-даа хүрнэ."],
   steps: [
     ["Decide what must be biggest or smallest, and write a formula for it.", "Юуг хамгийн их эсвэл хамгийн бага болгохоо тодорхойлж, томьёог нь бич."],
     ["Use the other information (the constraint) to get down to one variable.", "Бусад нөхцөлийг ашиглан нэг хувьсагчтай болго."],
@@ -349,7 +343,6 @@ export const GUIDES = [
   lede: ["u-substitution is the chain rule in reverse. Look for an inside function whose derivative is also in the integral, call the inside $u$, and the integral turns into one you already know.",
     "u-орлуулга бол гинжин дүрмийн урвуу үйлдэл. Уламжлал нь бас интеграл дотор байгаа дотоод функцийг олоод $u$ гэж тэмдэглэвэл интеграл чинь мэддэг хэлбэрт шилжинэ."],
   rule: ["$\\i f(g(x)) g′(x) dx = \\i f(u) du,  u = g(x)$", ["For a definite integral, change the limits too: $\\I{a}{b} f(g(x)) g′(x) dx = \\I{g(a)}{g(b)} f(u) du$", "Тодорхой интегралд хязгаарыг бас солино: $\\I{a}{b} f(g(x)) g′(x) dx = \\I{g(a)}{g(b)} f(u) du$"]],
-  fig: ["Left: 2x/(x² + 1) from x = 0 to 2. Right: 1/u from u = 1 to 5. The shapes differ but both areas are ln 5. That is what changing the limits does.", "Зүүн: x = 0-ээс 2 хүртэл 2x/(x² + 1). Баруун: u = 1-ээс 5 хүртэл 1/u. Дүрс нь өөр ч хоёр талбай хоёул ln 5. Хязгаар солих утга нь энэ."],
   steps: [
     ["Choose $u$. Try the part inside parentheses, a root, an exponent or a denominator.", "$u$-г сонго. Хаалт, язгуур, зэрэг эсвэл хуваарь доторх хэсгийг туршиж үз."],
     ["Find $du = u′ dx$ and match it to what is left. You may be off by a constant, and that is fine.", "$du = u′ dx$-ийг олж, үлдсэн хэсэгтэй тулга. Тогтмол тоогоор зөрж болно."],
@@ -417,7 +410,6 @@ export const GUIDES = [
   lede: ["Spin a flat region around a line and you get a solid. Slice it into thin circles and add up their areas. If the slice is a full circle, it’s a disk. If it has a hole, it’s a washer.",
     "Хавтгай дүрсийг шулуун тойруулан эргүүлбэл бие үүснэ. Түүнийг нимгэн дугуй зүсмэлүүдэд хувааж, талбайг нь нэмнэ. Зүсмэл нь бүтэн дугуй бол диск, голдоо нүхтэй бол цагираг."],
   rule: ["$V = π \\I{a}{b} (R^2 − r^2) dx$", ["$R$ is the distance from the axis to the far edge of the region, and $r$ is the distance to the near edge. With no hole, $r = 0$ and you have the disk method.", "$R$ нь тэнхлэгээс дүрсийн холын зах хүртэлх зай, $r$ нь ойрын зах хүртэлх зай. Нүхгүй бол $r = 0$, өөрөөр хэлбэл дискний арга."]],
-  fig: ["Left: the region between y = x and y = x². Right: one slice after spinning around the x-axis, a washer with R = x and r = x².", "Зүүн: y = x ба y = x²-ийн хоорондох дүрс. Баруун: x тэнхлэгийг тойруулсны дараах нэг зүсмэл, R = x, r = x² бүхий цагираг."],
   steps: [
     ["Sketch the region and the axis. Find where the curves meet, because those are your limits.", "Дүрс, тэнхлэгээ зур. Муруйнуудын огтлолцлыг ол, эдгээр нь хязгаар болно."],
     ["Slice perpendicular to the axis. A horizontal axis means $dx$. A vertical axis means $dy$.", "Тэнхлэгт перпендикуляр зүс. Хэвтээ тэнхлэг бол $dx$, босоо тэнхлэг бол $dy$."],
@@ -473,7 +465,7 @@ export const GUIDES = [
 {
   id: "convergence-tests", parent: "series", lesson: 2, unit: 10, bc: true,
   name: ["Convergence tests", "Нийлэлтийн шалгуурууд"],
-  line: ["Both sums keep growing, but only one has a limit.", "Хоёр нийлбэр хоёулаа өснө, гэхдээ зөвхөн нэг нь хязгаартай."],
+  line: ["First, check that the terms shrink to 0.", "Эхлээд гишүүд нь 0 рүү тэмүүлж байгааг шалга."],
   hook: ["Which test to use for which series", "Аль цуваанд аль шалгуурыг хэрэглэх"],
   title: ["Series Convergence Tests: Which One to Use (AP Calculus BC)", "Цувааны нийлэлтийн шалгуур: алийг нь сонгох вэ | AP Calculus BC"],
   desc: ["Which convergence test should you use? A quick chart for AP Calculus BC, worked examples for the main tests, common mistakes, and practice with answers.",
@@ -482,7 +474,6 @@ export const GUIDES = [
     "Гол ажил нь шалгуураа зөв сонгох. Эхлээд гишүүд нь $0$ рүү тэмүүлж байгаа эсэхийг шалга. Тийм бол гишүүний хэлбэр нь аль шалгуурыг хэрэглэхийг хэлж өгнө."],
   rule: ["$\\t{If } \\L{n→∞} a_n ≠ 0 \\t{, then } \\S{n=1}{∞} a_n \\t{ diverges}$", ["Always check this first. It can prove divergence but never convergence.", "Үүнийг үргэлж түрүүлж шалга. Энэ шалгуур задрахыг баталж чадна, нийлэхийг хэзээ ч баталж чадахгүй."]],
   ruleMn: "$\\L{n→∞} a_n ≠ 0 \\t{ бол } \\S{n=1}{∞} a_n \\t{ задарна}$",
-  fig: ["Partial sums. For 1/n² they level off near 1.645. For 1/n they keep climbing forever, even though the terms go to 0.", "Хэсгийн нийлбэрүүд. 1/n²-ийнх 1.645 орчимд тогтоно. 1/n-ийнх гишүүд нь 0 рүү тэмүүлдэг ч хязгааргүй өссөөр байна."],
   steps: [
     ["Do the terms go to $0$? If not, the series diverges and you are done.", "Гишүүд $0$ рүү тэмүүлж байна уу? Үгүй бол цуваа задарна, болоо."],
     ["Is it geometric ($ar^n$) or a p-series ($\\f{1}{n^p}$)? Then you know the answer right away.", "Геометр ($ar^n$) эсвэл p-цуваа ($\\f{1}{n^p}$) мөн үү? Тийм бол хариу шууд мэдэгдэнэ."],
