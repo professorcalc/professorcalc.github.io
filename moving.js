@@ -381,13 +381,6 @@ figureIn("derivatives", 3, f => {
 TG.rpSource.qc = key => { const [tp, i] = key.split(":"), q = ASKS[tp][i]; return { id: `${tp} lesson ${+i + 1} quick check`, where: L(LESSONS[tp][i].t), q: L(q.q), a: L(q.o[q.a]) }; };
 let TP = "";
 
-/* the picture for an Instagram story: the open lesson of a topic, or the derivative picture for the whole site */
-window.storyArt = topic => {
-  const s = sv("svg", { xmlns: NS, width: 920, height: 552 }), i = topic === TP ? location.hash.split("/")[1] - 1 : NaN, open = topic && LESSONS[topic][i];
-  if (open) PICS[topic][i](s)(topic === "applications" && i === 2 ? .15 : 1); else MINI[topic || "derivatives"](s, NIGHT)(1);
-  return { svg: new XMLSerializer().serializeToString(s), head: open ? L(ASKS[topic][i].h) : "" };
-};
-
 /* ================= PRACTICE ================= */
 /* the top card leans toward the mouse */
 document.addEventListener("pointermove", e => {
@@ -546,11 +539,11 @@ after("exitExam", () => { shown = ""; });
 /* a certificate for 7 out of 10 or better, on a sheet of paper that bends. The idea comes from "3D Paper" on threeui.com, drawn here on a plain canvas */
 async function certificate(after){
   const n = round.length, box = document.createElement("div"); box.className = "cert";
-  box.innerHTML = `<canvas width="860" height="640" role="img"></canvas><div><h3>${t("ctT")}</h3><p>${t("ctD", { s: qScore, n })}</p><button class="btn" type="button">${IG_SVG} ${t("stBtn")}</button></div>`;
-  after.after(box); box.querySelector("button").onclick = () => openStory("practice");
+  box.innerHTML = `<canvas width="860" height="640" role="img"></canvas><div><h3>${t("ctT")}</h3><p>${t("ctD", { s: qScore, n })}</p></div>`;
+  after.after(box);
   const cv = box.querySelector("canvas"), g = cv.getContext("2d"), T = document.createElement("canvas"), c = T.getContext("2d"), W = T.width = 760, H = T.height = 500, title = exTitle().split(" · ").pop(), day = new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { year: "numeric", month: "long", day: "numeric" });
   cv.setAttribute("aria-label", `${t("ctT")}: ${title}, ${qScore} / ${n}`);
-  const D = '"PC Display", sans-serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `500 60px ${D}`].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
+  const D = '"PC Display", serif'; await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all([`600 60px ${D}`, `500 60px ${D}`].map(f => document.fonts.load(f, title + day + "0123456789/").catch(() => {})))]);
   c.fillStyle = "#FBF6EA"; c.fillRect(0, 0, W, H); c.strokeStyle = "rgba(22,35,58,.06)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= W; i += 20) { c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); } c.stroke();
   c.strokeStyle = "#C9A25A"; c.lineWidth = 5; c.strokeRect(20, 20, W - 40, H - 40); c.lineWidth = 1.5; c.strokeRect(30, 30, W - 60, H - 60);
   const say = (txt, y, font, col) => { c.font = font; c.fillStyle = col; c.textAlign = "center"; c.fillText(txt, W / 2, y, W - 110); };

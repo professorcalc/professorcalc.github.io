@@ -14,7 +14,9 @@ function words(){
   cards = [...$("homeGrid").children]; cards.forEach((c, i) => P3.dress(c, art(GO[i]))); light = P3.lights(cards);
   $("homeMore").innerHTML = [["placement", say("Placement test", "Түвшин тогтоох тест")], ["daily", say("Question of the day", "Өдрийн асуулт")], ["graph", t("navGraph")], ["frp", t("navFrp")], ["frq", t("navFrq")], ["notes", t("nbTitleH")], ["explore", t("navExplore")], ["progress", t("navProgress")], ["privacy", t("privTitle")], ["delete-data", t("delTitle")]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join("");
   $("homeMore").querySelector('[href="#daily"]').onclick = e => { e.preventDefault(); today(true); };
-  $("homeToday").textContent = say("Today", "Өнөөдөр"); $("homeSign").textContent = t("signUpShort"); $("homeLog").textContent = t("frLogin"); $("homeFind").setAttribute("aria-label", t("findB")); $("todayX").setAttribute("aria-label", say("Close", "Хаах"));
+  $("homeToday").textContent = say("Today", "Өнөөдөр"); $("homeSign").textContent = t("signUpShort"); $("homeLog").textContent = t("frLogin"); $("todayX").setAttribute("aria-label", say("Close", "Хаах"));
+  const wait = EXAM - Date.now(), days = Math.floor(wait / 864e5); // the same number as in the countdown under Today
+  if ($("frDays")) { $("frDays").hidden = wait < 0; $("frDays").innerHTML = days ? say(`<b>${days}</b> ${days === 1 ? "day" : "days"} until the AP exam`, `AP шалгалт хүртэл <b>${days}</b> хоног`) : say("The AP exam is less than a day away", "AP шалгалт хүртэл нэг хоног ч хүрэхгүй үлдлээ"); }
   if ($("frEnter")) $("frEnter").textContent = say("Start", "Эхлэх"); signed(); if (!home.hidden && !root.classList.contains("fronted")) lit();
 }
 const lit = () => { const l = left(), s = !l && suggestTopic(); light(cards[GO.indexOf(l ? l.tp : s ? s.s.id : "limits")]); };

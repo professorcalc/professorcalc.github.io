@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link href="fonts/site.css" rel="stylesheet">
+<link href="fonts/site.css?v=2" rel="stylesheet">
 <style>
 :root{--night:#070D24;--paper:var(--night);--s1:#0D1637;--s2:#18244F;--surface:var(--s1);--ink:#F3ECDD;--graphite:#A9B3D0;--grid:rgba(165,187,255,.10);--line:rgba(165,187,255,.20);--pen:#FF8674;--mark:#E2C58C;--ok:#74D6A5;--fill:rgba(243,236,221,.10);--fill2:rgba(255,134,116,.14);--gold:#C9A25A;--gold-hi:#E2C58C;--gold-grad:#E2C58C;--chip-on:#E2C58C;--chip-on-fg:#070D24;
       
@@ -44,8 +44,8 @@
     
    
   --serif:"STIX Two Text","Cambria Math","Times New Roman",serif;
-  --display:"PC Display",system-ui,sans-serif;
-  --sans:"PC Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"PC Display",Georgia,"Times New Roman",serif;
+  --sans:"PC Sans",Georgia,"Times New Roman",serif;
   color-scheme:dark;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -87,7 +87,7 @@ nav.main a:hover{color:var(--ink);background:var(--grid)}
 .countdown{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 22px;padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);font-size:.92rem}
 .countdown b{font-family:var(--serif);font-size:1.15rem;color:var(--pen)}
 .countdown .goal{background:var(--mark);color:#1B2A4A;font-weight:700;padding:1px 9px;border-radius:999px;font-size:.82rem}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.2vw,3.8rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 18px;max-width:17ch}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.2vw,3.8rem);line-height:1.08;margin:0 0 18px;max-width:17ch}
 .hero p.lede{font-size:1.15rem;color:var(--graphite);max-width:58ch;margin:0 0 32px}
 
 .panel{background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:18px;box-shadow:6px 6px 0 var(--ink)}
@@ -207,7 +207,7 @@ body:not(.gate-open) #gate{display:none}
 @media (max-width:480px){.gate-top .brand{font-size:1.55rem}}
 .gate-card h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.15;margin:0 0 6px}
 .gate-card p{color:var(--graphite);margin:0 0 18px}
-.stepnum{font-size:.8rem !important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pen) !important;margin:0 0 6px !important}
+.stepnum{font-size:.8rem !important;font-weight:700;text-transform:uppercase;color:var(--pen) !important;margin:0 0 6px !important}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;padding:12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
 .or{display:flex;align-items:center;gap:10px;color:var(--graphite);font-size:.85rem;margin:16px 0}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -301,10 +301,10 @@ footer .wrap{border-top:1px solid var(--line);padding-top:24px}
 body,#gate{background-color:var(--night);background-image:none, repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px), repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 3px);background-size:260px 260px,auto,auto}
 body::before{background:var(--night)}
 header.top{background:var(--night);box-shadow:0 8px 24px -16px rgba(0,0,0,.8);border-bottom:1px solid var(--line)}
-.brand{font-family:var(--display);font-style:normal;font-weight:600;color:var(--gold-hi);font-size:1.75rem;letter-spacing:.01em}
+.brand{font-family:var(--display);font-style:normal;font-weight:600;color:var(--gold-hi);font-size:1.75rem}
 .brand .mk{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;display:inline-grid;place-items:center;font:italic 500 1.3rem/1 var(--display);color:var(--gold-hi);flex-shrink:0}
 .gate-card .brand{color:var(--ink)} .gate-card .brand .mk{color:var(--pen)}
-nav.main a{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;color:var(--graphite)}
+nav.main a{text-transform:uppercase;font-size:.76rem;color:var(--graphite)}
 nav.main a:hover{background:var(--line);color:var(--gold-hi)}
 .lang{border:1px solid var(--gold);border-radius:4px}
 .lang button{color:var(--gold-hi)}
@@ -322,7 +322,7 @@ section.block > .wrap > h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}
 .panel{background-color:var(--s1);background-image:none;background-size:260px 260px;border:1px solid var(--gold);border-radius:4px;box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--line),0 30px 60px -24px rgba(0,0,0,.7)}
 .panel + .panel{margin-top:52px}
 dialog{background-color:var(--s1);background-image:none;border:1px solid var(--gold);border-radius:4px;box-shadow:0 0 0 6px var(--ink),0 0 0 7px var(--line)}
-.btn{background:var(--gold-grad);color:#070D24;border:1px solid #B38A44;border-radius:4px;letter-spacing:.02em}
+.btn{background:var(--gold-grad);color:#070D24;border:1px solid #B38A44;border-radius:4px}
 .panel .btn,dialog .btn{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--ink)}
 .btn.ghost,.panel .btn.ghost,dialog .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn-sm{border-radius:4px}
@@ -345,12 +345,12 @@ footer .wrap{border-top-color:var(--line)}
 
 /* live countdown */
 .countdown{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 28px;padding:14px 18px;border:1px solid var(--line);background:rgba(10,18,32,.35);border-radius:4px;font-size:1rem}
-.cd-head{display:flex;flex-direction:column;gap:3px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
-.cd-date{color:var(--gold-hi);letter-spacing:.08em}
+.cd-head{display:flex;flex-direction:column;gap:3px;font-size:.74rem;text-transform:uppercase;color:var(--graphite)}
+.cd-date{color:var(--gold-hi)}
 .cd-units{display:flex;gap:8px}
 .cd-u{min-width:68px;text-align:center;padding:7px 8px 6px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 75%,transparent);border-radius:3px}
 .cd-u b{display:block;font:600 2.1rem/1 var(--display);color:var(--gold-hi);font-variant-numeric:lining-nums tabular-nums}
-.cd-u span{display:block;margin-top:4px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--graphite)}
+.cd-u span{display:block;margin-top:4px;font-size:.62rem;text-transform:uppercase;color:var(--graphite)}
 .cd-msg{margin:0;font-family:var(--display);font-size:1.4rem;color:var(--gold-hi)}
 .countdown .goal{background:var(--gold-grad);color:#070D24;font-weight:700;padding:4px 11px;border-radius:3px;font-size:.8rem}
 @media (max-width:560px){.countdown{width:100%;gap:10px} .cd-units{width:100%} .cd-u{flex:1;min-width:0} .cd-u b{font-size:1.7rem}}
@@ -371,7 +371,7 @@ footer .wrap{border-top-color:var(--line)}
 .view.hero{padding-top:32px}
 .hh{font:500 1.9rem var(--display);color:#F3ECDD;margin:44px 0 14px}
 .startcard{max-width:720px}
-.eyebrow{margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pen);font-weight:700}
+.eyebrow{margin:0 0 10px;font-size:.72rem;text-transform:uppercase;color:var(--pen);font-weight:700}
 .st-row{display:flex;gap:16px;align-items:center;margin-bottom:4px}
 .st-row .ptitle{margin:0}
 .startcard .navrow{max-width:460px}
@@ -398,7 +398,7 @@ footer .wrap{border-top-color:var(--line)}
 .tvfrq{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-height:340px;overflow-y:auto}
 .tvfrq button{width:100%;text-align:left;font:inherit;font-size:.92rem;background:none;border:1px solid var(--line);border-radius:4px;padding:9px 12px;color:var(--ink);cursor:pointer}
 .tvfrq button:hover{border-color:var(--ink)}
-.tvfrq b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pen);margin-bottom:2px}
+.tvfrq b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--pen);margin-bottom:2px}
 #topicView h3.sh{margin-top:48px}
 @media (max-width:860px){
   .brand-m{display:flex;margin-right:auto;font-size:1.3rem}
@@ -453,10 +453,10 @@ footer .wrap{border-top-color:var(--line)}
 .lesson[open] summary::after{content:"−"}
 .lnum{width:30px;height:30px;border-radius:50%;border:1px solid #C9A25A;display:grid;place-items:center;font:600 1rem var(--display);color:var(--pen);flex-shrink:0;font-variant-numeric:lining-nums}
 .ltitle{font:600 1.3rem/1.2 var(--display);flex:1}
-.lunit{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--graphite);white-space:nowrap}
+.lunit{font-size:.72rem;text-transform:uppercase;color:var(--graphite);white-space:nowrap}
 .lbody{padding:0 18px 18px 62px}
 .lidea{margin:0 0 14px;font-size:1.02rem;max-width:68ch}
-.lbody h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pen)}
+.lbody h4{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;color:var(--pen)}
 .lsteps{margin:0 0 16px;padding-left:1.2em;max-width:68ch}
 .lsteps li{margin-bottom:6px}
 .lex{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:4px;padding:12px 16px;margin-bottom:14px}
@@ -506,7 +506,7 @@ footer p{margin:0 0 8px} .fsrc{font-size:.8rem;opacity:.8}
   .gkeys{grid-template-columns:repeat(8,1fr)}
 }
 @media (max-width:480px){.gkeys{grid-template-columns:repeat(4,1fr)}}
-.dtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:3px;font-size:.72rem;font-weight:700;letter-spacing:.04em;vertical-align:middle}
+.dtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:3px;font-size:.72rem;font-weight:700;vertical-align:middle}
 .dtag.d1{background:rgba(46,125,87,.14);color:var(--ok)}.dtag.d2{background:var(--line);color:var(--d2,#E2C58C)}.dtag.d3{background:color-mix(in srgb,var(--pen) 12%,transparent);color:var(--pen)}
 
 /* free-response practice */
@@ -561,7 +561,7 @@ footer p{margin:0 0 8px} .fsrc{font-size:.8rem;opacity:.8}
 .frsvg .fl{font:italic 15px var(--serif);fill:var(--ink)}
 
 /* ================= STUDY JOURNAL LOOK ================= */
-:root{--hand:"PC Display",system-ui,sans-serif}
+:root{--hand:"PC Display",Georgia,"Times New Roman",serif}
 .panel,dialog{border:0 !important;border-radius:2px !important;box-shadow:0 2px 0 rgba(0,0,0,.04),0 20px 38px -16px rgba(0,0,0,.7) !important}
 .panel + .panel{margin-top:44px}
 .lined{background-image:none,repeating-linear-gradient(transparent 0 31px,rgba(150,128,86,.32) 31px 32px) !important;background-size:260px 260px,auto !important}
@@ -663,7 +663,7 @@ body.exam-mode .fab{display:none}
 .ex-mark{display:flex;align-items:center;gap:8px;font:inherit;font-size:1rem;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
 .ex-mark.on{color:var(--pen);font-weight:600}
 .ex-head .dtag{margin-left:0}
-.ex-abc{margin-left:auto;font:700 .78rem var(--sans);letter-spacing:.02em;border:2px solid var(--ink);border-radius:6px;padding:5px 8px;background:var(--s1);color:var(--ink);cursor:pointer;position:relative}
+.ex-abc{margin-left:auto;font:700 .78rem var(--sans);border:2px solid var(--ink);border-radius:6px;padding:5px 8px;background:var(--s1);color:var(--ink);cursor:pointer;position:relative}
 .ex-abc span{position:relative}
 .ex-abc span::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;border-top:2px solid currentColor;transform:rotate(-18deg)}
 .ex-abc.on{background:var(--chip-on);color:var(--chip-on-fg)}
@@ -758,7 +758,7 @@ body.exam-mode .cdw-note{display:none}
 .res-filters{margin-bottom:12px}
 .res-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--s1)}
 .res-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:lining-nums tabular-nums}
-.res-table th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);font-weight:600;text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.res-table th{font-size:.74rem;text-transform:uppercase;color:var(--graphite);font-weight:600;text-align:left;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
 .res-table td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .res-table tbody tr[data-i]{cursor:pointer}
 .res-table tbody tr[data-i]:hover,.res-table tbody tr[data-i]:focus{background:var(--line);outline:none}
@@ -849,7 +849,7 @@ body.exam-mode .cdw-note{display:none}
 @media (max-width:480px){.signin-btn{padding:5px 8px;font-size:.8rem}}
 @media (max-width:400px){.brand-m{font-size:1rem !important}}
 .sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.sharebar .sb-l{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--graphite)}
+.sharebar .sb-l{font-size:.8rem;text-transform:uppercase;font-weight:700;color:var(--graphite)}
 .sharebar button,.sharebar a{font:inherit;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
 .sharebar button:hover,.sharebar a:hover{border-color:var(--ink)}
 .sharebar .sb-ok{font-size:.85rem;color:var(--ok)}
@@ -940,7 +940,7 @@ section.block#topicView{padding-top:36px}
 .tools{display:flex;flex-wrap:wrap}.tools .tool{flex:1 1 calc(25% - 28px);min-width:200px}
 @media (max-width:860px){.tools .tool{flex:1 1 calc(50% - 18px);min-width:0}}
 .mini{display:block;width:100%;height:auto;overflow:hidden}.mini text,.gr text{font-family:var(--serif)}
-.lead-h{font:500 clamp(2.3rem,4.6vw,4rem)/1.02 var(--display) !important;color:#EFE7D6 !important;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lead-h{font:500 clamp(2.3rem,4.6vw,4rem)/1.02 var(--display) !important;color:#EFE7D6 !important;margin:0;text-wrap:balance}
 .lead-p{font-size:1.08rem;line-height:1.55;color:var(--graphite);margin:16px 0 0;max-width:52ch}
 .bk-hi{color:var(--ink) !important;font-size:2rem !important;margin:0 0 14px !important}
 .book .daily{margin-top:0;padding-top:0 !important;border-top:0}
@@ -1083,12 +1083,6 @@ section.block#topicView{padding-top:36px}
 @media (max-width:700px){.cert{grid-template-columns:minmax(0,1fr)}}
 .score{position:relative;width:max-content}.sc-ring{position:absolute;left:-16px;top:-10px;width:calc(100% + 32px);height:calc(100% + 20px);overflow:visible;pointer-events:none}
 @media (max-width:480px){.ex-say{font-size:1.25rem}}
-#storyDlg{width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow-y:auto;padding:20px 22px;text-align:center}
-#storyDlg [data-x]{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;margin:0}
-.st-pic{height:min(50vh,470px);aspect-ratio:9/16;margin:14px auto 0;background:var(--night);border-radius:10px;overflow:hidden}.st-pic img{display:block;width:100%;height:100%}
-.st-how{font-size:.95rem;line-height:1.5;margin:14px 0}.st-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.st-btns .btn{margin:0;flex:1 1 150px}
-#storyDlg .sb-ok{min-height:1.5em;margin:8px 0 0;font-size:.9rem;color:var(--ok)}
-.sharebar [data-a=story]{background:var(--chip-on);color:var(--chip-on-fg);border-color:#C9A25A}
 #gLessons{overflow-x:clip}@media (max-width:860px){#gLessons{margin-inline:-20px;padding-inline:20px}}
 #tvMove{margin-top:26px}#tvMove .fig{border-radius:4px}
 /* ================= HANDMADE LOOK: drawn lines, flat colour, plain menu ================= */
@@ -1199,7 +1193,7 @@ dialog{box-shadow:0 40px 90px rgba(0,0,0,.6) !important}dialog::backdrop{backgro
 @media (max-width:860px){.pt-top{grid-template-columns:minmax(0,1fr);margin:0 0 16px}#ride3d{aspect-ratio:auto;height:min(76vw,340px);margin:-14px 0 -6px}.until{margin-top:20px}.until .st-days b{font-size:4rem}
  .pt{gap:12px;margin-bottom:12px}.pt .pic svg,.pt a:nth-child(-n+2) .pic svg{height:112px}.pt a:first-child .pic svg{height:170px}.pt .txt{padding:10px 14px 16px}.pt h3{font-size:1.1rem}
  .book{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:34px}.book .pg{padding:22px 18px 24px !important}.kit{gap:12px}
- .find{width:42px;padding:0;justify-content:center;margin-left:auto;margin-right:0;border:0;background:none;color:var(--ink)}.find span,.find kbd{display:none}.find svg{width:22px;height:22px}#findDlg{margin-top:10px}}
+ #findDlg{margin-top:10px}}
 /* one flat blue for the first page, the sign-up page and the main page */
 body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.top{background:var(--night)}.topbar{box-shadow:none}.exam.play{background:var(--night)}.fw.chalk{background:color-mix(in srgb,var(--night),#000 30%)}
 /* the first page (home.js) */
@@ -1253,8 +1247,8 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 }
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
-<link href="pages.css" rel="stylesheet">
-<link href="quiet.css?v=21" rel="stylesheet">
+<link href="pages.css?v=2" rel="stylesheet">
+<link href="quiet.css?v=22" rel="stylesheet">
 
 </head>
 <body>
@@ -1263,7 +1257,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <div id="front">
   <img class="fr-logo" src="logo-clear.svg" alt="">
   <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
-  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
+  <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p data-i18n="frSub"></p><p id="frDays" hidden></p><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div>
   <dl id="frNum"></dl>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -1272,15 +1266,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <dialog id="findDlg" aria-label="Search">
   <input id="findQ" type="search" role="combobox" aria-expanded="true" aria-controls="findList" aria-autocomplete="list" autocomplete="off" spellcheck="false" data-i18n-ph="findPh">
   <div id="findList" role="listbox"></div>
-</dialog>
-<!-- ================= INSTAGRAM STORY ================= -->
-<dialog id="storyDlg" aria-labelledby="storyH">
-  <button class="gate-x" type="button" data-x aria-label="Close">×</button>
-  <h3 class="ptitle" id="storyH"></h3>
-  <div class="st-pic"><img hidden></div>
-  <p class="st-how"></p>
-  <div class="st-btns"><button class="btn" type="button" data-go></button><button class="btn ghost" type="button" data-copy></button></div>
-  <p class="sb-ok" role="status"></p>
 </dialog>
 
 <!-- ================= SIGN-UP GATE ================= -->
@@ -1426,7 +1411,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
 <div class="mainwrap">
 <div class="topbar">
   <a class="brand brand-m" href="#home"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</a>
-  <button class="find" id="findBtn" type="button" data-i18n-aria="findB" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span data-i18n="findB">Search</span><kbd>/</kbd></button>
+  <button class="find" id="findBtn" type="button" data-i18n-aria="findPh" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="f-l" data-i18n="findPh"></span><span class="f-s" data-i18n="findShort"></span><kbd>/</kbd></button>
   <button class="fab" id="fbOpen" type="button" data-i18n="feedback">Feedback</button>
   <button class="signin-btn" id="signInTop" type="button" hidden><span class="sl-long" data-i18n="saveProgress">Save my progress</span><span class="sl-short" data-i18n="signUpShort">Sign up</span></button>
   <div class="account" id="account" hidden><span class="who" id="who"></span><button id="signOutBtn" type="button" data-i18n="signOut">Sign out</button></div>
@@ -1438,8 +1423,8 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <section class="view" data-view="home" id="home">
     <header class="hm-top">
       <a class="hm-brand" href="#home"><img class="mk" src="logo.svg" alt="" width="34" height="34">Professor Calc</a>
+      <button id="homeFind" class="find" type="button" data-i18n-aria="findPh" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="f-l" data-i18n="findPh"></span><span class="f-s" data-i18n="findShort"></span><kbd>/</kbd></button>
       <div class="hm-r">
-        <button id="homeFind" class="q-btn dim" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
         <button id="homeToday" class="q-btn dim" type="button" aria-haspopup="dialog"></button>
         <button id="homeLog" class="q-btn dim" type="button"></button><button id="homeSign" class="q-btn" type="button"></button>
       </div>
@@ -1460,7 +1445,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       </div>
       <div class="panel follow" id="followCard"></div>
       <div id="homeTopics" hidden></div>
-      <p class="home-sig" data-i18n="sig">made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4</p>
+      <p class="home-sig" data-i18n="sig">Made by Anar Anand</p>
       <p class="guides"><span data-i18n="guidesL">Read a whole topic on one page:</span> <span id="guideLinks"><a href="limits">Limits</a> · <a href="derivatives">Derivatives</a> · <a href="integrals">Integrals</a> · <a href="applications">Applications</a> · <a href="series">Series (BC)</a></span></p>
     </div></div>
   </section>
@@ -1833,7 +1818,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
-  frSub:"Calculus you can pick up and move.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search lessons, formulas and problems", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
+  frSub:"Calculus you can pick up and move.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
   frLook:"Look around first", frRide:"Press the point",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress, streak and notes on any device.",
@@ -1844,9 +1829,9 @@ en: {
   saveNote:"Your progress is saved on this device only. Make a free account to keep it on your phone and computer.",
   saveBtn:"Create a free account", dailySave:"Keep your streak:", dailySaveB:"save it with a free account",
   shareL:"Share", shareBtn:"Share", copyLink:"Copy link", copied:"Link copied",
-  stBtn:"Instagram story", stHead:"Share to your story", stWait:"Making your picture…", stShare:"Share to Instagram", stSave:"Save the picture", stSaved:"Saved to your downloads", stClose:"Close",
-  stHowPhone:"Tap the button, pick Instagram, then Story. To let friends tap through, copy the link and add a Link sticker.", stHowPc:"Save the picture, send it to your phone and post it as a story. Copy the link for a Link sticker.",
-  stHome:"Free AP Calc lessons, mostly pictures.", stHomeSub:"AB and BC, English and Mongolian", stDaily:"Can you solve today’s AP Calc question?", stStreak:"I’m on a {n}-day AP Calc streak.", stTurn:"Your turn!",
+  
+  
+  
   shareTopic:"Learn {t} on Professor Calc, a free AP Calculus site in English and Mongolian.",
   shareDaily:"Can you solve today’s AP Calculus question? Answer it on Professor Calc.",
   shareSite:"Professor Calc: free AP Calculus AB & BC lessons, practice and visuals in English and Mongolian.",
@@ -1881,7 +1866,7 @@ en: {
   errGeneric:"Something went wrong. Please try again.", setup:"Setup needed: paste your Firebase config into the code at the bottom of index.html.",
   hi:"Hi, {n}", signOut:"Sign out",
   navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
-  sig:"made with ♡ by Anar Anand, a student who struggled with AP Calc AB, studied for one week and still scored a 4",
+  sig:"Made by Anar Anand",
   cdOnly:"only", cdDaysLeft:"days left", cdClock:"+ {h}h {m}m {s}s", cdUntil:"until May 10, 8:00 AM ♡",
   todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
   altFront:"A 3D curve with seven colored bars under it, one for each part of the site. A ball rolls along the curve, and a stick on the ball shows the slope.",
@@ -1953,7 +1938,7 @@ en: {
   tyHintLn:"This one only converges for −1 < x ≤ 1. Outside that it blows up.",
   sfTitle:"Slope fields", sfSub:"Each little line is dy/dx at that spot. Tap the graph to draw a solution through it.", clear:"Clear curves",
   pTitle:"Practice", pSub:"270+ questions. Pick a topic.",
-  pcTests:"Tests and review", pcCalc:"10 questions", pcDiag:"15 questions, no timer", pcMock:"20 questions, 40 minutes", pcFull:"42 multiple choice, 6 free response", pcWrong:"The ones you missed", pcSoFar:"{c} of {t} correct so far.", pcNone:"No questions here", pcYes:"Got it!", pcNo:"It was this one", ctT:"Your certificate", ctD:"{s} out of {n}. Move across the paper to bend it.", stScore:"I got {s} / {n} on {x}.",
+  pcTests:"Tests and review", pcCalc:"10 questions", pcDiag:"15 questions, no timer", pcMock:"20 questions, 40 minutes", pcFull:"42 multiple choice, 6 free response", pcWrong:"The ones you missed", pcSoFar:"{c} of {t} correct so far.", pcNone:"No questions here", pcYes:"Got it!", pcNo:"It was this one", ctT:"Your certificate", ctD:"{s} out of {n}. Move across the paper to bend it.", 
   qsTopic:"Topic", qsAll:"All topics", qsExam:"Exam", qsCount:"{n} questions available in this set.", qsStart:"Start {n} questions", qsNone:"No questions match. Series is a BC topic, so switch to AB + BC.", newSet:"New set", changeTopic:"Change topic", prPractice:"Practice {topic}",
   qOf:"Question {i} of {n}", score:"Score: {s}", correct:"Correct.", notQuite:"Not quite.", next:"Next question", results:"See results",
   done:"Done", best:"Best set: {b} of {n}", rPerfect:"All of them right.",
@@ -1990,9 +1975,9 @@ mn: {
   saveNote:"Таны ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. Утас, компьютер хоёр дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   saveBtn:"Үнэгүй бүртгүүлэх", dailySave:"Цуваагаа алдахгүйн тулд", dailySaveB:"үнэгүй бүртгэлээр хадгална уу",
   shareL:"Хуваалцах", shareBtn:"Хуваалцах", copyLink:"Холбоос хуулах", copied:"Холбоос хуулагдлаа",
-  stBtn:"Instagram стори", stHead:"Стори дээрээ хуваалц", stWait:"Зургийг бэлдэж байна…", stShare:"Instagram-д хуваалцах", stSave:"Зургийг хадгалах", stSaved:"Татаж авлаа", stClose:"Хаах",
-  stHowPhone:"Товчийг дараад Instagram, дараа нь Story-г сонго. Найзууд чинь сайт руу орох боломжтой болгохын тулд холбоосыг хуулж, Link стикер нэм.", stHowPc:"Зургийг хадгалаад утас руугаа илгээж, стори болгож тавь. Link стикерт зориулж холбоосыг хуул.",
-  stHome:"Үнэгүй AP Calc хичээл, ихэнх нь зургаар.", stHomeSub:"AB ба BC, англи, монгол хэлээр", stDaily:"Өнөөдрийн AP Calc асуултыг бодож чадах уу?", stStreak:"Би {n} өдөр дараалан AP Calc бодлоо.", stTurn:"Одоо чиний ээлж!",
+  
+  
+  
   shareTopic:"{t} сэдвийг Professor Calc дээр үзээрэй. Англи, монгол хэлээр үнэгүй AP Calculus сайт.",
   shareDaily:"Өнөөдрийн AP Calculus асуултыг бодож чадах уу? Professor Calc дээр хариулаарай.",
   shareSite:"Professor Calc: AP Calculus AB & BC-ийн хичээл, дасгал, график англи, монгол хэлээр үнэгүй.",
@@ -2027,7 +2012,7 @@ mn: {
   errGeneric:"Алдаа гарлаа. Дахин оролдоно уу.", setup:"Тохиргоо хийх шаардлагатай: index.html файлын доод хэсэгт Firebase config-оо хуулж оруулна уу.",
   hi:"Сайн уу, {n}", signOut:"Гарах",
   navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
-  sig:"AP Calc AB-д хүндрэлтэй байсан ч ганцхан долоо хоног давтаад 4 авсан сурагч Anar Anand ♡-тэйгээр бүтээв",
+  sig:"Anar Anand бүтээв",
   cdOnly:"ердөө", cdDaysLeft:"хоног үлдлээ", cdClock:"+ {h} цаг {m} мин {s} сек", cdUntil:"5-р сарын 10, 08:00 хүртэл ♡",
   todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
   altFront:"3D муруй, доор нь сайтын хэсэг бүрийг илэрхийлсэн долоон өнгийн багана. Бөмбөг муруйгаар өнхөрч, дээрх саваа нь налалтыг харуулна.",
@@ -2099,7 +2084,7 @@ mn: {
   tyHintLn:"Энэ цуваа зөвхөн −1 < x ≤ 1 үед нийлдэг. Түүнээс гадна задарна.",
   sfTitle:"Налалтын талбар", sfSub:"Жижиг зураас бүр тэр цэг дэх dy/dx. График дээр дарж шийдийн муруй зур.", clear:"Муруйг арилгах",
   pTitle:"Дасгал", pSub:"270 гаруй асуулт. Сэдвээ сонго.",
-  pcTests:"Шалгалт ба давталт", pcCalc:"10 асуулт", pcDiag:"15 асуулт, хугацаагүй", pcMock:"20 асуулт, 40 минут", pcFull:"42 сонгох, 6 нээлттэй асуулт", pcWrong:"Чиний алдсан асуултууд", pcSoFar:"Одоогоор {t}-аас {c} зөв.", pcNone:"Асуулт алга", pcYes:"Зөв!", pcNo:"Зөв нь энэ", ctT:"Чиний батламж", ctD:"{n}-аас {s} зөв. Цаасан дээгүүр гулсуулж нугалаарай.", stScore:"{x}: {n}-аас {s} зөв.",
+  pcTests:"Шалгалт ба давталт", pcCalc:"10 асуулт", pcDiag:"15 асуулт, хугацаагүй", pcMock:"20 асуулт, 40 минут", pcFull:"42 сонгох, 6 нээлттэй асуулт", pcWrong:"Чиний алдсан асуултууд", pcSoFar:"Одоогоор {t}-аас {c} зөв.", pcNone:"Асуулт алга", pcYes:"Зөв!", pcNo:"Зөв нь энэ", ctT:"Чиний батламж", ctD:"{n}-аас {s} зөв. Цаасан дээгүүр гулсуулж нугалаарай.", 
   qsTopic:"Сэдэв", qsAll:"Бүх сэдэв", qsExam:"Шалгалт", qsCount:"Энэ багцад {n} асуулт байна.", qsStart:"{n} асуулт эхлүүлэх", qsNone:"Тохирох асуулт алга. Цуваа нь BC сэдэв тул AB + BC-г сонгоно уу.", newSet:"Шинэ багц", changeTopic:"Сэдэв солих", prPractice:"{topic} дасгал хийх",
   qOf:"Асуулт {i}/{n}", score:"Оноо: {s}", correct:"Зөв.", notQuite:"Буруу.", next:"Дараагийн асуулт", results:"Дүнг харах",
   done:"Дууслаа", best:"Хамгийн өндөр: {n}-ээс {b}", rPerfect:"Бүгд зөв.",
@@ -2162,72 +2147,18 @@ const copyText = async url => {
   try { await navigator.clipboard.writeText(url); }
   catch (e) { const ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e2) {} ta.remove(); }
 };
-// a row of share buttons: Instagram story, native share sheet (phones), copy link
+// a row of share buttons: native share sheet (phones), copy link
 function shareBar(box, hash, text){
   if (!box) return;
   const url = shareUrl(hash);
-  box.innerHTML = `<span class="sb-l"></span><button type="button" data-a="story">${IG_SVG} <span></span></button>${navigator.share ? `<button type="button" data-a="share"></button>` : ""}<button type="button" data-a="copy"></button><span class="sb-ok" role="status"></span>`;
+  box.innerHTML = `<span class="sb-l"></span>${navigator.share ? `<button type="button" data-a="share"></button>` : ""}<button type="button" data-a="copy"></button><span class="sb-ok" role="status"></span>`;
   box.querySelector(".sb-l").textContent = t("shareL");
-  box.querySelector('[data-a="story"] span').textContent = t("stBtn");
-  box.querySelector('[data-a="story"]').onclick = () => openStory(hash);
   const sh = box.querySelector('[data-a="share"]'); if (sh) sh.textContent = t("shareBtn");
   box.querySelector('[data-a="copy"]').textContent = t("copyLink");
   const ok = box.querySelector(".sb-ok");
   if (sh) sh.onclick = () => navigator.share({ title: "Professor Calc", text, url }).catch(() => {});
   box.querySelector('[data-a="copy"]').onclick = async () => { await copyText(url); ok.textContent = t("copied"); setTimeout(() => { ok.textContent = ""; }, 2000); };
 }
-
-/* ---------- Instagram story: draws a 1080 x 1920 picture, then shares or saves it ---------- */
-// kind "" is the whole site, a topic id is that topic (the lesson that is open), "daily-ab"/"daily-bc" is the question of the day
-function storyText(hash){
-  const daily = hash.startsWith("daily"), s = streak(), art = window.storyArt ? storyArt(TOPICS.includes(hash) ? hash : "") : null; // moving.js
-  if (hash === "practice") return { art: window.storyArt ? storyArt(TOPICS.includes(qTopic) && qMode === "practice" ? qTopic : "") : null, head: t("stScore", { s: qScore, n: round.length, x: exTitle().split(" · ").pop() }), sub: t("stTurn") };
-  if (daily) { const done = dailyDone[hash.slice(6).toUpperCase()]; return { art, head: done && done.date === todayKey() && s > 1 ? t("stStreak", { n: s }) : t("stDaily"), sub: t("stTurn") }; }
-  if (TOPICS.includes(hash)) return { art, head: art && art.head || L(sections.find(x => x.id === hash).name), sub: L(sections.find(x => x.id === hash).name) };
-  return { art, head: t("stHome"), sub: t("stHomeSub") };
-}
-async function drawStory(hash){
-  const { art, head, sub } = storyText(hash), W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
-  const g = c.getContext("2d"), all = head + sub + "Professor Calc.com";
-  await Promise.race([new Promise(r => setTimeout(r, 2500)), Promise.all(["600 90px 'PC Display'", "italic 400 90px 'STIX Two Text'"].map(f => document.fonts.load(f, all).catch(() => {})))]); // a slow font must not hold the picture back
-  g.fillStyle = "#070D24"; g.fillRect(0, 0, W, H);
-  const grid = (x, y, w, h, n, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = x; i <= x + w; i += n) { g.moveTo(i, y); g.lineTo(i, y + h); } for (let i = y; i <= y + h; i += n) { g.moveTo(x, i); g.lineTo(x + w, i); } g.stroke(); };
-  grid(0, 0, W, H, 60, "rgba(201,162,90,.09)");
-  // wrap the headline, smaller if it is long
-  let size = 104, lines;
-  for (; size > 60; size -= 6) {
-    g.font = `600 ${size}px "PC Display", sans-serif`; lines = [""];
-    head.split(" ").forEach(w => { const s = (lines[lines.length - 1] + " " + w).trim(); if (g.measureText(s).width > 900 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = s; });
-    if (lines.length <= 3) break;
-  }
-  g.textAlign = "left"; g.fillStyle = "#EFE7D6"; let y = 300 + size;
-  lines.forEach(s => { g.fillText(s, 90, y); y += size * 1.06; });
-  g.font = '500 62px "PC Display", sans-serif'; g.fillStyle = "#E2C58C"; g.fillText(sub, 90, y + 14);
-  // the picture in its frame
-  const top = Math.max(y + 90, 830);
-  g.save(); g.translate(W / 2, top + 290); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 50; g.shadowOffsetY = 24; g.fillStyle = "#0D1637"; g.fillRect(-460, -290, 920, 580); g.shadowColor = "transparent";
-  g.save(); g.beginPath(); g.rect(-460, -290, 920, 580); g.clip(); grid(-460, -290, 920, 580, 46, "rgba(22,35,58,.08)");
-  if (art) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(art.svg); try { await im.decode(); g.drawImage(im, -460, -276, 920, 552); } catch (e) {} }
-  else { g.fillStyle = "#F4604E"; g.textAlign = "center"; g.font = 'italic 400 340px "STIX Two Text", serif'; g.fillText("∂", 0, 120); g.textAlign = "left"; }
-  g.restore(); g.strokeStyle = "rgba(165,187,255,.25)"; g.lineWidth = 3; g.strokeRect(-460, -290, 920, 580); g.restore();
-  g.textAlign = "center"; g.fillStyle = "#EFE7D6"; g.font = '600 74px "PC Display", sans-serif'; g.fillText("professorcalc.com", W / 2, 1562);
-  return new Promise(r => c.toBlob(r, "image/png"));
-}
-async function openStory(hash){
-  const d = document.getElementById("storyDlg"), img = d.querySelector("img"), go = d.querySelector("[data-go]"), url = shareUrl(hash), ok = d.querySelector(".sb-ok");
-  d.querySelector("h3").textContent = t("stHead"); d.querySelector("[data-copy]").textContent = t("copyLink"); d.querySelector("[data-x]").setAttribute("aria-label", t("stClose")); ok.textContent = ""; go.disabled = true; go.textContent = t("stWait"); img.hidden = true; img.alt = storyText(hash).head;
-  d.showModal();
-  const blob = await drawStory(hash), file = new File([blob], "professor-calc-story.png", { type: "image/png" });
-  if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob); img.hidden = false;
-  // phones hand the picture to Instagram through the share sheet; computers save it
-  const phone = matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] });
-  d.querySelector(".st-how").textContent = t(phone ? "stHowPhone" : "stHowPc"); go.textContent = t(phone ? "stShare" : "stSave"); go.disabled = false;
-  const save = () => { const a = document.createElement("a"); a.href = img.src; a.download = file.name; a.click(); ok.textContent = t("stSaved"); };
-  go.onclick = () => phone ? navigator.share({ files: [file] }).catch(e => { if (e.name !== "AbortError") save(); }) : save();
-  d.querySelector("[data-copy]").onclick = async () => { await copyText(url); ok.textContent = t("copied"); };
-}
-document.querySelector("#storyDlg [data-x]").onclick = () => document.getElementById("storyDlg").close();
-document.getElementById("storyDlg").addEventListener("click", e => { if (e.target.id === "storyDlg") e.target.close(); });
 
 /* =========================================================
    MATH MARKUP HELPERS
@@ -5464,8 +5395,8 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="alt.js"></script>
 <script src="pictures.js"></script>
 <script src="lesson.js?v=3"></script>
-<script src="moving.js?v=17"></script>
-<script src="home.js?v=4"></script>
+<script src="moving.js?v=18"></script>
+<script src="home.js?v=5"></script>
 
 <script type="module">
 /* =====================================================

@@ -20,7 +20,7 @@ function slice(from, to){
   return html.slice(a, b);
 }
 const code = [
-  slice("const STR = {", "let lang ="),
+  slice("const STR = {", "const lang ="),
   slice("const v = s =>", "let lvl ="),
   slice("const y = v(\"y\")", "const quiz ="),
   slice("const WX = {", "const wxShown"),
@@ -127,7 +127,7 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${up}fonts/site.css">
+<link rel="stylesheet" href="${up}fonts/site.css${version("fonts/site.css")}">
 <link rel="stylesheet" href="${up}quiet.css${version("quiet.css")}">
 <link rel="stylesheet" href="${up}topics.css?v=2">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
