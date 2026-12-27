@@ -821,29 +821,13 @@ body.exam-mode .cdw-note{display:none}
 .sk-page{position:relative;margin:0 auto}
 .sk-page canvas{position:absolute;inset:0;display:block}
 .sk-ink{touch-action:none}
-.nb-wrap{max-width:1280px}
-.nb-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
-.nb-side{display:grid;gap:10px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
-.nb-side .btn{margin:0}
-.nb-list{display:grid;gap:6px;max-height:60vh;overflow-y:auto}
-.nb-item{display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:rgba(9,16,29,.35);color:var(--ink);cursor:pointer}
-.nb-item.on{background:var(--line);border-color:var(--gold)}
-.nb-item b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nb-item small{color:var(--gold-hi);flex-shrink:0;font-size:.75rem}
-.nb-main{margin:6px;padding:16px !important}
-.nb-head{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-.nb-title{flex:1;min-width:0;font:600 1.4rem var(--display);border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:4px 2px}
-.nb-title:focus{outline:none;border-color:var(--ink)}
 .scratch-drawer{width:min(560px,100vw)}
 .scratch-drawer .cdw-bar span{display:flex;gap:8px;align-items:center}
 .scratch-drawer .sk{background:var(--s1);border-radius:6px;padding:8px}
 .scratch-drawer .sk-scroll{max-height:calc(100vh - 230px)}
 @media (min-width:1101px){body.scratch-open .mainwrap{margin-right:560px} body.exam-mode.scratch-open .exam{right:560px} body.scratch-open .fab{right:576px}}
 @media (max-width:1100px){.scratch-drawer{height:82vh} .scratch-drawer .sk-scroll{max-height:calc(82vh - 210px)}}
-@media (max-width:860px){.nb-layout{grid-template-columns:1fr}.nb-side{position:static}.nb-list{grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);overflow-x:auto;max-height:none}}
 .cdw-bar .btn-sm{width:auto;height:auto;min-height:36px;padding:6px 12px;font:600 .85rem var(--sans);white-space:nowrap;color:#E9D3A0;border-color:var(--line)}
-.nb-side,.nb-main{min-width:0}
-@media (max-width:860px){.nb-head{flex-wrap:wrap}.nb-title{flex-basis:100%}.nb-list{grid-auto-columns:minmax(150px,60%)}}
 /* open-access upgrade: optional sign-in, share buttons, Instagram */
 .gate-x{font:inherit;font-size:1.5rem;line-height:1;background:none;border:none;color:var(--ink);cursor:pointer;padding:4px 8px;margin-left:6px}
 .gate-top-r{display:flex;align-items:center}
@@ -1285,9 +1269,18 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <p class="gate-why" id="gateWhy" hidden></p>
     <div id="gateLoading" hidden><p data-i18n="loading">Loading…</p></div>
 
-    <div id="stepAbout" hidden>
-      <h2 id="aboutTitle" data-i18n="s1Title">You’re in</h2>
-      <p data-i18n="s1Sub"></p>
+    <div id="step1" hidden>
+      <p class="stepnum" data-i18n="step1">Step 1 of 3</p>
+      <h2 data-i18n="s1Title">About you</h2>
+      <p data-i18n="s1Sub">So I can see who’s using the site.</p>
+      <label class="field combo"><span data-i18n="from">Where are you from?</span>
+        <input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh">
+        <ul class="combo-list" id="fromList" role="listbox" hidden></ul>
+      </label>
+      <label class="field combo"><span data-i18n="school">Your school</span>
+        <input id="fSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="schoolList" autocomplete="off" maxlength="80" data-i18n-ph="schoolPh">
+        <ul class="combo-list" id="schoolList" role="listbox" hidden></ul>
+      </label>
       <div class="field"><span id="gradeLbl" data-i18n="grade">Your grade</span>
         <div class="chips pick" id="gradePick" role="group" aria-labelledby="gradeLbl">
           <button type="button" class="chip sans" data-v="9" data-i18n="g9" aria-pressed="false">9th</button>
@@ -1297,27 +1290,46 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
           <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
         </div>
       </div>
-      <label class="field combo"><span data-i18n="school">Your school</span>
-        <input id="fSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="schoolList" autocomplete="off" maxlength="80" data-i18n-ph="schoolPh">
-        <ul class="combo-list" id="schoolList" role="listbox" hidden></ul>
-      </label>
-      <div class="field"><span id="heardLbl" data-i18n="hTitle">How did you find this site?</span>
-        <div class="chips pick heard-pick" id="heardPick" role="group" aria-labelledby="heardLbl">
-          <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
-          <button type="button" class="chip sans" data-v="Friend" data-i18n="hFriend" aria-pressed="false">A friend or classmate</button>
-          <button type="button" class="chip sans" data-v="Teacher" data-i18n="hTeacher" aria-pressed="false">A teacher</button>
-          <button type="button" class="chip sans" data-v="Google" data-i18n="hGoogle" aria-pressed="false">Google search</button>
-          <button type="button" class="chip sans" data-v="Facebook" data-i18n="hFb" aria-pressed="false">Facebook</button>
-          <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
-        </div>
+      <button class="btn" id="next1" type="button" disabled data-i18n="continue">Continue</button>
+      <p style="margin:14px 0 0"><span data-i18n="haveAccount">Already have an account?</span> <button class="switch" id="toSignIn" type="button" data-i18n="signIn">Sign in</button></p>
+    </div>
+
+    <div id="stepHeard" hidden>
+      <p class="stepnum" data-i18n="step2">Step 2 of 4</p>
+      <h2 data-i18n="hTitle">How did you find this site?</h2>
+      <p data-i18n="hSub">Pick the one that fits best.</p>
+      <div class="chips pick heard-pick" id="heardPick" role="group" aria-label="How did you hear about us?">
+        <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
+        <button type="button" class="chip sans" data-v="Friend" data-i18n="hFriend" aria-pressed="false">A friend or classmate</button>
+        <button type="button" class="chip sans" data-v="Teacher" data-i18n="hTeacher" aria-pressed="false">A teacher</button>
+        <button type="button" class="chip sans" data-v="Google" data-i18n="hGoogle" aria-pressed="false">Google search</button>
+        <button type="button" class="chip sans" data-v="Facebook" data-i18n="hFb" aria-pressed="false">Facebook</button>
+        <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
       </div>
       <div class="navrow">
-        <button class="btn ghost" id="aboutSkip" type="button" data-i18n="skipL">Skip</button>
-        <button class="btn" id="aboutDone" type="button" disabled data-i18n="doneL">Done</button>
+        <button class="btn ghost" id="backH" type="button" data-i18n="back">Back</button>
+        <button class="btn" id="nextH" type="button" disabled data-i18n="continue">Continue</button>
+      </div>
+    </div>
+
+    <div id="step2" hidden>
+      <p class="stepnum" data-i18n="step3">Step 3 of 4</p>
+      <h2 data-i18n="s2Title">What score are you aiming for?</h2>
+      <p data-i18n="s2Sub">AP Calculus exams are scored from 1 to 5.</p>
+      <div class="scores" id="scorePick" role="group" aria-label="Target score">
+        <button type="button" class="score-opt" data-v="5" aria-pressed="false"><b>5</b><span data-i18n="q5">Extremely well qualified</span></button>
+        <button type="button" class="score-opt" data-v="4" aria-pressed="false"><b>4</b><span data-i18n="q4">Very well qualified</span></button>
+        <button type="button" class="score-opt" data-v="3" aria-pressed="false"><b>3</b><span data-i18n="q3">Qualified</span></button>
+        <button type="button" class="score-opt" data-v="Not sure" aria-pressed="false"><b>?</b><span data-i18n="notSure">Not sure yet</span></button>
+      </div>
+      <div class="navrow">
+        <button class="btn ghost" id="back2" type="button" data-i18n="back">Back</button>
+        <button class="btn" id="next2" type="button" disabled data-i18n="continue">Continue</button>
       </div>
     </div>
 
     <div id="gateForm" hidden>
+      <p class="stepnum" id="step3num" data-i18n="step4">Step 4 of 4</p>
       <h2 id="gateTitle"></h2>
       <p id="gateSub"></p>
       <button class="gbtn" id="googleBtn" type="button">
@@ -1333,6 +1345,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <p class="err" id="gateErr" role="alert"></p>
       <p class="gate-ok" id="gateOk" role="status" hidden></p>
       <p style="margin:6px 0 0"><span id="switchText"></span> <button class="switch" id="switchBtn" type="button"></button></p>
+      <p style="margin:6px 0 0"><button class="switch" id="back3" type="button" data-i18n="backArrow">← Back</button></p>
       <p class="fine"><span data-i18n="fine"></span> <a href="#privacy" data-open-privacy data-i18n="privLink">Read the privacy page.</a></p>
     </div>
   </div>
@@ -1348,8 +1361,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <a href="#practice" data-view="practice" data-i18n-aria="navPractice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.200-4.500L16 4.500l3.500 3.500L8.500 18.800Z"/></svg></a>
   <a href="#formulas" data-view="formulas" data-i18n-aria="navFormulas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></a>
   <a href="#graph" data-view="graph" data-i18n-aria="navGraph">y=</a>
-  <a href="#explore" data-view="explore" data-i18n-aria="navExplore">∿</a>
-  <a href="#notes" data-view="notes" data-i18n-aria="nbTitleH">¶</a>
   <a href="#frp" data-view="frp" data-i18n-aria="navFrp">FR</a>
   <a href="#frq" data-view="frq" data-i18n-aria="navFrq">§</a>
   <a href="#progress" data-view="progress" data-i18n-aria="navProgress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L18.500 5.500M9 5h10v10"/></svg></a>
@@ -1372,8 +1383,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <div class="tiles">
     <a class="ig" href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span><b>@theprofessorcalc</b><small data-i18n="followT"></small></span></a>
     <a href="#graph" data-view="graph"><svg viewBox="0 0 160 80" aria-hidden="true"><path class="l2" d="M8 62H152M40 6V76"/><path d="M22 74C44 -30 70 92 96 40S130 14 148 8"/></svg><span data-i18n="navGraph"></span></a>
-    <a href="#notes" data-view="notes"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M34 70H112V12Z"/><path class="l2" d="M100 70V58H112"/><path class="hot" d="M122 14V68"/></svg><span data-i18n="nbTitleH"></span></a>
-    <a href="#explore" data-view="explore"><svg viewBox="0 0 160 80" aria-hidden="true"><path class="l2" d="M8 40H152"/><path d="M8 40C26 -8 44 -8 62 40S98 88 116 40S140 4 152 14"/><circle class="dot" cx="62" cy="40" r="6"/></svg><span data-i18n="navExplore"></span></a>
     <a href="#frp" data-view="frp"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M30 16H130M30 34H112M30 52H124"/><path class="hot" d="M30 70H78"/></svg><span data-i18n="navFrp"></span></a>
     <a href="#frq" data-view="frq"><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M50 10H98L114 26V74H50Z"/><path class="l2" d="M62 38H102M62 50H102M62 62H86"/></svg><span data-i18n="navFrq"></span></a>
     <a href="#progress" data-view="progress"><svg viewBox="0 0 160 80" aria-hidden="true"><path class="l2" d="M22 72H142"/><path d="M40 72V52M68 72V40M96 72V28"/><path class="hot" d="M124 72V10"/></svg><span data-i18n="navProgress"></span></a>
@@ -1479,12 +1488,8 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     </div>
   </section>
 
-  <!-- ================= EXPLORE ================= -->
-  <section class="block view" id="explore" data-view="explore" hidden>
-    <div class="wrap">
-      <header class="rm-top" data-bg="#2546E6" style="--bg:#2546E6" data-scene="derivatives 1 0 .82"><div><h2 role="heading" aria-level="1" data-i18n="exTitle"></h2><p class="sub" data-i18n="exSub"></p></div><i class="q-pc"></i></header>
-      <nav class="jump xp-jump" id="xpJump"></nav>
-      <div id="exploreSlot">
+  <!-- ================= THE FIVE GRAPHS: each topic page shows one of them, see placeExplorers ================= -->
+      <div id="exploreSlot" hidden>
       <div class="panel" id="tangentPanel">
         <div class="panel-head">
           <h3 class="ptitle" data-i18n="tanTitle">The derivative is the slope of the tangent line</h3>
@@ -1572,8 +1577,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
         <canvas class="graph" id="sfCanvas"></canvas>
       </div>
       </div>
-    </div>
-  </section>
 
   <!-- ================= GRAPHING CALCULATOR ================= -->
   <section class="block view" id="graph" data-view="graph" hidden>
@@ -1591,25 +1594,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
           <canvas id="gCanvas" aria-label="Graph"></canvas>
           <div class="gtools"><button id="gZin" type="button" aria-label="Zoom in">+</button><button id="gZout" type="button" aria-label="Zoom out">−</button><button id="gHome" type="button" aria-label="Reset view">⌂</button></div>
           <div class="gtrace" id="gTrace" hidden></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= NOTEBOOK ================= -->
-  <section class="block view" id="notes" data-view="notes" hidden>
-    <div class="wrap nb-wrap">
-      <header class="rm-line"><h2 role="heading" aria-level="1" data-i18n="nbTitleH">Notebook</h2><p class="sub" data-i18n="nbSub"></p></header>
-      <div class="nb-layout">
-        <aside class="nb-side">
-          <button class="btn" type="button" id="nbNew" data-i18n="nbNew">+ New note</button>
-          <div id="nbList" class="nb-list"></div>
-          <p class="hint" data-i18n="nbLocal"></p>
-        </aside>
-        <div class="panel nb-main">
-          <div class="nb-head"><input id="nbTitle" class="nb-title" type="text" maxlength="60" aria-label="Title"><button class="btn-sm" type="button" id="nbPng" data-i18n="skPng">Download</button><button class="btn-sm" type="button" id="nbDelete" data-i18n="nbDelete">Delete</button></div>
-          <p class="hint" id="nbWarn" hidden data-i18n="nbFull"></p>
-          <div id="nbPad"></div>
         </div>
       </div>
     </div>
@@ -1667,13 +1651,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <div class="wrap">
       <h2 role="heading" aria-level="1" data-i18n="prTitle">Your progress</h2>
       <p class="sub" data-i18n="prSub"></p>
-      <div class="qq" id="quickAsk" hidden>
-        <div id="qqGoal" hidden><h3 data-i18n="s2Title"></h3><div class="qq-pick" id="scorePick" role="group" data-i18n-aria="s2Title">
-          <button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="Not sure" data-i18n="notSure" aria-pressed="false">Not sure yet</button></div></div>
-        <div id="qqFrom" hidden><h3 data-i18n="from"></h3><div class="qq-from"><label class="field combo"><input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh" data-i18n-aria="from">
-          <ul class="combo-list" id="fromList" role="listbox" hidden></ul></label><button class="ls-btn" id="fromSave" type="button" disabled data-i18n="qqSave"></button></div></div>
-        <p id="qqDone" role="status" hidden data-i18n="qqThanks"></p>
-      </div>
       <div class="nx" id="prNext"></div>
       <div class="pr-bars">
         <h3 data-i18n="prByTopic"></h3>
@@ -1744,7 +1721,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <div class="ref-body panel" id="refBody"></div>
 </aside>
 <aside class="calc-drawer scratch-drawer" id="scratchDrawer" hidden aria-label="Scratch paper">
-  <div class="cdw-bar"><b data-i18n="scTitle">Scratch paper</b><span><button type="button" class="btn-sm" id="scratchSave" data-i18n="scSave">Save to notebook</button><button type="button" id="scratchClose" aria-label="Close">×</button></span></div>
+  <div class="cdw-bar"><b data-i18n="scTitle">Scratch paper</b><span><button type="button" class="btn-sm" id="scratchSave" data-i18n="skPng">Download</button><button type="button" id="scratchClose" aria-label="Close">×</button></span></div>
   <p class="cdw-note" id="scratchMsg" role="status"></p>
   <div id="scratchPad"></div>
 </aside>
@@ -1804,7 +1781,7 @@ en: {
   frSub:"Stuck on AP Calc? Learn it by moving it, then test yourself on {n}+ questions.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
   frLook:"Look around first", frRide:"Press the point",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
-  whySave:"Make a free account to keep your progress, streak and notes on any device.",
+  whySave:"Make a free account to keep your progress and streak on any device.",
   whyDiag:"Make a free account to see which questions you missed, with explanations, and your score by topic. It also saves this result.", diagLockT:"See your full results", diagLockB:"See my full results",
   placeLine:"Not sure where to start?", placeB:"Take the 15-question placement test", homeDiagT2:"You haven’t taken the placement test yet.",
   whyExam:"Mock exams need a free account, so your score is saved and you can see which topics to work on.",
@@ -1812,22 +1789,19 @@ en: {
   saveNote:"Your progress is saved on this device only. Make a free account to keep it on your phone and computer.",
   saveBtn:"Create a free account", dailySave:"Keep your streak:", dailySaveB:"save it with a free account",
   shareL:"Share", shareBtn:"Share", copyLink:"Copy link", copied:"Link copied",
-  
-  
-  
   shareTopic:"Learn {t} on Professor Calc, a free AP Calculus site in English and Mongolian.",
   shareDaily:"Can you solve today’s AP Calculus question? Answer it on Professor Calc.",
   shareSite:"Professor Calc: free AP Calculus AB & BC lessons, practice and visuals in English and Mongolian.",
   followT:"I post calc on Instagram too", followD:"It’s @theprofessorcalc. If someone in your class is stuck, send them this site.",
   followIg:"Follow on Instagram", shareSiteB:"Share the site",
-  loading:"Loading…", skipL:"Skip", doneL:"Done", qqSave:"Save", qqThanks:"Thanks, that’s all I wanted to know.",
+  loading:"Loading…", step1:"Step 1 of 4", step2:"Step 2 of 4", step3:"Step 3 of 4", step4:"Step 4 of 4",
   hTitle:"How did you find this site?", hSub:"Pick the one that fits best.", hIg:"Instagram", hFriend:"A friend or classmate", hTeacher:"A teacher", hGoogle:"Google search", hFb:"Facebook", colHeard:"Heard from",
   wTitle:"Hi, I’m Anar.", wSub:"I’m a high school student. I struggled with AP Calc AB, studied for one week and still got a 4, so I made this site.",
   wWhatT:"What it is", wWhatD:"It has lessons for AB and BC, 390+ practice questions, free-response problems and a graphing calculator. It’s free, and you don’t need an account to look around.",
   wHowT:"How it was made", wHowD:"Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.",
   wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
   wDiag:"Take the 15-question placement test", wStart:"Look around first",
-  s1Title:"You’re in", s1Sub:"Three quick questions about you, so I know who the site is for. You can skip them.",
+  s1Title:"About you", s1Sub:"So I can see who’s using the site.",
   from:"Where are you from?", fromPh:"City or country", colFrom:"From",
   school:"Your school", schoolPh:"School name or number, e.g. 23", schoolPhAny:"Type your school’s name", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
@@ -1838,7 +1812,7 @@ en: {
   inTitle:"Welcome back", inSub:"Sign in and your progress will be here.",
   google:"Continue with Google", orEmail:"or use email", name:"Your name", email:"Email", password:"Password",
   signUp:"Sign up", newHere:"New here?", createAccount:"Create an account",
-  fine:"Professor Calc saves your name, quiz progress and when you visit, plus your grade, school, goal, where you’re from and how you found the site if you share them, so the site’s creator can see who uses it. Nothing else is shared.",
+  fine:"Professor Calc saves your name, where you’re from, school, grade, goal, quiz progress and when you visit, so the site’s creator can see who uses it. Nothing else is shared.",
   errName:"Please enter your name.", errInUse:"That email already has an account. Try signing in instead.",
   errEmail:"That email doesn’t look right.", errWeak:"Pick a password with at least 6 characters.",
   errCred:"Wrong email or password.", errPopup:"The Google window was closed before finishing.",
@@ -1848,7 +1822,7 @@ en: {
   errTooMany:"Too many tries. Wait a few minutes, then try again.", errNetwork:"No internet connection. Check it and try again.",
   errGeneric:"Something went wrong. Please try again.", setup:"Setup needed: paste your Firebase config into the code at the bottom of index.html.",
   hi:"Hi, {n}", signOut:"Sign out",
-  navFormulas:"Formula sheet", navExplore:"Graph explorer", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
+  navFormulas:"Formula sheet", navPractice:"Practice", navProgress:"Progress", navStats:"Stats",
   sig:"Made by Anar Anand",
   cdExam:"AP Calculus exam", cdDaysLeft:"days left", cdDayLeft:"day left", cdNow:"Today", cdLuck:"Good luck!", cdWhen:"Monday, May 10", cdAt:"8:00 AM", 
   todoT:"To do", todo1:"Take the placement test", todo2:"Practice {topic}", todo3:"Review my mistakes ({n})", todo4:"Try a free-response problem", todo5:"Graph something in the calculator",
@@ -1859,16 +1833,13 @@ en: {
   privDone:"Your account has been deleted.", privRelogin:"That didn’t confirm it’s you, so nothing was deleted. Please try again.", close:"Close", installApp:"Install app",
   dailyT:"Question of the day", streakN:"{n}-day streak", streak0:"Answer today to start a streak", dailyBack:"Come back tomorrow for a new question.",
   mmTitle:"Most-missed questions", mmSub:"Across all students, questions with at least 3 attempts, hardest first. Good candidates for clearer explanations.", mmQ:"Question", colTopic:"Topic", mmTries:"Attempts", mmWrong:"Missed", mmNone:"Not enough answers yet.",
-  nbTitleH:"Notebook", nbSub:"Draw with a mouse, finger or stylus. It saves by itself.", nbNew:"+ New note",
-  nbLocal:"Notes are saved on this device only.", nbUntitled:"Untitled note", nbDelete:"Delete", nbDeleteQ:"Delete this note? This can’t be undone.", nbFull:"This device’s storage is full, so the latest changes couldn’t be saved. Delete or download older notes.",
-  nbFromScratch:"Scratch work, {d}", toolNotes:"Draw and work out problems by hand.",
   skPen:"Pen", skHl:"Highlighter", skLine:"Straight line", skEraser:"Eraser", skUndo:"Undo", skRedo:"Redo", skPng:"Download", skClear:"Clear page", skClearQ:"Clear this page?", skGrid:"Grid paper", skLined:"Lined paper", skBlank:"Blank",
-  scTitle:"Scratch paper", scOpen:"Scratch paper", scSave:"Save to notebook", scSaved:"Saved to your notebook.", exScratchL:"Scratch",
+  scTitle:"Scratch paper", scOpen:"Scratch paper", exScratchL:"Scratch",
   navHome:"Home", tabFormulas:"Formulas", tabMore:"More", navTopics:"Topics",
   homeHi:"Welcome back, {n}.", picH:"Free AP Calc lessons, mostly pictures.", picP:"AB and BC, in English and Mongolian. Tap a picture to start.", homeHiAnon:"Welcome to Professor Calc.", homeSub:"Pick a topic to study, or start with the one that needs the most work.",
   startHere:"Start here", startWeak:"{p}% correct so far, your lowest topic.", startNew:"You haven’t practiced this topic yet.", startDone:"You’re at 80% or better on every topic. Try a past FRQ with the timer on.",
   openTopic:"Open topic", practice10:"Practice 10 questions", topicsH:"Topics", guidesL:"Read a whole topic on one page:", toolsH:"Other things in here",
-  toolFormulas:"Every formula, searchable.", toolExplore:"Five interactive graphs.", toolPractice:"390+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
+  toolFormulas:"Every formula, searchable.", toolPractice:"390+ questions, a placement test and mock exams.", toolFrq:"Official 2025–2026 free-response questions.",
   qsDiff:"Difficulty", dAll:"All", dEasy:"Easy", dMed:"Medium", dHard:"Hard",
   mCalc:"Calculator section", dCalc:"10 questions where a graphing calculator is required, like Part B of the multiple-choice section. The calculator opens beside the questions.", gNoVal:"= (no value)",
   qsMode:"Mode", mPractice:"Practice", mDiag:"Placement test", mMock:"Mock exam", mFull:"Full mock exam", fmLoad:"Loading the exam…", fmLoadErr:"The exam didn’t load. Check your connection and try again.", fmRetry:"Try again", dFull:"The whole AP exam: 42 multiple-choice and 6 free-response questions with the May 2027 timing. At the end you get an estimated score from 1 to 5.", mMistakes:"My mistakes ({n})",
@@ -1908,7 +1879,6 @@ en: {
   fTitle:"Formula sheet", fSub:"58 formulas, each with a drawing. The flash cards are good the week before the exam.",
   fsSheet:"Sheet", fsCardsL:"Flash cards", fsLesson:"Open the lesson", fsSay:"Write the formula down, then flip the card.", fsFlip:"Flip the card", fsNo:"Not yet", fsYes:"I knew it", fsLeft:"{a} of {n} learned", fsDone:"You knew all {n}!", fsRe:"Go again",
   searchPh:"Search formulas, like “chain rule” or “volume”", abOnly:"AB only", noMatch:"No formulas match “{q}”. Try a shorter word, like “volume” or “trig”.",
-  exTitle:"Graph explorer", exSub:"Five graphs you can drag, for tangent lines, limits, Riemann sums, Taylor series and slope fields.",
   limTitle:"Zoom in on the hole", limSub:"There’s no value at that point, but both sides head to the same number.",
   zoom:"Zoom", fromLeft:"From the left", fromRight:"From the right", limResult:"Both sides approach {L}, so the limit is {L}, even though f({a}) itself is undefined.",
   rTitle:"Riemann sums", rSub:"Cut the area under the curve into strips. More strips, closer answer.",
@@ -1933,7 +1903,6 @@ en: {
   frqCredit:"Questions and scoring guidelines © College Board. They open on College Board’s website, where they’re free to download.",
   prTitle:"Your progress", prSub:"Every practice question you’ve answered, by topic.",
   prByTopic:"Topic by topic", frpNext:"Next problem", frqOpenT:"Questions", frqSgT:"Answers", rpAny:"What is wrong, and on which page?",
-  xpTan:"Tangent line", xpLim:"Limits", xpRie:"Riemann sums", xpTay:"Taylor series", xpSlo:"Slope field",
   cbNote:"AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.",
   prOf:"{c} of {t} correct", prNone:"not started", prTipStart:"Nothing here yet. Do a few practice questions first.",
   prTipFocus:"{topic} is your lowest so far, so do that next.", prTipNew:"Try some {topic} questions. You haven’t practiced that topic yet.",
@@ -1953,7 +1922,7 @@ mn: {
   frSub:"AP Calc дээр гацсан уу? Хөдөлгөж үзэж ойлгоод, {n}+ бодлогоор өөрийгөө шалгаарай.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
   frLook:"Эхлээд үзэж сонирхох", frRide:"Цэг дээр дараарай",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
-  whySave:"Ахиц, цуваа, тэмдэглэлээ бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
+  whySave:"Ахиц, цуваагаа бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   whyDiag:"Үнэгүй бүртгэл үүсгээд аль асуултад алдсанаа тайлбартай нь, мөн сэдэв бүрийн оноогоо хараарай. Энэ дүн чинь бас хадгалагдана.", diagLockT:"Бүрэн дүнгээ харах", diagLockB:"Бүрэн дүнгээ харах",
   placeLine:"Хаанаас эхлэхээ мэдэхгүй байна уу?", placeB:"15 асуулттай түвшин тогтоох тест өгөх", homeDiagT2:"Түвшин тогтоох тестээ хараахан өгөөгүй байна.",
   whyExam:"Туршилтын шалгалт өгөхөд үнэгүй бүртгэл хэрэгтэй. Ингэснээр оноо чинь хадгалагдаж, аль сэдвээ давтахаа харна.",
@@ -1961,22 +1930,19 @@ mn: {
   saveNote:"Таны ахиц зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. Утас, компьютер хоёр дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
   saveBtn:"Үнэгүй бүртгүүлэх", dailySave:"Цуваагаа алдахгүйн тулд", dailySaveB:"үнэгүй бүртгэлээр хадгална уу",
   shareL:"Хуваалцах", shareBtn:"Хуваалцах", copyLink:"Холбоос хуулах", copied:"Холбоос хуулагдлаа",
-  
-  
-  
   shareTopic:"{t} сэдвийг Professor Calc дээр үзээрэй. Англи, монгол хэлээр үнэгүй AP Calculus сайт.",
   shareDaily:"Өнөөдрийн AP Calculus асуултыг бодож чадах уу? Professor Calc дээр хариулаарай.",
   shareSite:"Professor Calc: AP Calculus AB & BC-ийн хичээл, дасгал, график англи, монгол хэлээр үнэгүй.",
   followT:"Instagram дээр бас calc оруулдаг", followD:"@theprofessorcalc. Ангийн чинь хэн нэгэн гацсан бол энэ сайтыг илгээгээрэй.",
   followIg:"Instagram дээр дагах", shareSiteB:"Сайтыг хуваалцах",
-  loading:"Ачаалж байна…", skipL:"Алгасах", doneL:"Болсон", qqSave:"Хадгалах", qqThanks:"Баярлалаа, мэдэх гэсэн зүйл минь энэ байлаа.",
+  loading:"Ачаалж байна…", step1:"Алхам 1/4", step2:"Алхам 2/4", step3:"Алхам 3/4", step4:"Алхам 4/4",
   hTitle:"Энэ сайтыг хаанаас олсон бэ?", hSub:"Хамгийн тохирохыг нь сонгоорой.", hIg:"Instagram", hFriend:"Найз эсвэл ангийнхан", hTeacher:"Багш", hGoogle:"Google хайлт", hFb:"Facebook", colHeard:"Хаанаас сонссон",
   wTitle:"Сайн уу, би Anar.", wSub:"Би ахлах ангийн сурагч. AP Calc AB-д хүндрэлтэй байсан ч долоо хоног давтаад 4 авсан. Тэгээд энэ сайтыг хийсэн.",
   wWhatT:"Энэ юу вэ", wWhatD:"Энд AB, BC-ийн хичээл, 390 гаруй дасгал, задгай хариулттай бодлого, график тооны машин бий. Үнэгүй, бүртгэлгүйгээр үзэж болно.",
   wHowT:"Хэрхэн бүтсэн бэ", wHowD:"Сурагчийн өөрийн AP Calc тэмдэглэлээс хичээл бүрийг гараар бүтээсэн. Хичээлүүд нь үнэгүй OpenStax калкулусын номд тулгуурласан бөгөөд дасгал бүрийг энэ сайтад зориулж бичсэн.",
   wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
   wDiag:"15 асуулттай түвшин тогтоох тест өгөх", wStart:"Эхлээд үзэж сонирхох",
-  s1Title:"Бүртгэл үүслээ", s1Sub:"Сайтыг хэн ашигладгийг мэдэхийн тулд таны тухай гурван богино асуулт. Алгасаж болно.",
+  s1Title:"Таны тухай", s1Sub:"Сайтыг хэн ашиглаж байгааг мэдэхийн тулд асууж байна.",
   from:"Та хаанаас вэ?", fromPh:"Хот эсвэл улс", colFrom:"Хаанаас",
   school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", schoolPhAny:"Сургуулийнхаа нэрийг бичнэ үү", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
@@ -1987,7 +1953,7 @@ mn: {
   inTitle:"Тавтай морил", inSub:"Нэвтэрвэл ахиц чинь эндээ байна.",
   google:"Google-ээр үргэлжлүүлэх", orEmail:"эсвэл имэйлээр", name:"Таны нэр", email:"Имэйл", password:"Нууц үг",
   signUp:"Бүртгүүлэх", newHere:"Шинэ хэрэглэгч үү?", createAccount:"Бүртгэл үүсгэх",
-  fine:"Professor Calc таны нэр, дасгалын ахиц, зочилсон цагийг хадгална. Мөн та хариулсан бол анги, сургууль, зорилго, хаанаас гэдэг, сайтыг хаанаас олсныг хадгална. Сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
+  fine:"Professor Calc таны нэр, хаанаас гэдэг, сургууль, анги, зорилго, дасгалын ахиц болон зочилсон цагийг хадгалдаг бөгөөд сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
   errName:"Нэрээ оруулна уу.", errInUse:"Энэ имэйл бүртгэлтэй байна. Нэвтэрч үзнэ үү.",
   errEmail:"Имэйл буруу бичигдсэн байна.", errWeak:"Дор хаяж 6 тэмдэгттэй нууц үг сонгоно уу.",
   errCred:"Имэйл эсвэл нууц үг буруу байна.", errPopup:"Google-ийн цонх дуусахаас өмнө хаагдлаа.",
@@ -1997,7 +1963,7 @@ mn: {
   errTooMany:"Хэт олон удаа оролдлоо. Хэдэн минут хүлээгээд дахин оролдоно уу.", errNetwork:"Интернэт холболтгүй байна. Холболтоо шалгаад дахин оролдоно уу.",
   errGeneric:"Алдаа гарлаа. Дахин оролдоно уу.", setup:"Тохиргоо хийх шаардлагатай: index.html файлын доод хэсэгт Firebase config-оо хуулж оруулна уу.",
   hi:"Сайн уу, {n}", signOut:"Гарах",
-  navFormulas:"Томьёоны хуудас", navExplore:"График судлах", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
+  navFormulas:"Томьёоны хуудас", navPractice:"Дасгал", navProgress:"Ахиц", navStats:"Статистик",
   sig:"Anar Anand бүтээв",
   cdExam:"AP Calculus шалгалт", cdDaysLeft:"хоног үлдлээ", cdDayLeft:"хоног үлдлээ", cdNow:"Өнөөдөр", cdLuck:"Амжилт хүсье!", cdWhen:"5-р сарын 10, Даваа", cdAt:"08:00", 
   todoT:"Хийх зүйлс", todo1:"Түвшин тогтоох тест өгөх", todo2:"{topic} дасгал хийх", todo3:"Алдаагаа давтах ({n})", todo4:"Нээлттэй асуулт бодох", todo5:"Тооны машинаар график зурах",
@@ -2008,16 +1974,13 @@ mn: {
   privDone:"Таны бүртгэл устгагдлаа.", privRelogin:"Таныг мөн эсэхийг баталгаажуулж чадсангүй тул юу ч устаагүй. Дахин оролдоно уу.", close:"Хаах", installApp:"Апп болгон суулгах",
   dailyT:"Өдрийн асуулт", streakN:"{n} өдөр дараалан", streak0:"Өнөөдөр хариулж цуваагаа эхлүүл", dailyBack:"Маргааш шинэ асуулт ирнэ.",
   mmTitle:"Хамгийн их алддаг асуултууд", mmSub:"Бүх сурагчаас, дор хаяж 3 удаа хариулсан асуултууд, хамгийн хэцүүгээс нь. Тайлбарыг нь сайжруулах нэр дэвшигчид.", mmQ:"Асуулт", colTopic:"Сэдэв", mmTries:"Оролдлого", mmWrong:"Алдсан", mmNone:"Хангалттай хариулт алга.",
-  nbTitleH:"Дэвтэр", nbSub:"Хулгана, хуруу эсвэл үзгээр зур. Өөрөө хадгалагдана.", nbNew:"+ Шинэ тэмдэглэл",
-  nbLocal:"Тэмдэглэл зөвхөн энэ төхөөрөмж дээр хадгалагдана.", nbUntitled:"Нэргүй тэмдэглэл", nbDelete:"Устгах", nbDeleteQ:"Энэ тэмдэглэлийг устгах уу? Буцаах боломжгүй.", nbFull:"Төхөөрөмжийн санах ой дүүрсэн тул сүүлийн өөрчлөлт хадгалагдсангүй. Хуучин тэмдэглэлээ устгах эсвэл татаж аваарай.",
-  nbFromScratch:"Ноорог, {d}", toolNotes:"Гараар зурж, бодлого бод.",
   skPen:"Үзэг", skHl:"Тодруулагч", skLine:"Шулуун шугам", skEraser:"Баллуур", skUndo:"Буцаах", skRedo:"Дахин хийх", skPng:"Татах", skClear:"Хуудас цэвэрлэх", skClearQ:"Энэ хуудсыг цэвэрлэх үү?", skGrid:"Тор цаас", skLined:"Шугамтай цаас", skBlank:"Хоосон",
-  scTitle:"Ноорог цаас", scOpen:"Ноорог цаас", scSave:"Дэвтэрт хадгалах", scSaved:"Дэвтэрт хадгалагдлаа.", exScratchL:"Ноорог",
+  scTitle:"Ноорог цаас", scOpen:"Ноорог цаас", exScratchL:"Ноорог",
   navHome:"Нүүр", tabFormulas:"Томьёо", tabMore:"Бусад", navTopics:"Сэдвүүд",
   homeHi:"Тавтай морил, {n}.", picH:"Үнэгүй AP Calc хичээл, ихэнх нь зургаар.", picP:"AB ба BC, англи, монгол хэлээр. Зураг дээр дарж эхэл.", homeHiAnon:"Professor Calc-д тавтай морил.", homeSub:"Суралцах сэдвээ сонго, эсвэл хамгийн их анхаарал хэрэгтэй сэдвээсээ эхэл.",
   startHere:"Эндээс эхэл", startWeak:"Одоогоор {p}% зөв, хамгийн бага сэдэв чинь.", startNew:"Энэ сэдвийг хараахан давтаагүй байна.", startDone:"Сэдэв бүр дээр 80 хувиас дээш байна. Өмнөх нээлттэй асуултыг цагтай бодоод үз.",
   openTopic:"Сэдвийг нээх", practice10:"10 асуулт бодох", topicsH:"Сэдвүүд", guidesL:"Сэдвийг бүтнээр нь нэг хуудсаар унших:", toolsH:"Энд бас юу байгаа вэ",
-  toolFormulas:"Бүх томьёо, хайлттай.", toolExplore:"Таван интерактив график.", toolPractice:"390 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
+  toolFormulas:"Бүх томьёо, хайлттай.", toolPractice:"390 гаруй асуулт, түвшин тогтоох тест, туршилтын шалгалт.", toolFrq:"2025–2026 оны албан ёсны нээлттэй асуултууд.",
   qsDiff:"Хүндрэл", dAll:"Бүгд", dEasy:"Хялбар", dMed:"Дунд", dHard:"Хүнд",
   mCalc:"Тооны машинтай хэсэг", dCalc:"Сонгох хэсгийн B хэсгийн адил график тооны машин шаардлагатай 10 асуулт. Тооны машин асуултын хажууд нээгдэнэ.", gNoVal:"= (утгагүй)",
   qsMode:"Горим", mPractice:"Дасгал", mDiag:"Түвшин тогтоох", mMock:"Туршилтын шалгалт", mFull:"Бүтэн туршилтын шалгалт", fmLoad:"Шалгалт ачаалж байна…", fmLoadErr:"Шалгалт ачаалсангүй. Холболтоо шалгаад дахин оролдоно уу.", fmRetry:"Дахин оролдох", dFull:"AP шалгалт бүтнээрээ: 42 сонгох, 6 нээлттэй асуулт, 2027 оны 5-р сарын шалгалтын цагтай. Төгсгөлд нь 1–5 ойролцоо оноогоо харна.", mMistakes:"Миний алдаа ({n})",
@@ -2057,7 +2020,6 @@ mn: {
   fTitle:"Томьёоны хуудас", fSub:"58 томьёо, бүгд зурагтай. Шалгалтын өмнөх долоо хоногт картаар нь давтаарай.",
   fsSheet:"Жагсаалт", fsCardsL:"Цээжлэх карт", fsLesson:"Хичээлийг нээх", fsSay:"Томьёог цаасан дээр бичээд, картаа эргүүл.", fsFlip:"Картыг эргүүлэх", fsNo:"Арай үгүй", fsYes:"Мэдэж байсан", fsLeft:"{n}-аас {a} цээжилсэн", fsDone:"Чи бүх {n} томьёог мэдлээ!", fsRe:"Дахин эхлэх",
   searchPh:"Томьёо хайх, жишээ нь “гинжин дүрэм” эсвэл “эзлэхүүн”", abOnly:"Зөвхөн AB", noMatch:"“{q}”-д тохирох томьёо олдсонгүй. Илүү богино үгээр хайгаад үзээрэй.",
-  exTitle:"График судлах", exSub:"Чирж болдог таван график: шүргэгч, хязгаар, Риманы нийлбэр, Тейлорын цуваа, налалтын талбар.",
   limTitle:"Нүх рүү ойртуул", limSub:"Тэр цэгт утга байхгүй ч хоёр тал нь нэг тоо руу ойртоно.",
   zoom:"Ойртуулах", fromLeft:"Зүүн талаас", fromRight:"Баруун талаас", limResult:"Хоёр тал {L} руу ойртож байгаа тул f({a}) тодорхойлогдоогүй ч хязгаар нь {L}.",
   rTitle:"Риманы нийлбэр", rSub:"Муруйн доорх талбайг зурвасуудад хуваа. Зурвас олон байх тусам хариу ойртоно.",
@@ -2082,7 +2044,6 @@ mn: {
   frqCredit:"Асуулт ба үнэлгээний удирдамж © College Board. Тэдгээр нь College Board-ын вэбсайт дээр нээгдэх бөгөөд үнэгүй татаж авах боломжтой.",
   prTitle:"Таны ахиц", prSub:"Хариулсан бүх дасгал чинь сэдвээр.",
   prByTopic:"Сэдэв тус бүрээр", frpNext:"Дараагийн бодлого", frqOpenT:"Бодлогууд", frqSgT:"Хариулт", rpAny:"Аль хуудсан дээр юу буруу байна вэ?",
-  xpTan:"Шүргэгч", xpLim:"Хязгаар", xpRie:"Риманы нийлбэр", xpTay:"Тейлорын цуваа", xpSlo:"Налалтын талбар",
   cbNote:"AP® нь College Board-ын бүртгэлтэй барааны тэмдэг бөгөөд College Board нь энэ сайттай холбоогүй, энэ сайтыг дэмждэггүй.",
   prOf:"{t}-ээс {c} зөв", prNone:"эхлээгүй", prTipStart:"Одоохондоо хоосон байна. Эхлээд хэдэн дасгал бодоорой.",
   prTipFocus:"Одоогоор {topic} хамгийн бага байна. Дараа нь үүнийг давт.", prTipNew:"{topic} сэдвийн асуулт бодоод үзээрэй. Энэ сэдвийг хараахан давтаагүй байна.",
@@ -2098,7 +2059,6 @@ mn: {
   fbInbox:"Ирсэн санал хүсэлт", refresh:"Шинэчлэх", stNobody:"Одоогоор хэн ч бүртгүүлээгүй.", stNoFb:"Одоогоор санал алга.", stErr:"Статистик ачаалж чадсангүй. Firestore-ийн дүрмээ шалгана уу.",
   footer:"Би алдаа гаргаж болзошгүй тул багш болон College Board-ын хөтөлбөртэй тулгаж шалгаарай."
 }};
-
 const lang = "en"; // the page is in English; mnBtn() below gives the Mongolian of one piece at a time
 const t = (k, v = {}) => { let s = STR[lang][k] ?? STR.en[k] ?? k; for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 const L = o => o == null ? "" : typeof o === "string" ? o : (o[lang] ?? o.en);
@@ -4921,7 +4881,7 @@ const PRIV = [
     N("Account and study data are stored in Google Firebase (servers in Tokyo).","Бүртгэл ба суралцах өгөгдөл Google Firebase-д (Токио дахь сервер) хадгалагдана.")]],
   [N("Cookies and browser storage","Күүки ба хөтчийн санах ой"), [
     N("Professor Calc has no advertising cookies, tracking cookies or visitor analytics.","Professor Calc зар сурталчилгааны болон мөрдөх күүки, зочдын статистикийн хэрэгсэл ашигладаггүй."),
-    N("It keeps what it needs in your browser: your language, study progress, an unfinished mock exam, your login and an offline copy of the site. Your notebook, scratch paper and calculator graphs are saved only there, not in your account.","Хэрэгтэй зүйлээ таны хөтөчид хадгалдаг: хэл, суралцах ахиц, дуусаагүй туршилтын шалгалт, нэвтрэлт, сайтын офлайн хуулбар. Дэвтэр, ноорог, тооны машины график зөвхөн тэнд хадгалагдаж, бүртгэлд тань хадгалагдахгүй."),
+    N("It keeps what it needs in your browser: your language, study progress, an unfinished mock exam, your login and an offline copy of the site. Your scratch paper and calculator graphs are saved only there, not in your account.","Хэрэгтэй зүйлээ таны хөтөчид хадгалдаг: хэл, суралцах ахиц, дуусаагүй туршилтын шалгалт, нэвтрэлт, сайтын офлайн хуулбар. Ноорог, тооны машины график зөвхөн тэнд хадгалагдаж, бүртгэлд тань хадгалагдахгүй."),
     N("The site is hosted on GitHub Pages, fonts and login come from Google, and the calculator’s math library comes from Cloudflare. They receive your IP address when your browser loads these files, and Google may use its own cookies in its login window.","Сайт GitHub Pages дээр байрладаг, фонт ба нэвтрэлт Google-ээс, тооны машины математикийн сан Cloudflare-ээс ирдэг. Хөтөч тань эдгээр файлыг ачаалахад тэд таны IP хаягийг хүлээн авах ба Google нэвтрэх цонхондоо өөрийн күүки ашиглаж болно.")]],
   [N("Age","Нас"), [
     N("Professor Calc is made for high school students. If you’re under 13, please don’t create an account.","Professor Calc нь ахлах ангийн сурагчдад зориулагдсан. 13-аас доош настай бол бүртгэл үүсгэхгүй байна уу.")]],
@@ -4968,7 +4928,7 @@ function renderDelete(){
       ${!on ? login : `${TG.hasPassword() ? `<label>${say("Type your password to confirm", "Баталгаажуулахын тулд нууц үгээ бичнэ үү")}<input id="delPass" type="password" autocomplete="current-password"></label>` : ""}<button class="ls-btn" type="button" id="delNow">${t("privDeleteBtn")}</button>`}
       <p class="dt-msg" id="delNowMsg" role="status"></p></section>
     <section class="dt-what"><h2>${say("What gets erased", "Юу устах вэ")}</h2>
-      <ul>${li([["Your name, email and login", "Нэр, имэйл, нэвтрэх эрх"], ["Where you’re from, your school, grade and goal score", "Хаанаас гэдэг, сургууль, анги, зорилгын оноо"], ["Your progress, mistakes, scores, practice days and visits", "Ахиц, алдаа, оноо, давтсан өдрүүд, зочилсон тоо"], ["What the site saved in this browser, notebook included", "Сайтын энэ хөтчид хадгалсан зүйл, дэвтэр ч мөн адил"]])}</ul>
+      <ul>${li([["Your name, email and login", "Нэр, имэйл, нэвтрэх эрх"], ["Where you’re from, your school, grade and goal score", "Хаанаас гэдэг, сургууль, анги, зорилгын оноо"], ["Your progress, mistakes, scores, practice days and visits", "Ахиц, алдаа, оноо, давтсан өдрүүд, зочилсон тоо"], ["What the site saved in this browser", "Сайтын энэ хөтчид хадгалсан зүйл"]])}</ul>
       <p><strong>${say("What stays until you ask:", "Хүсэлт гаргах хүртэл үлдэх зүйл:")}</strong> ${say("feedback and mistake reports you sent. Ask for those before you delete your account.", "илгээсэн санал хүсэлт, алдааны мэдэгдэл. Эдгээрийг бүртгэлээ устгахаасаа өмнө хүсээрэй.")}</p></section>
     <section class="ls-how"><h2>${say("How long it takes", "Хэр удах вэ")}</h2><ol style="--n:3">${time(0, say("Now", "Одоо"), say("Your account and study data leave the site.", "Бүртгэл, суралцах өгөгдөл сайтаас устна."))}${time(1, say("30 days", "30 хоног"), say("The longest you wait for something you asked for in a request.", "Хүсэлтээр устгуулах зүйлийг хамгийн удаан хүлээх хугацаа."))}${time(2, say("180 days", "180 хоног"), say("The longest Google, which stores the accounts, takes to clear logins from its backups.", "Бүртгэлийг хадгалдаг Google нөөц хуулбараасаа нэвтрэлтийн мэдээллийг арилгах хамгийн урт хугацаа."))}</ol></section>
     <section class="dt-ask"><h2>${say("Ask me to delete something", "Надаас устгахыг хүсэх")}</h2>
@@ -4978,7 +4938,7 @@ function renderDelete(){
       <button class="ls-btn" type="button" id="delSend">${say("Send request", "Хүсэлт илгээх")}</button>`}
       <p class="dt-msg" id="delSendMsg" role="status"></p></section>
     <section class="dt-here"><h2>${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</h2>
-      <p>${on ? say("Erases your notebook, scratch paper and graphs on this device. Progress in your account stays.", "Энэ төхөөрөмж дээрх дэвтэр, ноорог, графикийг арилгана. Бүртгэл дэх ахиц үлдэнэ.") : say("No account? Then everything the site knows is in this browser, and this erases it.", "Бүртгэлгүй юу? Тэгвэл сайтын мэдэх бүх зүйл энэ хөтчид байгаа, энэ товч түүнийг арилгана.")}</p>
+      <p>${on ? say("Erases your scratch paper and graphs on this device. Progress in your account stays.", "Энэ төхөөрөмж дээрх ноорог, графикийг арилгана. Бүртгэл дэх ахиц үлдэнэ.") : say("No account? Then everything the site knows is in this browser, and this erases it.", "Бүртгэлгүй юу? Тэгвэл сайтын мэдэх бүх зүйл энэ хөтчид байгаа, энэ товч түүнийг арилгана.")}</p>
       <button class="ls-btn" type="button" id="delHere">${say("Clear this browser", "Энэ хөтчийг цэвэрлэх")}</button></section>
     <section class="dt-help"><h2>${say("Can’t log in?", "Нэвтэрч чадахгүй байна уу?")}</h2>
       <p>${say("Use “Forgot password?” in the login window, or message", "Нэвтрэх цонхны “Нууц үгээ мартсан уу?”-г ашиглах эсвэл Instagram дээр")} <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a>${say(" on Instagram. I’ll ask something to check the account is yours. Never send your password. A parent or guardian can write too.", " руу бичээрэй. Бүртгэл таных мөн эсэхийг шалгах зүйл асууна. Нууц үгээ хэзээ ч бүү илгээгээрэй. Эцэг эх, асран хамгаалагч ч бичиж болно.")}</p></section>
@@ -4986,8 +4946,8 @@ function renderDelete(){
   if (seen) box.querySelector(".dt-top").dataset.seen = 1; // the picture plays once
   policyPic();
   const $ = i => document.getElementById(i);
-  box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); TG.showLogin(); } });
-  $("delHere").onclick = async () => { if (!confirm(say("Clear everything the site saved in this browser? Notebook pages can’t be brought back.", "Сайтын энэ хөтчид хадгалсан бүхнийг арилгах уу? Дэвтрийн хуудсыг сэргээх боломжгүй."))) return; await TG.clearBrowser(); location.hash = "home"; location.reload(); };
+  box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); $("toSignIn").click(); } });
+  $("delHere").onclick = async () => { if (!confirm(say("Clear everything the site saved in this browser? This can’t be undone.", "Сайтын энэ хөтчид хадгалсан бүхнийг арилгах уу? Буцаах боломжгүй."))) return; await TG.clearBrowser(); location.hash = "home"; location.reload(); };
   try { if (!on && sessionStorage.getItem("pc-deleted")) $("delNowMsg").textContent = t("privDone"); } catch (e) {}
   if (!on) return;
   $("delNote").value = note;
@@ -5081,7 +5041,7 @@ installBtns.forEach(b => { b.onclick = async () => { if (!installEvt) return; in
 if ("serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 /* =========================================================
-   SKETCHPAD (notebook + scratch paper)
+   SKETCHPAD (scratch paper)
    strokes are stored in logical units on a 1000 x 1300 page
    ========================================================= */
 const SK_W = 1000, SK_H = 1300;
@@ -5200,50 +5160,6 @@ class Sketchpad {
   }
 }
 
-/* ---------- notebook ---------- */
-let notes = loadJSON("pc-notes", []), noteId = null, notePad = null, noteSaveT = null;
-const saveNotes = () => { try { localStorage.setItem("pc-notes", JSON.stringify(notes)); document.getElementById("nbWarn").hidden = true; } catch (err) { document.getElementById("nbWarn").hidden = false; } };
-function newNote(strokes, bg){
-  const n = { id: "n" + Date.now().toString(36), title: t("nbUntitled"), updated: Date.now(), strokes: strokes || [], bg: bg || "grid" };
-  notes.unshift(n); saveNotes(); return n;
-}
-function openNote(id){
-  const n = notes.find(x => x.id === id); if (!n) return;
-  noteId = id; notePad.load(n);
-  const ti = document.getElementById("nbTitle"); ti.value = n.title;
-  renderNoteList();
-}
-function renderNoteList(){
-  const list = document.getElementById("nbList"); list.innerHTML = "";
-  notes.forEach(n => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "nb-item" + (n.id === noteId ? " on" : "");
-    b.innerHTML = `<b></b><small>${new Date(n.updated).toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { month: "short", day: "numeric" })}</small>`;
-    b.querySelector("b").textContent = n.title || t("nbUntitled");
-    b.onclick = () => openNote(n.id);
-    list.appendChild(b);
-  });
-}
-function renderNotebook(){
-  if (!notePad) {
-    notePad = new Sketchpad(document.getElementById("nbPad"), () => {
-      const n = notes.find(x => x.id === noteId); if (!n) return;
-      Object.assign(n, notePad.data(), { updated: Date.now() });
-      clearTimeout(noteSaveT); noteSaveT = setTimeout(() => { saveNotes(); renderNoteList(); }, 500);
-    });
-    document.getElementById("nbNew").onclick = () => { const n = newNote(); openNote(n.id); };
-    document.getElementById("nbTitle").oninput = ev => { const n = notes.find(x => x.id === noteId); if (n) { n.title = ev.target.value.slice(0, 60); n.updated = Date.now(); saveNotes(); renderNoteList(); } };
-    document.getElementById("nbDelete").onclick = () => {
-      if (!confirm(t("nbDeleteQ"))) return;
-      notes = notes.filter(x => x.id !== noteId); saveNotes();
-      if (!notes.length) newNote(); openNote(notes[0].id);
-    };
-    document.getElementById("nbPng").onclick = () => { const n = notes.find(x => x.id === noteId); notePad.download(n ? n.title.replace(/[^\w\- ]+/g, "").trim() || undefined : undefined); };
-  }
-  notePad.labels();
-  if (!notes.length) newNote();
-  openNote(notes.find(x => x.id === noteId) ? noteId : notes[0].id);
-}
-
 /* ---------- scratch paper (side panel) ---------- */
 let scratchPad = null, scratchData = loadJSON("pc-scratch", { strokes: [], bg: "grid" }), scratchT = null;
 function openScratch(){
@@ -5257,12 +5173,7 @@ function openScratch(){
 }
 function closeScratch(){ const d = document.getElementById("scratchDrawer"); if (d.hidden) return; d.hidden = true; document.body.classList.remove("scratch-open"); }
 document.getElementById("scratchClose").onclick = closeScratch;
-document.getElementById("scratchSave").onclick = () => {
-  if (!scratchPad || !scratchPad.strokes.length) return;
-  const n = newNote(JSON.parse(JSON.stringify(scratchPad.strokes)), scratchPad.bg);
-  n.title = t("nbFromScratch", { d: new Date().toLocaleDateString(lang === "mn" ? "mn-MN" : "en-US", { month: "short", day: "numeric" }) }); saveNotes();
-  const msg = document.getElementById("scratchMsg"); msg.textContent = t("scSaved"); setTimeout(() => msg.textContent = "", 2500);
-};
+document.getElementById("scratchSave").onclick = () => { if (scratchPad && scratchPad.strokes.length) scratchPad.download("scratch-paper"); };
 TG.openScratch = openScratch;
 
 document.getElementById("frqScratchBtn").onclick = () => { if (document.getElementById("scratchDrawer").hidden) openScratch(); else closeScratch(); };
@@ -5277,7 +5188,7 @@ const EXPLORE_ORDER = ["tangentPanel", "limit", "riemann", "taylor", "slopefield
 const TOPIC_TAGS = { limits: ["limits", "limInf", "ivt"], derivatives: ["roc", "tangent", "chain", "implicit", "related", "mvt", "inflect", "extrema"],
   integrals: ["riemann", "accum", "ftc", "improper"], applications: ["area", "volume", "motion", "diffeq", "slopefield", "euler", "avg", "arclen", "interp"],
   series: ["series", "taylor", "lagrange", "polar"] };
-const VIEWS = ["home", ...TOPICS, "formulas", "graph", "explore", "practice", "frp", "frq", "progress", "notes", "privacy", "delete-data", "stats"];
+const VIEWS = ["home", ...TOPICS, "formulas", "graph", "practice", "frp", "frq", "progress", "privacy", "delete-data", "stats"];
 let currentView = "home", adminOn = false, userName = "";
 TG.setAdmin = on => { adminOn = !!on; document.querySelectorAll(".stats-link").forEach(a => { a.hidden = !adminOn; }); if (!adminOn && currentView === "stats") location.hash = "home"; };
 TG.setUser = n => { userName = n || ""; renderHome(); };
@@ -5408,20 +5319,14 @@ function renderTopic(id){
   });
 }
 document.getElementById("tvPracticeBtn").onclick = () => TG.practiceTopic(currentView);
-function explorerJump(){
-  const nav = document.getElementById("xpJump"), W = { tangentPanel: "xpTan", limit: "xpLim", riemann: "xpRie", taylor: "xpTay", slopefield: "xpSlo" };
-  nav.innerHTML = EXPLORE_ORDER.map(id => `<button type="button" data-x="${id}">${t(W[id])}</button>`).join("");
-  nav.querySelectorAll("button").forEach(b => b.onclick = () => document.getElementById(b.dataset.x).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }));
-}
 function placeExplorers(view){
-  if (view === "explore") explorerJump();
   const slot = document.getElementById("exploreSlot");
   EXPLORE_ORDER.forEach(id => slot.appendChild(document.getElementById(id)));
   if (TOPICS.includes(view)) document.getElementById("tvExplorer").appendChild(document.getElementById(EXPLORER_FOR[view]));
 }
 function viewTitle(v){
   if (TOPICS.includes(v)) return L(sections.find(s => s.id === v).name);
-  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", explore: "navExplore", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", "delete-data": "delTitle", notes: "nbTitleH", progress: "navProgress", stats: "navStats" }[v]);
+  return t({ home: "navHome", graph: "navGraph", formulas: "navFormulas", practice: "navPractice", frp: "navFrp", frq: "navFrq", privacy: "privTitle", "delete-data": "delTitle", progress: "navProgress", stats: "navStats" }[v]);
 }
 function refreshViews(){
   renderNav();
@@ -5455,12 +5360,11 @@ function route(){
   if (v === "frp") renderFrp();
   if (v === "privacy") renderPrivacy();
   if (v === "delete-data") renderDelete();
-  if (v === "notes") renderNotebook();
   if (!["practice", "frp", "frq"].includes(v) && typeof closeScratch === "function") closeScratch();
   if (v === "formulas") renderSheet(); // drawn on arrival: the wall needs its real width, and moving.js loads after the first render
   if (v === "practice") renderQ(); else if (typeof exitExam === "function") exitExam();
   if (v === "progress") renderProgress();
-  if (["frp", "frq", "explore"].includes(v)) policyPic();
+  if (["frp", "frq"].includes(v)) policyPic();
   markNav();
   document.title = v === "home" ? HOME_TITLE : (part && window.lessonTitle && lessonTitle(v) || viewTitle(v)) + " · Professor Calc";
   if (window.closeSheets) closeSheets();
@@ -5585,7 +5489,6 @@ function applyLang(){
   if (currentView === "frp") renderFrp();
   if (currentView === "privacy") renderPrivacy();
   if (currentView === "delete-data") renderDelete();
-  if (currentView === "notes") renderNotebook();
   if (scratchPad) scratchPad.labels();
   redraw();
   TG.onLang.forEach(fn => fn());
@@ -5609,7 +5512,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="lesson.js?v=3"></script>
 <script src="moving.js?v=20"></script>
 <script src="rooms.js?v=1"></script>
-<script src="home.js?v=9"></script>
+<script src="home.js?v=10"></script>
 
 <script type="module">
 /* =====================================================
@@ -5643,24 +5546,24 @@ function openGate(why, then){
   gateThen = then || null; gateWhyKey = why || "whySave";
   $("gateWhy").hidden = why === "first"; if (why !== "first") $("gateWhy").textContent = t(gateWhyKey);
   document.body.classList.add("gate-open");
-  setMode("signup"); showStep("gateForm");
+  setMode("signup"); showStep(1);
 }
-function closeGate(){ if (aboutEnd) return aboutEnd(); document.body.classList.remove("gate-open"); gateThen = null; }
+function closeGate(){ document.body.classList.remove("gate-open"); gateThen = null; }
 TG.openGate = openGate;
 $("gateClose").onclick = closeGate;
 $("gateClose").setAttribute("aria-label", t("gateClose"));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== schoolBox.input && document.body.classList.contains("gate-open")) closeGate(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== schoolBox.input && e.target !== fromBox.input && document.body.classList.contains("gate-open")) closeGate(); });
 $("signInTop").onclick = () => openGate("whySave");
 
-/* ---------- sign-up is one screen (gateForm). A new student then gets one more (stepAbout) that can be skipped.
-   The other two questions (goal score, place) wait on the Progress page. ---------- */
-function showStep(id){
-  ["gateLoading", "stepAbout", "gateForm"].forEach(x => $(x).hidden = x !== id);
-  $("gate").setAttribute("aria-labelledby", id === "stepAbout" ? "aboutTitle" : "gateTitle");
-  setTimeout(() => $("gateClose").focus(), 50); // not a text box: on phones the keyboard would cover the Google button
+/* ---------- onboarding steps ---------- */
+function showStep(n){
+  ["gateLoading", "step1", "stepHeard", "step2", "gateForm"].forEach((id, i) => $(id).hidden = (i !== n));
+  const first = [null, "gateClose", null, null, null][n]; // not the school box: its list would open over the "Sign in" link
+  if (first) setTimeout(() => $(first).focus(), 50);
 }
-const onboard = { from: "", school: "", grade: "", heard: "", goal: "" }; // answers that are not saved yet
-let aboutEnd = null;
+let onboard = { from: "", school: "", grade: "", heard: "", goal: "" };
+try { onboard = Object.assign(onboard, JSON.parse(sessionStorage.getItem("tangent-onboard") || "{}")); } catch (e) {}
+const saveOnboard = () => { try { sessionStorage.setItem("tangent-onboard", JSON.stringify(onboard)); } catch (e) {} };
 
 // Places in Mongolia: English name (this is what gets saved), Mongolian name, other spellings.
 const PLACES = [
@@ -5806,7 +5709,7 @@ function combo(inputId, listId, key, { find, label, changed }){
   const input = $(inputId), list = $(listId);
   let items = [], active = -1;
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
-  const save = val => { onboard[key] = val; changed(); };
+  const save = val => { onboard[key] = val; saveOnboard(); changed(); };
   const pick = val => { input.value = label(val); save(val); close(); };
   function render(all){
     const raw = input.value.trim(), q = plain(raw);
@@ -5852,12 +5755,12 @@ function combo(inputId, listId, key, { find, label, changed }){
 const abroad = () => COUNTRIES.some(c => c.v === onboard.from);
 const fromBox = combo("fFrom", "fromList", "from", {
   label: placeLabel,
-  changed: () => { schoolHint(); $("fromSave").disabled = !onboard.from; },
+  changed: () => { schoolHint(); checkStep1(); },
   find: q => [...PLACES, ...byName(COUNTRIES)].filter(p => finds(p, q)).sort((a, b) => q ? starts(b, q) - starts(a, q) : 0).map(p => ({ v: p.v, label: nameOf(p) }))
 });
 const schoolBox = combo("fSchool", "schoolList", "school", {
   label: schoolLabel,
-  changed: () => checkAbout(),
+  changed: () => checkStep1(),
   find: q => {
     // schools in the student's own province come first; the Mongolian list stays out of the way for students abroad until they type
     const near = s => s.place && s.place.v === onboard.from ? 1 : 0;
@@ -5876,15 +5779,18 @@ function choose(groupId, key, after){
   grp.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === onboard[key]));
   grp.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    onboard[key] = b.dataset.v;
+    onboard[key] = b.dataset.v; saveOnboard();
     grp.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
     after();
   });
 }
-const checkAbout = () => { $("aboutDone").disabled = !(onboard.school || onboard.grade || onboard.heard); };
-choose("gradePick", "grade", checkAbout);
-choose("heardPick", "heard", checkAbout);
-choose("scorePick", "goal", () => saveAnswer("goal"));
+const checkStep1 = () => { $("next1").disabled = !(onboard.from && onboard.school && onboard.grade); };
+const checkStep2 = () => { $("next2").disabled = !onboard.goal; };
+const checkHeard = () => { $("nextH").disabled = !onboard.heard; };
+choose("gradePick", "grade", checkStep1);
+choose("scorePick", "goal", checkStep2);
+choose("heardPick", "heard", checkHeard);
+checkStep1(); checkStep2(); checkHeard();
 
 let mode = "signup";
 function setMode(m){
@@ -5894,6 +5800,7 @@ function setMode(m){
   $("gateSub").textContent = up ? t("upSub") : t("inSub");
   $("nameField").hidden = !up;
   $("forgotRow").hidden = up;
+  $("step3num").hidden = !up;
   $("fPass").autocomplete = up ? "new-password" : "current-password";
   $("emailBtn").textContent = up ? t("signUp") : t("signIn");
   $("switchText").textContent = up ? t("haveAccount") : t("newHere");
@@ -5901,26 +5808,14 @@ function setMode(m){
   $("gateErr").textContent = ""; $("gateOk").hidden = true;
 }
 setMode("signup");
-$("switchBtn").onclick = () => setMode(mode === "signup" ? "signin" : "signup");
-TG.showLogin = () => setMode("signin");
-
-/* ---------- a new student's few answers ---------- */
-let profile = null; // what the account holds, once it has loaded
-// Each answer is saved on its own: if the database rules refuse one field, the others are still saved.
-const saveFields = async o => { const u = auth.currentUser; if (!u) return; await Promise.all(Object.entries(o).filter(([, v]) => v).map(([k, v]) => setDoc(doc(db, "users", u.uid), { [k]: v.slice(0, 80) }, { merge: true }).catch(e => console.warn(k + " not saved", e)))); };
-function askAbout(then){
-  onboard.school = onboard.grade = onboard.heard = ""; schoolBox.relabel(); document.querySelectorAll("#stepAbout [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", false)); checkAbout();
-  $("gateWhy").hidden = true; document.body.classList.add("gate-open"); showStep("stepAbout");
-  aboutEnd = save => { aboutEnd = null; closeGate(); if (save) { const { school, grade, heard } = onboard; Object.assign(profile || {}, { school, grade, heard }); saveFields({ school, grade, heard }); } if (then) then(); };
-}
-$("aboutSkip").onclick = () => aboutEnd && aboutEnd(false);
-$("aboutDone").onclick = () => aboutEnd && aboutEnd(true);
-function saveAnswer(key){ profile = Object.assign(profile || {}, { [key]: onboard[key] }); saveFields({ [key]: onboard[key] }); if (key === "goal") TG.setGoal(onboard.goal); quickAsk(true); }
-$("fromSave").onclick = () => saveAnswer("from");
-function quickAsk(answered){
-  const next = !profile || !TG.signedIn ? "" : !profile.goal ? "goal" : !profile.from ? "from" : answered ? "done" : "";
-  $("quickAsk").hidden = !next; $("qqGoal").hidden = next !== "goal"; $("qqFrom").hidden = next !== "from"; $("qqDone").hidden = next !== "done";
-}
+$("next1").onclick = () => showStep(2);
+$("backH").onclick = () => showStep(1);
+$("nextH").onclick = () => showStep(3);
+$("back2").onclick = () => showStep(2);
+$("next2").onclick = () => { setMode("signup"); showStep(4); };
+$("back3").onclick = () => showStep(mode === "signup" ? 3 : 1);
+$("toSignIn").onclick = () => { setMode("signin"); showStep(4); };
+$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.from && onboard.school && onboard.grade && onboard.heard && onboard.goal ? 4 : 1); } };
 
 /* ---------- Firebase ---------- */
 if (firebaseConfig.apiKey === "PASTE_HERE") {
@@ -5973,7 +5868,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); profile = null; quickAsk(); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); if (TG.fullMock) TG.fullMock.forget(); try { ["pc-daily", "pc-daily-bc", "pc-notes", "pc-scratch", "pc-fullmock", "pc-fullmock-past"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); if (TG.fullMock) TG.fullMock.forget(); try { ["pc-daily", "pc-daily-bc", "pc-notes", "pc-scratch", "pc-fullmock", "pc-fullmock-past"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -5983,7 +5878,13 @@ async function logVisit(user){
   const snap = await getDoc(ref);
   const data = { name: user.displayName || $("fName").value.trim() || "Unnamed", lastVisit: serverTimestamp(), visits: increment(1) };
   if (!snap.exists()) data.firstVisit = serverTimestamp();
+  if (onboard.school) data.school = onboard.school.slice(0, 80);
+  if (onboard.grade) data.grade = onboard.grade;
+  if (onboard.goal) data.goal = onboard.goal;
+  if (onboard.heard) data.heard = onboard.heard;
   await setDoc(ref, data, { merge: true });
+  // Saved on its own: if the database rules don't know this newer field yet, the rest of the profile is still saved.
+  if (onboard.from) try { await setDoc(ref, { from: onboard.from.slice(0, 80) }, { merge: true }); } catch (e) { console.warn("Place not saved", e); }
 }
 async function loadProfile(user){
   let replaced = false;
@@ -6001,7 +5902,7 @@ async function loadProfile(user){
   if (Array.isArray(d.wrong)) TG.setWrong(d.wrong);
   else if (TG.getWrong().length) TG.persistWrong(TG.getWrong());
   else if (Object.keys(TG.getFrq()).length) TG.persistFrq(TG.getFrq());
-  TG.setGoal(d.goal || ""); profile = d; quickAsk();
+  TG.setGoal(d.goal || onboard.goal || "");
   return replaced;
 }
 TG.persist = async p => {
@@ -6120,7 +6021,7 @@ onAuthStateChanged(auth, async user => {
     if (TG.refreshAll) TG.refreshAll();
     return;
   }
-  const after = gateThen, isNew = Date.now() - Date.parse(user.metadata.creationTime) < 6e5; // made in the last ten minutes
+  const after = gateThen;
   document.body.classList.remove("gate-open"); gateThen = null; try { localStorage.setItem("pc-account", "1"); } catch (e) {} dispatchEvent(new Event("pc-signed-in"));
   $("account").hidden = false; $("signInTop").hidden = true;
   const firstName = (user.displayName || $("fName").value.trim() || "").split(" ")[0];
@@ -6130,9 +6031,7 @@ onAuthStateChanged(auth, async user => {
   try { await logVisit(user); replaced = await loadProfile(user); } catch (e) { console.warn("Profile not loaded", e); }
   TG.afterDiagSignIn(replaced);
   if (TG.refreshAll) TG.refreshAll();
-  const go = () => { if (after) after(); };
-  let asked = true; try { asked = !!sessionStorage.getItem("pc-asked-" + user.uid); if (isNew) sessionStorage.setItem("pc-asked-" + user.uid, "1"); } catch (e) {}
-  if (isNew && !asked && !(profile && (profile.school || profile.grade))) askAbout(go); else go();
+  if (after) after();
   adminFlag = await checkAdmin(user); TG.setAdmin(adminFlag); if (adminFlag) loadStats();
   window.dispatchEvent(new Event("resize"));
 });

@@ -12,7 +12,7 @@ function words(){
   $("homeAsk").textContent = say("What are you studying today?", "Өнөөдөр юу үзэх вэ?");
   $("homeGrid").innerHTML = GO.map(id => { const s = sections.find(s => s.id === id), sub = s ? (l && l.tp === id ? say("Next: ", "Дараагийнх: ") + L(LESSONS[id][l.i].t) : say(LESSONS[id].length + " lessons", LESSONS[id].length + " хичээл")) : id === "practice" ? say(n + "+ questions", n + "+ асуулт") : say(F.length + " formulas", F.length + " томьёо"); return P3.card(art(id), id, s ? L(s.short) : t(id === "practice" ? "navPractice" : "tabFormulas"), sub); }).join("");
   cards = [...$("homeGrid").children]; cards.forEach((c, i) => P3.dress(c, art(GO[i]))); light = P3.lights(cards);
-  $("homeMore").innerHTML = [["placement", say("Placement test", "Түвшин тогтоох тест")], ["daily", say("Question of the day", "Өдрийн асуулт")], ["graph", t("navGraph")], ["frp", t("navFrp")], ["frq", t("navFrq")], ["notes", t("nbTitleH")], ["explore", t("navExplore")], ["progress", t("navProgress")], ["privacy", t("privTitle")], ["delete-data", t("delTitle")]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join("");
+  $("homeMore").innerHTML = [["placement", say("Placement test", "Түвшин тогтоох тест")], ["daily", say("Question of the day", "Өдрийн асуулт")], ["graph", t("navGraph")], ["frp", t("navFrp")], ["frq", t("navFrq")], ["progress", t("navProgress")], ["privacy", t("privTitle")], ["delete-data", t("delTitle")]].map(([h, x]) => `<a href="#${h}">${x}</a>`).join("");
   $("homeMore").querySelector('[href="#daily"]').onclick = e => { e.preventDefault(); today(true); };
   $("homeToday").textContent = say("Today", "Өнөөдөр"); $("homeSign").textContent = t("signUpShort"); $("homeLog").textContent = t("frLogin"); $("todayX").setAttribute("aria-label", say("Close", "Хаах"));
   if ($("frSub")) $("frSub").textContent = t("frSub", { n });
@@ -20,7 +20,7 @@ function words(){
 }
 const lit = () => { const l = left(), s = !l && suggestTopic(); light(cards[GO.indexOf(l ? l.tp : s ? s.s.id : "limits")]); };
 const signed = () => { $("homeSign").hidden = $("homeLog").hidden = !!TG.signedIn; };
-const form = login => { let n = 0; (function go(){ if (TG.openGate) { TG.openGate("first"); if (login) TG.showLogin(); } else if (n++ < 40) setTimeout(go, 150); })(); };
+const form = login => { let n = 0; (function go(){ if (TG.openGate) { TG.openGate("first"); if (login) $("toSignIn").click(); } else if (n++ < 40) setTimeout(go, 150); })(); };
 $("homeSign").onclick = () => form(false); $("homeLog").onclick = () => form(true); if ($("frIn")) $("frIn").onclick = () => form(true); $("homeFind").onclick = () => $("findBtn").click();
 
 /* ---------- today: the daily question and the to-do list ---------- */
