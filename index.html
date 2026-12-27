@@ -1253,7 +1253,8 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 @media (prefers-reduced-motion:reduce){body:not(.exam-mode):not(.gate-open) .sheet.open{animation:none}#plusBtn svg{transition:none}}
 </style>
 <link href="pages.css?v=2" rel="stylesheet">
-<link href="quiet.css?v=25" rel="stylesheet">
+<link href="quiet.css?v=26" rel="stylesheet">
+<link href="rooms.css?v=1" rel="stylesheet">
 
 </head>
 <body>
@@ -1264,6 +1265,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <i class="q-pc" role="img" data-i18n-aria="altFront"></i>
   <div class="fr-hi"><h1 id="frWord">Professor Calc</h1><p id="frSub"></p><div class="fr-row"><div class="cal" id="frDays" hidden></div><div class="fr-do"><button id="frEnter" class="q-btn" type="button"></button><button id="frIn" class="q-btn dim" type="button" data-i18n="frLogin"></button></div></div></div>
   <dl id="frNum"></dl>
+  <p class="cb" data-i18n="cbNote"></p>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-2%" y="-4%" width="104%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
@@ -1283,18 +1285,9 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <p class="gate-why" id="gateWhy" hidden></p>
     <div id="gateLoading" hidden><p data-i18n="loading">Loading…</p></div>
 
-    <div id="step1" hidden>
-      <p class="stepnum" data-i18n="step1">Step 1 of 3</p>
-      <h2 data-i18n="s1Title">About you</h2>
-      <p data-i18n="s1Sub">So I can see who’s using the site.</p>
-      <label class="field combo"><span data-i18n="from">Where are you from?</span>
-        <input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh">
-        <ul class="combo-list" id="fromList" role="listbox" hidden></ul>
-      </label>
-      <label class="field combo"><span data-i18n="school">Your school</span>
-        <input id="fSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="schoolList" autocomplete="off" maxlength="80" data-i18n-ph="schoolPh">
-        <ul class="combo-list" id="schoolList" role="listbox" hidden></ul>
-      </label>
+    <div id="stepAbout" hidden>
+      <h2 id="aboutTitle" data-i18n="s1Title">You’re in</h2>
+      <p data-i18n="s1Sub"></p>
       <div class="field"><span id="gradeLbl" data-i18n="grade">Your grade</span>
         <div class="chips pick" id="gradePick" role="group" aria-labelledby="gradeLbl">
           <button type="button" class="chip sans" data-v="9" data-i18n="g9" aria-pressed="false">9th</button>
@@ -1304,46 +1297,27 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
           <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
         </div>
       </div>
-      <button class="btn" id="next1" type="button" disabled data-i18n="continue">Continue</button>
-      <p style="margin:14px 0 0"><span data-i18n="haveAccount">Already have an account?</span> <button class="switch" id="toSignIn" type="button" data-i18n="signIn">Sign in</button></p>
-    </div>
-
-    <div id="stepHeard" hidden>
-      <p class="stepnum" data-i18n="step2">Step 2 of 4</p>
-      <h2 data-i18n="hTitle">How did you find this site?</h2>
-      <p data-i18n="hSub">Pick the one that fits best.</p>
-      <div class="chips pick heard-pick" id="heardPick" role="group" aria-label="How did you hear about us?">
-        <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
-        <button type="button" class="chip sans" data-v="Friend" data-i18n="hFriend" aria-pressed="false">A friend or classmate</button>
-        <button type="button" class="chip sans" data-v="Teacher" data-i18n="hTeacher" aria-pressed="false">A teacher</button>
-        <button type="button" class="chip sans" data-v="Google" data-i18n="hGoogle" aria-pressed="false">Google search</button>
-        <button type="button" class="chip sans" data-v="Facebook" data-i18n="hFb" aria-pressed="false">Facebook</button>
-        <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
+      <label class="field combo"><span data-i18n="school">Your school</span>
+        <input id="fSchool" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="schoolList" autocomplete="off" maxlength="80" data-i18n-ph="schoolPh">
+        <ul class="combo-list" id="schoolList" role="listbox" hidden></ul>
+      </label>
+      <div class="field"><span id="heardLbl" data-i18n="hTitle">How did you find this site?</span>
+        <div class="chips pick heard-pick" id="heardPick" role="group" aria-labelledby="heardLbl">
+          <button type="button" class="chip sans" data-v="Instagram" data-i18n="hIg" aria-pressed="false">Instagram</button>
+          <button type="button" class="chip sans" data-v="Friend" data-i18n="hFriend" aria-pressed="false">A friend or classmate</button>
+          <button type="button" class="chip sans" data-v="Teacher" data-i18n="hTeacher" aria-pressed="false">A teacher</button>
+          <button type="button" class="chip sans" data-v="Google" data-i18n="hGoogle" aria-pressed="false">Google search</button>
+          <button type="button" class="chip sans" data-v="Facebook" data-i18n="hFb" aria-pressed="false">Facebook</button>
+          <button type="button" class="chip sans" data-v="Other" data-i18n="other" aria-pressed="false">Other</button>
+        </div>
       </div>
       <div class="navrow">
-        <button class="btn ghost" id="backH" type="button" data-i18n="back">Back</button>
-        <button class="btn" id="nextH" type="button" disabled data-i18n="continue">Continue</button>
-      </div>
-    </div>
-
-    <div id="step2" hidden>
-      <p class="stepnum" data-i18n="step3">Step 3 of 4</p>
-      <h2 data-i18n="s2Title">What score are you aiming for?</h2>
-      <p data-i18n="s2Sub">AP Calculus exams are scored from 1 to 5.</p>
-      <div class="scores" id="scorePick" role="group" aria-label="Target score">
-        <button type="button" class="score-opt" data-v="5" aria-pressed="false"><b>5</b><span data-i18n="q5">Extremely well qualified</span></button>
-        <button type="button" class="score-opt" data-v="4" aria-pressed="false"><b>4</b><span data-i18n="q4">Very well qualified</span></button>
-        <button type="button" class="score-opt" data-v="3" aria-pressed="false"><b>3</b><span data-i18n="q3">Qualified</span></button>
-        <button type="button" class="score-opt" data-v="Not sure" aria-pressed="false"><b>?</b><span data-i18n="notSure">Not sure yet</span></button>
-      </div>
-      <div class="navrow">
-        <button class="btn ghost" id="back2" type="button" data-i18n="back">Back</button>
-        <button class="btn" id="next2" type="button" disabled data-i18n="continue">Continue</button>
+        <button class="btn ghost" id="aboutSkip" type="button" data-i18n="skipL">Skip</button>
+        <button class="btn" id="aboutDone" type="button" disabled data-i18n="doneL">Done</button>
       </div>
     </div>
 
     <div id="gateForm" hidden>
-      <p class="stepnum" id="step3num" data-i18n="step4">Step 4 of 4</p>
       <h2 id="gateTitle"></h2>
       <p id="gateSub"></p>
       <button class="gbtn" id="googleBtn" type="button">
@@ -1359,7 +1333,6 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <p class="err" id="gateErr" role="alert"></p>
       <p class="gate-ok" id="gateOk" role="status" hidden></p>
       <p style="margin:6px 0 0"><span id="switchText"></span> <button class="switch" id="switchBtn" type="button"></button></p>
-      <p style="margin:6px 0 0"><button class="switch" id="back3" type="button" data-i18n="backArrow">← Back</button></p>
       <p class="fine"><span data-i18n="fine"></span> <a href="#privacy" data-open-privacy data-i18n="privLink">Read the privacy page.</a></p>
     </div>
   </div>
@@ -1509,8 +1482,8 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= EXPLORE ================= -->
   <section class="block view" id="explore" data-view="explore" hidden>
     <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="exTitle">Graph explorer</h2>
-      <p class="sub" data-i18n="exSub"></p>
+      <header class="rm-top" data-bg="#2546E6" style="--bg:#2546E6" data-scene="derivatives 1 0 .82"><div><h2 role="heading" aria-level="1" data-i18n="exTitle"></h2><p class="sub" data-i18n="exSub"></p></div><i class="q-pc"></i></header>
+      <nav class="jump xp-jump" id="xpJump"></nav>
       <div id="exploreSlot">
       <div class="panel" id="tangentPanel">
         <div class="panel-head">
@@ -1605,8 +1578,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= GRAPHING CALCULATOR ================= -->
   <section class="block view" id="graph" data-view="graph" hidden>
     <div class="wrap gwrap">
-      <h2 data-i18n="gTitle">Graphing calculator</h2>
-      <p class="sub" data-i18n="gSub"></p>
+      <header class="rm-line"><h2 role="heading" aria-level="1" data-i18n="gTitle">Graphing calculator</h2><p class="sub" data-i18n="gSub"></p></header>
       <div class="panel gcalc">
         <div class="gside">
           <div id="gList"></div>
@@ -1627,8 +1599,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= NOTEBOOK ================= -->
   <section class="block view" id="notes" data-view="notes" hidden>
     <div class="wrap nb-wrap">
-      <h2 data-i18n="nbTitleH">Notebook</h2>
-      <p class="sub" data-i18n="nbSub"></p>
+      <header class="rm-line"><h2 role="heading" aria-level="1" data-i18n="nbTitleH">Notebook</h2><p class="sub" data-i18n="nbSub"></p></header>
       <div class="nb-layout">
         <aside class="nb-side">
           <button class="btn" type="button" id="nbNew" data-i18n="nbNew">+ New note</button>
@@ -1657,11 +1628,10 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= FREE-RESPONSE PRACTICE ================= -->
   <section class="block view" id="frp" data-view="frp" hidden>
     <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="frpTitle">Free-response practice</h2>
-      <p class="sub" data-i18n="frpSub"></p>
+      <header class="rm-top" data-bg="#F2492F" style="--bg:#F2492F" data-scene="applications 1 0 .7"><div><h2 role="heading" aria-level="1" data-i18n="frpTitle"></h2><p class="sub" data-i18n="frpSub"></p></div><i class="q-pc"></i></header>
       <div class="frp-layout">
         <div class="frp-nav" id="frpNav"></div>
-        <div class="panel frp-body" id="frpBody"></div>
+        <div class="frp-body" id="frpBody"></div>
       </div>
     </div>
   </section>
@@ -1669,28 +1639,26 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
   <!-- ================= PAST FRQs ================= -->
   <section class="block view" id="frq" data-view="frq" hidden>
     <div class="wrap">
-      <h2 role="heading" aria-level="1" data-i18n="frqTitle">Past exam free-response questions</h2>
-      <p class="sub" data-i18n="frqSub"></p>
-      <div class="chips" id="frqTabs" role="group" style="margin-bottom:16px"></div>
-      <div class="panel">
-        <div class="frqtop">
-          <a class="btn" id="frqPdf" target="_blank" rel="noopener" data-i18n="frqOpen">Open the questions (PDF)</a>
-          <a class="btn ghost" id="frqSg" target="_blank" rel="noopener" data-i18n="frqSg">Scoring guidelines</a>
-          <button class="btn ghost" id="frqCalcBtn" type="button" data-i18n="calcOpen">Open graphing calculator</button>
-          <button class="btn ghost" id="frqScratchBtn" type="button" data-i18n="scOpen">Scratch paper</button>
-        </div>
-        <div class="timer">
-          <span data-i18n="frqTimer">Exam timer</span>
-          <button class="btn-sm" id="frqA" type="button" data-i18n="frqPartA">Part A · 30 min</button>
-          <button class="btn-sm" id="frqB" type="button" data-i18n="frqPartB">Part B · 60 min</button>
+      <header class="rm-top" data-bg="#0E5C49" style="--bg:#0E5C49" data-scene="derivatives 3 0 .5"><div><h2 role="heading" aria-level="1" data-i18n="frqTitle"></h2><p class="sub" data-i18n="frqSub"></p></div><i class="q-pc"></i></header>
+      <div class="jump chips" id="frqTabs" role="group"></div>
+      <div class="fq-top">
+        <a class="fq-big" id="frqPdf" target="_blank" rel="noopener" data-c="gold"><b data-i18n="frqOpenT"></b><span data-i18n="frqOpen">Open the questions (PDF)</span></a>
+        <a class="fq-big" id="frqSg" target="_blank" rel="noopener" data-c="cream"><b data-i18n="frqSgT"></b><span data-i18n="frqSg">Scoring guidelines</span></a>
+        <div class="fq-big timer" data-c="blue">
           <b id="frqTimerTime">–:––</b>
-          <button class="btn-sm" id="frqStop" type="button" hidden data-i18n="frqStopT">Stop</button>
-          <span id="frqTimerMsg" class="hint" style="margin:0"></span>
+          <span class="fq-tmsg"><span data-i18n="frqTimer">Exam timer</span> <span id="frqTimerMsg"></span></span>
+          <div class="fq-row"><button class="ls-btn" id="frqA" type="button" data-i18n="frqPartA">Part A · 30 min</button>
+          <button class="ls-btn" id="frqB" type="button" data-i18n="frqPartB">Part B · 60 min</button>
+          <button class="ls-btn" id="frqStop" type="button" hidden data-i18n="frqStopT">Stop</button></div>
         </div>
-        <div id="frqList"></div>
-        <p class="frqtotal" id="frqTotal"></p>
-        <p class="fine2" data-i18n="frqCredit"></p>
       </div>
+      <div class="fq-row fq-tools">
+        <button class="btn ghost" id="frqCalcBtn" type="button" data-i18n="calcOpen">Open graphing calculator</button>
+        <button class="btn ghost" id="frqScratchBtn" type="button" data-i18n="scOpen">Scratch paper</button>
+      </div>
+      <div id="frqList"></div>
+      <p class="frqtotal" id="frqTotal"></p>
+      <p class="fine2" data-i18n="frqCredit"></p>
     </div>
   </section>
 
@@ -1699,11 +1667,20 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
     <div class="wrap">
       <h2 role="heading" aria-level="1" data-i18n="prTitle">Your progress</h2>
       <p class="sub" data-i18n="prSub"></p>
-      <div class="panel" style="max-width:720px">
-        <div class="savenote" id="prSave" hidden></div>
+      <div class="qq" id="quickAsk" hidden>
+        <div id="qqGoal" hidden><h3 data-i18n="s2Title"></h3><div class="qq-pick" id="scorePick" role="group" data-i18n-aria="s2Title">
+          <button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="4" aria-pressed="false">4</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="Not sure" data-i18n="notSure" aria-pressed="false">Not sure yet</button></div></div>
+        <div id="qqFrom" hidden><h3 data-i18n="from"></h3><div class="qq-from"><label class="field combo"><input id="fFrom" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromList" autocomplete="off" maxlength="80" data-i18n-ph="fromPh" data-i18n-aria="from">
+          <ul class="combo-list" id="fromList" role="listbox" hidden></ul></label><button class="ls-btn" id="fromSave" type="button" disabled data-i18n="qqSave"></button></div></div>
+        <p id="qqDone" role="status" hidden data-i18n="qqThanks"></p>
+      </div>
+      <div class="nx" id="prNext"></div>
+      <div class="pr-bars">
+        <h3 data-i18n="prByTopic"></h3>
         <div class="topics" id="topics"></div>
         <p class="tip" id="prTip"></p>
         <div id="prAction"></div>
+        <div class="savenote" id="prSave" hidden></div>
       </div>
     </div>
   </section>
@@ -1736,6 +1713,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <button class="btn ghost" id="sRefresh" type="button" data-i18n="refresh">Refresh</button>
     </div>
   </section>
+<footer class="cb"><p data-i18n="cbNote"></p></footer>
 </main>
 
 </div>
@@ -1842,14 +1820,14 @@ en: {
   shareSite:"Professor Calc: free AP Calculus AB & BC lessons, practice and visuals in English and Mongolian.",
   followT:"I post calc on Instagram too", followD:"It’s @theprofessorcalc. If someone in your class is stuck, send them this site.",
   followIg:"Follow on Instagram", shareSiteB:"Share the site",
-  loading:"Loading…", step1:"Step 1 of 4", step2:"Step 2 of 4", step3:"Step 3 of 4", step4:"Step 4 of 4",
+  loading:"Loading…", skipL:"Skip", doneL:"Done", qqSave:"Save", qqThanks:"Thanks, that’s all I wanted to know.",
   hTitle:"How did you find this site?", hSub:"Pick the one that fits best.", hIg:"Instagram", hFriend:"A friend or classmate", hTeacher:"A teacher", hGoogle:"Google search", hFb:"Facebook", colHeard:"Heard from",
   wTitle:"Hi, I’m Anar.", wSub:"I’m a high school student. I struggled with AP Calc AB, studied for one week and still got a 4, so I made this site.",
   wWhatT:"What it is", wWhatD:"It has lessons for AB and BC, 390+ practice questions, free-response problems and a graphing calculator. It’s free, and you don’t need an account to look around.",
   wHowT:"How it was made", wHowD:"Built by hand, lesson by lesson, from a student’s own AP Calc notes. Lessons draw on the free OpenStax calculus books, and every practice question was written for this site.",
   wWhoT:"Who made it", wWhoD:"Anar Anand, a high school student who wanted calculus to be easier to see.",
   wDiag:"Take the 15-question placement test", wStart:"Look around first",
-  s1Title:"About you", s1Sub:"So I can see who’s using the site.",
+  s1Title:"You’re in", s1Sub:"Three quick questions about you, so I know who the site is for. You can skip them.",
   from:"Where are you from?", fromPh:"City or country", colFrom:"From",
   school:"Your school", schoolPh:"School name or number, e.g. 23", schoolPhAny:"Type your school’s name", useTyped:"Use “{v}”", schoolNo:"School No. {n}",
   grade:"Your grade", g9:"9th", g10:"10th", g11:"11th", g12:"12th", other:"Other",
@@ -1860,7 +1838,7 @@ en: {
   inTitle:"Welcome back", inSub:"Sign in and your progress will be here.",
   google:"Continue with Google", orEmail:"or use email", name:"Your name", email:"Email", password:"Password",
   signUp:"Sign up", newHere:"New here?", createAccount:"Create an account",
-  fine:"Professor Calc saves your name, where you’re from, school, grade, goal, quiz progress and when you visit, so the site’s creator can see who uses it. Nothing else is shared.",
+  fine:"Professor Calc saves your name, quiz progress and when you visit, plus your grade, school, goal, where you’re from and how you found the site if you share them, so the site’s creator can see who uses it. Nothing else is shared.",
   errName:"Please enter your name.", errInUse:"That email already has an account. Try signing in instead.",
   errEmail:"That email doesn’t look right.", errWeak:"Pick a password with at least 6 characters.",
   errCred:"Wrong email or password.", errPopup:"The Google window was closed before finishing.",
@@ -1954,6 +1932,9 @@ en: {
   frqCalc:"Calculator", frqNoCalc:"No calculator", frqShared:"Also on the {x} exam", frqYour:"Your score", frqTotal:"Your total: {s} of {m} points ({n} questions scored)", frqNone:"Score yourself on each question to see your total.",
   frqCredit:"Questions and scoring guidelines © College Board. They open on College Board’s website, where they’re free to download.",
   prTitle:"Your progress", prSub:"Every practice question you’ve answered, by topic.",
+  prByTopic:"Topic by topic", frpNext:"Next problem", frqOpenT:"Questions", frqSgT:"Answers", rpAny:"What is wrong, and on which page?",
+  xpTan:"Tangent line", xpLim:"Limits", xpRie:"Riemann sums", xpTay:"Taylor series", xpSlo:"Slope field",
+  cbNote:"AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.",
   prOf:"{c} of {t} correct", prNone:"not started", prTipStart:"Nothing here yet. Do a few practice questions first.",
   prTipFocus:"{topic} is your lowest so far, so do that next.", prTipNew:"Try some {topic} questions. You haven’t practiced that topic yet.",
   prTipGreat:"80% or better on every topic you’ve tried.",
@@ -1988,14 +1969,14 @@ mn: {
   shareSite:"Professor Calc: AP Calculus AB & BC-ийн хичээл, дасгал, график англи, монгол хэлээр үнэгүй.",
   followT:"Instagram дээр бас calc оруулдаг", followD:"@theprofessorcalc. Ангийн чинь хэн нэгэн гацсан бол энэ сайтыг илгээгээрэй.",
   followIg:"Instagram дээр дагах", shareSiteB:"Сайтыг хуваалцах",
-  loading:"Ачаалж байна…", step1:"Алхам 1/4", step2:"Алхам 2/4", step3:"Алхам 3/4", step4:"Алхам 4/4",
+  loading:"Ачаалж байна…", skipL:"Алгасах", doneL:"Болсон", qqSave:"Хадгалах", qqThanks:"Баярлалаа, мэдэх гэсэн зүйл минь энэ байлаа.",
   hTitle:"Энэ сайтыг хаанаас олсон бэ?", hSub:"Хамгийн тохирохыг нь сонгоорой.", hIg:"Instagram", hFriend:"Найз эсвэл ангийнхан", hTeacher:"Багш", hGoogle:"Google хайлт", hFb:"Facebook", colHeard:"Хаанаас сонссон",
   wTitle:"Сайн уу, би Anar.", wSub:"Би ахлах ангийн сурагч. AP Calc AB-д хүндрэлтэй байсан ч долоо хоног давтаад 4 авсан. Тэгээд энэ сайтыг хийсэн.",
   wWhatT:"Энэ юу вэ", wWhatD:"Энд AB, BC-ийн хичээл, 390 гаруй дасгал, задгай хариулттай бодлого, график тооны машин бий. Үнэгүй, бүртгэлгүйгээр үзэж болно.",
   wHowT:"Хэрхэн бүтсэн бэ", wHowD:"Сурагчийн өөрийн AP Calc тэмдэглэлээс хичээл бүрийг гараар бүтээсэн. Хичээлүүд нь үнэгүй OpenStax калкулусын номд тулгуурласан бөгөөд дасгал бүрийг энэ сайтад зориулж бичсэн.",
   wWhoT:"Хэн бүтээсэн бэ", wWhoD:"Калкулусыг илүү ойлгомжтой харуулахыг хүссэн ахлах ангийн сурагч Anar Anand.",
   wDiag:"15 асуулттай түвшин тогтоох тест өгөх", wStart:"Эхлээд үзэж сонирхох",
-  s1Title:"Таны тухай", s1Sub:"Сайтыг хэн ашиглаж байгааг мэдэхийн тулд асууж байна.",
+  s1Title:"Бүртгэл үүслээ", s1Sub:"Сайтыг хэн ашигладгийг мэдэхийн тулд таны тухай гурван богино асуулт. Алгасаж болно.",
   from:"Та хаанаас вэ?", fromPh:"Хот эсвэл улс", colFrom:"Хаанаас",
   school:"Таны сургууль", schoolPh:"Сургуулийн нэр эсвэл дугаар, ж. нь 23", schoolPhAny:"Сургуулийнхаа нэрийг бичнэ үү", useTyped:"“{v}”-г ашиглах", schoolNo:"{n}-р сургууль",
   grade:"Таны анги", g9:"9-р анги", g10:"10-р анги", g11:"11-р анги", g12:"12-р анги", other:"Бусад",
@@ -2006,7 +1987,7 @@ mn: {
   inTitle:"Тавтай морил", inSub:"Нэвтэрвэл ахиц чинь эндээ байна.",
   google:"Google-ээр үргэлжлүүлэх", orEmail:"эсвэл имэйлээр", name:"Таны нэр", email:"Имэйл", password:"Нууц үг",
   signUp:"Бүртгүүлэх", newHere:"Шинэ хэрэглэгч үү?", createAccount:"Бүртгэл үүсгэх",
-  fine:"Professor Calc таны нэр, хаанаас гэдэг, сургууль, анги, зорилго, дасгалын ахиц болон зочилсон цагийг хадгалдаг бөгөөд сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
+  fine:"Professor Calc таны нэр, дасгалын ахиц, зочилсон цагийг хадгална. Мөн та хариулсан бол анги, сургууль, зорилго, хаанаас гэдэг, сайтыг хаанаас олсныг хадгална. Сайтыг бүтээгч хэн ашиглаж байгааг харах боломжтой. Өөр юу ч хуваалцахгүй.",
   errName:"Нэрээ оруулна уу.", errInUse:"Энэ имэйл бүртгэлтэй байна. Нэвтэрч үзнэ үү.",
   errEmail:"Имэйл буруу бичигдсэн байна.", errWeak:"Дор хаяж 6 тэмдэгттэй нууц үг сонгоно уу.",
   errCred:"Имэйл эсвэл нууц үг буруу байна.", errPopup:"Google-ийн цонх дуусахаас өмнө хаагдлаа.",
@@ -2100,6 +2081,9 @@ mn: {
   frqCalc:"Тооны машинтай", frqNoCalc:"Тооны машингүй", frqShared:"{x} шалгалтад мөн гарсан", frqYour:"Таны оноо", frqTotal:"Нийт: {m} онооноос {s} ({n} асуулт үнэлсэн)", frqNone:"Нийт оноогоо харахын тулд асуулт бүрт өөрийгөө үнэлээрэй.",
   frqCredit:"Асуулт ба үнэлгээний удирдамж © College Board. Тэдгээр нь College Board-ын вэбсайт дээр нээгдэх бөгөөд үнэгүй татаж авах боломжтой.",
   prTitle:"Таны ахиц", prSub:"Хариулсан бүх дасгал чинь сэдвээр.",
+  prByTopic:"Сэдэв тус бүрээр", frpNext:"Дараагийн бодлого", frqOpenT:"Бодлогууд", frqSgT:"Хариулт", rpAny:"Аль хуудсан дээр юу буруу байна вэ?",
+  xpTan:"Шүргэгч", xpLim:"Хязгаар", xpRie:"Риманы нийлбэр", xpTay:"Тейлорын цуваа", xpSlo:"Налалтын талбар",
+  cbNote:"AP® нь College Board-ын бүртгэлтэй барааны тэмдэг бөгөөд College Board нь энэ сайттай холбоогүй, энэ сайтыг дэмждэггүй.",
   prOf:"{t}-ээс {c} зөв", prNone:"эхлээгүй", prTipStart:"Одоохондоо хоосон байна. Эхлээд хэдэн дасгал бодоорой.",
   prTipFocus:"Одоогоор {topic} хамгийн бага байна. Дараа нь үүнийг давт.", prTipNew:"{topic} сэдвийн асуулт бодоод үзээрэй. Энэ сэдвийг хараахан давтаагүй байна.",
   prTipGreat:"Бодсон сэдэв бүр дээрээ 80 хувиас дээш байна.",
@@ -2910,7 +2894,7 @@ let wrong = loadJSON("tangent-wrong", []);
 const saveSeen = () => saveJSON("tangent-seen", seen);
 const saveWrong = () => { saveJSON("tangent-wrong", wrong); if (TG.persistWrong) TG.persistWrong(wrong); };
 TG.getWrong = () => wrong;
-TG.setWrong = w => { wrong = Array.isArray(w) ? w.filter(id => Q.some(q => q.id === id)) : []; saveJSON("tangent-wrong", wrong); if (qState === "setup") renderQ(); };
+TG.setWrong = w => { wrong = Array.isArray(w) ? w.filter(id => Q.some(q => q.id === id)) : []; saveJSON("tangent-wrong", wrong); if (qState === "setup") renderQ(); if (window.renderNext && currentView === "progress") renderNext(); };
 const BEST = "tangent-best";
 const getBest = () => { try { return +(localStorage.getItem(BEST) || 0); } catch (err) { return 0; } };
 const setBest = val => { try { localStorage.setItem(BEST, val); } catch (err) {} };
@@ -3431,6 +3415,7 @@ function renderProgress(){
   else if (untried) tip.textContent = t("prTipNew", { topic: L(untried.short) });
   else tip.textContent = t("prTipGreat");
   if (typeof refreshViews === "function") refreshViews();
+  if (window.renderNext && currentView === "progress") renderNext(); // rooms.js
   const target = weakest && weakest.pct < 0.8 ? weakest.s : untried;
   const act = document.getElementById("prAction"); act.innerHTML = "";
   if (target) {
@@ -3519,15 +3504,30 @@ const rpPick = v => { rpKind = v; document.querySelectorAll("#rpKinds button").f
 document.getElementById("rpKinds").onclick = ev => { const b = ev.target.closest("button"); if (b) rpPick(b.dataset.v); };
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-rp]"); if (!b) return;
-  exEl("exMenu").hidden = true; clearTimeout(rpClose);
-  const c = TG.rpSource[b.dataset.rp](b.dataset.rpKey);
+  exEl("exMenu").hidden = true;
+  openReport(TG.rpSource[b.dataset.rp](b.dataset.rpKey));
+});
+function openReport(c){
+  clearTimeout(rpClose);
   if (!rpNow || rpNow.id !== c.id || rpNow.where !== c.where) { rpText.value = ""; rpPick("Math or answer"); } // the same question again keeps what was typed
   rpNow = Object.assign(c, { lang }); rpSend.disabled = false;
   document.getElementById("rpQ").innerHTML = c.q;
   rpOut.textContent = TG.signedIn ? "" : t("rpNeed");
   rpD.showModal(); document.getElementById("rpQ").scrollTop = 0;
-});
-document.getElementById("rpCancel").onclick = () => rpD.close();
+}
+/* A topic page (limits.html, chain-rule.html…) has no login, so its report button leaves a note in sessionStorage
+   ({ page, topic, id, where, q, a }, plain text) and comes here with #report. Afterwards the student goes back to that page. */
+let rpBack = false;
+function reportFromPage(){
+  let r = null; try { r = JSON.parse(sessionStorage.getItem("pc-report")); sessionStorage.removeItem("pc-report"); } catch (e) {}
+  const text = s => { const d = document.createElement("i"); d.textContent = String(s || "").slice(0, 600); return d.innerHTML; };
+  if (r) r = { topic: String(r.topic), id: String(r.id).slice(0, 60), where: String(r.where).slice(0, 80), q: text(r.q), a: r.a ? text(r.a) : "" };
+  setTimeout(() => { rpBack = !!r; openReport(r || { id: "site", where: "opened from a link", q: text(t("rpAny")) }); }, 350);
+  return r && TOPICS.includes(r.topic) ? r.topic : "home";
+}
+const rpLeave = () => { if (rpBack) { rpBack = false; history.back(); } };
+document.getElementById("rpCancel").onclick = () => { rpD.close(); rpLeave(); };
+rpD.addEventListener("cancel", () => setTimeout(rpLeave, 0));
 async function sendReport(){
   const c = rpNow, note = rpText.value.trim();
   if (rpKind === "Other" && !note) { rpOut.textContent = t("fbEmpty"); return; }
@@ -3540,7 +3540,7 @@ async function sendReport(){
     // the database waits quietly when the connection drops, so give up after 15 seconds and say so
     await Promise.race([TG.sendFeedback("Mistake", msg), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000))]);
     if (rpNow !== c) return; // another question's report was opened meanwhile
-    rpText.value = ""; rpNow = null; rpOut.textContent = t("rpThanks"); rpClose = setTimeout(() => rpD.close(), 1600);
+    rpText.value = ""; rpNow = null; rpOut.textContent = t("rpThanks"); rpClose = setTimeout(() => { rpD.close(); rpLeave(); }, 1600);
   } catch (err) { console.warn("Report not sent", err); if (rpNow === c) { rpOut.textContent = t("rpErr"); rpSend.disabled = false; } }
 }
 rpSend.onclick = sendReport;
@@ -4113,7 +4113,32 @@ const LESSONS = {
     idea:N("Area between curves is ∫(top − bottom) dx. Volumes come from adding up slices: discs and washers for solids of revolution, and known cross-sections for other solids.","Муруйнуудын хоорондох талбай нь ∫(дээд − доод) dx. Эзлэхүүнийг зүсмэлүүдийг нэмж олно: эргэлтийн биетэд диск, цагираг, бусад биетэд мэдэгдэх огтлол."),
     steps:[N("Sketch the region and find the intersection points.","Мужийг зурж, огтлолцлын цэгүүдийг ол."),N("Choose dx (vertical slices) or dy (horizontal slices).","dx (босоо зүсмэл) эсвэл dy (хэвтээ зүсмэл)-ийг сонго."),N("Write the area of one slice, then integrate across the region.","Нэг зүсмэлийн талбайг бичээд мужаар интегралчил.")],
     ex:{ q:N(`The volume when the region under ${y} = ${P2(x)} on [0, 1] is spun around the ${x}-axis`,`[0, 1] дээрх ${y} = ${P2(x)}-ийн доорх мужийг ${x} тэнхлэгийг тойруулан эргүүлэхэд үүсэх эзлэхүүн`), a:`π${I("0","1")} ${x}<sup>4</sup> ${dx()} = ${fr("π","5")}` },
-    warn:N("For washers, use π(R² − r²), not π(R − r)².","Цагирагт π(R − r)² биш, π(R² − r²)-г хэрэглэ.") }
+    warn:N("For washers, use π(R² − r²), not π(R − r)².","Цагирагт π(R − r)² биш, π(R² − r²)-г хэрэглэ.") },
+  { u:8, r:"1·5.2", g:"3x^2", t:N("Average value","Функцийн дундаж утга"),
+    idea:N("The average value of f on [a, b] is the area under the graph divided by the width: 1/(b − a) · ∫ₐᵇ f(x) dx. It is the height of the flat rectangle that has the same area as the curve.","[a, b] дээрх f-ийн дундаж утга нь график доорх талбайг өргөнд хуваасантай тэнцүү: 1/(b − a) · ∫ₐᵇ f(x) dx. Энэ нь муруйтай ижил талбайтай тэгш өнцөгтийн өндөр юм."),
+    steps:[N("Integrate f from a to b.","f-ийг a-аас b хүртэл интегралчил."),N("Divide by the width, b − a.","Өргөн b − a-д хуваа."),N("If the question asks where f equals its average, set f(c) equal to your answer and solve for c in [a, b].","f дундаж утгатайгаа хаана тэнцүүг асуувал f(c)-г гарсан хариутайгаа тэнцүүлж, [a, b] доторх c-г ол.")],
+    ex:{ q:N(`The average value of ${f}(${x}) = 3${P2(x)} on [0, 2]`,`[0, 2] дээрх ${f}(${x}) = 3${P2(x)}-ийн дундаж утга`), a:`${fr("1","2 − 0")} ${I("0","2")} 3${P2(x)} ${dx()} = ${fr("1","2")} · 8 = 4` },
+    warn:N("Average value is not average rate of change. Average value uses the integral of f. Average rate of change is (f(b) − f(a))/(b − a).","Дундаж утга нь өөрчлөлтийн дундаж хурд биш. Дундаж утгад f-ийн интеграл хэрэглэнэ. Өөрчлөлтийн дундаж хурд нь (f(b) − f(a))/(b − a).") },
+  { u:8, r:"1·6.2", g:"2-x", t:N("Volumes with cross sections","Огтлолоор эзлэхүүн олох"),
+    idea:N("Some solids are not spun. They stand on a flat base, and every slice is the same kind of shape, like a square or a half circle. Write the area A(x) of one slice, then add the slices up: V = ∫ₐᵇ A(x) dx.","Зарим биет эргүүлж үүсдэггүй. Хавтгай суурь дээр босох бөгөөд зүсмэл бүр нь квадрат, хагас дугуй гэх мэт нэг төрлийн дүрс байна. Нэг зүсмэлийн талбай A(x)-ийг бичээд бүгдийг нэм: V = ∫ₐᵇ A(x) dx."),
+    steps:[N("Find s, the length of the slice across the base. It is usually the top curve minus the bottom curve.","Суурийг хөндлөн огтолсон зүсмэлийн урт s-ийг ол. Ихэвчлэн дээд муруйгаас доод муруйг хасна."),N("Turn s into an area. A square is s², a half circle with diameter s is (π/8)s², and an equilateral triangle is (√3/4)s².","s-ийг талбай болго. Квадрат s², s диаметртэй хагас дугуй (π/8)s², зөв гурвалжин (√3/4)s²."),N("Integrate along the axis the slices are perpendicular to: dx for the x-axis, dy for the y-axis.","Зүсмэлүүд аль тэнхлэгт перпендикуляр байна, түүгээр интегралчил: x тэнхлэг бол dx, y тэнхлэг бол dy.")],
+    ex:{ q:N(`The base is the region under ${y} = 2 − ${x} from ${x} = 0 to 2. Slices perpendicular to the ${x}-axis are squares. Find the volume.`,`Суурь нь ${y} = 2 − ${x}-ийн доорх ${x} = 0-ээс 2 хүртэлх муж. ${x} тэнхлэгт перпендикуляр зүсмэлүүд квадрат. Эзлэхүүнийг ол.`), a:`${I("0","2")} (2 − ${x})<sup>2</sup> ${dx()} = ${fr("8","3")}` },
+    warn:N("For a half circle, s is the diameter, not the radius. The radius is s/2, so the area is ½π(s/2)² = (π/8)s².","Хагас дугуйд s нь радиус биш, диаметр. Радиус нь s/2 тул талбай нь ½π(s/2)² = (π/8)s².") },
+  { u:7, bc:true, r:"2·4.2", t:N("Euler’s method","Эйлерийн арга"),
+    idea:N("Euler’s method estimates a solution of a differential equation by walking in small straight steps. At each point the equation tells you the slope, and you follow that slope for one step: new y = old y + slope · Δx.","Эйлерийн арга нь дифференциал тэгшитгэлийн шийдийг жижиг шулуун алхмаар ойролцоолно. Цэг бүрд тэгшитгэл налалтыг хэлж өгөх ба та нэг алхам тэр налалтаар явна: шинэ y = хуучин y + налалт · Δx."),
+    steps:[N("Start at the given point (x, y).","Өгсөн (x, y) цэгээс эхэл."),N("Put x and y into dy/dx to get the slope. Then the new y is y + slope · Δx, and the new x is x + Δx.","x, y-ийг dy/dx-д орлуулж налалтыг ол. Шинэ y нь y + налалт · Δx, шинэ x нь x + Δx."),N("Repeat from the new point until you reach the x you want. A small table keeps it tidy.","Хүссэн x-дээ хүртэл шинэ цэгээс давт. Жижиг хүснэгт хөтөлбөл цэгцтэй болно.")],
+    ex:{ q:N(`${dydx} = 2${x} − ${y} and ${y}(0) = 1. Use two steps of size 0.5 to estimate ${y}(1).`,`${dydx} = 2${x} − ${y}, ${y}(0) = 1. 0.5 хэмжээтэй хоёр алхмаар ${y}(1)-ийг ойролцоол.`), a:N(`${y}(0.5) ≈ 1 + 0.5(0 − 1) = 0.5, then ${y}(1) ≈ 0.5 + 0.5(1 − 0.5) = 0.75`,`${y}(0.5) ≈ 1 + 0.5(0 − 1) = 0.5, дараа нь ${y}(1) ≈ 0.5 + 0.5(1 − 0.5) = 0.75`) },
+    warn:N("Find a new slope at every step, using the new x and the new y. If the solution is concave up, Euler’s estimate is too low. If it is concave down, it is too high.","Алхам бүрд шинэ x, шинэ y-ээр налалтыг дахин ол. Шийд дээшээ гүдгэр бол Эйлерийн утга бага, доошоо гүдгэр бол их гарна.") },
+  { u:7, bc:true, r:"2·4.4", g:"300/(1+29e^(-x))", t:N("Logistic models","Логистик загвар"),
+    idea:N("A population can’t grow forever. In the logistic model dP/dt = kP(1 − P/L), growth starts slowly, speeds up, then levels off at the carrying capacity L. It grows fastest when P = L/2.","Популяц хязгааргүй өсөж чадахгүй. dP/dt = kP(1 − P/L) логистик загварт өсөлт удаан эхэлж, хурдсаад, даацын хязгаар L дээр тогтворжино. P = L/2 үед хамгийн хурдан өснө."),
+    steps:[N("Rewrite the equation as kP(1 − P/L) and read off L.","Тэгшитгэлийг kP(1 − P/L) хэлбэрт оруулж L-ийг унш."),N("If P starts above 0, then P goes to L as t → ∞, even if it starts above L.","P анх 0-ээс их бол t → ∞ үед P нь L рүү тэмүүлнэ. L-ээс дээгүүр эхэлсэн ч мөн адил."),N("For the fastest growth, use P = L/2. That is also the inflection point of the graph.","Хамгийн хурдан өсөх үеийг олохдоо P = L/2-ийг ав. Энэ нь графикийн гулзайлтын цэг мөн.")],
+    ex:{ q:N(`${fr(`d${v("P")}`,dx("t"))} = 0.2${v("P")}(1 − ${fr(v("P"),"300")}) and ${v("P")}(0) = 10. Find the limit of ${v("P")} as ${tt} → ∞, and the ${v("P")} with the fastest growth.`,`${fr(`d${v("P")}`,dx("t"))} = 0.2${v("P")}(1 − ${fr(v("P"),"300")}), ${v("P")}(0) = 10. ${tt} → ∞ үеийн ${v("P")}-ийн хязгаар ба хамгийн хурдан өсөх ${v("P")}-г ол.`), a:N(`The limit is 300, and growth is fastest at ${v("P")} = 150.`,`Хязгаар нь 300, хамгийн хурдан өсөлт нь ${v("P")} = 150 үед.`) },
+    warn:N("L is the number under P only when the bracket starts with 1. For dP/dt = P(6 − 2P), the growth stops when 6 − 2P = 0, so L = 3.","Хаалт 1-ээр эхэлсэн үед л P-ийн доорх тоо L болно. dP/dt = P(6 − 2P) бол 6 − 2P = 0 үед өсөлт зогсох тул L = 3.") },
+  { u:8, bc:true, r:"1·6.4", g:"(2/3)x^(3/2)", t:N("Arc length","Муруйн урт"),
+    idea:N("To measure a curve, cut it into tiny straight pieces. Each piece is the long side of a small right triangle with sides dx and dy, so its length is √(1 + (f′(x))²) dx. Adding them up gives L = ∫ₐᵇ √(1 + (f′(x))²) dx.","Муруйг хэмжихийн тулд жижиг шулуун хэсгүүдэд хуваа. Хэсэг бүр нь dx, dy талтай жижиг тэгш өнцөгт гурвалжны гипотенуз тул урт нь √(1 + (f′(x))²) dx. Бүгдийг нэмбэл L = ∫ₐᵇ √(1 + (f′(x))²) dx."),
+    steps:[N("Find f′(x) and square it.","f′(x)-ийг олоод квадрат зэрэг дэвшүүл."),N("Add 1, take the square root, and integrate from a to b.","1-ийг нэмж, квадрат язгуур гаргаад a-аас b хүртэл интегралчил."),N("For a parametric curve, use ∫ √((dx/dt)² + (dy/dt)²) dt. Many of these need the calculator.","Параметрт муруйд ∫ √((dx/dt)² + (dy/dt)²) dt-г хэрэглэ. Олонхыг нь тооны машинаар бодно.")],
+    ex:{ q:N(`The length of ${y} = ${fr("2","3")}${x}<sup>3/2</sup> from ${x} = 0 to 3`,`${y} = ${fr("2","3")}${x}<sup>3/2</sup> муруйн ${x} = 0-ээс 3 хүртэлх урт`), a:`${y}′ = ${rt(x)} &nbsp;⇒&nbsp; ${I("0","3")} ${rt(`1 + ${x}`)} ${dx()} = ${fr("2","3")}(8 − 1) = ${fr("14","3")}` },
+    warn:N("Square the derivative, not the function. And √(1 + (f′)²) is not 1 + f′, so you can’t split the root.","Функцийг биш, уламжлалыг квадрат зэрэг дэвшүүлнэ. Мөн √(1 + (f′)²) нь 1 + f′ биш тул язгуурыг салгаж болохгүй.") }
  ],
  integrals: [
   { u:6, r:"1·5.1–5.2", t:N("Riemann sums and the definite integral","Риманы нийлбэр ба тодорхой интеграл"),
@@ -4145,7 +4170,12 @@ const LESSONS = {
     idea:N("An integral with an infinite limit, or with a vertical asymptote inside it, is improper. Evaluate it as a limit: if the limit is finite, the integral converges.","Хязгааргүй хязгаартай, эсвэл дотроо босоо асимптоттой интеграл өргөтгөсөн байна. Хязгаараар бод: хязгаар төгсгөлөг бол интеграл нийлнэ."),
     steps:[N("Replace the problem spot with a variable, like b.","Асуудалтай цэгийг b гэх мэт хувьсагчаар соль."),N("Integrate normally.","Ердийнхөөрөө интегралчил."),N("Take the limit as b approaches the problem spot.","b нь асуудалтай цэг рүү тэмүүлэх хязгаарыг ав.")],
     ex:{ q:`${I("1","∞")} ${fr("1",`${x}<sup>3</sup>`)} ${dx()}`, a:`${lim("b→∞")} (${fr("1","2")} − ${fr("1",`2${P2(v("b"))}`)}) = ${fr("1","2")}` },
-    warn:N("∫₁^∞ 1/xᵖ dx converges only when p > 1.","∫₁^∞ 1/xᵖ dx нь зөвхөн p > 1 үед нийлнэ.") }
+    warn:N("∫₁^∞ 1/xᵖ dx converges only when p > 1.","∫₁^∞ 1/xᵖ dx нь зөвхөн p > 1 үед нийлнэ.") },
+  { u:6, r:"2·3.4", g:"(x+3)/(x+1)", t:N("Long division and completing the square","Хуваах ба бүтэн квадрат ялгах"),
+    idea:N("Some fractions need algebra before you can integrate them. If the top’s degree is the same or bigger, divide first. If the bottom is a quadratic that doesn’t factor, complete the square to get an arctan.","Зарим бутархайг интегралчлахын өмнө хувиргах хэрэгтэй. Хүртвэрийн зэрэг хуваарийнхтай тэнцүү эсвэл их бол эхлээд хуваа. Хуваарь нь үржигдэхүүнд задрахгүй квадрат бол бүтэн квадрат ялгаж arctan гарга."),
+    steps:[N("Compare the degrees. If the top is not smaller, use long division to write quotient + remainder/bottom.","Зэргийг харьцуул. Хүртвэр бага биш бол хувааж, ногдвор + үлдэгдэл/хуваарь хэлбэрээр бич."),N("If the bottom doesn’t factor, write it as (x + p)² + a².","Хуваарь задрахгүй бол (x + p)² + a² хэлбэрээр бич."),N("Use ∫ du/(u² + a²) = (1/a) arctan(u/a) + C with u = x + p. If the root of a² − u² is on the bottom, it is arcsin(u/a) instead.","u = x + p гээд ∫ du/(u² + a²) = (1/a) arctan(u/a) + C-г хэрэглэ. Хуваарьт a² − u²-ийн язгуур байвал arcsin(u/a) болно.")],
+    ex:{ q:`${I()} ${fr(`${x} + 3`,`${x} + 1`)} ${dx()}`, a:`${I()} (1 + ${fr("2",`${x} + 1`)}) ${dx()} = ${x} + 2 ln|${x} + 1| + ${C}` },
+    warn:N("Look for the easy way first. ∫ (2x + 4)/(x² + 4x + 13) dx is just ln, because the top is the derivative of the bottom. ∫ 1/(x² + 4x + 13) dx needs the square: (x + 2)² + 9.","Эхлээд хялбар аргыг хай. ∫ (2x + 4)/(x² + 4x + 13) dx нь хүртвэр нь хуваарийн уламжлал тул шууд ln. Харин ∫ 1/(x² + 4x + 13) dx-д бүтэн квадрат хэрэгтэй: (x + 2)² + 9.") }
  ],
  series: [
   { u:10, r:"2·5.1–5.2", t:N("Series and convergence","Цуваа ба нийлэлт"),
@@ -4814,10 +4844,10 @@ function renderFrp(){
   });
   const p = FRP[frpIdx], body = document.getElementById("frpBody");
   const sc = frpScores[p.id] || {};
-  body.innerHTML = `<p class="eyebrow">${t("frpLabel", { n: frpIdx + 1, lvl: p.lvl })} · ${p.calc ? t("frqCalc") : t("frqNoCalc")} · ${t("frp9")}</p>
+  body.innerHTML = `<div class="frp-head"><p class="eyebrow">${t("frpLabel", { n: frpIdx + 1, lvl: p.lvl })} · ${p.calc ? t("frqCalc") : t("frqNoCalc")} · ${t("frp9")}</p>
     <h3 class="ptitle frp-title"></h3>
     <div class="frp-setup"><p></p>${p.extra ? p.extra() : ""}</div>
-    <div class="frp-timer"><button class="btn-sm" type="button" id="frpTime">${t("frpTimer")}</button>${p.calc ? `<button class="btn-sm" type="button" id="frpCalc">${t("calcOpen")}</button>` : ""}<button class="btn-sm" type="button" id="frpScratch">${t("scOpen")}</button><b id="frpClock"></b></div>
+    <div class="frp-timer"><button class="btn-sm" type="button" id="frpTime">${t("frpTimer")}</button>${p.calc ? `<button class="btn-sm" type="button" id="frpCalc">${t("calcOpen")}</button>` : ""}<button class="btn-sm" type="button" id="frpScratch">${t("scOpen")}</button><b id="frpClock"></b></div></div>
     <div class="frp-parts">${p.parts.map((pt, i) => {
       const key = p.id + i, open = frpOpen[key] || {};
       const checks = sc[i] || [];
@@ -4830,7 +4860,8 @@ function renderFrp(){
           ${pt.rub.map((r, j) => `<label class="frp-rub"><input type="checkbox" data-j="${j}" ${checks[j] ? "checked" : ""}><span><b>${t("frpPts", { n: r[0] })}</b> ${fx(L(r[1]))}</span></label>`).join("")}${mnBtn(pt.rub.map(r => r[1]), fx)}</div>` : ""}
       </div>`;
     }).join("")}</div>
-    <div class="frp-total"><span>${t("frpYour")}</span><b>${frpTotal(p)} / 9</b><button class="btn-sm" type="button" id="frpReset">${t("frpReset")}</button></div>${rpBtn("frp")}`;
+    <div class="frp-total"><span>${t("frpYour")}</span><b>${frpTotal(p)} / 9</b><button class="btn-sm" type="button" id="frpReset">${t("frpReset")}</button>${frpIdx + 1 < FRP.length ? `<button class="btn-sm pri" type="button" id="frpNext">${t("frpNext")}</button>` : ""}</div>${rpBtn("frp")}`;
+  const nx = document.getElementById("frpNext"); if (nx) nx.onclick = () => nav.children[frpIdx + 1].click();
   body.querySelector(".frp-title").textContent = L(p.t);
   body.querySelector(".frp-setup p").innerHTML = L(p.setup) + mnBtn([p.t, p.setup]);
   body.querySelectorAll(".frp-part").forEach(el => {
@@ -4903,8 +4934,8 @@ const privacyHTML = () => `<p class="lede-s">${t("privIntro")}</p>${policyList(P
 const policyTop = (title, lead, scene) => `<header class="dt-top" data-scene="${scene}"><div><h1>${title}</h1><p>${lead}</p></div><i class="q-pc"></i></header>`;
 // draws the 3D picture; home.js calls it once more when the first page opened is one of these, because the 3D code loads later
 function policyPic(){
-  const top = document.querySelector(".view:not([hidden]) .dt-top"); if (!top || !window.P3 || top.querySelector("canvas")) return;
-  const [tp, i, from, to] = top.dataset.scene.split(" "), P = P3.pic(top, top.querySelector(".q-pc"), ["#2546E6", "", [tp, +i]], { p: +to });
+  const top = document.querySelector(".view:not([hidden]) :is(.dt-top,.rm-top)"); if (!top || !window.P3 || top.querySelector("canvas")) return;
+  const [tp, i, from, to] = top.dataset.scene.split(" "), P = P3.pic(top, top.querySelector(".q-pc"), [top.dataset.bg || "#2546E6", "", [tp, +i]], { p: +to });
   P3.lean(top, () => P);
   let last = 0, t0 = 0;
   P.wake = () => { if (!last) last = requestAnimationFrame(step); };
@@ -4955,7 +4986,7 @@ function renderDelete(){
   if (seen) box.querySelector(".dt-top").dataset.seen = 1; // the picture plays once
   policyPic();
   const $ = i => document.getElementById(i);
-  box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); $("toSignIn").click(); } });
+  box.querySelectorAll("[data-login]").forEach(b => b.onclick = () => { if (TG.openGate) { TG.openGate("first"); TG.showLogin(); } });
   $("delHere").onclick = async () => { if (!confirm(say("Clear everything the site saved in this browser? Notebook pages can’t be brought back.", "Сайтын энэ хөтчид хадгалсан бүхнийг арилгах уу? Дэвтрийн хуудсыг сэргээх боломжгүй."))) return; await TG.clearBrowser(); location.hash = "home"; location.reload(); };
   try { if (!on && sessionStorage.getItem("pc-deleted")) $("delNowMsg").textContent = t("privDone"); } catch (e) {}
   if (!on) return;
@@ -5377,7 +5408,13 @@ function renderTopic(id){
   });
 }
 document.getElementById("tvPracticeBtn").onclick = () => TG.practiceTopic(currentView);
+function explorerJump(){
+  const nav = document.getElementById("xpJump"), W = { tangentPanel: "xpTan", limit: "xpLim", riemann: "xpRie", taylor: "xpTay", slopefield: "xpSlo" };
+  nav.innerHTML = EXPLORE_ORDER.map(id => `<button type="button" data-x="${id}">${t(W[id])}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b => b.onclick = () => document.getElementById(b.dataset.x).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }));
+}
 function placeExplorers(view){
+  if (view === "explore") explorerJump();
   const slot = document.getElementById("exploreSlot");
   EXPLORE_ORDER.forEach(id => slot.appendChild(document.getElementById(id)));
   if (TOPICS.includes(view)) document.getElementById("tvExplorer").appendChild(document.getElementById(EXPLORER_FOR[view]));
@@ -5397,6 +5434,7 @@ function route(){
   const toDaily = /^daily(-ab|-bc)?$/.test(v);
   if (toDaily && v !== "daily") dailyLvl = v.slice(6).toUpperCase(); // a shared link opens that exam's question
   if (toDaily) v = "home";
+  if (v === "report") { v = reportFromPage(); part = undefined; history.replaceState(null, "", "#" + v); }
   if (v === "placement") { // link straight to the placement test
     v = "practice"; history.replaceState(null, "", "#practice");
     if (qState !== "round") { qMode = "diag"; qState = "setup"; }
@@ -5422,6 +5460,7 @@ function route(){
   if (v === "formulas") renderSheet(); // drawn on arrival: the wall needs its real width, and moving.js loads after the first render
   if (v === "practice") renderQ(); else if (typeof exitExam === "function") exitExam();
   if (v === "progress") renderProgress();
+  if (["frp", "frq", "explore"].includes(v)) policyPic();
   markNav();
   document.title = v === "home" ? HOME_TITLE : (part && window.lessonTitle && lessonTitle(v) || viewTitle(v)) + " · Professor Calc";
   if (window.closeSheets) closeSheets();
@@ -5564,12 +5603,13 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script src="lib/DrawSVGPlugin.min.js"></script>
-<script src="scenes.js?v=2"></script>
-<script src="alt.js"></script>
-<script src="pictures.js"></script>
+<script src="scenes.js?v=3"></script>
+<script src="alt.js?v=2"></script>
+<script src="pictures.js?v=2"></script>
 <script src="lesson.js?v=3"></script>
-<script src="moving.js?v=19"></script>
-<script src="home.js?v=8"></script>
+<script src="moving.js?v=20"></script>
+<script src="rooms.js?v=1"></script>
+<script src="home.js?v=9"></script>
 
 <script type="module">
 /* =====================================================
@@ -5603,24 +5643,24 @@ function openGate(why, then){
   gateThen = then || null; gateWhyKey = why || "whySave";
   $("gateWhy").hidden = why === "first"; if (why !== "first") $("gateWhy").textContent = t(gateWhyKey);
   document.body.classList.add("gate-open");
-  setMode("signup"); showStep(1);
+  setMode("signup"); showStep("gateForm");
 }
-function closeGate(){ document.body.classList.remove("gate-open"); gateThen = null; }
+function closeGate(){ if (aboutEnd) return aboutEnd(); document.body.classList.remove("gate-open"); gateThen = null; }
 TG.openGate = openGate;
 $("gateClose").onclick = closeGate;
 $("gateClose").setAttribute("aria-label", t("gateClose"));
-document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== schoolBox.input && e.target !== fromBox.input && document.body.classList.contains("gate-open")) closeGate(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== schoolBox.input && document.body.classList.contains("gate-open")) closeGate(); });
 $("signInTop").onclick = () => openGate("whySave");
 
-/* ---------- onboarding steps ---------- */
-function showStep(n){
-  ["gateLoading", "step1", "stepHeard", "step2", "gateForm"].forEach((id, i) => $(id).hidden = (i !== n));
-  const first = [null, "gateClose", null, null, null][n]; // not the school box: its list would open over the "Sign in" link
-  if (first) setTimeout(() => $(first).focus(), 50);
+/* ---------- sign-up is one screen (gateForm). A new student then gets one more (stepAbout) that can be skipped.
+   The other two questions (goal score, place) wait on the Progress page. ---------- */
+function showStep(id){
+  ["gateLoading", "stepAbout", "gateForm"].forEach(x => $(x).hidden = x !== id);
+  $("gate").setAttribute("aria-labelledby", id === "stepAbout" ? "aboutTitle" : "gateTitle");
+  setTimeout(() => $("gateClose").focus(), 50); // not a text box: on phones the keyboard would cover the Google button
 }
-let onboard = { from: "", school: "", grade: "", heard: "", goal: "" };
-try { onboard = Object.assign(onboard, JSON.parse(sessionStorage.getItem("tangent-onboard") || "{}")); } catch (e) {}
-const saveOnboard = () => { try { sessionStorage.setItem("tangent-onboard", JSON.stringify(onboard)); } catch (e) {} };
+const onboard = { from: "", school: "", grade: "", heard: "", goal: "" }; // answers that are not saved yet
+let aboutEnd = null;
 
 // Places in Mongolia: English name (this is what gets saved), Mongolian name, other spellings.
 const PLACES = [
@@ -5766,7 +5806,7 @@ function combo(inputId, listId, key, { find, label, changed }){
   const input = $(inputId), list = $(listId);
   let items = [], active = -1;
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
-  const save = val => { onboard[key] = val; saveOnboard(); changed(); };
+  const save = val => { onboard[key] = val; changed(); };
   const pick = val => { input.value = label(val); save(val); close(); };
   function render(all){
     const raw = input.value.trim(), q = plain(raw);
@@ -5812,12 +5852,12 @@ function combo(inputId, listId, key, { find, label, changed }){
 const abroad = () => COUNTRIES.some(c => c.v === onboard.from);
 const fromBox = combo("fFrom", "fromList", "from", {
   label: placeLabel,
-  changed: () => { schoolHint(); checkStep1(); },
+  changed: () => { schoolHint(); $("fromSave").disabled = !onboard.from; },
   find: q => [...PLACES, ...byName(COUNTRIES)].filter(p => finds(p, q)).sort((a, b) => q ? starts(b, q) - starts(a, q) : 0).map(p => ({ v: p.v, label: nameOf(p) }))
 });
 const schoolBox = combo("fSchool", "schoolList", "school", {
   label: schoolLabel,
-  changed: () => checkStep1(),
+  changed: () => checkAbout(),
   find: q => {
     // schools in the student's own province come first; the Mongolian list stays out of the way for students abroad until they type
     const near = s => s.place && s.place.v === onboard.from ? 1 : 0;
@@ -5836,18 +5876,15 @@ function choose(groupId, key, after){
   grp.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === onboard[key]));
   grp.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    onboard[key] = b.dataset.v; saveOnboard();
+    onboard[key] = b.dataset.v;
     grp.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
     after();
   });
 }
-const checkStep1 = () => { $("next1").disabled = !(onboard.from && onboard.school && onboard.grade); };
-const checkStep2 = () => { $("next2").disabled = !onboard.goal; };
-const checkHeard = () => { $("nextH").disabled = !onboard.heard; };
-choose("gradePick", "grade", checkStep1);
-choose("scorePick", "goal", checkStep2);
-choose("heardPick", "heard", checkHeard);
-checkStep1(); checkStep2(); checkHeard();
+const checkAbout = () => { $("aboutDone").disabled = !(onboard.school || onboard.grade || onboard.heard); };
+choose("gradePick", "grade", checkAbout);
+choose("heardPick", "heard", checkAbout);
+choose("scorePick", "goal", () => saveAnswer("goal"));
 
 let mode = "signup";
 function setMode(m){
@@ -5857,7 +5894,6 @@ function setMode(m){
   $("gateSub").textContent = up ? t("upSub") : t("inSub");
   $("nameField").hidden = !up;
   $("forgotRow").hidden = up;
-  $("step3num").hidden = !up;
   $("fPass").autocomplete = up ? "new-password" : "current-password";
   $("emailBtn").textContent = up ? t("signUp") : t("signIn");
   $("switchText").textContent = up ? t("haveAccount") : t("newHere");
@@ -5865,14 +5901,26 @@ function setMode(m){
   $("gateErr").textContent = ""; $("gateOk").hidden = true;
 }
 setMode("signup");
-$("next1").onclick = () => showStep(2);
-$("backH").onclick = () => showStep(1);
-$("nextH").onclick = () => showStep(3);
-$("back2").onclick = () => showStep(2);
-$("next2").onclick = () => { setMode("signup"); showStep(4); };
-$("back3").onclick = () => showStep(mode === "signup" ? 3 : 1);
-$("toSignIn").onclick = () => { setMode("signin"); showStep(4); };
-$("switchBtn").onclick = () => { if (mode === "signup") setMode("signin"); else { setMode("signup"); showStep(onboard.from && onboard.school && onboard.grade && onboard.heard && onboard.goal ? 4 : 1); } };
+$("switchBtn").onclick = () => setMode(mode === "signup" ? "signin" : "signup");
+TG.showLogin = () => setMode("signin");
+
+/* ---------- a new student's few answers ---------- */
+let profile = null; // what the account holds, once it has loaded
+// Each answer is saved on its own: if the database rules refuse one field, the others are still saved.
+const saveFields = async o => { const u = auth.currentUser; if (!u) return; await Promise.all(Object.entries(o).filter(([, v]) => v).map(([k, v]) => setDoc(doc(db, "users", u.uid), { [k]: v.slice(0, 80) }, { merge: true }).catch(e => console.warn(k + " not saved", e)))); };
+function askAbout(then){
+  onboard.school = onboard.grade = onboard.heard = ""; schoolBox.relabel(); document.querySelectorAll("#stepAbout [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", false)); checkAbout();
+  $("gateWhy").hidden = true; document.body.classList.add("gate-open"); showStep("stepAbout");
+  aboutEnd = save => { aboutEnd = null; closeGate(); if (save) { const { school, grade, heard } = onboard; Object.assign(profile || {}, { school, grade, heard }); saveFields({ school, grade, heard }); } if (then) then(); };
+}
+$("aboutSkip").onclick = () => aboutEnd && aboutEnd(false);
+$("aboutDone").onclick = () => aboutEnd && aboutEnd(true);
+function saveAnswer(key){ profile = Object.assign(profile || {}, { [key]: onboard[key] }); saveFields({ [key]: onboard[key] }); if (key === "goal") TG.setGoal(onboard.goal); quickAsk(true); }
+$("fromSave").onclick = () => saveAnswer("from");
+function quickAsk(answered){
+  const next = !profile || !TG.signedIn ? "" : !profile.goal ? "goal" : !profile.from ? "from" : answered ? "done" : "";
+  $("quickAsk").hidden = !next; $("qqGoal").hidden = next !== "goal"; $("qqFrom").hidden = next !== "from"; $("qqDone").hidden = next !== "done";
+}
 
 /* ---------- Firebase ---------- */
 if (firebaseConfig.apiKey === "PASTE_HERE") {
@@ -5925,7 +5973,7 @@ $("forgotBtn").onclick = async () => {
   } catch (e) { $("gateErr").textContent = friendly(e); }
   btn.disabled = false;
 };
-$("signOutBtn").onclick = async () => { await signOut(auth); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); if (TG.fullMock) TG.fullMock.forget(); try { ["pc-daily", "pc-daily-bc", "pc-notes", "pc-scratch", "pc-fullmock", "pc-fullmock-past"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
+$("signOutBtn").onclick = async () => { await signOut(auth); profile = null; quickAsk(); TG.setDiag(null); TG.setProgress(null); TG.setGoal(""); TG.setFrq(null); TG.setWrong(null); TG.setFrp(null); TG.setDays(null); TG.setQstats(null); if (TG.fullMock) TG.fullMock.forget(); try { ["pc-daily", "pc-daily-bc", "pc-notes", "pc-scratch", "pc-fullmock", "pc-fullmock-past"].forEach(k => localStorage.removeItem(k)); } catch (e) {} };
 
 async function logVisit(user){
   // one visit per browser session, so refreshing doesn’t inflate the count
@@ -5935,13 +5983,7 @@ async function logVisit(user){
   const snap = await getDoc(ref);
   const data = { name: user.displayName || $("fName").value.trim() || "Unnamed", lastVisit: serverTimestamp(), visits: increment(1) };
   if (!snap.exists()) data.firstVisit = serverTimestamp();
-  if (onboard.school) data.school = onboard.school.slice(0, 80);
-  if (onboard.grade) data.grade = onboard.grade;
-  if (onboard.goal) data.goal = onboard.goal;
-  if (onboard.heard) data.heard = onboard.heard;
   await setDoc(ref, data, { merge: true });
-  // Saved on its own: if the database rules don't know this newer field yet, the rest of the profile is still saved.
-  if (onboard.from) try { await setDoc(ref, { from: onboard.from.slice(0, 80) }, { merge: true }); } catch (e) { console.warn("Place not saved", e); }
 }
 async function loadProfile(user){
   let replaced = false;
@@ -5959,7 +6001,7 @@ async function loadProfile(user){
   if (Array.isArray(d.wrong)) TG.setWrong(d.wrong);
   else if (TG.getWrong().length) TG.persistWrong(TG.getWrong());
   else if (Object.keys(TG.getFrq()).length) TG.persistFrq(TG.getFrq());
-  TG.setGoal(d.goal || onboard.goal || "");
+  TG.setGoal(d.goal || ""); profile = d; quickAsk();
   return replaced;
 }
 TG.persist = async p => {
@@ -6078,7 +6120,7 @@ onAuthStateChanged(auth, async user => {
     if (TG.refreshAll) TG.refreshAll();
     return;
   }
-  const after = gateThen;
+  const after = gateThen, isNew = Date.now() - Date.parse(user.metadata.creationTime) < 6e5; // made in the last ten minutes
   document.body.classList.remove("gate-open"); gateThen = null; try { localStorage.setItem("pc-account", "1"); } catch (e) {} dispatchEvent(new Event("pc-signed-in"));
   $("account").hidden = false; $("signInTop").hidden = true;
   const firstName = (user.displayName || $("fName").value.trim() || "").split(" ")[0];
@@ -6088,7 +6130,9 @@ onAuthStateChanged(auth, async user => {
   try { await logVisit(user); replaced = await loadProfile(user); } catch (e) { console.warn("Profile not loaded", e); }
   TG.afterDiagSignIn(replaced);
   if (TG.refreshAll) TG.refreshAll();
-  if (after) after();
+  const go = () => { if (after) after(); };
+  let asked = true; try { asked = !!sessionStorage.getItem("pc-asked-" + user.uid); if (isNew) sessionStorage.setItem("pc-asked-" + user.uid, "1"); } catch (e) {}
+  if (isNew && !asked && !(profile && (profile.school || profile.grade))) askAbout(go); else go();
   adminFlag = await checkAdmin(user); TG.setAdmin(adminFlag); if (adminFlag) loadStats();
   window.dispatchEvent(new Event("resize"));
 });

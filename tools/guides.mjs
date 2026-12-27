@@ -8,6 +8,7 @@
 // pics = every worked example has its own moving picture in topic-pages.js.
 // table.phone = how the table folds on a phone: "stack" (one column) or "labels" (heading beside each value).
 // lesson = number of the matching lesson on the parent topic page, which links here.
+// enOnly = there is no Mongolian text yet, so the page is only made in English.
 // also = another topic page that should link here.
 
 export const GUIDES = [
@@ -198,7 +199,7 @@ export const GUIDES = [
     { q: "$\\L{x→∞} \\f{ln x}{\\r{x}} =$", o: ["$∞$", "$2$", "$\\f{1}{2}$", "$0$"], a: 3, e: ["$\\f{1/x}{1/(2\\r{x})} = \\f{2}{\\r{x}}$, which goes to $0$. Logarithms grow more slowly than any positive power of $x$.", "$\\f{1/x}{1/(2\\r{x})} = \\f{2}{\\r{x}}$ нь $0$ рүү тэмүүлнэ. Логарифм $x$-ийн аливаа эерэг зэргээс удаан өснө."] },
     { q: ["For which limit does L’Hôpital’s rule NOT apply?", "Аль хязгаарт Лопиталийн дүрмийг хэрэглэж БОЛОХГҮЙ вэ?"], o: ["$\\L{x→1} \\f{x^2 − 1}{x − 1}$", "$\\L{x→0} \\f{cos x}{x + 1}$", "$\\L{x→∞} \\f{e^x}{x}$", "$\\L{x→0} \\f{sin x}{x}$"], a: 1, e: ["Plugging in gives $\\f{1}{1}$, so that limit is simply $1$. The others are $\\f{0}{0}$ or $\\f{∞}{∞}$.", "Орлуулбал $\\f{1}{1}$ тул хязгаар нь шууд $1$. Бусад нь $\\f{0}{0}$ эсвэл $\\f{∞}{∞}$."] }
   ],
-  related: ["chain-rule", "implicit-differentiation", "convergence-tests"]
+  related: ["continuity", "chain-rule", "convergence-tests"]
 },
 {
   id: "related-rates", parent: "applications", lesson: 2, unit: 4,
@@ -396,7 +397,7 @@ export const GUIDES = [
     { q: ["With $u = \\r{x}$, the integral $\\I{1}{4} \\f{e^{\\r{x}}}{\\r{x}} dx$ equals", "$u = \\r{x}$ гэвэл $\\I{1}{4} \\f{e^{\\r{x}}}{\\r{x}} dx$ интеграл аль нь болох вэ?"], o: ["$2\\I{1}{4} e^u du$", "$\\f{1}{2}\\I{1}{2} e^u du$", "$2\\I{1}{2} e^u du$", "$\\I{1}{2} e^u du$"], a: 2, e: ["$du = \\f{1}{2\\r{x}} dx$, so $\\f{1}{\\r{x}} dx = 2 du$. The limits become $\\r{1} = 1$ and $\\r{4} = 2$.", "$du = \\f{1}{2\\r{x}} dx$ тул $\\f{1}{\\r{x}} dx = 2 du$. Хязгаар нь $\\r{1} = 1$, $\\r{4} = 2$ болно."] },
     { q: "$\\i \\f{e^x}{1 + e^x} dx =$", o: ["$e^x + C$", "$ln(1 + e^x) + C$", "$\\f{1}{1 + e^x} + C$", "$x + e^x + C$"], a: 1, e: ["$u = 1 + e^x$ and $du = e^x dx$, so the integral is $\\i \\f{1}{u} du$. $1 + e^x$ is always positive, so no absolute value is needed.", "$u = 1 + e^x$, $du = e^x dx$ тул интеграл $\\i \\f{1}{u} du$ болно. $1 + e^x$ үргэлж эерэг тул модуль хэрэггүй."] }
   ],
-  related: ["chain-rule", "disk-washer-method", "convergence-tests"]
+  related: ["chain-rule", "fundamental-theorem-of-calculus", "integration-by-parts"]
 },
 {
   id: "disk-washer-method", parent: "applications", lesson: 8, unit: 8,
@@ -460,7 +461,7 @@ export const GUIDES = [
     { q: ["The same region, between $y = x^2$ and $y = 4$, is spun around $y = 4$. The volume is", "Мөн $y = x^2$ ба $y = 4$-ийн хоорондох дүрсийг $y = 4$ шулууныг тойруулав. Эзлэхүүн нь"], o: ["$π\\I{−2}{2} (4 − x^2)^2 dx$", "$π\\I{−2}{2} (16 − x^4) dx$", "$π\\I{−2}{2} (4 − x^2) dx$", "$π\\I{0}{4} (4 − y)^2 dy$"], a: 0, e: ["The region touches the axis, so it’s a disk. The radius is $4 − x^2$.", "Дүрс тэнхлэгт хүрч байгаа тул диск. Радиус нь $4 − x^2$."] },
     { q: ["The first-quadrant region between the $y$-axis, $y = x^2$ and $y = 4$ is spun around the $y$-axis. The volume is", "Нэгдүгээр мөчид $y$ тэнхлэг, $y = x^2$, $y = 4$-өөр хүрээлэгдсэн дүрсийг $y$ тэнхлэг тойруулав. Эзлэхүүн нь"], o: ["$4π$", "$16π$", "$8π$", "$\\f{64π}{5}$"], a: 2, e: ["$x = \\r{y}$, so $V = π \\I{0}{4} y dy = 8π$.", "$x = \\r{y}$ тул $V = π \\I{0}{4} y dy = 8π$."] }
   ],
-  related: ["u-substitution", "optimization", "related-rates"]
+  related: ["u-substitution", "riemann-sums", "optimization"]
 },
 {
   id: "convergence-tests", parent: "series", lesson: 2, unit: 10, bc: true,
@@ -528,6 +529,318 @@ export const GUIDES = [
     { q: ["The series $\\S{n=1}{∞} \\f{(−1)^{n+1}}{n}$", "$\\S{n=1}{∞} \\f{(−1)^{n+1}}{n}$ цуваа"], o: [["diverges", "задарна"], ["converges conditionally", "нөхцөлт нийлнэ"], ["converges absolutely", "абсолют нийлнэ"], ["can’t be decided", "тодорхойлох боломжгүй"]], a: 1, e: ["It converges by the alternating series test, but $\\S{n=1}{∞} \\f{1}{n}$ diverges.", "Ээлжлэн тэмдэгт цувааны шалгуураар нийлнэ, харин $\\S{n=1}{∞} \\f{1}{n}$ задарна."] },
     { q: ["Which series should you compare $\\S{n=1}{∞} \\f{\\r{n}}{n^2 + 1}$ with?", "$\\S{n=1}{∞} \\f{\\r{n}}{n^2 + 1}$ цувааг алинтай нь харьцуулах вэ?"], o: ["$\\S{n=1}{∞} \\f{1}{n^2}$", "$\\S{n=1}{∞} \\f{1}{n}$", "$\\S{n=1}{∞} \\f{1}{\\r{n}}$", "$\\S{n=1}{∞} \\f{1}{n^{3/2}}$"], a: 3, e: ["The strongest powers give $\\f{n^{1/2}}{n^2} = \\f{1}{n^{3/2}}$. Here $p = \\f{3}{2} > 1$, so the series converges.", "Хамгийн өндөр зэргүүд нь $\\f{n^{1/2}}{n^2} = \\f{1}{n^{3/2}}$. $p = \\f{3}{2} > 1$ тул цуваа нийлнэ."] }
   ],
-  related: ["u-substitution", "lhopitals-rule", "disk-washer-method"]
+  related: ["taylor-series", "lhopitals-rule", "u-substitution"]
+},
+/* The five pages below are in English only. Give every text a second, Mongolian version before publishing them in Mongolian. */
+{
+  id: "riemann-sums", parent: "integrals", lesson: 1, unit: 6, enOnly: true,
+  name: ["Riemann sums", "Риманы нийлбэр"],
+  line: "Width times height, then add.",
+  hook: "Left, right, midpoint and trapezoid",
+  title: "Riemann Sums: Left, Right, Midpoint, Trapezoid (AP Calculus)",
+  desc: "How to find left, right, midpoint and trapezoidal sums in AP Calculus, from a formula or a table with uneven widths, and how to tell an overestimate from an underestimate.",
+  lede: "A Riemann sum estimates the area under a curve by cutting it into strips. Find the width of each strip, find its height, multiply, and add. As the strips get thinner, the sum turns into the integral.",
+  rule: ["$\\I{a}{b} f(x) dx ≈ \\S{k=1}{n} f(x_k) · Δx$", "$Δx = \\f{b − a}{n}$ when every strip has the same width. The type of sum only changes where you read the height $f(x_k)$."],
+  steps: [
+    "Find the width of each strip. For $n$ equal strips it is $\\f{b − a}{n}$. In a table, subtract neighboring $x$-values, because the widths may be different.",
+    "Choose where to read the heights: the left ends, the right ends, or the middles.",
+    "Multiply each height by the width of its own strip.",
+    "Add the products. Include units if the problem has them."
+  ],
+  table: { phone: "labels", h: "Too big or too small?", head: ["Sum", "Too small when", "Too big when"],
+    rows: [
+      ["Left sum", "$f$ is increasing", "$f$ is decreasing"],
+      ["Right sum", "$f$ is decreasing", "$f$ is increasing"],
+      ["Trapezoidal sum", "the graph is concave down", "the graph is concave up"],
+      ["Midpoint sum", "the graph is concave up", "the graph is concave down"]
+    ] },
+  examples: [
+    { t: "Left and right sums", q: "Estimate $\\I{0}{2} x^2 dx$ with a left sum and a right sum, using four equal strips.", s: [
+      ["$Δx = \\f{2 − 0}{4} = 0.5$", "The strips start at $0$, $0.5$, $1$ and $1.5$, and the last one ends at $2$."],
+      ["$L = 0.5(0 + 0.25 + 1 + 2.25) = 1.75$", "Heights at the left ends. The last point, $x = 2$, isn’t used."],
+      ["$R = 0.5(0.25 + 1 + 2.25 + 4) = 3.75$", "Heights at the right ends. The first point, $x = 0$, isn’t used."],
+      ["$1.75 < \\f{8}{3} < 3.75$", "$x^2$ is increasing here, so the left sum is too small and the right sum is too big. The exact area is $\\f{8}{3}$."] ] },
+    { t: "Midpoint sum", q: "Estimate $\\I{0}{4} x^2 dx$ with a midpoint sum, using two equal strips.", s: [
+      ["$Δx = \\f{4 − 0}{2} = 2$", "The strips are $[0, 2]$ and $[2, 4]$."],
+      ["$x = 1  \\t{ and }  x = 3$", "Read the height in the middle of each strip."],
+      ["$M = 2(1^2 + 3^2) = 20$", "The exact answer is $\\f{64}{3} ≈ 21.3$, so two strips already come close."] ] },
+    { t: "Trapezoids from a table", q: "Water flows into a tank at a rate $R(t)$ liters per minute, with $R(0) = 4$, $R(2) = 7$, $R(5) = 9$ and $R(8) = 6$. Use a trapezoidal sum with three strips to estimate $\\I{0}{8} R(t) dt$.", s: [
+      ["$\\t{widths: } 2, 3, 3$", "Subtract the times. They aren’t equal, so you can’t pull out one $Δt$."],
+      ["$2 · \\f{4 + 7}{2} + 3 · \\f{7 + 9}{2} + 3 · \\f{9 + 6}{2}$", "Each trapezoid is its width times the average of its two heights."],
+      ["$= 11 + 24 + 22.5 = 57.5 \\t{ liters}$", "Liters per minute times minutes gives liters."] ] },
+    { t: "From a sum to an integral", q: "Write $\\L{n→∞} \\S{k=1}{n} \\r{1 + \\f{3k}{n}} · \\f{3}{n}$ as an integral and find its value.", s: [
+      ["$Δx = \\f{3}{n}$", "This is the width, so the interval is $3$ units long."],
+      ["$x_k = 1 + \\f{3k}{n}$", "The points start at $1$, so the interval is $[1, 4]$, and the function is $\\r{x}$."],
+      ["$\\I{1}{4} \\r{x} dx = \\f{2}{3}(8 − 1) = \\f{14}{3}$", "Now it’s an ordinary integral."] ] },
+    { t: "Over or under?", q: "$f$ is decreasing and concave up on $[0, 6]$. Compare its left, right and trapezoidal sums with $\\I{0}{6} f(x) dx$.", s: [
+      ["$\\t{left sum: too big}$", "A decreasing function starts each strip at its highest point."],
+      ["$\\t{right sum: too small}$", "It ends each strip at its lowest point."],
+      ["$\\t{trapezoidal sum: too big}$", "On a concave up graph, the slanted tops lie above the curve."] ] }
+  ],
+  mistakes: [
+    ["Using one width for the whole table", "Subtract $x$-values for every strip", "AP tables often have uneven spacing, and that is on purpose."],
+    ["Using all $n + 1$ heights in a left sum", "$n$ strips use $n$ heights", "A left sum skips the last value. A right sum skips the first."],
+    ["“$f$ is concave up, so the left sum is too small”", "Left and right sums depend on increasing or decreasing", "Concavity decides trapezoidal and midpoint sums."]
+  ],
+  exam: [
+    "The table question is common on free response. Write out every product, such as $2 · \\f{4 + 7}{2} + …$, before you add. The setup is what earns the credit.",
+    "When you are asked if an estimate is too big or too small, give the reason: “$f$ is increasing, so the left sum is an underestimate.”",
+    "If the problem has units, say what the integral means: a rate in liters per minute, added up over minutes, is a number of liters."
+  ],
+  practice: [
+    { q: "Estimate $\\I{0}{6} x^2 dx$ with a right sum and three equal strips.", o: ["$40$", "$112$", "$72$", "$56$"], a: 1, e: "$Δx = 2$ and the right ends are $2$, $4$, $6$: $2(4 + 16 + 36) = 112$." },
+    { q: "$f$ is positive, increasing and concave up. Which estimate of $\\I{a}{b} f(x) dx$ is too small?", o: ["Right sum", "Trapezoidal sum", "Left sum", "None of these"], a: 2, e: "The left sum uses the lowest height of each strip. The other two are too big." },
+    { q: "$\\L{n→∞} \\S{k=1}{n} (1 + \\f{2k}{n})^3 · \\f{2}{n} =$", o: ["$\\I{0}{2} x^3 dx$", "$\\I{1}{2} x^3 dx$", "$\\I{0}{1} (1 + 2x)^3 dx$", "$\\I{1}{3} x^3 dx$"], a: 3, e: "The width $\\f{2}{n}$ gives an interval of length $2$, and the points start at $1$. So it is $[1, 3]$ with $x^3$." },
+    { q: "$f(0) = 2$, $f(1) = 6$ and $f(4) = 10$. The trapezoidal sum with two strips for $\\I{0}{4} f(x) dx$ is", o: ["$28$", "$20$", "$36$", "$24$"], a: 0, e: "$1 · \\f{2 + 6}{2} + 3 · \\f{6 + 10}{2} = 4 + 24 = 28$." }
+  ],
+  related: ["fundamental-theorem-of-calculus", "u-substitution", "disk-washer-method"]
+},
+{
+  id: "fundamental-theorem-of-calculus", parent: "integrals", lesson: 2, unit: 6, enOnly: true,
+  name: ["Fundamental Theorem of Calculus", "Калкулусын үндсэн теорем"],
+  line: "Integrals and derivatives undo each other.",
+  hook: "Both parts, with the chain rule version",
+  title: "Fundamental Theorem of Calculus: Both Parts, With Examples",
+  desc: "Both parts of the Fundamental Theorem of Calculus for AP Calculus: evaluating integrals, derivatives of integrals with a function on top, accumulation problems and practice.",
+  lede: "The theorem has two parts. One lets you find $\\I{a}{b} f(x) dx$ by subtracting two values of an antiderivative. The other says that the derivative of an accumulated area is the function you were adding up.",
+  rule: ["$\\I{a}{b} f(x) dx = F(b) − F(a)$", "Here $F′ = f$. The other part: $\\f{d}{dx} \\I{a}{x} f(t) dt = f(x)$. Both need $f$ to be continuous."],
+  steps: [
+    "Decide which part you need. A number at both ends means you evaluate. A derivative in front of an integral means you use the other part.",
+    "To evaluate, find an antiderivative $F$, then work out $F(b) − F(a)$. Keep the second value in parentheses.",
+    "For $\\f{d}{dx} \\I{a}{x} f(t) dt$, replace $t$ with $x$. You don’t integrate anything.",
+    "If the top is a function such as $x^2$, put it in for $t$ and multiply by its derivative. That is the chain rule."
+  ],
+  table: { phone: "stack", h: "What you see and what to write", head: ["You see", "Write"],
+    rows: [
+      ["$\\I{a}{b} f(x) dx$", "$F(b) − F(a)$"],
+      ["$\\f{d}{dx} \\I{a}{x} f(t) dt$", "$f(x)$"],
+      ["$\\f{d}{dx} \\I{a}{u(x)} f(t) dt$", "$f(u(x)) · u′(x)$"],
+      ["$\\f{d}{dx} \\I{x}{b} f(t) dt$", "$−f(x)$"],
+      ["$f(a)$ and $f′$, and you want $f(b)$", "$f(b) = f(a) + \\I{a}{b} f′(x) dx$"]
+    ] },
+  examples: [
+    { t: "Evaluate an integral", q: "Find $\\I{1}{3} (3x^2 − 2x) dx$.", s: [
+      ["$F(x) = x^3 − x^2$", "Any antiderivative works. The $+ C$ would cancel, so leave it out."],
+      ["$F(3) − F(1) = (27 − 9) − (1 − 1)$", "Top value first, then subtract the whole bottom value."],
+      ["$= 18$", "Check $F$ by taking its derivative: $3x^2 − 2x$."] ] },
+    { t: "Derivative of an integral", q: "$g(x) = \\I{2}{x} \\r{t^3 + 1} dt$. Find $g′(x)$.", s: [
+      ["$g′(x) = \\r{x^3 + 1}$", "Replace $t$ with $x$. The $2$ at the bottom doesn’t matter, because it is a constant."],
+      ["$g′(2) = \\r{9} = 3$", "And $g(2) = 0$, because the interval has no width."] ] },
+    { t: "A function on top", q: "Find $\\f{d}{dx} \\I{0}{x^2} cos(t^2) dt$.", s: [
+      ["$u = x^2,  u′ = 2x$", "The top isn’t just $x$, so this is a chain rule problem."],
+      ["$cos((x^2)^2) · 2x$", "Put $x^2$ in for $t$, then multiply by $2x$."],
+      ["$= 2x cos(x^4)$", "You could not have found this by integrating first: $cos(t^2)$ has no simple antiderivative."] ] },
+    { t: "Start value plus change", q: "A tank holds $30$ liters at $t = 0$. Water flows in at $6\\r{t}$ liters per minute. How much is in the tank at $t = 4$?", s: [
+      ["$V(4) = V(0) + \\I{0}{4} 6\\r{t} dt$", "Start value plus the change. Many students forget the start value."],
+      ["$\\I{0}{4} 6t^{1/2} dt = 4 · 4^{3/2} − 0 = 32$", "The antiderivative of $6t^{1/2}$ is $4t^{3/2}$."],
+      ["$V(4) = 30 + 32 = 62 \\t{ liters}$", "The integral alone is only the water that was added."] ] },
+    { t: "An area function", q: "$f(t) = 4 − t$ and $g(x) = \\I{0}{x} f(t) dt$. Where does $g$ have its maximum on $[0, 6]$, and what is $g(6)$?", s: [
+      ["$g′(x) = f(x) = 4 − x$", "The graph of $f$ is the graph of the slope of $g$."],
+      ["$g′ > 0 \\t{ before } 4,  g′ < 0 \\t{ after } 4$", "So the maximum is at $x = 4$, where $g(4) = \\f{1}{2} · 4 · 4 = 8$."],
+      ["$g(6) = 8 − \\f{1}{2} · 2 · 2 = 6$", "The triangle below the axis counts as negative."] ] }
+  ],
+  mistakes: [
+    ["$\\f{d}{dx} \\I{1}{x^3} sin t dt = sin(x^3)$", "$3x^2 sin(x^3)$", "The derivative of the top is missing."],
+    ["$\\f{d}{dx} \\I{x}{3} sin t dt = sin x$", "$−sin x$", "The $x$ is at the bottom. Swapping the ends changes the sign."],
+    ["$\\I{−1}{1} \\f{1}{x^2} dx = −2$", "The integral diverges", "$\\f{1}{x^2}$ isn’t continuous at $0$, so you can’t use the theorem across it. A positive function can’t have a negative area either."]
+  ],
+  exam: [
+    "A graph of $f$ with $g(x) = \\I{a}{x} f(t) dt$ is a classic free-response question. Write $g′(x) = f(x)$ first. Then questions about increasing, maximum and concavity are about $f$ and its slope.",
+    "On the calculator part, write the integral with its ends and $dx$ before you give a decimal.",
+    "“Find $f(5)$ given $f(2) = 3$ and $f′$” always means $f(5) = 3 + \\I{2}{5} f′(x) dx$."
+  ],
+  practice: [
+    { q: "$\\I{0}{2} (4x^3 + 1) dx =$", o: ["$33$", "$18$", "$17$", "$48$"], a: 1, e: "$F(x) = x^4 + x$, so $F(2) − F(0) = 18 − 0$." },
+    { q: "$\\f{d}{dx} \\I{1}{3x} e^{t^2} dt =$", o: ["$e^{9x^2}$", "$6x e^{9x^2}$", "$3e^{9x^2} − e$", "$3e^{9x^2}$"], a: 3, e: "Put $3x$ in for $t$ to get $e^{9x^2}$, then multiply by $3$." },
+    { q: "$f(1) = 2$ and $\\I{1}{5} f′(x) dx = 7$. Find $f(5)$.", o: ["$5$", "$7$", "$9$", "$14$"], a: 2, e: "$f(5) = f(1) + 7 = 9$." },
+    { q: "$f$ is positive and decreasing, and $g(x) = \\I{0}{x} f(t) dt$. Then $g$ is", o: ["increasing and concave down", "increasing and concave up", "decreasing and concave down", "decreasing and concave up"], a: 0, e: "$g′ = f > 0$, so $g$ is increasing. $g′$ is decreasing, so $g$ is concave down." }
+  ],
+  related: ["riemann-sums", "u-substitution", "chain-rule"]
+},
+{
+  id: "integration-by-parts", parent: "integrals", lesson: 5, unit: 6, bc: true, enOnly: true,
+  name: ["Integration by parts", "Хэсэгчлэн интегралчлах"],
+  line: "Trade a hard integral for an easier one.",
+  hook: "How to choose u, and when to do it twice",
+  title: "Integration by Parts: How to Choose u (AP Calculus BC)",
+  desc: "Integration by parts for AP Calculus BC: how to choose u and dv, five worked examples including definite integrals and tables of values, common mistakes and practice.",
+  lede: "Use integration by parts when the integral is a product and u-substitution doesn’t work, like $\\i x e^x dx$. One factor gets simpler when you take its derivative. The other one is easy to integrate.",
+  rule: ["$\\i u dv = uv − \\i v du$", "This is the product rule in reverse: integrate $(uv)′ = u v′ + v u′$ and move one piece to the other side."],
+  steps: [
+    "Check u-substitution first. $\\i x e^{x^2} dx$ looks similar, but it only needs $u = x^2$.",
+    "Choose $u$. Go down this list and take the first type you find: logarithm, inverse trig, powers of $x$, trig, exponential. Many people remember it as LIATE.",
+    "Everything else, with $dx$, is $dv$. Find $du$ by differentiating and $v$ by integrating.",
+    "Write $uv − \\i v du$. If the new integral is still a product, use parts again."
+  ],
+  table: { phone: "labels", h: "Choosing u", head: ["Integral", "$u$", "$dv$", "$v$"],
+    rows: [
+      ["$\\i x e^x dx$", "$x$", "$e^x dx$", "$e^x$"],
+      ["$\\i x^2 ln x dx$", "$ln x$", "$x^2 dx$", "$\\f{x^3}{3}$"],
+      ["$\\i x cos(2x) dx$", "$x$", "$cos(2x) dx$", "$\\f{1}{2} sin(2x)$"],
+      ["$\\i ln x dx$", "$ln x$", "$dx$", "$x$"]
+    ] },
+  examples: [
+    { t: "The basic pattern", q: "Find $\\i x e^x dx$.", s: [
+      ["$u = x,  dv = e^x dx$", "Taking the derivative turns $x$ into $1$, and that is the goal."],
+      ["$du = dx,  v = e^x$", "Write all four pieces before you use the formula."],
+      ["$x e^x − \\i e^x dx$", "The new integral isn’t a product any more."],
+      ["$= x e^x − e^x + C$", "Check: the derivative is $e^x + x e^x − e^x = x e^x$."] ] },
+    { t: "A logarithm alone", q: "Find $\\i ln x dx$.", s: [
+      ["$u = ln x,  dv = dx$", "It doesn’t look like a product, but you can use $dv = dx$."],
+      ["$du = \\f{1}{x} dx,  v = x$", "The logarithm is gone after one derivative."],
+      ["$x ln x − \\i x · \\f{1}{x} dx = x ln x − x + C$", "The $x$ cancels, so the last integral is just $\\i 1 dx$."] ] },
+    { t: "Parts twice", q: "Find $\\i x^2 sin x dx$.", s: [
+      ["$u = x^2,  dv = sin x dx  →  −x^2 cos x + \\i 2x cos x dx$", "$v = −cos x$, so the two minus signs make a plus."],
+      ["$u = 2x,  dv = cos x dx  →  2x sin x − \\i 2 sin x dx$", "Still a product, so do it again. Keep the same kind of function as $u$."],
+      ["$= −x^2 cos x + 2x sin x + 2 cos x + C$", "Each round lowers the power of $x$ by one."] ] },
+    { t: "With limits", q: "Find $\\I{0}{1} x e^{2x} dx$.", s: [
+      ["$u = x,  dv = e^{2x} dx,  v = \\f{1}{2} e^{2x}$", "Remember the $\\f{1}{2}$ when you integrate $e^{2x}$."],
+      ["$[\\f{1}{2} x e^{2x}]_{0}^{1} − \\f{1}{2} \\I{0}{1} e^{2x} dx$", "The limits go on both parts."],
+      ["$= \\f{e^2}{2} − \\f{e^2 − 1}{4} = \\f{e^2 + 1}{4}$", "That is about $2.1$, which is reasonable for a curve that climbs from $0$ to $7.4$."] ] },
+    { t: "No formula for f", q: "$f(3) = 5$ and $\\I{0}{3} f(x) dx = 8$. Find $\\I{0}{3} x f′(x) dx$.", s: [
+      ["$u = x,  dv = f′(x) dx,  v = f(x)$", "You know the integral of $f′$: it is $f$."],
+      ["$[x f(x)]_{0}^{3} − \\I{0}{3} f(x) dx$", "At $x = 0$ the first part is $0$, so you don’t need $f(0)$."],
+      ["$= 3 · 5 − 8 = 7$", "This type of question checks the method without any hard algebra."] ] }
+  ],
+  mistakes: [
+    ["$\\i x e^x dx$ with $u = e^x$, $dv = x dx$", "$u = x$, $dv = e^x dx$", "The first choice gives $\\i \\f{x^2}{2} e^x dx$, which is harder than the one you started with."],
+    ["$\\i x cos x dx = x sin x − cos x + C$", "$x sin x + cos x + C$", "$\\i sin x dx = −cos x$, and the formula subtracts it."],
+    ["$\\I{0}{1} u dv = uv − \\I{0}{1} v du$", "$[uv]_{0}^{1} − \\I{0}{1} v du$", "The $uv$ part has to be evaluated at both limits too."]
+  ],
+  exam: [
+    "It is a BC topic. AB students don’t need it.",
+    "Questions with a table of values for $f$, $g$ and their derivatives are common. Write $uv − \\i v du$ first, then look for the values you need.",
+    "The tabular method is a fast way to repeat parts when $u$ is a power of $x$. Show your $u$ and $dv$ columns so the work can be followed."
+  ],
+  practice: [
+    { q: "$\\i x cos x dx =$", o: ["$x sin x + cos x + C$", "$x sin x − cos x + C$", "$\\f{x^2}{2} sin x + C$", "$−x sin x + cos x + C$"], a: 0, e: "$u = x$, $v = sin x$: $x sin x − \\i sin x dx = x sin x + cos x + C$." },
+    { q: "What is the best $u$ for $\\i x^3 ln x dx$?", o: ["$x^3$", "$x^3 ln x$", "$ln x$", "$dx$"], a: 2, e: "The logarithm comes first. Its derivative $\\f{1}{x}$ cancels with a power of $x$." },
+    { q: "$\\I{1}{e} ln x dx =$", o: ["$e$", "$e − 1$", "$0$", "$1$"], a: 3, e: "$[x ln x − x]_{1}^{e} = (e − e) − (0 − 1) = 1$." },
+    { q: "$f(2) = 6$ and $\\I{0}{2} f(x) dx = 5$. Then $\\I{0}{2} x f′(x) dx =$", o: ["$1$", "$7$", "$12$", "$17$"], a: 1, e: "$[x f(x)]_{0}^{2} − 5 = 2 · 6 − 0 − 5 = 7$." }
+  ],
+  related: ["u-substitution", "fundamental-theorem-of-calculus", "taylor-series"]
+},
+{
+  id: "taylor-series", parent: "series", lesson: 3, unit: 10, bc: true, enOnly: true,
+  name: ["Taylor series", "Тейлорын цуваа"],
+  line: "Match every derivative at one point.",
+  hook: "The formula, the series to know, and error",
+  title: "Taylor and Maclaurin Series, With Examples (AP Calculus BC)",
+  desc: "Taylor and Maclaurin series for AP Calculus BC: the formula, the series to memorize, interval of convergence, Lagrange error bound, worked examples and practice.",
+  lede: "A Taylor series rebuilds a function out of powers of $x − a$. It uses only the derivatives at one point, the center $a$. When the center is $0$, it is called a Maclaurin series.",
+  rule: ["$f(x) = \\S{n=0}{∞} \\f{f^{(n)}(a)}{n!} (x − a)^n$", "The first terms are $f(a) + f′(a)(x − a) + \\f{f″(a)}{2!}(x − a)^2 + …$ Stop after the power $n$ and you have the Taylor polynomial of degree $n$."],
+  steps: [
+    "Look for a series you already know. Substituting, multiplying, differentiating or integrating it is much faster than finding derivatives.",
+    "If there isn’t one, find $f(a)$, $f′(a)$, $f″(a)$ and so on.",
+    "Divide the $n$th derivative by $n!$ and multiply by $(x − a)^n$.",
+    "If you are asked where it converges, use the ratio test, then check both endpoints separately."
+  ],
+  table: { phone: "stack", h: "Maclaurin series to know", head: ["Function", "Series", "Works for"],
+    rows: [
+      ["$e^x$", "$1 + x + \\f{x^2}{2!} + \\f{x^3}{3!} + …$", "all $x$"],
+      ["$sin x$", "$x − \\f{x^3}{3!} + \\f{x^5}{5!} − …$", "all $x$"],
+      ["$cos x$", "$1 − \\f{x^2}{2!} + \\f{x^4}{4!} − …$", "all $x$"],
+      ["$\\f{1}{1 − x}$", "$1 + x + x^2 + x^3 + …$", "$−1 < x < 1$"],
+      ["$ln(1 + x)$", "$x − \\f{x^2}{2} + \\f{x^3}{3} − …$", "$−1 < x ≤ 1$"]
+    ] },
+  examples: [
+    { t: "Build one from derivatives", q: "Find the degree-3 Taylor polynomial for $f(x) = ln x$ centered at $x = 1$.", s: [
+      ["$f(1) = 0,  f′(1) = 1,  f″(1) = −1,  f‴(1) = 2$", "The derivatives are $\\f{1}{x}$, $−\\f{1}{x^2}$ and $\\f{2}{x^3}$."],
+      ["$0 + 1(x − 1) + \\f{−1}{2!}(x − 1)^2 + \\f{2}{3!}(x − 1)^3$", "Divide by the factorial every time."],
+      ["$P_3(x) = (x − 1) − \\f{(x − 1)^2}{2} + \\f{(x − 1)^3}{3}$", "Leave it in powers of $x − 1$. Don’t expand."] ] },
+    { t: "Substitute into a known series", q: "Find the first four nonzero terms of the Maclaurin series for $e^{−x^2}$.", s: [
+      ["$e^u = 1 + u + \\f{u^2}{2!} + \\f{u^3}{3!} + …$", "Start from the series you know."],
+      ["$u = −x^2$", "Replace every $u$, with its minus sign."],
+      ["$1 − x^2 + \\f{x^4}{2} − \\f{x^6}{6}$", "Doing this with derivatives would take a full page."] ] },
+    { t: "Read a derivative back", q: "The degree-3 Maclaurin polynomial of $f$ is $2 − 3x + 5x^2 − 4x^3$. Find $f‴(0)$.", s: [
+      ["$\\f{f‴(0)}{3!} = −4$", "The coefficient of $x^3$ is the third derivative divided by $3!$."],
+      ["$f‴(0) = −4 · 6 = −24$", "In the same way, $f″(0) = 5 · 2 = 10$."] ] },
+    { t: "Interval of convergence", q: "For which $x$ does $\\S{n=1}{∞} \\f{(x − 2)^n}{n · 3^n}$ converge?", s: [
+      ["$\\L{n→∞} |\\f{a_{n+1}}{a_n}| = \\f{|x − 2|}{3} < 1$", "The ratio test gives $−1 < x < 5$. The radius is $3$."],
+      ["$x = 5: \\S{n=1}{∞} \\f{1}{n} \\t{ diverges}$", "It’s the harmonic series, so $5$ is not included."],
+      ["$x = −1: \\S{n=1}{∞} \\f{(−1)^n}{n} \\t{ converges}$", "By the alternating series test, so $−1$ is included."],
+      ["$−1 ≤ x < 5$", "The endpoints always need their own check."] ] },
+    { t: "Lagrange error bound", q: "$P_3(x)$ is the degree-3 Maclaurin polynomial of $f$, and $|f^{(4)}(x)| ≤ 6$ on $[0, 0.5]$. How far can $P_3(0.5)$ be from $f(0.5)$?", s: [
+      ["$|f(x) − P_n(x)| ≤ \\f{M}{(n + 1)!} |x − a|^{n + 1}$", "It looks like the next term, with $M$, the biggest the next derivative can be."],
+      ["$\\f{6}{4!} (0.5)^4$", "The polynomial has degree $3$, so use the fourth derivative and $4!$."],
+      ["$= \\f{1}{4} · \\f{1}{16} = \\f{1}{64}$", "The estimate is off by at most about $0.016$."] ] }
+  ],
+  mistakes: [
+    ["Coefficient of $x^3$ $= f‴(0)$", "$\\f{f‴(0)}{3!}$", "The factorial is easy to forget, both when you build a polynomial and when you read one."],
+    ["$e^x = 1 + x + \\f{x^2}{2}$", "$e^x ≈ 1 + x + \\f{x^2}{2}$", "A polynomial is only close to the function. Writing $=$ is a false statement, and graders notice."],
+    ["$\\f{1}{1 + x} = 1 + x + x^2 + …$", "$1 − x + x^2 − x^3 + …$", "Write it as $\\f{1}{1 − (−x)}$ and put $−x$ into the series."]
+  ],
+  exam: [
+    "It is a BC topic, and series are a regular part of the BC free-response section.",
+    "Know the series for $e^x$, $sin x$, $cos x$ and $\\f{1}{1 − x}$ by heart. You can get $ln(1 + x)$ by integrating $\\f{1}{1 + x}$.",
+    "For an alternating series whose terms get smaller and go to $0$, the error is at most the first term you left out. Otherwise use the Lagrange bound."
+  ],
+  practice: [
+    { q: "The coefficient of $x^3$ in the Maclaurin series for $sin(2x)$ is", o: ["$−\\f{1}{6}$", "$\\f{4}{3}$", "$−\\f{4}{3}$", "$−8$"], a: 2, e: "Put $2x$ into $−\\f{x^3}{3!}$: $−\\f{8x^3}{6} = −\\f{4}{3} x^3$." },
+    { q: "$1 − \\f{π^2}{2!} + \\f{π^4}{4!} − \\f{π^6}{6!} + … =$", o: ["$−1$", "$0$", "$1$", "$e^{−π}$"], a: 0, e: "This is the series for $cos x$ at $x = π$, and $cos π = −1$." },
+    { q: "$f(0) = 1$, $f′(0) = 2$ and $f″(0) = 6$. The degree-2 Maclaurin polynomial is", o: ["$1 + 2x + 6x^2$", "$1 + 2x + 3x^2$", "$1 + 2x + 12x^2$", "$1 + x + 3x^2$"], a: 1, e: "The last coefficient is $\\f{6}{2!} = 3$." },
+    { q: "The radius of convergence of $\\S{n=1}{∞} \\f{n x^n}{4^n}$ is", o: ["$\\f{1}{4}$", "$1$", "$2$", "$4$"], a: 3, e: "The ratio goes to $\\f{|x|}{4}$, which is less than $1$ when $|x| < 4$." }
+  ],
+  related: ["convergence-tests", "integration-by-parts"]
+},
+{
+  id: "continuity", parent: "limits", lesson: 4, unit: 1, enOnly: true,
+  name: ["Continuity", "Тасралтгүй чанар"],
+  line: "The limit and the value are the same.",
+  hook: "Three checks, three types of breaks, and the IVT",
+  title: "Continuity in Calculus: Three Checks, Types of Discontinuity",
+  desc: "How to show a function is continuous in AP Calculus: the three checks, removable, jump and infinite discontinuities, finding k in piecewise functions, and the IVT.",
+  lede: "A function is continuous at $x = a$ if the graph goes through that point with no hole, jump or break. In symbols, the limit at $a$ has to equal the value at $a$.",
+  rule: ["$\\L{x→a} f(x) = f(a)$", "That one line holds three checks: $f(a)$ exists, the limit exists, and the two are equal."],
+  steps: [
+    "Find $f(a)$. If it doesn’t exist, $f$ is not continuous there.",
+    "Find the limit from the left and the limit from the right. For a piecewise function, use the piece on each side.",
+    "If the two sides don’t match, the limit doesn’t exist and $f$ is not continuous there.",
+    "Compare the limit with $f(a)$. If they are equal, say so in a sentence: $f$ is continuous at $x = a$ because the limit equals the value."
+  ],
+  table: { phone: "stack", h: "Types of discontinuity", head: ["Type", "What happens", "Example"],
+    rows: [
+      ["Removable (a hole)", "The limit exists, but the value is missing or different", "$\\f{x^2 − 9}{x − 3}$ at $x = 3$"],
+      ["Jump", "Both one-sided limits exist, but they are different", "$\\f{|x|}{x}$ at $x = 0$"],
+      ["Infinite", "The function goes to $∞$ or $−∞$ on at least one side", "$\\f{1}{(x − 2)^2}$ at $x = 2$"]
+    ] },
+  examples: [
+    { t: "Check a piecewise function", q: "$f(x) = x^2 + 1$ for $x < 2$ and $f(x) = 3x − 1$ for $x ≥ 2$. Is $f$ continuous at $x = 2$?", s: [
+      ["$f(2) = 3(2) − 1 = 5$", "The second rule includes $x = 2$."],
+      ["$\\L{x→2^{−}} (x^2 + 1) = 5,  \\L{x→2^{+}} (3x − 1) = 5$", "Use the first rule on the left and the second on the right."],
+      ["$\\L{x→2} f(x) = 5 = f(2)$", "The limit equals the value, so $f$ is continuous at $x = 2$."] ] },
+    { t: "Find k", q: "$f(x) = kx + 1$ for $x ≤ 3$ and $f(x) = x^2 − 2$ for $x > 3$. Which $k$ makes $f$ continuous?", s: [
+      ["$3k + 1 = 3^2 − 2$", "The two pieces have to meet at $x = 3$, so set them equal there."],
+      ["$3k = 6$", "Everything else is algebra."],
+      ["$k = 2$", "Each piece is a polynomial, so $x = 3$ was the only place that could break."] ] },
+    { t: "Name the discontinuities", q: "Find and classify the discontinuities of $f(x) = \\f{x^2 − x − 6}{x^2 − 9}$.", s: [
+      ["$\\f{(x − 3)(x + 2)}{(x − 3)(x + 3)}$", "The bottom is $0$ at $x = 3$ and $x = −3$."],
+      ["$x = 3: \\L{x→3} \\f{x + 2}{x + 3} = \\f{5}{6}$", "The factor cancels and the limit exists, so it’s a hole: removable."],
+      ["$x = −3: \\f{−1}{0}$", "The factor stays and the top isn’t $0$, so it’s a vertical asymptote: infinite."] ] },
+    { t: "Fill the hole", q: "$g(x) = \\f{sin(4x)}{x}$ for $x ≠ 0$ and $g(0) = c$. Which $c$ makes $g$ continuous?", s: [
+      ["$\\L{x→0} \\f{sin(4x)}{x} = 4$", "Multiply top and bottom by $4$ and use $\\L{u→0} \\f{sin u}{u} = 1$."],
+      ["$c = 4$", "The value has to be whatever the limit is."] ] },
+    { t: "Use the IVT", q: "Show that $x^3 + x − 1 = 0$ has a solution between $0$ and $1$.", s: [
+      ["$f(x) = x^3 + x − 1 \\t{ is continuous}$", "It’s a polynomial. Say this first, because the theorem needs it."],
+      ["$f(0) = −1,  f(1) = 1$", "$0$ is between these two values."],
+      ["$f(c) = 0 \\t{ for some } c \\t{ in } (0, 1)$", "By the Intermediate Value Theorem. It tells you a solution exists, not where it is."] ] }
+  ],
+  mistakes: [
+    ["“$f(2)$ exists, so $f$ is continuous at $2$”", "Compare it with the limit", "The value could be a single dot above or below the rest of the graph."],
+    ["“The left and right limits match, so $f$ is continuous”", "The limit also has to equal $f(a)$", "Matching limits only show that the limit exists. There can still be a hole."],
+    ["“$f$ is continuous, so it has a derivative”", "It works the other way round", "$|x|$ is continuous at $0$ but has a corner there, so no derivative."]
+  ],
+  exam: [
+    "When a question says “justify”, write the one-sided limits, the value, and a sentence that they are equal. A picture isn’t enough.",
+    "Before you use the IVT, state that the function is continuous on the closed interval. If a function has a derivative, that is enough of a reason.",
+    "A table question that asks if $f(c) = 5$ must happen for some $c$ is usually an IVT question."
+  ],
+  practice: [
+    { q: "$f(x) = \\f{x^2 − 4}{x − 2}$ for $x ≠ 2$ and $f(2) = k$. Which $k$ makes $f$ continuous?", o: ["$0$", "$2$", "$4$", "No value works"], a: 2, e: "The fraction simplifies to $x + 2$, and its limit at $2$ is $4$." },
+    { q: "What does $f(x) = \\f{x − 1}{x^2 − 1}$ have at $x = 1$?", o: ["A jump discontinuity", "A removable discontinuity", "An infinite discontinuity", "No discontinuity"], a: 1, e: "The factor $x − 1$ cancels and the limit is $\\f{1}{2}$, but $f(1)$ doesn’t exist." },
+    { q: "$f$ is continuous on $[1, 4]$, $f(1) = −2$ and $f(4) = 5$. What must be true?", o: ["$f(c) = 3$ for some $c$ in $(1, 4)$", "$f′(c) = 0$ for some $c$ in $(1, 4)$", "$f$ is increasing on $[1, 4]$", "$f(2.5) = 1.5$"], a: 0, e: "$3$ is between $−2$ and $5$, so the Intermediate Value Theorem applies." },
+    { q: "$f(x) = x^2 + a$ for $x < 1$ and $f(x) = 5 − ax$ for $x ≥ 1$. If $f$ is continuous, $a =$", o: ["$1$", "$−2$", "$3$", "$2$"], a: 3, e: "At $x = 1$ the pieces meet: $1 + a = 5 − a$, so $a = 2$." }
+  ],
+  related: ["lhopitals-rule", "implicit-differentiation"]
 }
 ];

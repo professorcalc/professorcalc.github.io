@@ -11,7 +11,7 @@ const html = readFileSync(root + "index.html", "utf8");
 const SITE = "https://professorcalc.com/";
 // Languages the narrower pages are published in. Their Mongolian text in guides.mjs is an unchecked draft;
 // once it has been checked, make this ["en", "mn"] and run the script again.
-const GUIDE_LANGS = ["en"];
+const GUIDE_LANGS = ["en"], guideLangs = g => g.enOnly ? ["en"] : GUIDE_LANGS;
 
 /* ---------- read the content out of index.html ---------- */
 function slice(from, to){
@@ -95,7 +95,7 @@ function pickQuestions(id){
   const level = q => q.d || DIFF[q.id] || 2, all = Q.filter(q => q.tp === id && !q.calc);
   return [1, 2, 3].flatMap(d => all.filter(q => level(q) === d).slice(0, 2));
 }
-function shell({ id, lang, langs = ["en", "mn"], title, desc, ld, body, from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
+function shell({ id, topic = id, lang, langs = ["en", "mn"], title, desc, ld, body, from = "Generated from index.html by tools/build-topic-pages.mjs. Change the lessons there, then run that script." }){
   const U = UI[lang], up = lang === "mn" ? "../" : "./", other = lang === "mn" ? "en" : "mn";
   const otherHref = lang === "mn" ? `../${id}` : `mn/${id}`;
   return `<!DOCTYPE html>
@@ -129,19 +129,19 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}fonts/site.css${version("fonts/site.css")}">
 <link rel="stylesheet" href="${up}quiet.css${version("quiet.css")}">
-<link rel="stylesheet" href="${up}topics.css?v=2">
+<link rel="stylesheet" href="${up}topics.css?v=3">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
-<body data-id="${id}">
+<body data-id="${id}" data-topic="${topic}">
 <header class="tp-top">
   <a class="hm-brand" href="${up}"><img class="mk" src="${up}logo.svg" width="40" height="40" alt="">Professor Calc</a>
   <nav aria-label="${STR[lang].tTopics || U.other}">${sections.map(s => `<a href="${s.id}"${s.id === id ? ' aria-current="page"' : ""}>${esc(typeof s.short === "string" ? s.short : s.short[lang] ?? s.short.en)}</a>`).join("")}</nav>${langs.length > 1 ? `
   <div class="tp-lang">${["en", "mn"].map(l => l === lang ? `<span aria-current="true">${l === "en" ? "EN" : "МН"}</span>` : `<a href="${otherHref}" lang="${l}" hreflang="${l}" data-lang="${l}" aria-label="${l === "en" ? "English" : "Монгол"}">${l === "en" ? "EN" : "МН"}</a>`).join("")}</div>` : ""}
 </header>
-<main class="ls" data-ui="${esc(JSON.stringify(U.js))}">
+<main class="ls" data-ui="${esc(JSON.stringify({ ...U.js, report: STR[lang].rpBtn }))}">
 ${body}
 </main>
-<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a></p></footer>
+<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a> · <a class="tp-report" href="${up}#report">${STR[lang].rpBtn}</a></p><p class="cb">${STR[lang].cbNote}</p></footer>
 <script>
 window.TG = { lang: () => "${lang}" }; // pictures.js asks for the language
 // old links end in .html: show the short address
@@ -153,7 +153,7 @@ document.querySelectorAll("a[href^='${up}']").forEach(function(a){ a.addEventLis
 </script>
 <script src="${up}scenes.js${version("scenes.js")}" defer></script>
 <script src="${up}pictures.js${version("pictures.js")}" defer></script>
-<script src="${up}topic-pages.js?v=1" defer></script>
+<script src="${up}topic-pages.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -167,14 +167,14 @@ const top = (a, id, lang, words) => `  <section class="ls-band" ${paint(a)}>
   </section>
 `;
 const quiz = (h, qs, lang) => `<section class="ls-check tp-quiz" id="practice"><h2>${h}</h2>${qs.map((q, i) => `
-    <div class="tp-q" id="question-${i + 1}" data-a="${q.a}"><div class="m">${q.q}</div><ol>${q.o.map(o => `<li>${o}</li>`).join("")}</ol>
+    <div class="tp-q" id="question-${i + 1}" data-a="${q.a}"${q.id ? ` data-q="${q.id}"` : ""}><div class="m">${q.q}</div><ol>${q.o.map(o => `<li>${o}</li>`).join("")}</ol>
       <details><summary>${UI[lang].check}</summary><p>${UI[lang].ans} ${"ABCDE"[q.a]}. <span class="why">${q.e}</span></p></details></div>`).join("")}
   </section>`;
 const long = s => s.replace(/<[^>]+>|&\w+;/g, "").length > 34 ? " long" : "";
 
 function page(id, lang){
   const P = { ...PAGE[id].en, ...PAGE[id][lang] }, U = UI[lang], sec = sections.find(s => s.id === id);
-  const guides = GUIDE_LANGS.includes(lang) ? GUIDES : [];
+  const guides = GUIDES.filter(g => guideLangs(g).includes(lang));
   const L = o => o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en;
   const t = (k, vars = {}) => Object.entries(vars).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), STR[lang][k]);
   const h1 = lang === "en" ? P.h1 : L(sec.name), lede = lang === "en" ? P.lede : L(sec.note);
@@ -213,7 +213,7 @@ function page(id, lang){
   <h2 class="out" id="formulas">${t("tKey")}</h2>
   <ul class="tp-fs">${formulas}
   </ul>
-  ${quiz(t("tPractice"), pickQuestions(id).map(q => ({ a: q.a, q: L(q.q), o: q.o.map(L), e: fx(L(q.e)) })), lang)}
+  ${quiz(t("tPractice"), pickQuestions(id).map(q => ({ id: q.id, a: q.a, q: L(q.q), o: q.o.map(L), e: fx(L(q.e)) })), lang)}
   <section class="tp-more"><h2>${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="ls-btn" href="${app}">${U.start}</a><a class="ls-btn" href="${up}#formulas">${U.formulas}</a></div><p class="place" id="place">${t("placeLine")} <a href="${up}#placement">${t("placeB")}</a></p></section>
 ${near.length ? `  <h2 class="out">${U.deeper}</h2>
   ${grid(near.map(g => guideCard(g, lang)))}
@@ -288,8 +288,8 @@ function guide(g, lang){
   ${quiz(U.check1, g.practice.map(q => ({ a: q.a, q: wide(q.q), o: q.o.map(wide), e: wide(q.e) })), lang)}
   <section class="tp-more"><h2>${U.more}</h2><p>${U.moreD}</p><div class="btns"><a class="ls-btn" href="${up}#${g.parent}/${g.lesson}">${U.start}</a></div></section>
   <h2 class="out">${U.rel}</h2>
-  ${grid(g.related.map(r => guideCard(GUIDES.find(x => x.id === r), lang)))}`;
-  return shell({ id: g.id, lang, langs: GUIDE_LANGS, title: L(g.title), desc: L(g.desc), ld, body, from: "Generated from tools/guides.mjs by tools/build-topic-pages.mjs. Change the text there, then run that script." });
+  ${grid(g.related.map(r => GUIDES.find(x => x.id === r)).filter(x => guideLangs(x).includes(lang)).map(x => guideCard(x, lang)))}`;
+  return shell({ id: g.id, topic: g.parent, lang, langs: guideLangs(g), title: L(g.title), desc: L(g.desc), ld, body, from: "Generated from tools/guides.mjs by tools/build-topic-pages.mjs. Change the text there, then run that script." });
 }
 
 mkdirSync(root + "mn", { recursive: true });
@@ -298,7 +298,7 @@ for (const s of sections) for (const lang of ["en", "mn"]) {
   if (/[>"\/]undefined|\[object Object\]|>null</.test(out)) throw new Error(`Bad text in ${lang} ${s.id}`);
   writeFileSync(`${root}${lang === "mn" ? "mn/" : ""}${s.id}.html`, out);
 }
-for (const g of GUIDES) for (const lang of GUIDE_LANGS) {
+for (const g of GUIDES) for (const lang of guideLangs(g)) {
   for (const q of g.practice) if (q.o.length !== 4 || !(q.a in q.o)) throw new Error(`Bad practice question in ${g.id}`);
   const out = guide(g, lang);
   if (/[>"\/ ]undefined|\[object Object\]|>null</.test(out)) throw new Error(`Bad text in ${lang} ${g.id}`);
@@ -309,6 +309,6 @@ const alt = (id, langs) => langs.length < 2 ? "" : langs.map(l => `\n    <xhtml:
 const entry = (loc, freq, pri, extra = "") => `  <url>\n    <loc>${loc}</loc>${extra}\n    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>\n`;
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entry(SITE, "weekly", "1.0")}${[[sections, ["en", "mn"]], [GUIDES, GUIDE_LANGS]].flatMap(([list, langs]) => list.flatMap(s => langs.map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id, langs))))).join("")}</urlset>
+${entry(SITE, "weekly", "1.0")}${[[sections, () => ["en", "mn"]], [GUIDES, guideLangs]].flatMap(([list, langsOf]) => list.flatMap(s => langsOf(s).map(l => entry(url(s.id, l), "monthly", "0.9", alt(s.id, langsOf(s)))))).join("")}</urlset>
 `);
-console.log("Built", sections.length * 2 + GUIDES.length * GUIDE_LANGS.length, "topic pages and sitemap.xml");
+console.log("Built", sections.length * 2 + GUIDES.flatMap(guideLangs).length, "topic pages and sitemap.xml");

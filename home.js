@@ -20,7 +20,7 @@ function words(){
 }
 const lit = () => { const l = left(), s = !l && suggestTopic(); light(cards[GO.indexOf(l ? l.tp : s ? s.s.id : "limits")]); };
 const signed = () => { $("homeSign").hidden = $("homeLog").hidden = !!TG.signedIn; };
-const form = login => { let n = 0; (function go(){ if (TG.openGate) { TG.openGate("first"); if (login) $("toSignIn").click(); } else if (n++ < 40) setTimeout(go, 150); })(); };
+const form = login => { let n = 0; (function go(){ if (TG.openGate) { TG.openGate("first"); if (login) TG.showLogin(); } else if (n++ < 40) setTimeout(go, 150); })(); };
 $("homeSign").onclick = () => form(false); $("homeLog").onclick = () => form(true); if ($("frIn")) $("frIn").onclick = () => form(true); $("homeFind").onclick = () => $("findBtn").click();
 
 /* ---------- today: the daily question and the to-do list ---------- */

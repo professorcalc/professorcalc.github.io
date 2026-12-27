@@ -129,12 +129,21 @@ if (xs.length) {
 }
 
 /* ---------- practice: one question at a time, with a score at the end ---------- */
-const quiz = $(".tp-quiz"), qs = all(".tp-q", quiz), foot = tag("div", "tp-qfoot", `<span role="status"></span><button type="button" class="ls-btn" hidden>${UI.next}</button>`), [count, nx] = foot.children; let now = 0, right = 0; quiz.append(foot);
+const quiz = $(".tp-quiz"), qs = all(".tp-q", quiz), foot = tag("div", "tp-qfoot", `<span role="status"></span><button type="button" class="tp-flag">${UI.report}</button><button type="button" class="ls-btn" hidden>${UI.next}</button>`), [count, flag, nx] = foot.children; let now = 0, right = 0; quiz.append(foot);
 const openQ = i => { now = i; qs.forEach((q, j) => { q.hidden = j !== i; }); nx.hidden = !qs[i].dataset.done || i === qs.length - 1; count.textContent = qs.every(q => q.dataset.done) ? UI.score.replace("{n}", right).replace("{m}", qs.length) : `${i + 1} / ${qs.length}`; };
 qs.forEach((q, i) => { const ol = $("ol", q), det = $("details", q), why = $(".why", q).innerHTML, a = +q.dataset.a, opts = tag("div", "ls-opts"), said = tag("p", "ls-said"); said.setAttribute("role", "status");
   [...ol.children].forEach((li, k) => { const b = tag("button", "ls-btn", li.innerHTML); opts.append(b); b.onclick = () => { const yes = k === a; right += yes; [...opts.children].forEach((x, j) => { x.disabled = true; if (j === a) x.classList.add("yes"); }); if (!yes) b.classList.add("no"); said.innerHTML = `<b>${yes ? UI.yes : UI.no}</b> ${why}`; q.dataset.done = 1; openQ(i); }; });
   ol.replaceWith(opts); det.replaceWith(said); });
 nx.onclick = () => { openQ(now + 1); rise(qs[now]); }; openQ(0);
+
+/* ---------- "Report a mistake": the form is on the main site, which reads pc-report, opens it and comes back here afterwards ---------- */
+const plain = e => { const c = e.cloneNode(true), put = (q, f) => all(q, c).reverse().forEach(x => { x.textContent = f(x); }), kid = (x, i) => x.children[i] ? x.children[i].textContent : "";
+  put(".bd", x => `[${kid(x, 1)} to ${kid(x, 0)}] `); put("sup", x => `^(${x.textContent})`); put("sub", x => `_(${x.textContent})`); put(".rt", x => `(${x.textContent})`); put(".lim", x => `lim(${kid(x, 0)}) `); put(".sum", x => `Σ[${kid(x, 2)} to ${kid(x, 0)}] `); put(".fr", x => `(${kid(x, 0)})/(${kid(x, 1)})`);
+  return c.textContent.replace(/\s+/g, " ").trim(); };
+const page = location.pathname.replace(/^\//, "").replace(/\.html$/, ""), topic = document.body.dataset.topic, link = $(".tp-report");
+const report = r => { try { sessionStorage.setItem("pc-report", JSON.stringify({ topic, ...r })); } catch (e) {} };
+link.addEventListener("click", () => report({ id: page, where: "whole page", q: $("h1").textContent }));
+flag.onclick = () => { const q = qs[now], a = $(".ls-opts", q).children[q.dataset.a]; report({ id: q.dataset.q || `${page} question ${now + 1}`, where: `page ${page}`, q: plain($(".m", q)), a: q.dataset.done ? plain(a) : "" }); location.href = link.href; };
 
 /* links such as #example-2 and #question-3 */
 const open = () => { const i = location.hash.match(/^#(example|question)-(\d+)$/); if (!i) return; const n = i[2] - 1; if (i[1] === "example" && xs[n]) openX(n); else if (i[1] === "question" && qs[n]) openQ(n); else return; $(location.hash).scrollIntoView({ block: "center" }); };

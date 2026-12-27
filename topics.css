@@ -113,3 +113,7 @@ footer{padding-block:clamp(56px,8vw,100px) 60px;color:var(--dim);font-size:1rem}
 .int .bd{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.58em;height:2.4em;margin-left:.05em;line-height:1}
 .rt{border-top:1px solid currentColor;padding:0 .1em}
 .v{font-style:italic}
+
+/* the report button under the practice questions and the College Board line */
+.tp-flag{margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:600 1.02rem/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}.tp-flag:hover{text-decoration-thickness:2px}
+@media (max-width:759px){.tp-qfoot{flex-wrap:wrap}}
