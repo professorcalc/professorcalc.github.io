@@ -1239,6 +1239,12 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 <link href="pages.css?v=2" rel="stylesheet">
 <link href="quiet.css?v=26" rel="stylesheet">
 <link href="rooms.css?v=1" rel="stylesheet">
+<style>
+/* the line under the big name on the start page: Fredoka Medium, English letters only */
+@font-face{font-family:"PC Friendly";font-weight:500;font-display:swap;src:url(fonts/friendly.woff2) format("woff2")}
+#front #frSub{font-family:"PC Friendly",var(--sans);font-weight:500}
+@media (min-width:760px){#front #frSub{font-size:clamp(1.2rem,2.1vw,2.2rem);line-height:1.2}}
+</style>
 
 </head>
 <body>
@@ -1778,7 +1784,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
    ========================================================= */
 const STR = {
 en: {
-  frSub:"Stuck on AP Calc? Learn it by moving it, then test yourself on {n}+ questions.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
+  frSub:"Stuck on AP Calc? Start here.", frLogin:"Log in", skSize:"Line width", findB:"Search", findPh:"Search for your lesson, formula or problem", findShort:"Search for your lesson", findNone:"Nothing found. Try a shorter word.", findL:"Lesson", findF:"Formula", findP:"Problem", findV:"Page",
   frLook:"Look around first", frRide:"Press the point",
   saveProgress:"Save my progress", signUpShort:"Sign up", gateClose:"Close",
   whySave:"Make a free account to keep your progress and streak on any device.",
@@ -1919,7 +1925,7 @@ en: {
   footer:"I can make mistakes, so check with your teacher and the College Board course description."
 },
 mn: {
-  frSub:"AP Calc дээр гацсан уу? Хөдөлгөж үзэж ойлгоод, {n}+ бодлогоор өөрийгөө шалгаарай.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
+  frSub:"AP Calc дээр гацсан уу? Эндээс эхлээрэй.", frLogin:"Нэвтрэх", skSize:"Зураасны зузаан", findB:"Хайх", findPh:"Хичээл, томьёо, бодлого хайх", findNone:"Олдсонгүй. Богино үгээр хайгаад үзээрэй.", findL:"Хичээл", findF:"Томьёо", findP:"Бодлого", findV:"Хуудас",
   frLook:"Эхлээд үзэж сонирхох", frRide:"Цэг дээр дараарай",
   saveProgress:"Ахицаа хадгалах", signUpShort:"Бүртгүүлэх", gateClose:"Хаах",
   whySave:"Ахиц, цуваагаа бүх төхөөрөмж дээрээ хадгалахын тулд үнэгүй бүртгэл үүсгээрэй.",
