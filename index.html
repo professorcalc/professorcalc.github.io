@@ -1240,10 +1240,11 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 <link href="quiet.css?v=26" rel="stylesheet">
 <link href="rooms.css?v=1" rel="stylesheet">
 <style>
-/* the line under the big name on the start page: Fredoka Medium, English letters only */
-@font-face{font-family:"PC Friendly";font-weight:500;font-display:swap;src:url(fonts/friendly.woff2) format("woff2")}
-#front #frSub{font-family:"PC Friendly",var(--sans);font-weight:500}
-@media (min-width:760px){#front #frSub{font-size:clamp(1.2rem,2.1vw,2.2rem);line-height:1.2}}
+/* the line under the big name on the start page: the title's font (Science Gothic) with only this line's letters, every width */
+@font-face{font-family:"PC Line";font-weight:800;font-stretch:50% 200%;font-display:block;src:url(fonts/line.woff2) format("woff2")}
+#front #frSub{font-family:"PC Line",var(--display);font-weight:800;font-synthesis:none;font-size:clamp(.9rem,4.7vw,1.5rem);line-height:1.2;white-space:nowrap;max-width:none}
+#front #frSub span{display:flex}#front #frSub i{font-style:normal;display:block;white-space:pre}
+@media (min-width:760px){#front #frSub{font-size:clamp(.88rem,1.9vw,2.2rem);padding-right:0}}
 </style>
 
 </head>
@@ -5518,7 +5519,7 @@ try { if (localStorage.getItem("tangent-lang") === "mn") { const n = document.ge
 <script src="lesson.js?v=3"></script>
 <script src="moving.js?v=20"></script>
 <script src="rooms.js?v=1"></script>
-<script src="home.js?v=10"></script>
+<script src="home.js?v=11"></script>
 
 <script type="module">
 /* =====================================================
