@@ -1857,11 +1857,11 @@ en: {
   resTitleDiag:"Placement test results", resTitleMock:"Mock exam results", resByTopic:"By topic", resStudy:"Study {topic} first. That was your lowest one.", resAllGood:"No weak topic here. Try a past FRQ with the timer on.",
   resReview:"Review your answers", yourAns:"Your answer", correctAns:"Correct answer", noAns:"no answer", backMenu:"Back to the practice menu", openStudy:"Open {topic}",
   homeDiagT:"Not sure where to start?", homeDiagD:"Do 15 questions and it tells you which topic to study first.", homeDiagB:"Start the placement test", homeBrowse:"Browse topics",
-  navFrp:"Free-response practice", toolFrp:"15 exam-style problems with solutions and scoring guides.",
-  frpTitle:"Free-response practice", frpSub:"15 problems like the ones in Section II. Do one on paper first, about 15 minutes, then open the solution and give yourself points.",
+  navFrp:"Free-response practice", toolFrp:"24 exam-style problems with solutions and scoring guides.",
+  frpTitle:"Free-response practice", frpSub:"24 problems like the ones in Section II. Do one on paper first, about 15 minutes, then open the solution and give yourself points.",
   frpLabel:"Problem {n} · {lvl}", frp9:"9 points", frpTimer:"Start a 15-minute timer", frpPts:"{n} pt", frpHint:"Hint", frpHideHint:"Hide hint", frpSol:"Solution & scoring", frpHideSol:"Hide solution",
   frpSolution:"Solution", frpScore:"Scoring: check the points you earned", frpYour:"Your score", frpReset:"Reset score",
-  frpPromoT:"Want longer problems?", frpPromoD:"There are 15 free-response ones, with solutions and scoring.", tFrpBtn:"Free-response problems ({n})",
+  frpPromoT:"Want longer problems?", frpPromoD:"There are 24 free-response ones, with solutions and scoring.", tFrpBtn:"Free-response problems ({n})",
   revRight:"Correct", revWrong:"Incorrect", retryTitle:"Retry missed questions", revTitle:"Review · {t}", revOf:"Review {i} of {n}", revDone:"Back to results",
   resTime:"total time {t}", resAvg:"{t} per question", resReviewAll:"Review all questions", resRetry:"Retry the {n} I missed",
   resOverview:"Question overview", resTopic:"Topic", resTimeCol:"Time", resOpen:"Review", resNone:"Nothing here.",
@@ -1998,11 +1998,11 @@ mn: {
   resTitleDiag:"Түвшин тогтоох тестийн дүн", resTitleMock:"Туршилтын шалгалтын дүн", resByTopic:"Сэдвээр", resStudy:"Эхлээд {topic} сэдвийг давт. Хамгийн бага оноо тэнд гарсан.", resAllGood:"Сул сэдэв алга. Өмнөх нээлттэй асуултыг цагтай бодоод үз.",
   resReview:"Хариултаа шалгах", yourAns:"Таны хариулт", correctAns:"Зөв хариулт", noAns:"хариулаагүй", backMenu:"Дасгалын цэс рүү буцах", openStudy:"{topic} нээх",
   homeDiagT:"Хаанаас эхлэхээ мэдэхгүй байна уу?", homeDiagD:"15 асуулт бодоход аль сэдвээс эхлэхийг хэлж өгнө.", homeDiagB:"Тест эхлүүлэх", homeBrowse:"Сэдвүүдийг үзэх",
-  navFrp:"Нээлттэй асуултын дасгал", toolFrp:"Шийдэл ба үнэлгээний удирдамжтай шалгалтын загварын 15 бодлого.",
-  frpTitle:"Нээлттэй асуултын дасгал", frpSub:"II хэсгийнхтэй төстэй 15 бодлого. Эхлээд цаасан дээр 15 минут орчим бод, дараа нь шийдлийг нээж өөртөө оноо өг.",
+  navFrp:"Нээлттэй асуултын дасгал", toolFrp:"Шийдэл ба үнэлгээний удирдамжтай шалгалтын загварын 24 бодлого.",
+  frpTitle:"Нээлттэй асуултын дасгал", frpSub:"II хэсгийнхтэй төстэй 24 бодлого. Эхлээд цаасан дээр 15 минут орчим бод, дараа нь шийдлийг нээж өөртөө оноо өг.",
   frpLabel:"Бодлого {n} · {lvl}", frp9:"9 оноо", frpTimer:"15 минутын цаг эхлүүлэх", frpPts:"{n} оноо", frpHint:"Санамж", frpHideHint:"Санамж нуух", frpSol:"Шийдэл ба оноо", frpHideSol:"Шийдэл нуух",
   frpSolution:"Шийдэл", frpScore:"Оноо: авсан оноогоо тэмдэглэ", frpYour:"Таны оноо", frpReset:"Оноо арилгах",
-  frpPromoT:"Урт бодлого бодох уу?", frpPromoD:"Шийдэл, үнэлгээтэй нээлттэй хариулттай 15 бодлого бий.", tFrpBtn:"Нээлттэй асуултын бодлого ({n})",
+  frpPromoT:"Урт бодлого бодох уу?", frpPromoD:"Шийдэл, үнэлгээтэй нээлттэй хариулттай 24 бодлого бий.", tFrpBtn:"Нээлттэй асуултын бодлого ({n})",
   revRight:"Зөв", revWrong:"Буруу", retryTitle:"Алдсан асуултуудаа дахин бодох", revTitle:"Шалгах · {t}", revOf:"Шалгах {n}-ээс {i}", revDone:"Дүн рүү буцах",
   resTime:"нийт хугацаа {t}", resAvg:"асуулт тутамд {t}", resReviewAll:"Бүх асуултыг шалгах", resRetry:"Алдсан {n} асуултаа дахин бодох",
   resOverview:"Асуултын тойм", resTopic:"Сэдэв", resTimeCol:"Хугацаа", resOpen:"Шалгах", resNone:"Энд юу ч алга.",
@@ -4475,7 +4475,7 @@ const tbl = (head, rows) => `<div class="frtable"><table>${rows.map((r, i) => `<
 const R_ = v("R"), W_ = `${v("R")}(${tt})`;
 
 /* figures for free-response problems (vector drawings) */
-function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params = [], fill = null, dots = [], labels = [], caption = "", alt = caption }){
+function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params = [], fill = null, areas = [], dots = [], labels = [], caption = "", alt = caption }){
   const pad = 32, X = v => pad + (v - xr[0]) / (xr[1] - xr[0]) * (w - 2 * pad), Y = v => h - pad - (v - yr[0]) / (yr[1] - yr[0]) * (h - 2 * pad);
   let g = "";
   for (let i = Math.ceil(xr[0] / xs); i * xs <= xr[1]; i++) g += `<line x1="${X(i * xs)}" y1="${Y(yr[1])}" x2="${X(i * xs)}" y2="${Y(yr[0])}" class="fg"/>`;
@@ -4485,6 +4485,7 @@ function plotFig({ xr, yr, w = 520, h = 340, xs = 1, ys = 1, curves = [], params
     for (let k = 0; k <= n; k++) { const xv = fill.a + (fill.b - fill.a) * k / n; top.push(`${X(xv).toFixed(1)},${Y(fill.top(xv)).toFixed(1)}`); bot.unshift(`${X(xv).toFixed(1)},${Y(fill.bot(xv)).toFixed(1)}`); }
     g += `<polygon points="${top.concat(bot).join(" ")}" class="ff"/>`;
   }
+  areas.forEach(pts => g += `<polygon points="${pts.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(" ")}" class="ff"/>`);
   g += `<line x1="${X(xr[0])}" y1="${Y(0)}" x2="${X(xr[1])}" y2="${Y(0)}" class="fa"/><line x1="${X(0)}" y1="${Y(yr[1])}" x2="${X(0)}" y2="${Y(yr[0])}" class="fa"/>`;
   for (let i = Math.ceil(xr[0] / xs); i * xs <= xr[1]; i++) if (i) g += `<text x="${X(i * xs)}" y="${Y(0) + 16}" class="ft">${i * xs}</text>`;
   for (let j = Math.ceil(yr[0] / ys); j * ys <= yr[1]; j++) if (j) g += `<text x="${X(0) - 7}" y="${Y(j * ys) + 4}" class="ft" text-anchor="end">${j * ys}</text>`;
@@ -4809,6 +4810,197 @@ FRP.push(
       hint:N("Find the x with g(x) = 4 first.","Эхлээд g(x) = 4 байх x-ийг ол."),
       sol:[`${g}(2) = 4`, `(${g}<sup>−1</sup>)′(4) = ${fr("1",`${g}′(2)`)} = ${fr("1","−1")} = −1`],
       rub:[[1,N("Identifies g(2) = 4","g(2) = 4-ийг тодорхойлсон")],[1,N("Uses 1/g′(g⁻¹(4))","1/g′(g⁻¹(4))-ийг ашигласан")],[1,N("Answer −1","−1 хариу")]] }
+   ]}
+);
+
+// ===== BC free response, P16 to P24 =====
+// every answer is recomputed by tools/check-bc-free-response.py
+const rP = v("r"), polarPts = (r, a, b, n = 90) => [...Array(n + 1).keys()].map(k => { const q = a + (b - a) * k / n; return [r(q) * Math.cos(q), r(q) * Math.sin(q)]; });
+Object.assign(FIG, {
+  p16: () => { const r = q => 1 + q * Math.sin(q); return plotFig({ xr: [-2.5, 2.5], yr: [-0.5, 3], h: 383, areas: [polarPts(r, 1.114, 2.773).concat(polarPts(() => 2, 2.773, 1.114))],
+        params: [{ x: q => r(q) * Math.cos(q), y: q => r(q) * Math.sin(q), a: 0, b: Math.PI }, { x: q => 2 * Math.cos(q), y: q => 2 * Math.sin(q), a: 0, b: Math.PI, cls: "fc fc2" }],
+        labels: [[0.42, 2.45, "r = 1 + θ sin θ", "start"], [1.62, 1.35, "r = 2", "start"], [-1.02, 2.05, "S", "middle"]], caption: L(N("The two polar curves for 0 ≤ θ ≤ π","0 ≤ θ ≤ π үеийн хоёр туйлын муруй")),
+        alt: L(N("Two polar curves above the x-axis for 0 ≤ θ ≤ π. The half circle r = 2 goes from (2, 0) to (−2, 0). The curve r = 1 + θ sin θ goes from (1, 0) to (−1, 0). It rises outside the half circle on the upper left, and that part between the curves is shaded and labeled S.","0 ≤ θ ≤ π үед x тэнхлэгийн дээр байх хоёр туйлын муруй. r = 2 хагас тойрог (2, 0)-ээс (−2, 0) хүртэл явна. r = 1 + θ sin θ муруй (1, 0)-ээс (−1, 0) хүртэл явж, зүүн дээд хэсэгт хагас тойргоос гадагш гарна. Тэр хоорондох мужийг будаж, S гэж тэмдэглэсэн.")) }); },
+  p17: () => { const r = q => 2 + 2 * Math.sin(q); return plotFig({ xr: [-3.5, 3.5], yr: [-1, 4.5], h: 422,
+        params: [{ x: q => r(q) * Math.cos(q), y: q => r(q) * Math.sin(q), a: 0, b: 2 * Math.PI }], dots: [[2, 0], [0, 4]], labels: [[2.1, -0.42, "θ = 0", "start"], [1.7, 3.6, "r = 2 + 2 sin θ", "start"]],
+        caption: L(N("The polar curve r = 2 + 2 sin θ","r = 2 + 2 sin θ туйлын муруй")),
+        alt: L(N("The heart-shaped polar curve r = 2 + 2 sin θ. It is symmetric about the y-axis, passes through (2, 0), (0, 4) and (−2, 0), and has a sharp point at the origin.","r = 2 + 2 sin θ зүрх хэлбэрийн туйлын муруй. y тэнхлэгийн хувьд тэгш хэмтэй, (2, 0), (0, 4), (−2, 0) цэгийг дайрч, координатын эх дээр шовх үзүүртэй.")) }); },
+  p23: () => plotFig({ xr: [-0.5, 9], yr: [-0.2, 1], ys: 0.5, h: 260, fill: { a: 0, b: 9, top: q => q * Math.exp(-q / 2), bot: () => 0 }, curves: [{ f: q => q * Math.exp(-q / 2), a: 0, b: 9 }], labels: [[3.4, 0.72, "y = f(x)", "start"], [2, 0.3, "R", "middle"]],
+        caption: L(N("The region R continues forever to the right","R муж баруун тийш төгсгөлгүй үргэлжилнэ")),
+        alt: L(N("Graph of f for x ≥ 0. It starts at the origin, rises to about 0.74 at x = 2, then falls toward the x-axis without reaching it. The region R under the curve is shaded.","x ≥ 0 үеийн f-ийн график. Координатын эхээс эхэлж, x = 2 дээр ойролцоогоор 0.74 хүртэл өсөөд, x тэнхлэг рүү хүрэлгүй ойртон буурна. Муруйн доорх R мужийг будсан.")) }),
+  p24: () => plotFig({ xr: [-4, 4], yr: [-1, 13], ys: 2, w: 440, h: 460, params: [{ x: q => q * q * q - 3 * q, y: q => 3 * q * q, a: -2, b: 2 }], dots: [[0, 0], [2, 12], [-2, 12]], labels: [[2.15, 11.9, "t = 2", "start"], [-2.15, 11.9, "t = −2", "end"], [0.2, 0.45, "t = 0", "start"]],
+        caption: L(N("The curve for −2 ≤ t ≤ 2","−2 ≤ t ≤ 2 үеийн муруй")),
+        alt: L(N("The curve for −2 ≤ t ≤ 2. It starts at (−2, 12), crosses the y-axis at (0, 9), goes around a loop through (2, 3), the origin and (−2, 3), crosses itself at (0, 9), and ends at (2, 12).","−2 ≤ t ≤ 2 үеийн муруй. (−2, 12)-оос эхэлж, y тэнхлэгийг (0, 9) дээр огтлон, (2, 3), координатын эх, (−2, 3)-ыг дайрсан гогцоо үүсгээд, (0, 9) дээр өөрийгөө огтолж, (2, 12) цэгт төгсөнө.")) })
+});
+
+FRP.push(
+ { id:"P16", extra:() => FIG.p16(), lvl:"BC", calc:true, tp:"series", t:N("Between two polar curves (calculator)","Хоёр туйлын муруйн хооронд (тооны машинтай)"),
+   setup:N(`The polar curves ${rP} = 1 + θ sin θ and ${rP} = 2 are shown for 0 ≤ θ ≤ π. Let ${v("S")} be the shaded region inside ${rP} = 1 + θ sin θ and outside ${rP} = 2.`,`0 ≤ θ ≤ π үеийн ${rP} = 1 + θ sin θ ба ${rP} = 2 туйлын муруйг үзүүлэв. ${rP} = 1 + θ sin θ-ийн дотор, ${rP} = 2-ын гадна байх будсан мужийг ${v("S")} гэе.`),
+   parts:[
+    { pts:2, q:N(`Find the area of the region bounded by the curve ${rP} = 1 + θ sin θ and the ${x}-axis.`,`${rP} = 1 + θ sin θ муруй ба ${x} тэнхлэгээр хүрээлэгдсэн мужийн талбайг ол.`),
+      hint:N("Polar area is one half of the integral of r². Here θ goes from 0 to π.","Туйлын талбай нь r²-ийн интегралын хагас. Энд θ нь 0-ээс π хүртэл."),
+      sol:[`${fr("1","2")} ${I("0","π")} (1 + θ sin θ)<sup>2</sup> ${v("dθ")} ≈ 6.904`],
+      rub:[[1,N("Integral of ½r² from 0 to π","½r²-ийн 0-ээс π хүртэлх интеграл")],[1,N("Answer ≈ 6.904","≈ 6.904 хариу")]] },
+    { pts:3, q:N(`Find the area of ${v("S")}.`,`${v("S")}-ийн талбайг ол.`),
+      hint:N("Solve 1 + θ sin θ = 2 first. Those two angles are your limits.","Эхлээд 1 + θ sin θ = 2-ыг бод. Тэр хоёр өнцөг интегралын хязгаар болно."),
+      sol:[N("1 + θ sin θ = 2 at θ ≈ 1.114 and θ ≈ 2.773.","1 + θ sin θ = 2 нь θ ≈ 1.114 ба θ ≈ 2.773 дээр."),`${fr("1","2")} ${I("1.114","2.773")} [(1 + θ sin θ)<sup>2</sup> − 2<sup>2</sup>] ${v("dθ")} ≈ 2.050`],
+      rub:[[1,N("Limits θ ≈ 1.114 and θ ≈ 2.773","θ ≈ 1.114 ба θ ≈ 2.773 хязгаар")],[1,N("Integrand ½(outer² − inner²)","½(гадна² − дотор²) интеграл доорх функц")],[1,N("Answer ≈ 2.050","≈ 2.050 хариу")]] },
+    { pts:2, q:N(`For ${rP} = 1 + θ sin θ, find ${fr(v("dr"),v("dθ"))} at θ = 2.5. What does your answer say about the distance between the curve and the origin there?`,`${rP} = 1 + θ sin θ-ийн хувьд θ = 2.5 дээрх ${fr(v("dr"),v("dθ"))}-ийг ол. Энэ хариу тэнд муруй ба координатын эхийн хоорондох зайн талаар юу хэлэх вэ?`),
+      hint:N("When r is positive, r is the distance from the origin.","r эерэг үед r нь координатын эхээс хэмжсэн зай."),
+      sol:[N(`${fr(v("dr"),v("dθ"))} = sin θ + θ cos θ ≈ −1.404 at θ = 2.5`,`θ = 2.5 дээр ${fr(v("dr"),v("dθ"))} = sin θ + θ cos θ ≈ −1.404`), N("r is positive and decreasing, so the curve is getting closer to the origin as θ increases.","r эерэг бөгөөд буурч байгаа тул θ өсөхөд муруй координатын эх рүү ойртож байна.")],
+      rub:[[1,N("Value ≈ −1.404","≈ −1.404 утга")],[1,N("Getting closer to the origin, because r > 0 and dr/dθ < 0","r > 0 ба dr/dθ < 0 тул координатын эх рүү ойртож байна")]] },
+    { pts:2, q:N(`For 0 ≤ θ ≤ π, find the value of θ where the curve ${rP} = 1 + θ sin θ is farthest from the origin. Justify your answer.`,`0 ≤ θ ≤ π үед ${rP} = 1 + θ sin θ муруй координатын эхээс хамгийн хол байх θ-ийн утгыг ол. Үндэслэ.`),
+      hint:N("Find where dr/dθ = 0, then compare r there with r at the endpoints.","dr/dθ = 0 байх цэгийг олж, тэндхийн r-ийг төгсгөлүүд дээрх r-тэй харьцуул."),
+      sol:[N("sin θ + θ cos θ = 0 at θ ≈ 2.029.","sin θ + θ cos θ = 0 нь θ ≈ 2.029 дээр."), N("r(0) = 1, r(2.029) ≈ 2.820 and r(π) = 1.","r(0) = 1, r(2.029) ≈ 2.820, r(π) = 1."), N("The curve is farthest from the origin at θ ≈ 2.029.","Муруй θ ≈ 2.029 дээр координатын эхээс хамгийн хол байна.")],
+      rub:[[1,N("Sets dr/dθ = 0 and finds θ ≈ 2.029","dr/dθ = 0 гэж тавиад θ ≈ 2.029-ийг олсон")],[1,N("Compares with both endpoints","Хоёр төгсгөлтэй харьцуулсан")]] }
+   ]},
+ { id:"P17", extra:() => FIG.p17(), lvl:"BC", calc:false, tp:"series", t:N("A polar curve by hand","Туйлын муруйг гараар бодох"),
+   setup:N(`Consider the polar curve ${rP} = 2 + 2 sin θ for 0 ≤ θ ≤ 2π.`,`0 ≤ θ ≤ 2π үеийн ${rP} = 2 + 2 sin θ туйлын муруйг авч үзье.`),
+   parts:[
+    { pts:3, q:N("Find the area of the region inside the curve.","Муруйн доторх мужийн талбайг ол."),
+      hint:N("Expand r², then use sin²θ = (1 − cos 2θ)/2.","r²-ийг задалж, sin²θ = (1 − cos 2θ)/2-ыг ашигла."),
+      sol:[`${fr("1","2")} ${I("0","2π")} (2 + 2 sin θ)<sup>2</sup> ${v("dθ")} = ${I("0","2π")} (2 + 4 sin θ + 2 sin<sup>2</sup>θ) ${v("dθ")}`,`= ${I("0","2π")} (3 + 4 sin θ − cos 2θ) ${v("dθ")}`,`= [3θ − 4 cos θ − ${fr("sin 2θ","2")}]<sub>0</sub><sup>2π</sup> = 6π`],
+      rub:[[1,N("Integral of ½r² from 0 to 2π","½r²-ийн 0-ээс 2π хүртэлх интеграл")],[1,N("Correct antiderivative","Зөв эх функц")],[1,N("Answer 6π","6π хариу")]] },
+    { pts:3, q:N(`Write an equation of the line tangent to the curve at the point where θ = 0.`,`θ = 0 байх цэг дээрх муруйн шүргэгч шулууны тэгшитгэлийг бич.`),
+      hint:N("Use x = r cos θ and y = r sin θ. The slope is dy/dθ divided by dx/dθ.","x = r cos θ, y = r sin θ-г ашигла. Налалт нь dy/dθ-г dx/dθ-д хуваасантай тэнцүү."),
+      sol:[N(`At θ = 0: ${rP} = 2 and ${fr(v("dr"),v("dθ"))} = 2 cos 0 = 2, so the point is (2, 0).`,`θ = 0 дээр ${rP} = 2, ${fr(v("dr"),v("dθ"))} = 2 cos 0 = 2 тул цэг нь (2, 0).`),`${fr(v("dx"),v("dθ"))} = ${fr(v("dr"),v("dθ"))} cos θ − ${rP} sin θ = 2, &nbsp; ${fr(v("dy"),v("dθ"))} = ${fr(v("dr"),v("dθ"))} sin θ + ${rP} cos θ = 2`,`${dydx} = ${fr("2","2")} = 1 &nbsp;⇒&nbsp; ${y} = ${x} − 2`],
+      rub:[[1,N("dx/dθ and dy/dθ with the product rule","Үржвэрийн дүрмээр dx/dθ ба dy/dθ")],[1,N("Slope 1","1 налалт")],[1,N("Tangent line y = x − 2","y = x − 2 шүргэгч шулуун")]] },
+    { pts:3, q:N(`Write, but do not evaluate, an integral expression for the area of the region inside ${rP} = 2 + 2 sin θ and outside the circle ${rP} = 3.`,`${rP} = 2 + 2 sin θ-ийн дотор, ${rP} = 3 тойргийн гадна байх мужийн талбайн интеграл илэрхийллийг бич (бодох шаардлагагүй).`),
+      hint:N("The curves meet where 2 + 2 sin θ = 3.","Муруйнууд 2 + 2 sin θ = 3 байх газарт огтлолцоно."),
+      sol:[`sin θ = ${fr("1","2")} &nbsp;⇒&nbsp; θ = ${fr("π","6")}, &nbsp;θ = ${fr("5π","6")}`,`${fr("1","2")} ${I("π/6","5π/6")} [(2 + 2 sin θ)<sup>2</sup> − 9] ${v("dθ")}`],
+      rub:[[1,N("θ = π/6 and θ = 5π/6","θ = π/6 ба θ = 5π/6")],[1,N("Integrand (2 + 2 sin θ)² − 9","(2 + 2 sin θ)² − 9 интеграл доорх функц")],[1,N("Factor ½ and the correct limits","½ үржигдэхүүн ба зөв хязгаар")]] }
+   ]},
+ { id:"P18", lvl:"BC", calc:true, tp:"series", t:N("A drone in flight (calculator)","Нисэж буй дрон (тооны машинтай)"),
+   setup:N(`A drone flies in a vertical plane for 0 ≤ ${tt} ≤ 3 seconds. Its horizontal position is ${x}(${tt}) meters and its height above the ground is ${y}(${tt}) meters, with ${x}′(${tt}) = ${rt(`${tt}<sup>3</sup> + 1`)} and ${y}′(${tt}) = 5 cos(0.8${tt}). At ${tt} = 0 the drone is at ${x} = 0 and ${y} = 10.`,`Дрон 0 ≤ ${tt} ≤ 3 секундэд босоо хавтгайд ниснэ. Хэвтээ байрлал нь ${x}(${tt}) метр, газраас дээших өндөр нь ${y}(${tt}) метр бөгөөд ${x}′(${tt}) = ${rt(`${tt}<sup>3</sup> + 1`)}, ${y}′(${tt}) = 5 cos(0.8${tt}). ${tt} = 0 үед дрон ${x} = 0, ${y} = 10 дээр байна.`),
+   parts:[
+    { pts:2, q:N(`Find the speed of the drone at ${tt} = 1. Indicate units.`,`${tt} = 1 үеийн дроны хурдны хэмжээг ол. Нэгжийг заа.`),
+      hint:N("Speed is the length of the velocity vector.","Хурдны хэмжээ нь хурдны векторын урт."),
+      sol:[N(`${rt(`(${x}′(1))<sup>2</sup> + (${y}′(1))<sup>2</sup>`)} ≈ 3.760 meters per second`,`${rt(`(${x}′(1))<sup>2</sup> + (${y}′(1))<sup>2</sup>`)} ≈ 3.760 метр/секунд`)],
+      rub:[[1,N("Uses √((x′)² + (y′)²) at t = 1","t = 1 үед √((x′)² + (y′)²)-ийг ашигласан")],[1,N("Answer ≈ 3.760 meters per second","≈ 3.760 метр/секунд хариу")]] },
+    { pts:3, q:N("At what time is the drone highest? Justify your answer.","Дрон ямар хугацаанд хамгийн өндөрт байх вэ? Үндэслэ."),
+      hint:N("Height is y(t). Find where y′(t) = 0 and look at the sign of y′ on each side.","Өндөр нь y(t). y′(t) = 0 байх цэгийг олж, хоёр талд нь y′-ийн тэмдгийг хар."),
+      sol:[N("y′(t) = 5 cos(0.8t) = 0 at t ≈ 1.963.","y′(t) = 5 cos(0.8t) = 0 нь t ≈ 1.963 дээр."), N("y′ is positive before this time and negative after it, for all of 0 ≤ t ≤ 3. So y increases, then decreases, and the drone is highest at t ≈ 1.963 seconds.","0 ≤ t ≤ 3 дээр y′ нь энэ хугацаанаас өмнө эерэг, дараа нь сөрөг. Тиймээс y өсөөд дараа нь буурах тул дрон t ≈ 1.963 секундэд хамгийн өндөрт байна.")],
+      rub:[[1,N("Sets y′(t) = 0","y′(t) = 0 гэж тавьсан")],[1,N("t ≈ 1.963","t ≈ 1.963")],[1,N("Justifies the maximum on the whole interval (sign of y′, or a candidates test)","Бүх интервал дээр хамгийн их гэдгийг үндэслэсэн (y′-ийн тэмдэг эсвэл нэр дэвшигчдийн шалгуур)")]] },
+    { pts:2, q:N("Find the position of the drone at that time.","Тэр үеийн дроны байрлалыг ол."),
+      hint:N("Starting position plus the integral of the velocity, for x and for y.","x ба y тус бүрд эхний байрлал дээр хурдны интегралыг нэм."),
+      sol:[`${x} = 0 + ${I("0","1.963")} ${x}′(${tt}) ${dx("t")} ≈ 3.133`,`${y} = 10 + ${I("0","1.963")} ${y}′(${tt}) ${dx("t")} ≈ 16.250`, N("The drone is at about (3.133, 16.250).","Дрон ойролцоогоор (3.133, 16.250) цэгт байна.")],
+      rub:[[1,N("x ≈ 3.133","x ≈ 3.133")],[1,N("y ≈ 16.250, using the starting height 10","Эхний өндөр 10-ыг ашигласан y ≈ 16.250")]] },
+    { pts:2, q:N(`Find the total distance the drone travels for 0 ≤ ${tt} ≤ 3.`,`0 ≤ ${tt} ≤ 3 үед дроны туулсан нийт замыг ол.`),
+      hint:N("Integrate the speed.","Хурдны хэмжээг интегралчил."),
+      sol:[N(`${I("0","3")} ${rt(`(${x}′(${tt}))<sup>2</sup> + (${y}′(${tt}))<sup>2</sup>`)} ${dx("t")} ≈ 12.228 meters`,`${I("0","3")} ${rt(`(${x}′(${tt}))<sup>2</sup> + (${y}′(${tt}))<sup>2</sup>`)} ${dx("t")} ≈ 12.228 метр`)],
+      rub:[[1,N("Integral of the speed from 0 to 3","Хурдны хэмжээний 0-ээс 3 хүртэлх интеграл")],[1,N("Answer ≈ 12.228","≈ 12.228 хариу")]] }
+   ]},
+ { id:"P19", lvl:"BC", calc:false, tp:"applications", t:N("Euler’s method against the exact answer","Эйлерийн арга ба яг хариу"),
+   setup:N(`Let ${y} = ${f}(${x}) be the particular solution to ${dydx} = ${x}${y}<sup>2</sup> with ${f}(0) = 1. The solution is defined for 0 ≤ ${x} ≤ 1.`,`${dydx} = ${x}${y}<sup>2</sup> тэгшитгэлийн ${f}(0) = 1 байх тухайн шийдийг ${y} = ${f}(${x}) гэе. Шийд 0 ≤ ${x} ≤ 1 дээр тодорхойлогдсон.`),
+   parts:[
+    { pts:2, q:N(`Use Euler’s method, starting at ${x} = 0 with two steps of equal size, to approximate ${f}(1).`,`${x} = 0-ээс эхлэн хоёр тэнцүү алхамтай Эйлерийн аргаар ${f}(1)-ийг ойролцоол.`),
+      hint:N("Each step has size 0.5. Find a new slope at the start of each step.","Алхам бүр 0.5. Алхам бүрийн эхэнд налалтыг шинээр ол."),
+      sol:[`${f}(0.5) ≈ 1 + 0.5(0 · 1<sup>2</sup>) = 1`,`${f}(1) ≈ 1 + 0.5(0.5 · 1<sup>2</sup>) = 1.25`],
+      rub:[[1,N("Euler’s method with two steps of 0.5","0.5 алхамтай хоёр удаагийн Эйлерийн арга")],[1,N("Answer 1.25","1.25 хариу")]] },
+    { pts:3, q:N(`Find ${DX2} in terms of ${x} and ${y}. Is your approximation in part (a) an overestimate or an underestimate for ${f}(1)? Give a reason.`,`${DX2}-ийг ${x} ба ${y}-ээр илэрхийл. (a)-гийн ойролцоо утга ${f}(1)-ээс их үү, бага уу? Үндэслэ.`),
+      hint:N("Use the product rule and the chain rule, then replace dy/dx with xy².","Үржвэрийн ба гинжин дүрмийг хэрэглээд dy/dx-ийг xy²-аар соль."),
+      sol:[`${DX2} = ${y}<sup>2</sup> + 2${x}${y}${dydx} = ${y}<sup>2</sup> + 2${X2}${y}<sup>3</sup>`, N("For x ≥ 0, dy/dx = xy² ≥ 0, so y never drops below 1. That makes the second derivative positive.","x ≥ 0 үед dy/dx = xy² ≥ 0 тул y нь 1-ээс доош буухгүй. Тиймээс хоёрдугаар уламжлал эерэг."), N("The graph is concave up, so each tangent-line step falls below it: 1.25 is an underestimate.","График дээшээ гүдгэр тул шүргэгчээр хийсэн алхам бүр графикаас доор орно: 1.25 нь бага ойролцоо утга.")],
+      rub:[[1,N("Product rule and chain rule: y² + 2xy(dy/dx)","Үржвэрийн ба гинжин дүрэм: y² + 2xy(dy/dx)")],[1,N("Second derivative y² + 2x²y³","y² + 2x²y³ хоёрдугаар уламжлал")],[1,N("Underestimate, because the second derivative is positive on 0 ≤ x ≤ 1","0 ≤ x ≤ 1 дээр хоёрдугаар уламжлал эерэг тул бага ойролцоо утга")]] },
+    { pts:4, q:N(`Find ${y} = ${f}(${x}) by separating variables, and find the exact value of ${f}(1).`,`Хувьсагч салгах аргаар ${y} = ${f}(${x})-ийг олж, ${f}(1)-ийн яг утгыг ол.`),
+      hint:N("Divide by y² and multiply by dx. The antiderivative of 1/y² is −1/y.","y²-д хувааж, dx-ээр үржүүл. 1/y²-ийн эх функц нь −1/y."),
+      sol:[`${fr("1",`${y}<sup>2</sup>`)} ${v("dy")} = ${x} ${dx()}`,`−${fr("1",y)} = ${fr(X2,"2")} + ${C}`,`${f}(0) = 1 &nbsp;⇒&nbsp; ${C} = −1`,`${y} = ${fr("1",`1 − ${X2}/2`)} = ${fr("2",`2 − ${X2}`)}`,`${f}(1) = 2`],
+      rub:[[1,N("Separates the variables","Хувьсагчдыг салгасан")],[1,N("Antiderivatives on both sides, with a constant","Тогтмолтой хоёр талын эх функц")],[1,N("Uses f(0) = 1 to find C = −1","f(0) = 1-ээр C = −1-ийг олсон")],[1,N("y = 2/(2 − x²) and f(1) = 2","y = 2/(2 − x²) ба f(1) = 2")]] }
+   ]},
+ { id:"P20", lvl:"BC", calc:false, tp:"applications", t:N("A herd of wild horses","Тахийн сүрэг"),
+   setup:N(`The number of takhi (wild horses) in a protected valley is modeled by ${PP}(${tt}), where ${dPdt} = ${fr("1","5")}${PP}(1 − ${fr(PP,"400")}), ${tt} is in years, and ${PP}(0) = 100.`,`Хамгаалалттай хөндий дэх тахийн тоог ${PP}(${tt}) функцээр загварчилна. ${dPdt} = ${fr("1","5")}${PP}(1 − ${fr(PP,"400")}), ${tt} жилээр, ${PP}(0) = 100.`),
+   parts:[
+    { pts:2, q:N(`Find ${lim("t→∞")} ${PP}(${tt}) and ${lim("t→∞")} ${PP}′(${tt}).`,`${lim("t→∞")} ${PP}(${tt}) ба ${lim("t→∞")} ${PP}′(${tt})-ийг ол.`),
+      hint:N("This is a logistic equation. You can read the carrying capacity without solving it.","Энэ бол логистик тэгшитгэл. Бодолгүйгээр даацын хязгаарыг нь уншиж болно."),
+      sol:[`${lim("t→∞")} ${PP}(${tt}) = 400`, N(`${lim("t→∞")} ${PP}′(${tt}) = 0, because the herd levels off at 400.`,`Сүргийн тоо 400-д тогтворжих тул ${lim("t→∞")} ${PP}′(${tt}) = 0.`)],
+      rub:[[1,N("Limit of P is 400","P-ийн хязгаар 400")],[1,N("Limit of P′ is 0","P′-ийн хязгаар 0")]] },
+    { pts:2, q:N("How many horses are there when the herd is growing fastest, and how fast is it growing then? Indicate units.","Сүрэг хамгийн хурдан өсөх үед хэдэн тахь байх вэ, тэр үед ямар хурдтай өсөх вэ? Нэгжийг заа."),
+      hint:N("Logistic growth is fastest at half of the carrying capacity.","Логистик өсөлт даацын хязгаарын хагас дээр хамгийн хурдан байдаг."),
+      sol:[N(`${PP} = ${fr("400","2")} = 200 horses`,`${PP} = ${fr("400","2")} = 200 тахь`), N(`${dPdt} = ${fr("1","5")}(200)(1 − ${fr("200","400")}) = 20 horses per year`,`${dPdt} = ${fr("1","5")}(200)(1 − ${fr("200","400")}) = 20 тахь/жил`)],
+      rub:[[1,N("P = 200","P = 200")],[1,N("20 horses per year","Жилд 20 тахь")]] },
+    { pts:2, q:N(`Find ${fr(`d<sup>2</sup>${PP}`,`d${tt}<sup>2</sup>`)} when ${PP} = 100.`,`${PP} = 100 үеийн ${fr(`d<sup>2</sup>${PP}`,`d${tt}<sup>2</sup>`)}-ийг ол.`),
+      hint:N("Differentiate dP/dt with respect to t. By the chain rule, a factor dP/dt appears.","dP/dt-г t-ээр дифференциалчил. Гинжин дүрмээр dP/dt үржигдэхүүн гарна."),
+      sol:[`${dPdt} = ${fr(PP,"5")} − ${fr(`${PP}<sup>2</sup>`,"2000")} &nbsp;⇒&nbsp; ${fr(`d<sup>2</sup>${PP}`,`d${tt}<sup>2</sup>`)} = (${fr("1","5")} − ${fr(PP,"1000")})${dPdt}`, N(`At ${PP} = 100: ${dPdt} = 15, so the value is (0.2 − 0.1)(15) = 1.5.`,`${PP} = 100 үед ${dPdt} = 15 тул утга нь (0.2 − 0.1)(15) = 1.5.`)],
+      rub:[[1,N("Correct second derivative, with the factor dP/dt","dP/dt үржигдэхүүнтэй зөв хоёрдугаар уламжлал")],[1,N("Answer 1.5","1.5 хариу")]] },
+    { pts:3, q:N(`A second model uses ${fr(v("dY"),v("dt"))} = ${fr("1","5")}(400 − ${v("Y")}) with ${v("Y")}(0) = 100. Solve for ${v("Y")}(${tt}).`,`Хоёр дахь загварт ${fr(v("dY"),v("dt"))} = ${fr("1","5")}(400 − ${v("Y")}), ${v("Y")}(0) = 100. ${v("Y")}(${tt})-ийг ол.`),
+      hint:N("This one is separable and not logistic. Watch the minus sign when you integrate 1/(400 − Y).","Энэ нь логистик биш, хувьсагч нь салдаг тэгшитгэл. 1/(400 − Y)-ийг интегралчлахдаа хасах тэмдгийг анхаар."),
+      sol:[`${fr("1",`400 − ${v("Y")}`)} ${v("dY")} = ${fr("1","5")} ${dx("t")}`,`−ln|400 − ${v("Y")}| = ${fr(tt,"5")} + ${C}`,`${v("Y")}(0) = 100 &nbsp;⇒&nbsp; ${C} = −ln 300`,`${v("Y")}(${tt}) = 400 − 300${e}<sup>−t/5</sup>`],
+      rub:[[1,N("Separates the variables and finds both antiderivatives","Хувьсагчдыг салгаж, хоёр эх функцийг олсон")],[1,N("Includes a constant and uses Y(0) = 100","Тогтмолыг оруулж, Y(0) = 100-г ашигласан")],[1,N(`${v("Y")} = 400 − 300${e}<sup>−t/5</sup>`,`${v("Y")} = 400 − 300${e}<sup>−t/5</sup>`)]] }
+   ]},
+ { id:"P21", lvl:"BC", calc:false, tp:"series", t:N("Where a power series converges","Зэрэгт цуваа хаана нийлэх вэ"),
+   setup:N(`The function ${f} is defined by ${f}(${x}) = ${S("n=1","∞")} ${fr(`(${x} + 1)<sup>n</sup>`,`${nn}<sup>2</sup> · 2<sup>n</sup>`)} for all ${x} where the series converges.`,`${f} функцийг цуваа нийлэх бүх ${x} дээр ${f}(${x}) = ${S("n=1","∞")} ${fr(`(${x} + 1)<sup>n</sup>`,`${nn}<sup>2</sup> · 2<sup>n</sup>`)} гэж тодорхойлов.`),
+   parts:[
+    { pts:4, q:N("Find the interval of convergence. Show the work that leads to your answer.","Нийлэх мужийг ол. Ажиллагаагаа харуул."),
+      hint:N("Use the ratio test, then check both endpoints one at a time.","Харьцааны шалгуурыг хэрэглээд, хоёр төгсгөлийг тус тусад нь шалга."),
+      sol:[`${lim("n→∞")} |${fr(`(${x} + 1)<sup>n+1</sup>`,`(${nn} + 1)<sup>2</sup> · 2<sup>n+1</sup>`)} · ${fr(`${nn}<sup>2</sup> · 2<sup>n</sup>`,`(${x} + 1)<sup>n</sup>`)}| = ${fr(`|${x} + 1|`,"2")} < 1 &nbsp;⇒&nbsp; −3 < ${x} < 1`,N(`At ${x} = 1: ${S("n=1","∞")} ${fr("1",`${nn}<sup>2</sup>`)} converges (p-series with p = 2).`,`${x} = 1 үед ${S("n=1","∞")} ${fr("1",`${nn}<sup>2</sup>`)} нийлнэ (p = 2 байх p-цуваа).`),N(`At ${x} = −3: ${S("n=1","∞")} ${fr("(−1)<sup>n</sup>",`${nn}<sup>2</sup>`)} converges by the alternating series test.`,`${x} = −3 үед ${S("n=1","∞")} ${fr("(−1)<sup>n</sup>",`${nn}<sup>2</sup>`)} ээлжлэн тэмдэгт цувааны шалгуураар нийлнэ.`),N(`The interval is −3 ≤ ${x} ≤ 1.`,`Нийлэх муж: −3 ≤ ${x} ≤ 1.`)],
+      rub:[[1,N("Sets up the ratio","Харьцааг бичсэн")],[1,N("Finds the limit and the interior −3 < x < 1","Хязгаар ба −3 < x < 1 дотоод мужийг олсон")],[1,N("Checks both endpoints","Хоёр төгсгөлийг шалгасан")],[1,N("Answer −3 ≤ x ≤ 1, with a correct reason at each endpoint","Төгсгөл бүрийн зөв үндэслэлтэй −3 ≤ x ≤ 1 хариу")]] },
+    { pts:1, q:N(`Find ${f}‴(−1).`,`${f}‴(−1)-ийг ол.`),
+      hint:N(`The coefficient of (${x} + 1)<sup>3</sup> equals ${fr(`${f}‴(−1)`,"3!")}.`,`(${x} + 1)<sup>3</sup>-ийн коэффициент нь ${fr(`${f}‴(−1)`,"3!")}-тэй тэнцүү.`),
+      sol:[`${f}‴(−1) = 3! · ${fr("1","3<sup>2</sup> · 2<sup>3</sup>")} = ${fr("6","72")} = ${fr("1","12")}`],
+      rub:[[1,N("Answer 1/12","1/12 хариу")]] },
+    { pts:2, q:N(`Write the first three nonzero terms and the general term of the power series for ${f}′(${x}) about ${x} = −1.`,`${x} = −1 орчмын ${f}′(${x})-ийн зэрэгт цувааны эхний гурван тэг биш гишүүн ба ерөнхий гишүүнийг бич.`),
+      hint:N("Differentiate each term. One factor of n cancels.","Гишүүн бүрийг дифференциалчил. n-ийн нэг үржигдэхүүн хураагдана."),
+      sol:[`${f}′(${x}) = ${fr("1","2")} + ${fr(`${x} + 1`,"8")} + ${fr(`(${x} + 1)<sup>2</sup>`,"24")} + ⋯ + ${fr(`(${x} + 1)<sup>n−1</sup>`,`${nn} · 2<sup>n</sup>`)} + ⋯`],
+      rub:[[1,N("First three terms","Эхний гурван гишүүн")],[1,N("General term","Ерөнхий гишүүн")]] },
+    { pts:2, q:N(`Does the series for ${f}′ converge at ${x} = 1? Give a reason.`,`${f}′-ийн цуваа ${x} = 1 дээр нийлэх үү? Үндэслэ.`),
+      hint:N("Substitute x = 1 and simplify the general term.","x = 1-ийг орлуулж, ерөнхий гишүүнийг хялбарчил."),
+      sol:[`${S("n=1","∞")} ${fr("2<sup>n−1</sup>",`${nn} · 2<sup>n</sup>`)} = ${S("n=1","∞")} ${fr("1",`2${nn}`)}`, N("No. This is half of the harmonic series, so it diverges. Differentiating can lose an endpoint, even though the radius stays 2.","Үгүй. Энэ бол гармоник цувааны хагас тул задарна. Дифференциалчлахад радиус 2 хэвээр үлдэх ч төгсгөлийн цэг хасагдаж болно.")],
+      rub:[[1,N("Substitutes x = 1 to get the sum of 1/(2n)","x = 1-ийг орлуулж 1/(2n)-ийн нийлбэрийг гаргасан")],[1,N("Diverges, with the harmonic series as the reason","Гармоник цуваагаар үндэслэн задарна гэсэн")]] }
+   ]},
+ { id:"P22", lvl:"BC", calc:false, tp:"series", t:N("Building a series from one you know","Мэддэг цуваанаас шинэ цуваа гаргах"),
+   setup:N(`The Maclaurin series for ln(1 + ${x}) is ${x} − ${fr(X2,"2")} + ${fr(X3,"3")} − ⋯ + ${fr(`(−1)<sup>n+1</sup>${x}<sup>n</sup>`,nn)} + ⋯, and it converges for −1 < ${x} ≤ 1. Let ${f}(${x}) = ${x} ln(1 + ${X2}).`,`ln(1 + ${x})-ийн Маклорены цуваа нь ${x} − ${fr(X2,"2")} + ${fr(X3,"3")} − ⋯ + ${fr(`(−1)<sup>n+1</sup>${x}<sup>n</sup>`,nn)} + ⋯ бөгөөд −1 < ${x} ≤ 1 үед нийлнэ. ${f}(${x}) = ${x} ln(1 + ${X2}) гэе.`),
+   parts:[
+    { pts:3, q:N(`Write the first three nonzero terms and the general term of the Maclaurin series for ${f}.`,`${f}-ийн Маклорены цувааны эхний гурван тэг биш гишүүн ба ерөнхий гишүүнийг бич.`),
+      hint:N("Replace x with x² in the given series, then multiply every term by x.","Өгсөн цуваанд x-ийг x²-аар сольж, дараа нь гишүүн бүрийг x-ээр үржүүл."),
+      sol:[`ln(1 + ${X2}) = ${X2} − ${fr(X4,"2")} + ${fr(`${x}<sup>6</sup>`,"3")} − ⋯`,`${f}(${x}) = ${X3} − ${fr(`${x}<sup>5</sup>`,"2")} + ${fr(`${x}<sup>7</sup>`,"3")} − ⋯ + ${fr(`(−1)<sup>n+1</sup>${x}<sup>2n+1</sup>`,nn)} + ⋯`],
+      rub:[[1,N("Substitutes x² into the series","Цуваанд x²-ыг орлуулсан")],[1,N("First three terms","Эхний гурван гишүүн")],[1,N("General term","Ерөнхий гишүүн")]] },
+    { pts:1, q:N(`Find ${f}<sup>(5)</sup>(0).`,`${f}<sup>(5)</sup>(0)-ийг ол.`),
+      hint:N("Compare the coefficient of x⁵ with f⁽⁵⁾(0)/5!.","x⁵-ийн коэффициентийг f⁽⁵⁾(0)/5!-тэй харьцуул."),
+      sol:[`${f}<sup>(5)</sup>(0) = 5! · (−${fr("1","2")}) = −60`],
+      rub:[[1,N("Answer −60","−60 хариу")]] },
+    { pts:2, q:N(`Use the series to find ${lim("x→0")} ${fr(`${f}(${x}) − ${X3}`,`${x}<sup>5</sup>`)}.`,`Цувааг ашиглан ${lim("x→0")} ${fr(`${f}(${x}) − ${X3}`,`${x}<sup>5</sup>`)}-ийг ол.`),
+      hint:N("Subtract x³ from the series, then divide each term by x⁵.","Цуваанаас x³-ыг хасаад, гишүүн бүрийг x⁵-д хуваа."),
+      sol:[`${fr(`${f}(${x}) − ${X3}`,`${x}<sup>5</sup>`)} = −${fr("1","2")} + ${fr(X2,"3")} − ⋯`, N(`As ${x} → 0, every term after the first goes to 0, so the limit is −${fr("1","2")}.`,`${x} → 0 үед эхнийхээс бусад гишүүн 0 рүү тэмүүлэх тул хязгаар нь −${fr("1","2")}.`)],
+      rub:[[1,N("Subtracts x³ and divides the series by x⁵","x³-ыг хасаж, цувааг x⁵-д хуваасан")],[1,N("Answer −1/2","−1/2 хариу")]] },
+    { pts:3, q:N(`Use the first two nonzero terms of the series to approximate ${I("0","1/2")} ${f}(${x}) ${dx()}. Show that the error is less than ${fr("1","6000")}.`,`Цувааны эхний хоёр тэг биш гишүүнээр ${I("0","1/2")} ${f}(${x}) ${dx()}-ийг ойролцоол. Алдаа ${fr("1","6000")}-аас бага гэдгийг харуул.`),
+      hint:N("Integrate term by term. The result is an alternating series, so the first term you leave out bounds the error.","Гишүүнчлэн интегралчил. Ээлжлэн тэмдэгт цуваа гарах тул орхисон эхний гишүүн алдааг хязгаарлана."),
+      sol:[`${I("0","1/2")} (${X3} − ${fr(`${x}<sup>5</sup>`,"2")}) ${dx()} = [${fr(X4,"4")} − ${fr(`${x}<sup>6</sup>`,"12")}]<sub>0</sub><sup>1/2</sup>`,`= ${fr("1","64")} − ${fr("1","768")} = ${fr("11","768")}`, N("The integrated series alternates and its terms decrease in size to 0, so the error is at most the next term.","Интегралчилсан цуваа ээлжлэн тэмдэгт, гишүүдийн хэмжээ 0 хүртэл буурах тул алдаа дараагийн гишүүнээс ихгүй."),`${fr("(1/2)<sup>8</sup>","3 · 8")} = ${fr("1","6144")} < ${fr("1","6000")}`],
+      rub:[[1,N("Integrates term by term","Гишүүнчлэн интегралчилсан")],[1,N("Approximation 11/768","11/768 ойролцоо утга")],[1,N("Alternating series error bound, with the next term 1/6144","Дараагийн гишүүн 1/6144-тэй ээлжлэн тэмдэгт цувааны алдааны хязгаар")]] }
+   ]},
+ { id:"P23", extra:() => FIG.p23(), lvl:"BC", calc:false, tp:"integrals", t:N("A region that never ends","Төгсгөлгүй муж"),
+   setup:N(`Let ${f}(${x}) = ${x}${e}<sup>−x/2</sup> for ${x} ≥ 0, and let ${v("R")} be the unbounded region between the graph of ${f} and the ${x}-axis.`,`${x} ≥ 0 үед ${f}(${x}) = ${x}${e}<sup>−x/2</sup> гэе. ${f}-ийн график ба ${x} тэнхлэгийн хоорондох хязгааргүй мужийг ${v("R")} гэе.`),
+   parts:[
+    { pts:4, q:N(`Find the area of ${v("R")}, or show that it is infinite.`,`${v("R")}-ийн талбайг ол, эсвэл төгсгөлгүй гэдгийг харуул.`),
+      hint:N("Write the improper integral as a limit, then integrate by parts with u = x.","Өргөтгөсөн интегралыг хязгаараар бичээд, u = x гэж хэсэгчлэн интегралчил."),
+      sol:[`${lim("b→∞")} ${I("0",b)} ${x}${e}<sup>−x/2</sup> ${dx()}`,`${I()} ${x}${e}<sup>−x/2</sup> ${dx()} = −2${x}${e}<sup>−x/2</sup> + ${I()} 2${e}<sup>−x/2</sup> ${dx()} = −2(${x} + 2)${e}<sup>−x/2</sup> + ${C}`,`${lim("b→∞")} (−2(${b} + 2)${e}<sup>−b/2</sup> + 4) = 0 + 4 = 4`],
+      rub:[[1,N("Writes the improper integral as a limit","Өргөтгөсөн интегралыг хязгаараар бичсэн")],[1,N("Sets up integration by parts correctly","Хэсэгчлэн интегралчлахыг зөв тавьсан")],[1,N("Correct antiderivative","Зөв эх функц")],[1,N("Answer 4, with the limit evaluated","Хязгаарыг бодсон 4 хариу")]] },
+    { pts:3, q:N(`Find the volume of the solid generated when ${v("R")} is revolved about the ${x}-axis.`,`${v("R")}-ийг ${x} тэнхлэгийг тойруулан эргүүлэхэд үүсэх биетийн эзлэхүүнийг ол.`),
+      hint:N("Disks with radius f(x). This time you need integration by parts twice.","f(x) радиустай дискүүд. Энэ удаад хэсэгчлэн интегралчлахыг хоёр удаа хийнэ."),
+      sol:[`π${I("0","∞")} (${x}${e}<sup>−x/2</sup>)<sup>2</sup> ${dx()} = π ${lim("b→∞")} ${I("0",b)} ${X2}${e}<sup>−x</sup> ${dx()}`,`= π ${lim("b→∞")} [−(${X2} + 2${x} + 2)${e}<sup>−x</sup>]<sub>0</sub><sup>${b}</sup>`,`= π(0 + 2) = 2π`],
+      rub:[[1,N("Integral of πx²e⁻ˣ from 0 to ∞","πx²e⁻ˣ-ийн 0-ээс ∞ хүртэлх интеграл")],[1,N("Correct antiderivative","Зөв эх функц")],[1,N("Answer 2π","2π хариу")]] },
+    { pts:2, q:N(`Write, but do not evaluate, an integral expression for the length of the graph of ${f} from ${x} = 0 to ${x} = 2.`,`${x} = 0-ээс ${x} = 2 хүртэлх ${f}-ийн графикийн уртын интеграл илэрхийллийг бич (бодох шаардлагагүй).`),
+      hint:N("Arc length is the integral of √(1 + (f′(x))²).","Нумын урт нь √(1 + (f′(x))²)-ийн интеграл."),
+      sol:[`${f}′(${x}) = ${e}<sup>−x/2</sup> − ${fr(x,"2")}${e}<sup>−x/2</sup> = ${e}<sup>−x/2</sup>(1 − ${fr(x,"2")})`,`${I("0","2")} ${rt(`1 + ${e}<sup>−x</sup>(1 − ${x}/2)<sup>2</sup>`)} ${dx()}`],
+      rub:[[1,N("Correct f′(x)","Зөв f′(x)")],[1,N("Arc length integral with limits 0 and 2","0 ба 2 хязгаартай нумын уртын интеграл")]] }
+   ]},
+ { id:"P24", extra:() => FIG.p24(), lvl:"BC", calc:false, tp:"series", t:N("A curve that crosses itself","Өөрийгөө огтолдог муруй"),
+   setup:N(`A curve is given by the parametric equations ${x}(${tt}) = ${tt}<sup>3</sup> − 3${tt} and ${y}(${tt}) = 3${tt}<sup>2</sup>.`,`Муруйг ${x}(${tt}) = ${tt}<sup>3</sup> − 3${tt}, ${y}(${tt}) = 3${tt}<sup>2</sup> параметрт тэгшитгэлээр өгөв.`),
+   parts:[
+    { pts:2, q:N(`Write an equation of the line tangent to the curve at ${tt} = 2.`,`${tt} = 2 дээрх муруйн шүргэгч шулууны тэгшитгэлийг бич.`),
+      hint:N("Slope is y′(t) divided by x′(t). You also need the point at t = 2.","Налалт нь y′(t)-г x′(t)-д хуваасантай тэнцүү. Мөн t = 2 дээрх цэг хэрэгтэй."),
+      sol:[N(`${dydx} = ${fr(`6${tt}`,`3${tt}<sup>2</sup> − 3`)} = ${fr("12","9")} = ${fr("4","3")} at ${tt} = 2`,`${tt} = 2 дээр ${dydx} = ${fr(`6${tt}`,`3${tt}<sup>2</sup> − 3`)} = ${fr("12","9")} = ${fr("4","3")}`),`(${x}, ${y}) = (2, 12) &nbsp;⇒&nbsp; ${y} − 12 = ${fr("4","3")}(${x} − 2)`],
+      rub:[[1,N("Slope 4/3","4/3 налалт")],[1,N("Tangent line through (2, 12)","(2, 12)-ыг дайрсан шүргэгч шулуун")]] },
+    { pts:2, q:N("Find all points on the curve where the tangent line is vertical.","Шүргэгч шулуун босоо байх муруйн бүх цэгийг ол."),
+      hint:N("Set dx/dt = 0 and check that dy/dt is not 0.","dx/dt = 0 гэж тавиад dy/dt нь 0 биш гэдгийг шалга."),
+      sol:[`3${tt}<sup>2</sup> − 3 = 0 &nbsp;⇒&nbsp; ${tt} = ±1`, N("dy/dt = 6t is not 0 at t = 1 or t = −1. The points are (−2, 3) and (2, 3).","t = 1, t = −1 дээр dy/dt = 6t нь 0 биш. Цэгүүд нь (−2, 3) ба (2, 3).")],
+      rub:[[1,N("t = 1 and t = −1, with dy/dt not 0","dy/dt нь 0 биш, t = 1 ба t = −1")],[1,N("Points (−2, 3) and (2, 3)","(−2, 3) ба (2, 3) цэгүүд")]] },
+    { pts:3, q:N(`Find the exact length of the curve from ${tt} = 0 to ${tt} = 2.`,`${tt} = 0-ээс ${tt} = 2 хүртэлх муруйн яг уртыг ол.`),
+      hint:N("The expression under the square root is a perfect square.","Язгуур доорх илэрхийлэл бүтэн квадрат болно."),
+      sol:[`(3${tt}<sup>2</sup> − 3)<sup>2</sup> + (6${tt})<sup>2</sup> = 9${tt}<sup>4</sup> + 18${tt}<sup>2</sup> + 9 = (3${tt}<sup>2</sup> + 3)<sup>2</sup>`,`${I("0","2")} (3${tt}<sup>2</sup> + 3) ${dx("t")} = [${tt}<sup>3</sup> + 3${tt}]<sub>0</sub><sup>2</sup> = 14`],
+      rub:[[1,N("Arc length integral","Нумын уртын интеграл")],[1,N("Simplifies the square root to 3t² + 3","Язгуурыг 3t² + 3 болгож хялбарчилсан")],[1,N("Answer 14","14 хариу")]] },
+    { pts:2, q:N(`Find ${DX2} at ${tt} = 2. Is the curve concave up or concave down there?`,`${tt} = 2 дээрх ${DX2}-ийг ол. Тэнд муруй дээшээ гүдгэр үү, доошоо гүдгэр үү?`),
+      hint:N("Differentiate dy/dx with respect to t, then divide by dx/dt.","dy/dx-ийг t-ээр дифференциалчлаад dx/dt-д хуваа."),
+      sol:[`${dydx} = ${fr(`2${tt}`,`${tt}<sup>2</sup> − 1`)}, &nbsp; ${fr(v("d"),v("dt"))}(${dydx}) = ${fr(`−2(${tt}<sup>2</sup> + 1)`,`(${tt}<sup>2</sup> − 1)<sup>2</sup>`)}`, N(`At ${tt} = 2: ${DX2} = ${fr("−10/9","9")} = −${fr("10","81")}. It is negative, so the curve is concave down.`,`${tt} = 2 дээр ${DX2} = ${fr("−10/9","9")} = −${fr("10","81")}. Сөрөг тул муруй доошоо гүдгэр.`)],
+      rub:[[1,N("Differentiates dy/dx with respect to t and divides by dx/dt","dy/dx-ийг t-ээр дифференциалчилж dx/dt-д хуваасан")],[1,N("Answer −10/81, concave down","−10/81 хариу, доошоо гүдгэр")]] }
    ]}
 );
 
