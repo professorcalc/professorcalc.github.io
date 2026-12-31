@@ -141,7 +141,7 @@ ${langs.length > 1 ? `<link rel="alternate" hreflang="en" href="${url(id, "en")}
 <main class="ls" data-ui="${esc(JSON.stringify({ ...U.js, report: STR[lang].rpBtn }))}">
 ${body}
 </main>
-<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a> · <a class="tp-report" href="${up}#report">${STR[lang].rpBtn}</a></p><p class="cb">${STR[lang].cbNote}</p></footer>
+<footer><p class="sig">${STR[lang].sig}</p><p>${STR[lang].footSrc}</p><p><a href="${up}#privacy">${STR[lang].privTitle}</a> · <a href="${up}#delete-data">${STR[lang].delTitle}</a> · <a class="tp-report" href="${up}#report">${STR[lang].rpBtn}</a></p><p>${STR[lang].ctNote} <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a></p><p class="cb">${STR[lang].cbNote}</p></footer>
 <script>
 window.TG = { lang: () => "${lang}" }; // pictures.js asks for the language
 // old links end in .html: show the short address

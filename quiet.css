@@ -121,7 +121,7 @@ body.on-home :is(.rail,.topbar,.dock,.rail-tip){display:none !important}body.on-
 .dt-chips{display:flex;flex-wrap:wrap;gap:8px}.dt-chips button{border:2px solid #0B1236;background:none;color:#0B1236;min-height:48px;padding:6px 20px;border-radius:24px;font:500 1.05rem/1.2 var(--sans);cursor:pointer}.dt-chips [aria-pressed=true]{background:#0B1236;color:#F3ECDD}
 .dt>.dt-date{color:var(--dim);padding:10px 4px 0}
 /* privacy: the first block is wide, then two in a row */
-#privBody>section:nth-of-type(1){grid-column:span 7;background:#F3ECDD;color:#0B1236}#privBody>section:nth-of-type(2){grid-column:span 5;background:#A9C6FF;color:#0B1236}#privBody>section:nth-of-type(3){grid-column:span 5;background:#0E5C49}#privBody>section:nth-of-type(4){grid-column:span 7}#privBody>section:nth-of-type(5){grid-column:span 5;background:#F0B93A;color:#0B1236}#privBody>section:nth-of-type(6){grid-column:span 7;background:#26349A}
+#privBody>section:nth-of-type(1){grid-column:span 7;background:#F3ECDD;color:#0B1236}#privBody>section:nth-of-type(2){grid-column:span 5;background:#A9C6FF;color:#0B1236}#privBody>section:nth-of-type(3){grid-column:span 5;background:#0E5C49}#privBody>section:nth-of-type(4){grid-column:span 7}#privBody>section:nth-of-type(5){grid-column:span 5;background:#F0B93A;color:#0B1236}#privBody>section:nth-of-type(6){grid-column:span 7;background:#26349A}#privBody>section:nth-of-type(7){grid-column:1/-1}
 .dt-go{border-radius:36px;padding:clamp(26px,3vw,46px);background:#F2492F;text-decoration:none}.dt .dt-go{color:#04060D}.dt-go b{font:600 clamp(2rem,4.6vw,4.8rem)/1 var(--display)}.dt-go:hover{background:#F0B93A}
 
 /* ---------- formulas: dark cards whose drawing takes the card's colour ---------- */

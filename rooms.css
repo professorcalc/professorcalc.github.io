@@ -74,6 +74,7 @@
 .pr-bars .tip{font-size:1.12rem}.pr-bars .savenote{margin:20px 0 0;border:0;border-radius:24px;background:#2546E6;color:#F3ECDD;padding:18px 24px;font-size:1.12rem}.pr-bars .savenote .btn{background:#F3ECDD;color:#04060D}
 /* ---------- the College Board notice, at the bottom of every page ---------- */
 footer.cb{max-width:1400px;margin:28px auto 0;padding:0 clamp(16px,2.6vw,40px)}.cb p,p.cb{margin:0;font:400 .95rem/1.5 var(--sans);color:#A9B3D0;max-width:none}
+.cb .ct{margin-bottom:8px;font-size:1.05rem;color:#F3ECDD}.cb .ct a{color:inherit;display:inline-block;padding:6px 0;text-underline-offset:4px}
 body.on-home footer.cb{max-width:1640px;margin-top:0;padding-bottom:26px}
 #front p.cb{position:absolute;left:clamp(20px,3.4vw,56px);right:20px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:.86rem;line-height:1.35;z-index:1}#front .q-pc{bottom:7%}
 /* ---------- practice: the start button stays above the bottom bar on laptops ---------- */
