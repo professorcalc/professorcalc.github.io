@@ -2,9 +2,9 @@
 // Pages and files from this site: network first, cached copy when offline.
 // Fonts, the math library and the Firebase SDK: cached after the first visit.
 // Sign-in and database traffic is never cached.
-const CACHE = "professor-calc-v34";
+const CACHE = "professor-calc-v35";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./logo.svg", "./logo-clear.svg", "./favicon.svg",
-  "./moving.js?v=22", "./rooms.js?v=2", "./scenes.js?v=4", "./alt.js?v=3", "./pictures.js?v=3", "./lesson.js?v=4", "./home.js?v=11", "./pages.css?v=2", "./quiet.css?v=26", "./rooms.css?v=1", "./lib/gsap.min.js", "./lib/ScrollTrigger.min.js", "./lib/DrawSVGPlugin.min.js",
+  "./moving.js?v=22", "./rooms.js?v=2", "./scenes.js?v=4", "./alt.js?v=3", "./pictures.js?v=3", "./lesson.js?v=4", "./home.js?v=11", "./pages.css?v=2", "./quiet.css?v=26", "./rooms.css?v=2", "./lib/gsap.min.js", "./lib/ScrollTrigger.min.js", "./lib/DrawSVGPlugin.min.js",
   "./fonts/site.css?v=4", "./fonts/title.woff2", "./fonts/line.woff2", "./fonts/pc-latin.woff2", "./fonts/pc-cyrillic.woff2", "./fonts/pc-cyrillic-ext.woff2", "./fonts/gothic-latin.woff2", "./fonts/gothic-cyrillic.woff2", "./fonts/gothic-cyrillic-ext.woff2"];
 
 self.addEventListener("install", event => {

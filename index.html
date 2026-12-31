@@ -1238,7 +1238,7 @@ body,#gate{background:var(--night)}body::before,.topbar,.jump,.toolbar,header.to
 </style>
 <link href="pages.css?v=2" rel="stylesheet">
 <link href="quiet.css?v=26" rel="stylesheet">
-<link href="rooms.css?v=1" rel="stylesheet">
+<link href="rooms.css?v=2" rel="stylesheet">
 <style>
 /* the line under the big name on the start page: the title's font (Science Gothic) with only this line's letters, every width */
 @font-face{font-family:"PC Line";font-weight:800;font-stretch:50% 200%;font-display:block;src:url(fonts/line.woff2) format("woff2")}
@@ -1697,7 +1697,7 @@ try{if((!location.hash||location.hash==="#home")&&!sessionStorage.getItem("pc-op
       <button class="btn ghost" id="sRefresh" type="button" data-i18n="refresh">Refresh</button>
     </div>
   </section>
-<footer class="cb"><p data-i18n="cbNote"></p></footer>
+<footer class="cb"><p class="ct"><span data-i18n="ctNote"></span> <a href="https://www.instagram.com/theprofessorcalc/" target="_blank" rel="noopener">@theprofessorcalc</a></p><p data-i18n="cbNote"></p></footer>
 </main>
 
 </div>
@@ -1910,6 +1910,7 @@ en: {
   frqCredit:"Questions and scoring guidelines © College Board. They open on College Board’s website, where they’re free to download.",
   prTitle:"Your progress", prSub:"Every practice question you’ve answered, by topic.",
   prByTopic:"Topic by topic", frpNext:"Next problem", frqOpenT:"Questions", frqSgT:"Answers", rpAny:"What is wrong, and on which page?",
+  ctNote:"Questions? Students, parents and teachers can message me on Instagram:",
   cbNote:"AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.",
   prOf:"{c} of {t} correct", prNone:"not started", prTipStart:"Nothing here yet. Do a few practice questions first.",
   prTipFocus:"{topic} is your lowest so far, so do that next.", prTipNew:"Try some {topic} questions. You haven’t practiced that topic yet.",
@@ -2051,6 +2052,7 @@ mn: {
   frqCredit:"Асуулт ба үнэлгээний удирдамж © College Board. Тэдгээр нь College Board-ын вэбсайт дээр нээгдэх бөгөөд үнэгүй татаж авах боломжтой.",
   prTitle:"Таны ахиц", prSub:"Хариулсан бүх дасгал чинь сэдвээр.",
   prByTopic:"Сэдэв тус бүрээр", frpNext:"Дараагийн бодлого", frqOpenT:"Бодлогууд", frqSgT:"Хариулт", rpAny:"Аль хуудсан дээр юу буруу байна вэ?",
+  ctNote:"Асуулт байна уу? Сурагч, эцэг эх, багш нар надад Instagram дээр бичиж болно:",
   cbNote:"AP® нь College Board-ын бүртгэлтэй барааны тэмдэг бөгөөд College Board нь энэ сайттай холбоогүй, энэ сайтыг дэмждэггүй.",
   prOf:"{t}-ээс {c} зөв", prNone:"эхлээгүй", prTipStart:"Одоохондоо хоосон байна. Эхлээд хэдэн дасгал бодоорой.",
   prTipFocus:"Одоогоор {topic} хамгийн бага байна. Дараа нь үүнийг давт.", prTipNew:"{topic} сэдвийн асуулт бодоод үзээрэй. Энэ сэдвийг хараахан давтаагүй байна.",
