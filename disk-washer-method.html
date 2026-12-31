@@ -35,7 +35,7 @@
   <nav aria-label="Other topics"><a href="limits">Limits</a><a href="derivatives">Derivatives</a><a href="integrals">Integrals</a><a href="applications">Applications</a><a href="series">Series (BC)</a></nav>
 </header>
 <main class="ls" data-ui="{&quot;step&quot;:&quot;Show the next step&quot;,&quot;next&quot;:&quot;Next question&quot;,&quot;yes&quot;:&quot;Yes.&quot;,&quot;no&quot;:&quot;Not quite.&quot;,&quot;score&quot;:&quot;You got {n} of {m} right.&quot;,&quot;report&quot;:&quot;Report a mistake&quot;}">
-  <section class="ls-band" style="--bg:#F2492F;--fg:#04060D" data-art="[&quot;#F2492F&quot;,&quot;#F3ECDD&quot;,[&quot;applications&quot;,7]]">
+  <section class="ls-band" style="--bg:#F2492F;--fg:#04060D" data-art="[&quot;#F2492F&quot;,&quot;#F3ECDD&quot;,[&quot;applications&quot;,10]]">
     <div class="ls-a"><a class="ls-up" href="applications">Applications, AP Unit 8</a><h1>Disk and washer method</h1><p>Spin a flat region around a line and you get a solid. Slice it into thin circles and add up their areas. If the slice is a full circle, it’s a disk. If it has a hole, it’s a washer.</p></div>
     <div class="q-pc"><img src="./pictures/disk-washer-method.webp" width="1200" height="960" alt="A curve turning around a straight rod, like clay on a wheel. As it goes around, it sweeps out a smooth, solid vase shape lying on its side."></div>
     <div class="ls-ctl" hidden><dl></dl><label><span>Drag</span><input type="range" min="0" max="1000" value="0" aria-label="Move the picture"></label></div>
@@ -62,7 +62,7 @@
     <div class="tp-q" id="question-4" data-a="2"><div class="m">The first-quadrant region between the <span class="im nb"><span class="v">y</span></span>-axis, <span class="im nb"><span class="v">y</span> = <span class="v">x</span><sup>2</sup></span> and <span class="im nb"><span class="v">y</span> = 4</span> is spun around the <span class="im nb"><span class="v">y</span></span>-axis. The volume is</div><ol><li><span class="im nb">4π</span></li><li><span class="im nb">16π</span></li><li><span class="im nb">8π</span></li><li><span class="im nb"><span class="fr"><span>64π</span><span>5</span></span></span></li></ol>
       <details><summary>Check your answer</summary><p>Answer: C. <span class="why"><span class="im nb"><span class="v">x</span> = √<span class="rt"><span class="v">y</span></span></span>, so <span class="im"><span class="v">V</span> = π <span class="int"><span class="sym">∫</span><span class="bd"><span>4</span><span>0</span></span></span> <span class="v">y</span> <span class="v">dy</span> = 8π</span>.</span></p></details></div>
   </section>
-  <section class="tp-more"><h2>More practice</h2><p>The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. You don’t need an account to start.</p><div class="btns"><a class="ls-btn" href="./#applications/8">Study this topic interactively</a></div></section>
+  <section class="tp-more"><h2>More practice</h2><p>The full site has more questions on this topic, a graph you can drag, and free-response problems with scoring guides. You don’t need an account to start.</p><div class="btns"><a class="ls-btn" href="./#applications/11">Study this topic interactively</a></div></section>
   <h2 class="out">Related pages</h2>
   <div class="q-grid n3"><a class="q-card" style="--bg:#F0B93A;--fg:#0B1236" data-art="[&quot;#F0B93A&quot;,&quot;#0B1236&quot;,[&quot;integrals&quot;,3]]" href="u-substitution"><i class="q-lit"></i><b>u-substitution</b><span>How to choose u and change the limits</span><i class="q-pc"></i></a><a class="q-card" style="--bg:#2546E6;--fg:#F3ECDD" data-art="[&quot;#2546E6&quot;,&quot;#F3ECDD&quot;,[&quot;integrals&quot;,0]]" href="riemann-sums"><i class="q-lit"></i><b>Riemann sums</b><span>Left, right, midpoint and trapezoid</span><i class="q-pc"></i></a><a class="q-card" style="--bg:#2546E6;--fg:#F3ECDD" data-art="[&quot;#2546E6&quot;,&quot;#F3ECDD&quot;,[&quot;applications&quot;,5]]" href="optimization"><i class="q-lit"></i><b>Optimization</b><span>Biggest volume, least material, closest point</span><i class="q-pc"></i></a></div>
 </main>
@@ -76,8 +76,8 @@ try { if (JSON.parse(localStorage.getItem("pc-diag") || "null")) document.getEle
 // open the main site in the language of this page
 document.querySelectorAll("a[href^='./']").forEach(function(a){ a.addEventListener("click", function(){ try { localStorage.setItem("tangent-lang", "en"); } catch (e) {} }); });
 </script>
-<script src="./scenes.js?v=3" defer></script>
-<script src="./pictures.js?v=2" defer></script>
+<script src="./scenes.js?v=4" defer></script>
+<script src="./pictures.js?v=3" defer></script>
 <script src="./topic-pages.js?v=2" defer></script>
 </body>
 </html>

@@ -400,7 +400,7 @@ export const GUIDES = [
   related: ["chain-rule", "fundamental-theorem-of-calculus", "integration-by-parts"]
 },
 {
-  id: "disk-washer-method", parent: "applications", lesson: 8, unit: 8,
+  id: "disk-washer-method", parent: "applications", lesson: 11, unit: 8,
   name: ["Disk and washer method", "Диск ба цагирагийн арга"],
   line: ["Spin a flat region and every slice is a ring.", "Хавтгай дүрсийг эргүүлбэл зүсмэл бүр нь цагираг болно."],
   pics: true,

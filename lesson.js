@@ -3,6 +3,8 @@
 (() => {
 "use strict";
 const { CALM, TOUCH } = P3, say = (en, mn) => L(N(en, mn)), clamp = p => Math.max(0, Math.min(1, p)); let stop = null;
+/* On Dec 31 2026 two lessons of Applications became six, so the last lesson a student opened may have a new number. */
+{ const l = loadJSON("pc-last", null); if (l && !l.v && l.tp) saveJSON("pc-last", { tp: l.tp, i: l.tp !== "applications" || l.i < 7 ? l.i : l.i === 7 ? 9 : l.i + 4, v: 2 }); }
 const place = tp => { const [v, n] = location.hash.slice(1).split("/"); return v === tp && LESSONS[tp][n - 1] ? n - 1 : null; };
 window.openLesson = (tp, i) => { location.hash = `${tp}/${i + 1}`; };
 window.lessonTitle = tp => { const i = place(tp); return i === null ? "" : L(LESSONS[tp][i].t); };
@@ -16,7 +18,7 @@ function grid(box, tp){
   const cs = [...box.firstChild.children]; cs.forEach((c, i) => P3.dress(c, A[i])); P3.lights(cs)(cs[l && l.tp === tp && cs[l.i] ? l.i : 0]);
 }
 function lesson(box, tp, i, kit){
-  const LS = LESSONS[tp], l = LS[i], g = ART.A[tp][i], q = kit.ASKS[tp][i], end = i + 1 === LS.length, n = end ? ART.A.home.practice : ART.A[tp][i + 1], name = L(sections.find(s => s.id === tp).short), vol = l.r.split("·"), figs = kit.FIGS[tp + i]; saveJSON("pc-last", { tp, i });
+  const LS = LESSONS[tp], l = LS[i], g = ART.A[tp][i], q = kit.ASKS[tp][i], end = i + 1 === LS.length, n = end ? ART.A.home.practice : ART.A[tp][i + 1], name = L(sections.find(s => s.id === tp).short), vol = l.r.split("·"), figs = kit.FIGS[tp + i]; saveJSON("pc-last", { tp, i, v: 2 });
   const len = L(l.ex.q).replace(/<[^>]+>|&\w+;/g, "").length;
   box.innerHTML = `<div class="ls-tell"><div class="ls-band" style="${P3.paint(g)}"><div class="ls-a"><a class="ls-up" href="#${tp}">${name}, ${say(`lesson ${i + 1} of ${LS.length}`, `${LS.length} хичээлийн ${i + 1}`)}</a><h1>${L(l.t)}</h1><p>${L(q.h)}${mnBtn([l.t, q.h])}</p></div><div class="ls-b"><h2>${say("The idea", "Гол санаа")}</h2><p>${fx(L(l.idea))}${mnBtn(l.idea, fx)}</p></div><i class="q-pc" role="img" aria-label="${L(SCENE_ALT[tp][i])}"></i><div class="ls-ctl"><dl></dl><label><span>${say("Drag", "Чир")}</span><input type="range" min="0" max="1000" value="0" aria-label="${say("Move the picture", "Зургийг хөдөлгөх")}"></label></div></div></div>
     <section class="ls-how"><h2>${t("lHow")}</h2><ol style="--n:${l.steps.length}">${l.steps.map((s, k) => `<li style="--k:${k}"><b>${k + 1}</b><p>${fx(L(s))}${mnBtn(s, fx)}</p></li>`).join("")}</ol></section>
